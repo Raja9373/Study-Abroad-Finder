@@ -1,4 +1,11 @@
 import type { CourseRecord } from '@/src/types/education';
+import { TIER_2_COURSE_SEEDS } from './tier2Courses';
+import { TIER_2_BATCH_2_COURSE_SEEDS } from './tier2Batch2Courses';
+
+const TIER_2_COURSE_IDS = new Set([
+  ...TIER_2_COURSE_SEEDS.map((s) => s[0]),
+  ...TIER_2_BATCH_2_COURSE_SEEDS.map((s) => s[0]),
+]);
 
 type CourseSeed = [
   id: string,
@@ -222,7 +229,11 @@ const SEEDS: CourseSeed[] = [
   ['crs-ch-uzh-biotech', 'uzh-msc-biochemistry', 'CH', 'ch-uzh', 'M.Sc. in Biochemistry', 'Master', 'M.Sc.', 'Biotechnology', 18, '3 Semesters (90 ECTS)', 'Full-time', 'English', ['September', 'February'], 'CHF', 'Irchel Science Campus (Zurich)', 'https://www.degrees.uzh.ch/en/master/50000008/50000008', 'NQF CH-HS Level 7', 'Recognized Bachelor’s in Biochemistry, Chemistry, or Molecular Biology.'],
 ];
 
-export const VERIFIED_COURSES: CourseRecord[] = SEEDS.map(
+export const VERIFIED_COURSES: CourseRecord[] = [
+  ...SEEDS,
+  ...TIER_2_COURSE_SEEDS,
+  ...TIER_2_BATCH_2_COURSE_SEEDS,
+].map(
   ([
     id,
     slug,
@@ -268,7 +279,7 @@ export const VERIFIED_COURSES: CourseRecord[] = SEEDS.map(
     campusName,
     officialCourseUrl,
     verificationStatus: 'OFFICIALLY_VERIFIED',
-    lastVerifiedDate: '2026-11-20',
+    lastVerifiedDate: TIER_2_COURSE_IDS.has(id) ? '2026-12-06' : '2026-11-20',
   })
 );
 

@@ -1,6 +1,11 @@
 import { ExternalLink } from 'lucide-react';
 import { COUNTRIES_BY_ID } from '@/src/data/countries/registry';
-import { COURSES_BY_SLUG, INSTITUTIONS_BY_ID } from '@/src/data/institutions';
+import {
+  COURSES_BY_SLUG,
+  INSTITUTIONS_BY_ID,
+  VERIFIED_COURSES,
+} from '@/src/data/institutions';
+import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
@@ -44,11 +49,18 @@ export function CourseDetailPage({ slug }: { slug: string }) {
     { label: 'Last Verified Date', value: course.lastVerifiedDate ?? 'Awaiting Official Verification' },
   ];
 
+  const siblingCourses = VERIFIED_COURSES.filter(
+    (c) => c.institutionId === course.institutionId && c.id !== course.id
+  );
+  const countryScholarships = VERIFIED_SCHOLARSHIPS.filter(
+    (s) => s.countryId === course.countryId
+  );
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={`${course.title} (${institution?.name ?? ''}) — StudyAbroadFinder.com`}
-        description={`${course.awardType} in ${course.fieldOfStudy} at ${institution?.name ?? ''}, ${country?.name ?? ''}. Verify official entry requirements, duration, intakes, and tuition links.`}
+        title={`${course.title} at ${institution?.name ?? ''} – Fees, Eligibility, Intakes & Career Outlook | StudyAbroadFinder.com`}
+        description={`${course.title} (${course.awardType}) at ${institution?.name ?? ''}, ${country?.name ?? ''}: international tuition fees (${course.internationalFee}), eligibility, ${course.intakes.join('/')} intakes, and career outlook.`}
         canonicalPath={`/courses/${course.slug}`}
         jsonLd={[
           {
@@ -152,14 +164,61 @@ export function CourseDetailPage({ slug }: { slug: string }) {
         <AdSlot slotId={`course-${course.id}-inline`} format="inline" />
       </div>
 
-      <div className="border border-slate-200 rounded-lg p-5 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="text-xs text-slate-600">
-          Need to compare this programme against other universities or check scholarships in {country?.name}?
-        </p>
-        <div className="flex flex-wrap gap-3 text-xs font-semibold shrink-0">
-          <Link to="/compare" className="text-blue-700 hover:underline">Compare Courses</Link>
-          <Link to="/scholarships" className="text-slate-800 hover:underline">Browse Scholarships</Link>
+      <div className="border border-slate-200 rounded-lg p-5 bg-slate-50 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-xs text-slate-600">
+            Explore visa requirements, living budgets, post-study work rules, and scholarships for {country?.name}:
+          </p>
+          <div className="flex flex-wrap gap-3 text-xs font-semibold shrink-0">
+            {country && (
+              <Link to={`/countries/${country.slug}`} className="text-blue-700 hover:underline">
+                {country.name} Guide →
+              </Link>
+            )}
+            <Link to="/visa/proof-of-funds" className="text-slate-800 hover:underline">Proof of Funds</Link>
+            <Link to="/costs" className="text-slate-800 hover:underline">Living Costs</Link>
+            <Link to="/post-study-work" className="text-slate-800 hover:underline">Career &amp; Work Visa</Link>
+            <Link to="/compare" className="text-blue-700 hover:underline">Compare Courses</Link>
+          </div>
         </div>
+
+        {siblingCourses.length > 0 && (
+          <div className="pt-3 border-t border-slate-200">
+            <h2 className="font-display font-semibold text-sm text-slate-950">
+              More Programmes at {institution?.name}
+            </h2>
+            <div className="mt-2 flex flex-wrap gap-2 text-xs font-medium">
+              {siblingCourses.map((sib) => (
+                <Link
+                  key={sib.id}
+                  to={`/courses/${sib.slug}`}
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 text-slate-800 hover:text-blue-700"
+                >
+                  {sib.title} ({sib.degreeLevel}) →
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {countryScholarships.length > 0 && (
+          <div className="pt-3 border-t border-slate-200">
+            <h2 className="font-display font-semibold text-sm text-slate-950">
+              Eligible {country?.name} Scholarships
+            </h2>
+            <div className="mt-2 flex flex-wrap gap-2 text-xs font-medium">
+              {countryScholarships.slice(0, 4).map((sch) => (
+                <Link
+                  key={sch.id}
+                  to={`/scholarships/${sch.slug}`}
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 text-blue-700 hover:border-blue-300"
+                >
+                  {sch.name} →
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

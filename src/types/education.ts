@@ -191,6 +191,8 @@ export interface ScholarshipRecord {
   travelAllowance: string;
   eligibleNationalities: ScholarshipEligibilityGroup;
   eligibleNationalitySummary: string;
+  eligibleInstitutionIds?: string[];
+  eligibleInstitutionsSummary?: string;
   studyLevels: Array<'Bachelor' | 'Master' | 'Doctorate' | 'Research'>;
   minGpa4Scale: number | null;
   academicRequirements: string;

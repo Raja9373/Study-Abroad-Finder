@@ -1,4 +1,6 @@
 import type { PostStudyWorkRecord } from '@/src/types/education';
+import { TIER_2_BATCH_1_POST_STUDY_WORK } from './tier2PostStudyWork';
+import { TIER_2_BATCH_2_POST_STUDY_WORK } from './tier2Batch2PostStudyWork';
 
 const STANDARD_GUARANTEE_NOTICE =
   'Post-study work visa or permit eligibility does NOT guarantee graduate employment, employer sponsorship, or permanent residence.';
@@ -384,4 +386,6 @@ export const POST_STUDY_WORK_RECORDS: PostStudyWorkRecord[] = [
     lastCheckedDate: '2026-12-01',
     verificationStatus: 'OFFICIALLY_VERIFIED',
   },
+  ...TIER_2_BATCH_1_POST_STUDY_WORK,
+  ...TIER_2_BATCH_2_POST_STUDY_WORK,
 ];

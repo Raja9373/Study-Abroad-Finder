@@ -59,12 +59,12 @@ export function AdmissionsEligibilityPage() {
     headline: string;
     reasons: string[];
   } => {
-    if (country.tier !== 1) {
+    if (country.verificationStatus !== 'OFFICIALLY_VERIFIED') {
       return {
         status: 'Awaiting Verification',
         headline: `${country.name} programme-level admission thresholds are Awaiting Official Verification.`,
         reasons: [
-          `Only Tier-1 destinations (20 priority countries) currently carry verified degree-level eligibility screening rules.`,
+          `This destination does not yet carry verified degree-level eligibility screening rules in our active index.`,
           `Consult ${country.educationRegulator.name} directly for recognized university admission standards.`,
         ],
       };
@@ -77,7 +77,7 @@ export function AdmissionsEligibilityPage() {
         status: 'Not Eligible',
         headline: 'Active or excessive unresolved backlogs typically block unconditional degree admission.',
         reasons: [
-          'Accredited universities in Tier-1 jurisdictions require completion of prerequisite secondary or undergraduate degrees without active unresolved fail backlogs.',
+          'Accredited universities require completion of prerequisite secondary or undergraduate degrees without active unresolved fail backlogs.',
           'Complete all pending examinations and obtain an official consolidated transcript before applying.',
         ],
       };
@@ -86,7 +86,7 @@ export function AdmissionsEligibilityPage() {
     if (gradeBand === 'low' && (level === 'Master' || level === 'Doctorate')) {
       return {
         status: 'Not Eligible',
-        headline: 'Below 60% / 2.6 GPA rarely satisfies Tier-1 flagship Master’s or Doctorate minimums.',
+        headline: 'Below 60% / 2.6 GPA rarely satisfies flagship Master’s or Doctorate minimums.',
         reasons: [
           `Most verified ${country.name} postgraduate programmes require the equivalent of at least a 2:1 / B average (~65–75%+ or GPA 3.0+) or an accredited bridging diploma.`,
           'Consider accredited graduate diploma / qualifying year pathways or confirm institutional minimum GPA scales.',
@@ -118,7 +118,7 @@ export function AdmissionsEligibilityPage() {
         '1–4 cleared backlogs: accepted by many universities once cleared, though selective German, Dutch, and Swiss departments enforce strict credit/attempt limits.'
       );
     } else {
-      reasons.push('Zero backlogs meets clean transcript screening across Tier-1 faculties.');
+      reasons.push('Zero backlogs meets clean transcript screening across verified faculties.');
     }
 
     if (studyGapYears === '4+') {

@@ -1,4 +1,6 @@
 import type { CountryRecord, WorldRegion } from '@/src/types/education';
+import { TIER_2_BATCH_1_VERIFIED } from './tier2Batch1';
+import { TIER_2_BATCH_2_VERIFIED } from './tier2Batch2';
 
 interface Tier2Seed {
   id: string;
@@ -231,71 +233,76 @@ const TIER_2_SEEDS: Tier2Seed[] = [
   },
 ];
 
-export const TIER_2_COUNTRIES: CountryRecord[] = TIER_2_SEEDS.map((s) => ({
-  id: s.id,
-  alpha3: s.alpha3,
-  slug: s.slug,
-  name: s.name,
-  region: s.region,
-  subregion: s.subregion,
-  tier: 2,
-  currencyCode: s.currencyCode,
-  currencySymbol: s.currencySymbol,
-  officialLanguages: s.officialLanguages,
-  educationRegulator: {
-    name: s.regulatorName,
-    url: s.regulatorUrl,
-    verificationStatus: s.regulatorUrl ? 'SECONDARY_VERIFIED' : 'AWAITING_VERIFICATION',
-  },
-  immigrationAuthority: {
-    name: s.immigrationName,
-    url: s.immigrationUrl,
-    verificationStatus: s.immigrationUrl ? 'SECONDARY_VERIFIED' : 'AWAITING_VERIFICATION',
-  },
-  officialStudyPortal: s.portalName
-    ? {
-        name: s.portalName,
-        url: s.portalUrl,
-        verificationStatus: s.portalUrl ? 'SECONDARY_VERIFIED' : 'AWAITING_VERIFICATION',
-      }
-    : null,
-  verificationStatus: 'SECONDARY_VERIFIED',
-  lastVerifiedDate: '2026-11-10',
-  dataCoveragePercent: s.portalUrl ? 48 : 36,
-  educationSystem: {
-    summary: `Baseline national regulator and official authority links are indexed for ${s.name}. Full program-level accreditation audit is scheduled in Phase 2.`,
+export const TIER_2_COUNTRIES: CountryRecord[] = TIER_2_SEEDS.map((s) => {
+  const base: CountryRecord = {
+    id: s.id,
+    alpha3: s.alpha3,
+    slug: s.slug,
+    name: s.name,
+    region: s.region,
+    subregion: s.subregion,
+    tier: 2,
+    currencyCode: s.currencyCode,
+    currencySymbol: s.currencySymbol,
+    officialLanguages: s.officialLanguages,
+    educationRegulator: {
+      name: s.regulatorName,
+      url: s.regulatorUrl,
+      verificationStatus: s.regulatorUrl ? 'SECONDARY_VERIFIED' : 'AWAITING_VERIFICATION',
+    },
+    immigrationAuthority: {
+      name: s.immigrationName,
+      url: s.immigrationUrl,
+      verificationStatus: s.immigrationUrl ? 'SECONDARY_VERIFIED' : 'AWAITING_VERIFICATION',
+    },
+    officialStudyPortal: s.portalName
+      ? {
+          name: s.portalName,
+          url: s.portalUrl,
+          verificationStatus: s.portalUrl ? 'SECONDARY_VERIFIED' : 'AWAITING_VERIFICATION',
+        }
+      : null,
     verificationStatus: 'SECONDARY_VERIFIED',
-    officialGuidanceUrl: s.regulatorUrl,
-  },
-  qualificationFramework: {
-    summary: `Awaiting Official Verification — consult ${s.regulatorName} for national degree equivalency tables.`,
-    verificationStatus: 'AWAITING_VERIFICATION',
-    officialGuidanceUrl: s.regulatorUrl,
-  },
-  tuitionOverview: {
-    summary: 'Awaiting Official Verification — consult official university fee schedules and national study portals for exact current tuition brackets.',
-    verificationStatus: 'AWAITING_VERIFICATION',
-    officialGuidanceUrl: s.portalUrl ?? s.regulatorUrl,
-  },
-  visaSummary: {
-    summary: `Student entry and residence permits for ${s.name} are administered by ${s.immigrationName}. Check official embassy guidance for your nationality and country of residence.`,
-    verificationStatus: 'SECONDARY_VERIFIED',
-    officialGuidanceUrl: s.immigrationUrl,
-  },
-  workRights: {
-    summary: 'Awaiting Official Verification — student work-hour limits vary by permit type and are published by the national immigration authority.',
-    verificationStatus: 'AWAITING_VERIFICATION',
-    officialGuidanceUrl: s.immigrationUrl,
-  },
-  postStudyWork: {
-    summary: 'Awaiting Official Verification — post-graduation job-search permits and work transitions must be confirmed on the official immigration portal.',
-    verificationStatus: 'AWAITING_VERIFICATION',
-    officialGuidanceUrl: s.immigrationUrl,
-  },
-  prPathways: {
-    summary: 'Awaiting Official Verification — long-term residency pathways depend on employment sponsorship and statutory residence years.',
-    verificationStatus: 'AWAITING_VERIFICATION',
-    officialGuidanceUrl: s.immigrationUrl,
-  },
-  faqs: [],
-}));
+    lastVerifiedDate: '2026-11-10',
+    dataCoveragePercent: s.portalUrl ? 48 : 36,
+    educationSystem: {
+      summary: `Baseline national regulator and official authority links are indexed for ${s.name}. Full program-level accreditation audit is scheduled in Phase 2.`,
+      verificationStatus: 'SECONDARY_VERIFIED',
+      officialGuidanceUrl: s.regulatorUrl,
+    },
+    qualificationFramework: {
+      summary: `Awaiting Official Verification — consult ${s.regulatorName} for national degree equivalency tables.`,
+      verificationStatus: 'AWAITING_VERIFICATION',
+      officialGuidanceUrl: s.regulatorUrl,
+    },
+    tuitionOverview: {
+      summary: 'Awaiting Official Verification — consult official university fee schedules and national study portals for exact current tuition brackets.',
+      verificationStatus: 'AWAITING_VERIFICATION',
+      officialGuidanceUrl: s.portalUrl ?? s.regulatorUrl,
+    },
+    visaSummary: {
+      summary: `Student entry and residence permits for ${s.name} are administered by ${s.immigrationName}. Check official embassy guidance for your nationality and country of residence.`,
+      verificationStatus: 'SECONDARY_VERIFIED',
+      officialGuidanceUrl: s.immigrationUrl,
+    },
+    workRights: {
+      summary: 'Awaiting Official Verification — student work-hour limits vary by permit type and are published by the national immigration authority.',
+      verificationStatus: 'AWAITING_VERIFICATION',
+      officialGuidanceUrl: s.immigrationUrl,
+    },
+    postStudyWork: {
+      summary: 'Awaiting Official Verification — post-graduation job-search permits and work transitions must be confirmed on the official immigration portal.',
+      verificationStatus: 'AWAITING_VERIFICATION',
+      officialGuidanceUrl: s.immigrationUrl,
+    },
+    prPathways: {
+      summary: 'Awaiting Official Verification — long-term residency pathways depend on employment sponsorship and statutory residence years.',
+      verificationStatus: 'AWAITING_VERIFICATION',
+      officialGuidanceUrl: s.immigrationUrl,
+    },
+    faqs: [],
+  };
+
+  const verifiedOverride = TIER_2_BATCH_1_VERIFIED[s.id] ?? TIER_2_BATCH_2_VERIFIED[s.id];
+  return verifiedOverride ? { ...base, ...verifiedOverride } : base;
+});

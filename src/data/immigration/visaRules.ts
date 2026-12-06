@@ -6,6 +6,8 @@ import type {
   VisaRuleRecord,
 } from '@/src/types/education';
 import { PROOF_OF_FUNDS_BY_COUNTRY_ID } from './proofOfFunds';
+import { TIER_2_BATCH_1_VISA_PROFILES } from './tier2VisaAndPof';
+import { TIER_2_BATCH_2_VISA_PROFILES } from './tier2Batch2VisaAndPof';
 
 export const TIER_1_VISA_PROFILES: Tier1VisaProfileRecord[] = [
   {
@@ -508,6 +510,8 @@ export const TIER_1_VISA_PROFILES: Tier1VisaProfileRecord[] = [
     lastCheckedDate: '2026-12-01',
     verificationStatus: 'OFFICIALLY_VERIFIED',
   },
+  ...TIER_2_BATCH_1_VISA_PROFILES,
+  ...TIER_2_BATCH_2_VISA_PROFILES,
 ];
 
 export const TIER_1_VISA_BY_COUNTRY_ID: Record<string, Tier1VisaProfileRecord> = Object.fromEntries(
@@ -541,8 +545,9 @@ export function resolveRouteIntelligence(
 
   const tier1Profile = TIER_1_VISA_BY_COUNTRY_ID[destination.id] ?? null;
   const proofOfFunds = PROOF_OF_FUNDS_BY_COUNTRY_ID[destination.id] ?? null;
-  const isTier1 = destination.tier === 1 && tier1Profile !== null;
-  const isTier2 = destination.tier === 2;
+  const isVerifiedProfile =
+    destination.verificationStatus === 'OFFICIALLY_VERIFIED' && tier1Profile !== null;
+  const isTier2 = destination.tier === 2 && !isVerifiedProfile;
 
   const sameJurisdiction = origin.id === residence.id;
 
@@ -557,14 +562,14 @@ export function resolveRouteIntelligence(
     officialVisaPortalUrl: tier1Profile?.officialVisaUrl ?? destination.immigrationAuthority.url,
     financialRequirementNote: proofOfFunds
       ? `${proofOfFunds.officialMinimumLabel} — ${proofOfFunds.officialMinimumNote}`
-      : isTier1
+      : isVerifiedProfile
         ? destination.tuitionOverview.summary
         : 'Awaiting Official Verification — consult the official consular portal of the destination country for exact proof-of-funds amounts.',
     workPermissionNote: destination.workRights.summary,
     processingNote: sameJurisdiction
       ? `Applying from your country of citizenship (${origin.name}): consular jurisdiction, local visa application center (VFS/TLS/BLS), and bank statement legalization fall under ${destination.name}'s mission accredited to ${origin.name}.`
       : `Cross-border filing (${origin.name} passport residing in ${residence.name}): nationality governs visa exemptions and bilateral treaties, while lawful residence in ${residence.name} (valid residence permit required) governs which embassy processes biometrics, medicals, and local financial proof.`,
-    verificationStatus: isTier1
+    verificationStatus: isVerifiedProfile
       ? 'OFFICIALLY_VERIFIED'
       : isTier2
         ? 'SECONDARY_VERIFIED'

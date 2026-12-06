@@ -1,4 +1,5 @@
 import type { ScholarshipRecord } from '@/src/types/education';
+import { BATCH_3_SCHOLARSHIPS } from './batch3Scholarships';
 
 export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
   {
@@ -46,6 +47,7 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
     deadlineMonths: [10],
     officialApplicationUrl: 'https://knight-hennessy.stanford.edu/',
     conditions: 'Must apply separately and be admitted to a full-time Stanford graduate program.',
+    eligibleInstitutionIds: ['us-stanford'],
     verificationStatus: 'OFFICIALLY_VERIFIED',
     lastVerifiedDate: '2026-11-20',
   },
@@ -118,6 +120,7 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
     deadlineMonths: [10, 12, 1],
     officialApplicationUrl: 'https://www.gatescambridge.org/',
     conditions: 'Must apply for full-time postgraduate admission at Cambridge (PhD, MLitt, or 1-year postgraduate course).',
+    eligibleInstitutionIds: ['gb-cam'],
     verificationStatus: 'OFFICIALLY_VERIFIED',
     lastVerifiedDate: '2026-11-20',
   },
@@ -142,6 +145,7 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
     deadlineMonths: [12, 1],
     officialApplicationUrl: 'https://www.ox.ac.uk/clarendon',
     conditions: 'No separate application form required; automatic consideration upon graduate course application.',
+    eligibleInstitutionIds: ['gb-ox'],
     verificationStatus: 'OFFICIALLY_VERIFIED',
     lastVerifiedDate: '2026-11-20',
   },
@@ -214,6 +218,7 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
     deadlineMonths: [10, 11],
     officialApplicationUrl: 'https://future.utoronto.ca/pearson/',
     conditions: 'Must be nominated by your high school and apply to UofT first-entry undergraduate program.',
+    eligibleInstitutionIds: ['ca-uoft'],
     verificationStatus: 'OFFICIALLY_VERIFIED',
     lastVerifiedDate: '2026-11-20',
   },
@@ -382,6 +387,7 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
     deadlineMonths: [11, 12, 1, 2],
     officialApplicationUrl: 'https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/',
     conditions: 'Must indicate application in the financial information section of the Sciences Po admission form.',
+    eligibleInstitutionsSummary: 'Sciences Po (Paris and regional campuses)',
     verificationStatus: 'OFFICIALLY_VERIFIED',
     lastVerifiedDate: '2026-11-20',
   },
@@ -454,6 +460,7 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
     deadlineMonths: [3, 4, 10, 11],
     officialApplicationUrl: 'https://www.auckland.ac.nz/en/study/scholarships-and-awards/find-a-scholarship/university-of-auckland-international-student-excellence-scholarship-844-all.html',
     conditions: 'Applies to first year of tuition fees.',
+    eligibleInstitutionIds: ['nz-uoa'],
     verificationStatus: 'OFFICIALLY_VERIFIED',
     lastVerifiedDate: '2026-11-20',
   },
@@ -502,6 +509,7 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
     deadlineMonths: [12],
     officialApplicationUrl: 'https://www.tudelft.nl/en/education/practical-matters/scholarships/justus-louise-van-effen-excellence-scholarships',
     conditions: 'Must submit complete MSc application and scholarship form before the December cutoff.',
+    eligibleInstitutionIds: ['nl-tudelft'],
     verificationStatus: 'OFFICIALLY_VERIFIED',
     lastVerifiedDate: '2026-11-20',
   },
@@ -526,6 +534,8 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
     deadlineMonths: [6, 12],
     officialApplicationUrl: 'https://www.a-star.edu.sg/Scholarships/for-graduate-studies/singapore-international-graduate-award-singa',
     conditions: 'No bond required after completion of the PhD under SINGA.',
+    eligibleInstitutionIds: ['sg-nus', 'sg-ntu'],
+    eligibleInstitutionsSummary: 'A*STAR institutes, NUS, NTU, SUTD & SMU',
     verificationStatus: 'OFFICIALLY_VERIFIED',
     lastVerifiedDate: '2026-11-20',
   },
@@ -550,6 +560,7 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
     deadlineMonths: [1, 2, 3],
     officialApplicationUrl: 'https://www.nus.edu.sg/oam/scholarships/freshmen-singapore-citizens/asean-undergraduate-scholarship-(aus)',
     conditions: 'Carries a 3-year Singapore work bond under the MOE Tuition Grant Scheme.',
+    eligibleInstitutionIds: ['sg-nus', 'sg-ntu', 'sg-smu'],
     verificationStatus: 'OFFICIALLY_VERIFIED',
     lastVerifiedDate: '2026-11-20',
   },
@@ -673,6 +684,7 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
     verificationStatus: 'OFFICIALLY_VERIFIED',
     lastVerifiedDate: '2026-11-20',
   },
+  ...BATCH_3_SCHOLARSHIPS,
 ];
 
 export const SCHOLARSHIPS_BY_SLUG: Record<string, ScholarshipRecord> = Object.fromEntries(

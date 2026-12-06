@@ -31,7 +31,7 @@ export function StudentWorkRightsPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
         title="Student Work Rights, Internships & Healthcare (Module 13) — StudyAbroadFinder.com"
-        description="Statutory term-time weekly hour limits, vacation work rules, mandatory internship rules, minimum wages, and student health insurance requirements across 20 Tier-1 destinations."
+        description={`Statutory term-time weekly hour limits, vacation work rules, mandatory internship rules, minimum wages, and student health insurance requirements across ${STUDENT_WORK_RIGHTS.length} officially verified destinations.`}
         canonicalPath="/student-life"
       />
 
@@ -63,7 +63,7 @@ export function StudentWorkRightsPage() {
             checked={showTier1Only}
             onChange={(e) => setShowTier1Only(e.target.checked)}
           />
-          <span>Show Detailed Tier-1 Rules Only (20)</span>
+          <span>Show Verified Detailed Rules Only ({STUDENT_WORK_RIGHTS.length})</span>
         </label>
       </div>
 

@@ -2,6 +2,14 @@ import type {
   CityLivingCostRecord,
   StudentWorkRightsRecord,
 } from '@/src/types/education';
+import {
+  TIER_2_BATCH_1_CITIES,
+  TIER_2_BATCH_1_WORK_RIGHTS,
+} from './tier2LivingAndWork';
+import {
+  TIER_2_BATCH_2_CITIES,
+  TIER_2_BATCH_2_WORK_RIGHTS,
+} from './tier2Batch2LivingAndWork';
 
 export const CITY_LIVING_COSTS: CityLivingCostRecord[] = [
   // USA (3)
@@ -744,6 +752,8 @@ export const CITY_LIVING_COSTS: CityLivingCostRecord[] = [
     sourceUrl: 'https://www.epfl.ch/campus/services/housing/en/housing-budget/',
     isEstimate: true,
   },
+  ...TIER_2_BATCH_1_CITIES,
+  ...TIER_2_BATCH_2_CITIES,
 ];
 
 export const STUDENT_WORK_RIGHTS: StudentWorkRightsRecord[] = [
@@ -989,4 +999,6 @@ export const STUDENT_WORK_RIGHTS: StudentWorkRightsRecord[] = [
     officialSourceUrl: 'https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige.html',
     verificationStatus: 'OFFICIALLY_VERIFIED',
   },
+  ...TIER_2_BATCH_1_WORK_RIGHTS,
+  ...TIER_2_BATCH_2_WORK_RIGHTS,
 ];

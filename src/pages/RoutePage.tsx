@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
-import { CheckSquare, ExternalLink, Info } from 'lucide-react';
+import { CheckSquare, ChevronDown, ExternalLink, Info } from 'lucide-react';
 import { ALL_COUNTRIES } from '@/src/data/countries/registry';
 import { resolveRouteIntelligence } from '@/src/data/visaRules';
 import { Link, useRouter } from '@/src/lib/router';
 import { usePageSeo } from '@/src/lib/seo';
+import { buildRoutePaaFaqs } from '@/src/lib/seoContent';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { CiteDataBox } from '@/src/components/CiteDataBox';
 
 type StudyLevelOption = 'Bachelor' | 'Master' | 'Doctorate' | 'Language / Foundation';
 
@@ -23,14 +25,45 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
     [originSlug, destinationSlug, residenceSlug]
   );
 
+  const routeFaqs = useMemo(
+    () => (resolved ? buildRoutePaaFaqs(resolved) : []),
+    [resolved]
+  );
+
   usePageSeo({
     title: resolved
-      ? `${resolved.origin.name} to ${resolved.destination.name} Student Visa & Route | StudyAbroadFinder.com`
+      ? `${resolved.origin.name} to ${resolved.destination.name} Student Visa Requirements, Bank Balance & Processing Guide | StudyAbroadFinder.com`
       : 'Route Lookup — StudyAbroadFinder.com',
     description: resolved
-      ? `Three-dimension student visa route from ${resolved.origin.name} (citizenship) to ${resolved.destination.name} (study destination), separating country of current residence and study level.`
+      ? `${resolved.origin.name} to ${resolved.destination.name} student visa requirements 2026–2027: official visa fees, bank balance / proof of funds, processing by country of residence, and checklist.`
       : 'Explore all 61,752 origin-to-destination study abroad routes across 249 ISO-3166 countries.',
     canonicalPath: `/routes/${routeSlug}`,
+    jsonLd: resolved
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://studyabroadfinder.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Visa Finder', item: 'https://studyabroadfinder.com/visa' },
+              { '@type': 'ListItem', position: 3, name: `${resolved.origin.name} to ${resolved.destination.name}`, item: `https://studyabroadfinder.com/routes/${routeSlug}` },
+            ],
+          },
+          ...(routeFaqs.length > 0
+            ? [
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  mainEntity: routeFaqs.map((f) => ({
+                    '@type': 'Question',
+                    name: f.question,
+                    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+                  })),
+                },
+              ]
+            : []),
+        ]
+      : undefined,
   });
 
   if (!resolved) {
@@ -67,7 +100,7 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
       <div className="mt-4 border-b border-slate-200 pb-6">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
-            Study Abroad Route: {origin.name} → {destination.name}
+            {origin.name} to {destination.name} Student Visa Requirements &amp; Route Guide
           </h1>
           <VerificationBadge status={rule.verificationStatus} />
         </div>
@@ -285,6 +318,31 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
           {rule.lastVerifiedDate ?? 'Awaiting Official Verification'}
         </p>
       </section>
+
+      {routeFaqs.length > 0 && (
+        <section aria-label="Route Frequently Asked Questions" className="mt-6 border border-slate-200 rounded-lg p-5 bg-white">
+          <h2 className="font-display font-semibold text-base text-slate-950">
+            Frequently Asked Questions: {origin.name} to {destination.name} Student Visa
+          </h2>
+          <div className="mt-3 divide-y divide-slate-100">
+            {routeFaqs.map((faq, idx) => (
+              <details key={faq.question} open={idx === 0} className="group py-3 first:pt-0 last:pb-0">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-3 font-semibold text-sm text-slate-950 hover:text-blue-700">
+                  <span>{faq.question}</span>
+                  <ChevronDown className="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <CiteDataBox
+        pageTitle={`${origin.name} to ${destination.name} Student Visa Requirements, Bank Balance & Processing Guide`}
+        canonicalPath={`/routes/${routeSlug}`}
+        verifiedDate={rule.lastVerifiedDate}
+      />
     </div>
   );
 }

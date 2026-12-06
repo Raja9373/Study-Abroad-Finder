@@ -6,6 +6,7 @@ import { CURRENCY_OPTIONS } from '@/src/lib/i18n';
 import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
+import { CiteDataBox } from '@/src/components/CiteDataBox';
 import type { DisplayCurrency } from '@/src/types/education';
 
 const APPROX_TO_USD: Record<string, number> = {
@@ -24,6 +25,31 @@ const APPROX_TO_USD: Record<string, number> = {
   CNY: 0.138,
   KRW: 0.00072,
   RUB: 0.0102,
+  DKK: 0.146,
+  NOK: 0.092,
+  PLN: 0.248,
+  CZK: 0.0425,
+  HUF: 0.00265,
+  HKD: 0.1285,
+  TWD: 0.031,
+  TRY: 0.029,
+  SAR: 0.2666,
+  QAR: 0.2747,
+  ZAR: 0.0555,
+  INR: 0.0118,
+  THB: 0.029,
+  IDR: 0.000063,
+  VND: 0.000039,
+  PHP: 0.017,
+  EGP: 0.02,
+  MAD: 0.1,
+  KES: 0.0077,
+  GHS: 0.065,
+  BRL: 0.165,
+  MXN: 0.049,
+  ARS: 0.00098,
+  CLP: 0.00102,
+  COP: 0.00023,
 };
 
 export function ProofOfFundsPage() {
@@ -53,7 +79,7 @@ export function ProofOfFundsPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
         title="Financial Requirements & Proof of Funds Checker (Module 10) — StudyAbroadFinder.com"
-        description="Official student visa financial maintenance thresholds, blocked account norms, accepted bank documents, and holding periods across all 20 Tier-1 destinations."
+        description={`Official student visa financial maintenance thresholds, blocked account norms, accepted bank documents, and holding periods across ${PROOF_OF_FUNDS_RECORDS.length} verified destinations.`}
         canonicalPath="/visa/proof-of-funds"
       />
 
@@ -237,10 +263,10 @@ export function ProofOfFundsPage() {
         </p>
       </div>
 
-      {/* All 20 Tier-1 Overview Table */}
+      {/* All Verified Proof of Funds Overview Table */}
       <section className="mt-8">
         <h2 className="font-display font-bold text-lg text-slate-950">
-          All 20 Priority Tier-1 Proof of Funds Rules
+          All {PROOF_OF_FUNDS_RECORDS.length} Officially Verified Proof of Funds Rules
         </h2>
         <div className="mt-4 overflow-x-auto border border-slate-200 rounded-lg bg-white">
           <table className="w-full text-left border-collapse text-sm">
@@ -288,6 +314,12 @@ export function ProofOfFundsPage() {
           </table>
         </div>
       </section>
+
+      <CiteDataBox
+        pageTitle={`International Student Visa Proof of Funds & Bank Balance Rules (${PROOF_OF_FUNDS_RECORDS.length} Countries)`}
+        canonicalPath="/visa/proof-of-funds"
+        verifiedDate="2026-12-06"
+      />
     </div>
   );
 }

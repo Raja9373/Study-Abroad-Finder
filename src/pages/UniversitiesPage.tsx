@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ExternalLink, Search } from 'lucide-react';
-import { COUNTRIES_BY_ID, TIER_1_COUNTRIES } from '@/src/data/countries/registry';
+import { ALL_COUNTRIES, COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { VERIFIED_COURSES, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { Link, useRouter } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
@@ -22,7 +22,7 @@ export function UniversitiesPage() {
 
   const institutionCountries = useMemo(() => {
     const ids = new Set(VERIFIED_INSTITUTIONS.map((i) => i.countryId));
-    return TIER_1_COUNTRIES.filter((c) => ids.has(c.id));
+    return ALL_COUNTRIES.filter((c) => ids.has(c.id));
   }, []);
 
   const filtered = useMemo(() => {
@@ -214,7 +214,7 @@ export function UniversitiesPage() {
           National Accreditation Registers (Verify Any University Worldwide)
         </h2>
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {TIER_1_COUNTRIES.map((c) => (
+          {ALL_COUNTRIES.filter((c) => c.verificationStatus === 'OFFICIALLY_VERIFIED').map((c) => (
             <a
               key={c.id}
               href={c.educationRegulator.url ?? '#'}

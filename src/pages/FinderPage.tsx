@@ -214,7 +214,7 @@ export function FinderPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
         title="Unified Global Study Abroad Search & Filter (Module 01) — StudyAbroadFinder.com"
-        description="Search across 249 countries, 60 verified universities, 120 official degree courses, and 28 national scholarships by subject, degree level, tuition model, duration, MOI waiver, and verification status."
+        description={`Search across ${ALL_COUNTRIES.length} countries, ${VERIFIED_INSTITUTIONS.length} verified universities, ${VERIFIED_COURSES.length} official degree courses, and ${VERIFIED_SCHOLARSHIPS.length} scholarships by subject, degree level, tuition model, duration, MOI waiver, and verification status.`}
         canonicalPath="/finder"
       />
 
@@ -226,7 +226,7 @@ export function FinderPage() {
           Unified Study Abroad Search &amp; Discovery Engine
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Filter all 249 countries, 60 accredited universities, 120 degree courses, and 28 scholarships in one verified search interface.
+          Filter all {ALL_COUNTRIES.length} countries, {VERIFIED_INSTITUTIONS.length} accredited universities, {VERIFIED_COURSES.length} degree courses, and {VERIFIED_SCHOLARSHIPS.length} scholarships in one verified search interface.
         </p>
       </div>
 

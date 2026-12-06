@@ -218,7 +218,7 @@ export function HomePage() {
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 font-mono tabular-nums">
               <span>{stats.total} ISO-3166 Countries</span>
               <span aria-hidden="true">·</span>
-              <span>{stats.officiallyVerified} Tier-1 Officially Verified</span>
+              <span>{stats.officiallyVerified} Officially Verified Destinations</span>
               <span aria-hidden="true">·</span>
               <span>{stats.totalRoutes.toLocaleString()} Origin-to-Destination Routes</span>
               <span aria-hidden="true">·</span>

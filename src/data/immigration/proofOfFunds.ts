@@ -1,4 +1,6 @@
 import type { ProofOfFundsRecord } from '@/src/types/education';
+import { TIER_2_BATCH_1_PROOF_OF_FUNDS } from './tier2VisaAndPof';
+import { TIER_2_BATCH_2_PROOF_OF_FUNDS } from './tier2Batch2VisaAndPof';
 
 export const PROOF_OF_FUNDS_RECORDS: ProofOfFundsRecord[] = [
   {
@@ -504,6 +506,8 @@ export const PROOF_OF_FUNDS_RECORDS: ProofOfFundsRecord[] = [
     lastCheckedDate: '2026-12-01',
     verificationStatus: 'OFFICIALLY_VERIFIED',
   },
+  ...TIER_2_BATCH_1_PROOF_OF_FUNDS,
+  ...TIER_2_BATCH_2_PROOF_OF_FUNDS,
 ];
 
 export const PROOF_OF_FUNDS_BY_COUNTRY_ID: Record<string, ProofOfFundsRecord> = Object.fromEntries(

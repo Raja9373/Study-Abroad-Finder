@@ -122,6 +122,19 @@ export function usePageSeo({ title, description, canonicalPath, jsonLd }: SeoCon
   }, [title, description, canonicalPath, jsonLd]);
 }
 
+const TOP_ORIGIN_SLUGS = [
+  'india',
+  'nigeria',
+  'pakistan',
+  'bangladesh',
+  'vietnam',
+  'philippines',
+  'brazil',
+  'united-arab-emirates',
+  'china',
+  'south-korea',
+];
+
 export function buildSitemapXml(baseUrl = 'https://studyabroadfinder.com'): string {
   const staticPaths = [
     '/',
@@ -129,6 +142,9 @@ export function buildSitemapXml(baseUrl = 'https://studyabroadfinder.com'): stri
     '/compare',
     '/tools',
     '/data-audit',
+    '/scholarships/fully-funded',
+    '/scholarships/eligibility',
+    '/deadlines',
     ...TRUST_LEGAL_PATHS,
     ...CORE_MODULES.map((m) => m.path),
   ];
@@ -139,6 +155,16 @@ export function buildSitemapXml(baseUrl = 'https://studyabroadfinder.com'): stri
   const scholarshipPaths = VERIFIED_SCHOLARSHIPS.map((s) => `/scholarships/${s.slug}`);
   const guidePaths = KNOWLEDGE_GUIDES.map((g) => `/knowledge-centre/${g.slug}`);
 
+  const tier1Destinations = ALL_COUNTRIES.filter((c) => c.tier === 1);
+  const topRoutePaths: string[] = [];
+  for (const originSlug of TOP_ORIGIN_SLUGS) {
+    for (const dest of tier1Destinations) {
+      if (dest.slug !== originSlug) {
+        topRoutePaths.push(`/routes/${originSlug}-to-${dest.slug}`);
+      }
+    }
+  }
+
   const allUrls = [
     ...new Set([
       ...staticPaths,
@@ -147,17 +173,30 @@ export function buildSitemapXml(baseUrl = 'https://studyabroadfinder.com'): stri
       ...coursePaths,
       ...scholarshipPaths,
       ...guidePaths,
+      ...topRoutePaths,
     ]),
   ];
 
+  const lastModDate = '2026-12-06';
+
   const entries = allUrls
-    .map(
-      (path) => `  <url>
+    .map((path) => {
+      const changefreq = path === '/' || path === '/countries' || path === '/scholarships' ? 'weekly' : 'monthly';
+      const priority =
+        path === '/'
+          ? '1.0'
+          : path.startsWith('/countries/') || path.startsWith('/scholarships/') || path.startsWith('/universities/')
+            ? '0.8'
+            : TRUST_LEGAL_PATHS.includes(path as (typeof TRUST_LEGAL_PATHS)[number])
+              ? '0.6'
+              : '0.9';
+      return `  <url>
     <loc>${baseUrl}${path}</loc>
-    <changefreq>${path === '/' || path === '/countries' ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${path === '/' ? '1.0' : path.startsWith('/countries/') || path.startsWith('/universities/') ? '0.8' : TRUST_LEGAL_PATHS.includes(path as (typeof TRUST_LEGAL_PATHS)[number]) ? '0.6' : '0.9'}</priority>
-  </url>`
-    )
+    <lastmod>${lastModDate}</lastmod>
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`;
+    })
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>

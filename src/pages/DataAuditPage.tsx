@@ -74,10 +74,10 @@ interface LinkHealthReport {
 const LAUNCH_CERTIFICATION_RULES: Array<{ id: string; rule: string; evidence: string }> = [
   { id: 'R01', rule: 'Public Information Only (No Agent Logins / CRM / Uploads)', evidence: 'Zero auth routes, zero student dashboards, read-only public access' },
   { id: 'R02', rule: 'Zero Fake Universities, Courses, Tuition, or Placement %', evidence: `${VERIFIED_INSTITUTIONS.length} accredited universities, ${VERIFIED_COURSES.length} official courses` },
-  { id: 'R03', rule: 'Explicit "Awaiting Official Verification" on Unaudited Entities', evidence: 'Enforced across Tier-2/Tier-3 countries & non-Tier-1 modules' },
+  { id: 'R03', rule: 'Explicit "Awaiting Official Verification" on Unaudited Entities', evidence: 'All 50 Tier-1 + Tier-2 destinations officially verified; 199 Tier-3 jurisdictions flagged Awaiting Verification' },
   { id: 'R04', rule: 'Zero External Database Dependency (PostgreSQL-Ready Modules)', evidence: 'Normalized TypeScript records in src/data/ ready for 1:1 SQL migration' },
   { id: 'R05', rule: 'Zero Hosted PDFs or Copyrighted Prospectuses', evidence: `${INSTITUTION_DOCUMENT_LINKS.length + OFFICIAL_DOCUMENT_LINKS.length} verified external official document links` },
-  { id: 'R06', rule: '3-Dimension Student Visa Lookup (Nationality × Residence × Dest)', evidence: '61,752 origin-to-destination route matrices + 20 Tier-1 profiles' },
+  { id: 'R06', rule: '3-Dimension Student Visa Lookup (Nationality × Residence × Dest)', evidence: `61,752 origin-to-destination route matrices + ${TIER_1_VISA_PROFILES.length} full visa profiles` },
   { id: 'R07', rule: 'Official National Labour Salary Benchmarks Only', evidence: `${GRADUATE_JOB_BENCHMARKS.length} BLS/ONS/StatCan/ABS/Destatis/MHLW cited benchmarks` },
   { id: 'R08', rule: 'Legal PR & Citizenship Eligibility vs. Processing Caveats', evidence: '3 statutory caveats + study-level dependant restrictions displayed' },
   { id: 'R09', rule: '15 Public Student Calculators & Knowledge Centre', evidence: '15 client-side calculators + 15 plain-English guides' },
@@ -299,7 +299,7 @@ export function DataAuditPage() {
             <option value="courses">Courses ({VERIFIED_COURSES.length})</option>
             <option value="documents">University Document Links ({INSTITUTION_DOCUMENT_LINKS.length})</option>
             <option value="scholarships">Scholarships ({VERIFIED_SCHOLARSHIPS.length})</option>
-            <option value="visaProfiles">Tier-1 Visa Profiles ({TIER_1_VISA_PROFILES.length})</option>
+            <option value="visaProfiles">Verified Visa Profiles ({TIER_1_VISA_PROFILES.length})</option>
             <option value="proofOfFunds">Proof of Funds Rules ({PROOF_OF_FUNDS_RECORDS.length})</option>
             <option value="languageRules">Language &amp; MOI Rules ({LANGUAGE_RULES.length})</option>
             <option value="livingCosts">City Living Costs ({CITY_LIVING_COSTS.length})</option>
@@ -333,7 +333,7 @@ export function DataAuditPage() {
       {/* Live Counts KPI Strip */}
       <section aria-label="Verified entity counts" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
         <div className="border border-slate-200 rounded-lg p-3.5 bg-white">
-          <p className="text-xs text-slate-500">Countries</p>
+          <p className="text-xs text-slate-500">Countries ({stats.officiallyVerified} Verified)</p>
           <p className="mt-1 text-xl font-mono tabular-nums font-bold text-slate-950">{stats.total}</p>
           <p className="mt-0.5 text-xs text-slate-500">T1:{stats.tier1Count} · T2:{stats.tier2Count} · T3:{stats.tier3Count}</p>
         </div>

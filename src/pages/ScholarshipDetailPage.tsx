@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { COUNTRIES_BY_ID } from '@/src/data/countries/registry';
+import { INSTITUTIONS_BY_ID, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { SCHOLARSHIPS_BY_SLUG } from '@/src/data/scholarships';
 import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
@@ -22,11 +23,18 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
     );
   }
 
+  const linkedInstitutions = (scholarship.eligibleInstitutionIds?.length
+    ? scholarship.eligibleInstitutionIds
+        .map((id) => INSTITUTIONS_BY_ID[id])
+        .filter((inst): inst is NonNullable<typeof inst> => Boolean(inst))
+    : VERIFIED_INSTITUTIONS.filter((inst) => inst.countryId === scholarship.countryId)
+  );
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={`${scholarship.name} — Coverage, Eligibility & Official Portal | StudyAbroadFinder.com`}
-        description={`${scholarship.name} (${scholarship.fundingType.replace('_', ' ')}) provided by ${scholarship.provider} for study in ${scholarship.hostCountry}.`}
+        title={`${scholarship.name} Eligibility, Benefits & Application Link (2026–2027) | StudyAbroadFinder.com`}
+        description={`${scholarship.name} (${scholarship.fundingType.replace('_', ' ')}) by ${scholarship.provider} for ${scholarship.hostCountry}: ${scholarship.tuitionCoverage}, stipend benefits, deadlines, and official application link.`}
         canonicalPath={`/scholarships/${scholarship.slug}`}
         jsonLd={[
           {
@@ -103,7 +111,7 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
           <p className="mt-1 text-sm text-slate-900 font-medium">{scholarship.livingStipend}</p>
         </div>
         <div className="border border-slate-200 rounded-lg p-4 bg-white">
-          <p className="text-xs font-semibold text-slate-500">Travel & Insurance</p>
+          <p className="text-xs font-semibold text-slate-500">Travel &amp; Insurance</p>
           <p className="mt-1 text-sm text-slate-900 font-medium">{scholarship.travelAllowance}</p>
         </div>
       </section>
@@ -112,7 +120,7 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
       <section className="mt-6 border border-slate-200 rounded-lg overflow-hidden bg-white">
         <div className="px-5 py-4 border-b border-slate-200 bg-slate-50">
           <h2 className="font-display font-semibold text-lg text-slate-950">
-            Eligibility, Requirements & Conditions
+            Eligibility, Requirements &amp; Conditions
           </h2>
         </div>
         <dl className="divide-y divide-slate-100 text-sm">
@@ -124,6 +132,29 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
             <dt className="font-semibold text-slate-600">Study Levels</dt>
             <dd className="sm:col-span-2 text-slate-900">{scholarship.studyLevels.join(', ')}</dd>
           </div>
+          {(scholarship.eligibleInstitutionsSummary || linkedInstitutions.length > 0) && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+              <dt className="font-semibold text-slate-600">Eligible Institutions</dt>
+              <dd className="sm:col-span-2 text-slate-900 space-y-1.5">
+                {scholarship.eligibleInstitutionsSummary && (
+                  <p>{scholarship.eligibleInstitutionsSummary}</p>
+                )}
+                {linkedInstitutions.length > 0 && (
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
+                    {linkedInstitutions.map((inst) => (
+                      <Link
+                        key={inst.id}
+                        to={`/universities/${inst.slug}`}
+                        className="text-blue-700 hover:underline"
+                      >
+                        {inst.name} →
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </dd>
+            </div>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
             <dt className="font-semibold text-slate-600">Academic Requirements</dt>
             <dd className="sm:col-span-2 text-slate-900">{scholarship.academicRequirements}</dd>
@@ -137,7 +168,7 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
             <dd className="sm:col-span-2 text-slate-900">{scholarship.typicalDeadlineWindow}</dd>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
-            <dt className="font-semibold text-slate-600">Key Conditions & Bonds</dt>
+            <dt className="font-semibold text-slate-600">Key Conditions &amp; Bonds</dt>
             <dd className="sm:col-span-2 text-slate-900">{scholarship.conditions}</dd>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
@@ -155,6 +186,11 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
         <Link to="/scholarships/eligibility" className="text-blue-700 hover:underline">
           Run Interactive Scholarship Eligibility Checker →
         </Link>
+        {country && (
+          <Link to={`/countries/${country.slug}`} className="text-slate-700 hover:underline">
+            Explore {country.name} Study Guide →
+          </Link>
+        )}
         <Link to="/deadlines" className="text-slate-700 hover:underline">
           View Full Deadline Calendar →
         </Link>

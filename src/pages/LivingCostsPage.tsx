@@ -4,6 +4,7 @@ import { COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { CITY_LIVING_COSTS } from '@/src/data/studentLife/livingCostsAndWork';
 import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
+import { CiteDataBox } from '@/src/components/CiteDataBox';
 
 export function LivingCostsPage() {
   const [countryFilter, setCountryFilter] = useState('ALL');
@@ -31,7 +32,7 @@ export function LivingCostsPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
         title="Education Cost & City Living Comparator (Module 12) — StudyAbroadFinder.com"
-        description="Compare city-by-city student accommodation, food, transit, utilities, and mandatory healthcare across 40 major international study cities in all 20 Tier-1 countries."
+        description={`Compare city-by-city student accommodation, food, transit, utilities, and mandatory healthcare across ${CITY_LIVING_COSTS.length} major international study cities in ${countriesWithCities.length} verified countries.`}
         canonicalPath="/costs"
       />
 
@@ -43,7 +44,7 @@ export function LivingCostsPage() {
           City-by-City Student Living Cost Comparator
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Inspect monthly student living benchmarks across {CITY_LIVING_COSTS.length} major university cities in all 20 Tier-1 destinations — strictly separated from statutory visa proof-of-funds rules.
+          Inspect monthly student living benchmarks across {CITY_LIVING_COSTS.length} major university cities in {countriesWithCities.length} verified destinations — strictly separated from statutory visa proof-of-funds rules.
         </p>
       </div>
 
@@ -161,7 +162,7 @@ export function LivingCostsPage() {
             onChange={(e) => setCountryFilter(e.target.value)}
             className="h-10 px-3 bg-white border border-slate-300 rounded-md text-sm"
           >
-            <option value="ALL">All 20 Tier-1 Countries</option>
+            <option value="ALL">All {countriesWithCities.length} Indexed Countries</option>
             {countriesWithCities.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
@@ -217,6 +218,12 @@ export function LivingCostsPage() {
           </table>
         </div>
       </section>
+
+      <CiteDataBox
+        pageTitle={`Cost of Studying & City Living Benchmarks (${CITY_LIVING_COSTS.length} Student Cities)`}
+        canonicalPath="/costs"
+        verifiedDate="2026-12-06"
+      />
     </div>
   );
 }

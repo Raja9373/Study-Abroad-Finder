@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ExternalLink, Search } from 'lucide-react';
-import { COUNTRIES_BY_ID, TIER_1_COUNTRIES } from '@/src/data/countries/registry';
+import { ALL_COUNTRIES, COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { INSTITUTIONS_BY_ID, VERIFIED_COURSES } from '@/src/data/institutions';
 import { Link, useRouter } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
@@ -24,7 +24,7 @@ export function CoursesPage() {
 
   const courseCountries = useMemo(() => {
     const ids = new Set(VERIFIED_COURSES.map((c) => c.countryId));
-    return TIER_1_COUNTRIES.filter((c) => ids.has(c.id));
+    return ALL_COUNTRIES.filter((c) => ids.has(c.id));
   }, []);
 
   const filtered = useMemo(() => {

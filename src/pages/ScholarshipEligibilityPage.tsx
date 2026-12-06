@@ -1,10 +1,58 @@
 import { useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, ExternalLink, HelpCircle } from 'lucide-react';
-import { ALL_COUNTRIES } from '@/src/data/countries/registry';
+import { ALL_COUNTRIES, COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
-import type { ScholarshipRecord } from '@/src/types/education';
+import type { ScholarshipFundingType, ScholarshipRecord } from '@/src/types/education';
+
+const HOST_CITIZEN_EXCLUSIONS: Record<string, string> = {
+  'sch-us-fulbright': 'US',
+  'sch-gb-chevening': 'GB',
+  'sch-gb-commonwealth': 'GB',
+  'sch-gb-gates-cambridge': 'GB',
+  'sch-gb-great': 'GB',
+  'sch-ca-pearson': 'CA',
+  'sch-ca-ubc-imes': 'CA',
+  'sch-au-awards': 'AU',
+  'sch-fr-eiffel': 'FR',
+  'sch-fr-boutmy': 'FR',
+  'sch-ie-goi': 'IE',
+  'sch-nz-manaaki': 'NZ',
+  'sch-nl-scholarship': 'NL',
+  'sch-nl-okp-msp': 'NL',
+  'sch-sg-asean': 'SG',
+  'sch-ch-eskas': 'CH',
+  'sch-jp-mext': 'JP',
+  'sch-jp-jasso': 'JP',
+  'sch-kr-gks': 'KR',
+  'sch-kr-snu-gsfs': 'KR',
+  'sch-kr-kaist-intl': 'KR',
+  'sch-se-sisgp': 'SE',
+  'sch-de-daad-epos': 'DE',
+  'sch-de-daad-stem': 'DE',
+  'sch-it-maeci': 'IT',
+  'sch-es-becas-aecid': 'ES',
+  'sch-at-ernst-mach': 'AT',
+  'sch-fi-edufi': 'FI',
+  'sch-dk-gov': 'DK',
+  'sch-no-norstIP': 'NO',
+  'sch-pl-banach': 'PL',
+  'sch-cz-gov': 'CZ',
+  'sch-hu-stipendium': 'HU',
+  'sch-gr-iky': 'GR',
+  'sch-cn-csc': 'CN',
+  'sch-ru-opendoors': 'RU',
+  'sch-my-mis': 'MY',
+  'sch-tw-moe': 'TW',
+  'sch-tw-icdf': 'TW',
+  'sch-tr-turkiye-burslari': 'TR',
+  'sch-in-iccr': 'IN',
+  'sch-id-knb': 'ID',
+  'sch-ma-amci': 'MA',
+  'sch-br-pec-pg': 'BR',
+  'sch-mx-amexcid': 'MX',
+};
 
 const EEA_AND_SWISS_UK_CODES = new Set([
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS',
@@ -32,13 +80,16 @@ interface EvaluatedScholarship {
 export function ScholarshipEligibilityPage() {
   const [nationalityId, setNationalityId] = useState('IN');
   const [targetCountryId, setTargetCountryId] = useState('ALL');
+  const [fundingFilter, setFundingFilter] = useState<'ALL' | ScholarshipFundingType>('ALL');
   const [studyLevel, setStudyLevel] = useState<'Bachelor' | 'Master' | 'Doctorate' | 'Research'>('Master');
   const [gpa4, setGpa4] = useState(3.4);
   const [englishStatus, setEnglishStatus] = useState<'MET' | 'PENDING' | 'MOI'>('MET');
 
   const evaluated: EvaluatedScholarship[] = useMemo(() => {
     return VERIFIED_SCHOLARSHIPS.filter(
-      (s) => targetCountryId === 'ALL' || s.countryId === targetCountryId
+      (s) =>
+        (targetCountryId === 'ALL' || s.countryId === targetCountryId) &&
+        (fundingFilter === 'ALL' || s.fundingType === fundingFilter)
     ).map((sch) => {
       const reasons: string[] = [];
       let hardFail = false;
@@ -53,13 +104,7 @@ export function ScholarshipEligibilityPage() {
       }
 
       // 2. Host citizenship exclusion (foreign student scholarships exclude host citizens where specified)
-      if (
-        (sch.id === 'sch-us-fulbright' && nationalityId === 'US') ||
-        (sch.id === 'sch-gb-chevening' && nationalityId === 'GB') ||
-        (sch.id === 'sch-gb-gates-cambridge' && nationalityId === 'GB') ||
-        (sch.id === 'sch-fr-eiffel' && nationalityId === 'FR') ||
-        (sch.id === 'sch-sg-asean' && nationalityId === 'SG')
-      ) {
+      if (HOST_CITIZEN_EXCLUSIONS[sch.id] === nationalityId) {
         hardFail = true;
         reasons.push('Restricted to non-host-country citizens.');
       }
@@ -118,7 +163,19 @@ export function ScholarshipEligibilityPage() {
 
       return { scholarship: sch, outcome, reasons };
     });
-  }, [nationalityId, targetCountryId, studyLevel, gpa4, englishStatus]);
+  }, [nationalityId, targetCountryId, fundingFilter, studyLevel, gpa4, englishStatus]);
+
+  const outcomeCounts = useMemo(() => {
+    let potentiallyEligible = 0;
+    let needsInfo = 0;
+    let notEligible = 0;
+    for (const item of evaluated) {
+      if (item.outcome === 'Potentially Eligible') potentiallyEligible += 1;
+      else if (item.outcome === 'More Information Required') needsInfo += 1;
+      else notEligible += 1;
+    }
+    return { potentiallyEligible, needsInfo, notEligible };
+  }, [evaluated]);
 
   const targetCountries = useMemo(() => {
     const ids = new Set(VERIFIED_SCHOLARSHIPS.map((s) => s.countryId));
@@ -147,7 +204,7 @@ export function ScholarshipEligibilityPage() {
       </div>
 
       {/* Inputs */}
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 bg-slate-50 border border-slate-200 rounded-lg p-5">
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-slate-50 border border-slate-200 rounded-lg p-5">
         <div>
           <label htmlFor="se-nat" className="block text-xs font-semibold text-slate-700 mb-1">
             Nationality (Passport)
@@ -174,10 +231,27 @@ export function ScholarshipEligibilityPage() {
             onChange={(e) => setTargetCountryId(e.target.value)}
             className="w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm"
           >
-            <option value="ALL">All Host Countries</option>
+            <option value="ALL">All Host Countries ({targetCountries.length})</option>
             {targetCountries.map((c) => (
               <option key={c.id} value={c.id}>{c.name}</option>
             ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="se-fund" className="block text-xs font-semibold text-slate-700 mb-1">
+            Funding Coverage
+          </label>
+          <select
+            id="se-fund"
+            value={fundingFilter}
+            onChange={(e) => setFundingFilter(e.target.value as typeof fundingFilter)}
+            className="w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm"
+          >
+            <option value="ALL">All Funding Tiers</option>
+            <option value="FULLY_FUNDED">Fully Funded Only</option>
+            <option value="PARTIALLY_FUNDED">Partially Funded</option>
+            <option value="TUITION_DISCOUNT">Tuition Discount</option>
           </select>
         </div>
 
@@ -231,6 +305,19 @@ export function ScholarshipEligibilityPage() {
         </div>
       </div>
 
+      {/* Outcome Summary Bar */}
+      <div className="mt-4 grid grid-cols-3 gap-3 text-xs font-mono">
+        <div className="border border-emerald-200 bg-emerald-50 text-emerald-900 rounded-md px-3 py-2">
+          Potentially Eligible: <strong className="tabular-nums">{outcomeCounts.potentiallyEligible}</strong>
+        </div>
+        <div className="border border-amber-200 bg-amber-50 text-amber-900 rounded-md px-3 py-2">
+          More Info Needed: <strong className="tabular-nums">{outcomeCounts.needsInfo}</strong>
+        </div>
+        <div className="border border-rose-200 bg-rose-50 text-rose-900 rounded-md px-3 py-2">
+          Not Eligible: <strong className="tabular-nums">{outcomeCounts.notEligible}</strong>
+        </div>
+      </div>
+
       {/* Results */}
       <div className="mt-6 space-y-4">
         {evaluated.map(({ scholarship, outcome, reasons }) => {
@@ -248,6 +335,8 @@ export function ScholarshipEligibilityPage() {
                 ? HelpCircle
                 : AlertCircle;
 
+          const host = COUNTRIES_BY_ID[scholarship.countryId];
+
           return (
             <div key={scholarship.id} className="border border-slate-200 rounded-lg p-5 bg-white">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -256,7 +345,14 @@ export function ScholarshipEligibilityPage() {
                     {scholarship.name}
                   </Link>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    {scholarship.hostCountry} · {scholarship.provider} · {scholarship.fundingType.replace('_', ' ')}
+                    {host ? (
+                      <Link to={`/countries/${host.slug}`} className="text-blue-700 hover:underline font-medium">
+                        {scholarship.hostCountry}
+                      </Link>
+                    ) : (
+                      scholarship.hostCountry
+                    )}{' '}
+                    · {scholarship.provider} · {scholarship.fundingType.replace('_', ' ')}
                   </p>
                 </div>
                 <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded border whitespace-nowrap shrink-0 ${badgeStyle}`}>

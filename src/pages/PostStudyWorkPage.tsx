@@ -56,7 +56,7 @@ export function PostStudyWorkPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
         title="Post-Study Work Permit Finder (Module 14) — StudyAbroadFinder.com"
-        description="Official post-graduation work visa durations, fees, deadlines, and conditions across 20 Tier-1 destinations (OPT, Graduate Route, PGWP, Subclass 485, Zoekjaar) plus 229 global jurisdictions."
+        description={`Official post-graduation work visa durations, fees, deadlines, and conditions across ${POST_STUDY_WORK_RECORDS.length} officially verified destinations (OPT, Graduate Route, PGWP, Subclass 485, Zoekjaar, EU/Nordic & Asian permits) plus 249 global jurisdictions.`}
         canonicalPath="/post-study-work"
       />
 
@@ -100,7 +100,7 @@ export function PostStudyWorkPage() {
           onChange={(e) => setCountryFilter(e.target.value)}
           className="h-10 px-3 bg-white border border-slate-300 rounded-md text-sm"
         >
-          <option value="ALL">All Countries (Tier-1 Verified First)</option>
+          <option value="ALL">All Countries (Verified First)</option>
           {ALL_COUNTRIES.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name} ({c.id}){pswByCountryId[c.id] ? ' — Verified' : ''}
@@ -133,7 +133,7 @@ export function PostStudyWorkPage() {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
         <p className="font-mono tabular-nums">
-          {filteredCountries.length} destination{filteredCountries.length === 1 ? '' : 's'} shown · {POST_STUDY_WORK_RECORDS.length} officially verified Tier-1 permit datasets
+          {filteredCountries.length} destination{filteredCountries.length === 1 ? '' : 's'} shown · {POST_STUDY_WORK_RECORDS.length} officially verified permit datasets
         </p>
         <div className="flex items-center gap-4">
           <Link to="/jobs-salaries" className="font-semibold text-blue-700 hover:underline">

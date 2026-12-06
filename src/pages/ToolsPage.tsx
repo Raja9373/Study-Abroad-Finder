@@ -12,6 +12,7 @@ import { CURRENCY_OPTIONS } from '@/src/lib/i18n';
 import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { AdSlot } from '@/src/components/AdSlot';
+import { CiteDataBox } from '@/src/components/CiteDataBox';
 import type { PostStudyDegreeLevel } from '@/src/types/education';
 
 type CalculatorKey =
@@ -34,13 +35,13 @@ type CalculatorKey =
 const CALCULATORS: Array<{ id: CalculatorKey; num: string; title: string; subtitle: string }> = [
   { id: 'study-abroad-budget', num: '01', title: 'Study Abroad Budget Calculator', subtitle: 'Annual tuition + 12-month living + mandatory health insurance + setup buffer' },
   { id: 'tuition-fee', num: '02', title: 'Tuition Fee Calculator', subtitle: 'Multi-year tuition minus awarded scholarships and annual fee inflation buffer' },
-  { id: 'living-cost', num: '03', title: 'Living Cost Calculator', subtitle: 'Select any of 40 verified international student cities and adjust months' },
+  { id: 'living-cost', num: '03', title: 'Living Cost Calculator', subtitle: `Select any of ${CITY_LIVING_COSTS.length} verified international student cities and adjust months` },
   { id: 'currency-conversion', num: '04', title: 'Currency Conversion Calculator', subtitle: 'Indicative reference rates as of 2026-12-01 — confirm bank transfer rates' },
   { id: 'country-comparison', num: '05', title: 'Country Comparison Tool', subtitle: 'Compare currency, work rights, post-study permit, and regulator side-by-side' },
   { id: 'university-comparison', num: '06', title: 'University Comparison Tool', subtitle: 'Compare accreditation, founding year, sector, and portal URLs for 2 universities' },
   { id: 'course-comparison', num: '07', title: 'Course Comparison Tool', subtitle: 'Compare duration, international tuition, English rules, and intakes for 2 degrees' },
-  { id: 'scholarship-eligibility', num: '08', title: 'Scholarship Eligibility Checker', subtitle: 'Instant count & matching list across all 28 verified scholarships' },
-  { id: 'visa-checklist', num: '09', title: 'Student Visa Checklist Generator', subtitle: 'Step-by-step official visa steps, fees, insurance, and biometrics for 20 destinations' },
+  { id: 'scholarship-eligibility', num: '08', title: 'Scholarship Eligibility Checker', subtitle: `Instant count & matching list across all ${VERIFIED_SCHOLARSHIPS.length} verified scholarships` },
+  { id: 'visa-checklist', num: '09', title: 'Student Visa Checklist Generator', subtitle: `Step-by-step official visa steps, fees, insurance, and biometrics for ${TIER_1_VISA_PROFILES.length} destinations` },
   { id: 'proof-of-funds', num: '10', title: 'Proof of Funds Calculator', subtitle: 'Statutory embassy financial minimum + tuition + family dependant buffer' },
   { id: 'ielts-alternatives', num: '11', title: 'IELTS Score & Alternatives Tool', subtitle: 'IELTS / TOEFL / PTE / Duolingo CEFR equivalency + country MOI rules' },
   { id: 'education-roi', num: '12', title: 'Education ROI Calculator', subtitle: 'Transparent tuition payback estimator (salary benchmarks vary and are not guaranteed)' },
@@ -197,7 +198,7 @@ export function ToolsPage() {
           15 Public Study Abroad Calculators &amp; Planning Tools
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Fast, transparent calculators backed by our verified Tier-1 datasets—no sign-ups, no lead capture, and clear disclaimers on every estimate.
+          Fast, transparent calculators backed by our verified datasets across {TIER_1_VISA_PROFILES.length} priority destinations—no sign-ups, no lead capture, and clear disclaimers on every estimate.
         </p>
       </div>
 
@@ -308,7 +309,7 @@ export function ToolsPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <label className="block text-xs font-semibold text-slate-700">
-                      Select Verified Student City (40 Cities)
+                      Select Verified Student City ({CITY_LIVING_COSTS.length} Cities)
                       <select value={selectedCityId} onChange={(e) => setSelectedCityId(e.target.value)} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
                         {CITY_LIVING_COSTS.map((city) => (
                           <option key={city.id} value={city.id}>
@@ -503,7 +504,7 @@ export function ToolsPage() {
               {activeTool === 'visa-checklist' && (
                 <div className="space-y-4">
                   <label className="block text-xs font-semibold text-slate-700">
-                    Destination Country (20 Verified Tier-1 Visa Frameworks)
+                    Destination Country ({TIER_1_VISA_PROFILES.length} Officially Verified Visa Frameworks)
                     <select value={visaCountryId} onChange={(e) => setVisaCountryId(e.target.value)} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
                       {TIER_1_VISA_PROFILES.map((v) => (
                         <option key={v.id} value={v.countryId}>
@@ -561,7 +562,7 @@ export function ToolsPage() {
                     <p className="text-slate-700"><strong>Rule:</strong> {pofRecord.officialMinimumNote}</p>
                     <p className="text-slate-700"><strong>Holding Period:</strong> {pofRecord.holdingPeriodRule}</p>
                     <Link to="/visa/proof-of-funds" className="inline-block font-semibold text-blue-700 hover:underline">
-                      Open All 20 Proof of Funds Guides →
+                      Open All {PROOF_OF_FUNDS_RECORDS.length} Proof of Funds Guides →
                     </Link>
                   </div>
                 </div>
@@ -722,7 +723,7 @@ export function ToolsPage() {
                     <p><strong>Deadline:</strong> {pswFinderRecord.applicationDeadlineWindow}</p>
                     <p className="text-amber-900">{pswFinderRecord.guaranteeNotice}</p>
                     <Link to="/post-study-work" className="inline-block font-semibold text-blue-700 hover:underline">
-                      Compare All 20 Post-Study Work Permits →
+                      Compare All {POST_STUDY_WORK_RECORDS.length} Post-Study Work Permits →
                     </Link>
                   </div>
                 </div>
@@ -731,6 +732,12 @@ export function ToolsPage() {
           </div>
 
           <AdSlot slotId="tools-bottom" format="inline" />
+
+          <CiteDataBox
+            pageTitle="15 Free Study Abroad Calculators & International Student Planning Tools"
+            canonicalPath="/tools"
+            verifiedDate="2026-12-06"
+          />
         </section>
       </div>
     </div>

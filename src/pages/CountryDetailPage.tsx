@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ExternalLink, ShieldAlert } from 'lucide-react';
+import { ArrowRight, ChevronDown, ExternalLink, ShieldAlert } from 'lucide-react';
 import { ALL_COUNTRIES, getCountryBySlug } from '@/src/data/countries/registry';
-import { VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
+import { VERIFIED_COURSES, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { OFFICIAL_SOURCES } from '@/src/data/sources';
 import { Link, useRouter } from '@/src/lib/router';
 import { usePageSeo } from '@/src/lib/seo';
+import { buildCountryPaaFaqs, TOP_ORIGIN_ROUTE_TARGETS } from '@/src/lib/seoContent';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { CiteDataBox } from '@/src/components/CiteDataBox';
 import type { CountrySectionSummary } from '@/src/types/education';
 
 export function CountryDetailPage({ slug }: { slug: string }) {
@@ -17,6 +19,11 @@ export function CountryDetailPage({ slug }: { slug: string }) {
 
   const institutions = useMemo(
     () => (country ? VERIFIED_INSTITUTIONS.filter((i) => i.countryId === country.id) : []),
+    [country]
+  );
+
+  const courses = useMemo(
+    () => (country ? VERIFIED_COURSES.filter((c) => c.countryId === country.id) : []),
     [country]
   );
 
@@ -30,12 +37,17 @@ export function CountryDetailPage({ slug }: { slug: string }) {
     [country]
   );
 
+  const paaFaqs = useMemo(
+    () => (country ? buildCountryPaaFaqs(country) : []),
+    [country]
+  );
+
   usePageSeo({
     title: country
-      ? `Study in ${country.name} — Official Guide, Visas & Regulators | StudyAbroadFinder.com`
+      ? `Study in ${country.name} for International Students 2026–2027 — Tuition, Visa & Scholarships | StudyAbroadFinder.com`
       : 'Country Not Found — StudyAbroadFinder.com',
     description: country
-      ? `Verified international education overview for ${country.name} (${country.id}): official education regulator, immigration portal, tuition framework, work rights, and post-study options.`
+      ? `Study in ${country.name} (${country.id}): cost of studying & living, student visa requirements & proof of funds, English/IELTS rules, work rights, post-study work visa & PR pathways.`
       : 'Requested country record was not found in the ISO-3166 registry.',
     canonicalPath: country ? `/countries/${country.slug}` : '/countries',
     jsonLd: country
@@ -49,12 +61,12 @@ export function CountryDetailPage({ slug }: { slug: string }) {
               { '@type': 'ListItem', position: 3, name: country.name, item: `https://studyabroadfinder.com/countries/${country.slug}` },
             ],
           },
-          ...(country.faqs.length > 0
+          ...(paaFaqs.length > 0
             ? [
                 {
                   '@context': 'https://schema.org',
                   '@type': 'FAQPage',
-                  mainEntity: country.faqs.map((f) => ({
+                  mainEntity: paaFaqs.map((f) => ({
                     '@type': 'Question',
                     name: f.question,
                     acceptedAnswer: { '@type': 'Answer', text: f.answer },
@@ -110,7 +122,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-3xl sm:text-4xl text-slate-950">
-              Study in {country.name}
+              Study in {country.name} for International Students (2026–2027)
             </h1>
             <VerificationBadge status={country.verificationStatus} />
           </div>
@@ -432,22 +444,104 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         )}
       </section>
 
-      {/* FAQs */}
-      {country.faqs.length > 0 && (
-        <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-white">
+      {/* Internal Linking Graph: Modules, Courses & Top Origin Student Visa Routes */}
+      <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-white space-y-5">
+        <div>
           <h2 className="font-display font-semibold text-lg text-slate-950">
-            Frequently Asked Questions
+            Essential {country.name} Planning Guides, Cost &amp; Visa Resources
           </h2>
-          <dl className="mt-4 space-y-4">
-            {country.faqs.map((faq) => (
-              <div key={faq.question} className="border-t border-slate-100 pt-3 first:border-t-0 first:pt-0">
-                <dt className="font-semibold text-sm text-slate-950">{faq.question}</dt>
-                <dd className="mt-1 text-sm text-slate-600">{faq.answer}</dd>
-              </div>
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-semibold">
+            <Link to="/visa/proof-of-funds" className="px-3 py-2.5 border border-slate-200 rounded-md bg-slate-50 text-blue-700 hover:bg-blue-50">
+              {country.name} Proof of Funds &amp; Bank Balance →
+            </Link>
+            <Link to="/language-requirements" className="px-3 py-2.5 border border-slate-200 rounded-md bg-slate-50 text-blue-700 hover:bg-blue-50">
+              Study in {country.name} Without IELTS / MOI →
+            </Link>
+            <Link to="/costs" className="px-3 py-2.5 border border-slate-200 rounded-md bg-slate-50 text-blue-700 hover:bg-blue-50">
+              Cost of Studying &amp; Living in {country.name} →
+            </Link>
+            <Link to="/student-life" className="px-3 py-2.5 border border-slate-200 rounded-md bg-slate-50 text-blue-700 hover:bg-blue-50">
+              Student Work Rights &amp; Minimum Wage →
+            </Link>
+            <Link to="/post-study-work" className="px-3 py-2.5 border border-slate-200 rounded-md bg-slate-50 text-blue-700 hover:bg-blue-50">
+              Post-Study Work Visa in {country.name} →
+            </Link>
+            <Link to="/pr-pathways" className="px-3 py-2.5 border border-slate-200 rounded-md bg-slate-50 text-blue-700 hover:bg-blue-50">
+              Permanent Residency &amp; Citizenship Pathways →
+            </Link>
+          </div>
+        </div>
+
+        {courses.length > 0 && (
+          <div className="pt-4 border-t border-slate-100">
+            <h3 className="font-display font-semibold text-sm text-slate-950">
+              Verified Degree Programmes in {country.name} ({courses.length})
+            </h3>
+            <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
+              {courses.slice(0, 8).map((crs) => (
+                <Link
+                  key={crs.id}
+                  to={`/courses/${crs.slug}`}
+                  className="px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50 text-slate-800 hover:text-blue-700 hover:border-blue-300 font-medium"
+                >
+                  {crs.title} ({crs.degreeLevel})
+                </Link>
+              ))}
+              {courses.length > 8 && (
+                <Link to="/courses" className="px-2.5 py-1.5 text-blue-700 font-semibold hover:underline">
+                  View all {courses.length} courses →
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
+
+        <div className="pt-4 border-t border-slate-100">
+          <h3 className="font-display font-semibold text-sm text-slate-950">
+            Top Student Visa Routes to {country.name}
+          </h3>
+          <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
+            {TOP_ORIGIN_ROUTE_TARGETS.filter((o) => o.id !== country.id).map((orig) => (
+              <Link
+                key={orig.id}
+                to={`/routes/${orig.slug}-to-${country.slug}`}
+                className="px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50 text-blue-700 hover:bg-blue-50 font-medium"
+              >
+                {orig.name} to {country.name} Visa →
+              </Link>
             ))}
-          </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* People Also Ask (PAA) Accordion + FAQPage Schema */}
+      {paaFaqs.length > 0 && (
+        <section aria-label="Frequently Asked Questions" className="mt-8 border border-slate-200 rounded-lg p-5 bg-white">
+          <h2 className="font-display font-semibold text-lg text-slate-950">
+            Frequently Asked Questions (People Also Ask) — Study in {country.name}
+          </h2>
+          <p className="mt-1 text-xs text-slate-500">
+            Verified answers on {country.name} tuition costs, student visa proof of funds, English waivers, part-time work, and post-study permits.
+          </p>
+          <div className="mt-4 divide-y divide-slate-100">
+            {paaFaqs.map((faq, idx) => (
+              <details key={faq.question} open={idx === 0} className="group py-3 first:pt-0 last:pb-0">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-3 font-semibold text-sm text-slate-950 hover:text-blue-700">
+                  <span>{faq.question}</span>
+                  <ChevronDown className="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
         </section>
       )}
+
+      <CiteDataBox
+        pageTitle={`Study in ${country.name} for International Students (2026–2027)`}
+        canonicalPath={`/countries/${country.slug}`}
+        verifiedDate={country.lastVerifiedDate}
+      />
     </div>
   );
 }

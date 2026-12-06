@@ -6,6 +6,7 @@ import {
   INSTITUTIONS_BY_SLUG,
   VERIFIED_CAMPUSES,
   VERIFIED_COURSES,
+  VERIFIED_INSTITUTIONS,
 } from '@/src/data/institutions';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { Link } from '@/src/lib/router';
@@ -50,6 +51,16 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
     [institution]
   );
 
+  const siblingUniversities = useMemo(
+    () =>
+      institution
+        ? VERIFIED_INSTITUTIONS.filter(
+            (i) => i.countryId === institution.countryId && i.id !== institution.id
+          )
+        : [],
+    [institution]
+  );
+
   if (!institution) {
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
@@ -74,8 +85,8 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={`${institution.name} — Courses, Tuition Links & Accreditation | StudyAbroadFinder.com`}
-        description={`Official profile for ${institution.name} (${institution.city}, ${country?.name ?? ''}): campuses, regulator accreditation, external prospectus links, and verified courses.`}
+        title={`Tuition Fees, Admission Requirements, Scholarships & Courses at ${institution.name} | StudyAbroadFinder.com`}
+        description={`Verify tuition fees, admission requirements, scholarships, accreditation, and ${courses.length} degree courses at ${institution.name} (${institution.city}, ${country?.name ?? ''}).`}
         canonicalPath={`/universities/${institution.slug}`}
         jsonLd={[
           {
@@ -378,6 +389,50 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
           </div>
         </section>
       )}
+
+      {/* Cross-Linked Host Country Guides & Sibling Universities */}
+      <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-slate-50 space-y-4">
+        <div>
+          <h2 className="font-display font-semibold text-base text-slate-950">
+            Host Country Visa, Cost &amp; Post-Study Guides ({country?.name ?? institution.countryId})
+          </h2>
+          <div className="mt-2.5 flex flex-wrap gap-2.5 text-xs font-semibold">
+            {country && (
+              <Link to={`/countries/${country.slug}`} className="px-3 py-1.5 rounded bg-white border border-slate-200 text-blue-700 hover:border-blue-300">
+                Study in {country.name} Guide →
+              </Link>
+            )}
+            <Link to="/visa/proof-of-funds" className="px-3 py-1.5 rounded bg-white border border-slate-200 text-blue-700 hover:border-blue-300">
+              Proof of Funds Calculator →
+            </Link>
+            <Link to="/costs" className="px-3 py-1.5 rounded bg-white border border-slate-200 text-blue-700 hover:border-blue-300">
+              Living Costs in {country?.name ?? institution.city} →
+            </Link>
+            <Link to="/post-study-work" className="px-3 py-1.5 rounded bg-white border border-slate-200 text-blue-700 hover:border-blue-300">
+              Post-Study Work Rights →
+            </Link>
+          </div>
+        </div>
+
+        {siblingUniversities.length > 0 && (
+          <div className="pt-3 border-t border-slate-200">
+            <h3 className="font-display font-semibold text-sm text-slate-950">
+              Other Accredited Universities in {country?.name}
+            </h3>
+            <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
+              {siblingUniversities.map((sib) => (
+                <Link
+                  key={sib.id}
+                  to={`/universities/${sib.slug}`}
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 text-slate-800 hover:text-blue-700"
+                >
+                  {sib.name} ({sib.city}) →
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

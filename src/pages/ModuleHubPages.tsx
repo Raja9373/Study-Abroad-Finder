@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ExternalLink, Search } from 'lucide-react';
-import { ALL_COUNTRIES, COUNTRIES_BY_ID, REGIONS_LIST, TIER_1_COUNTRIES } from '@/src/data/countries/registry';
+import { ALL_COUNTRIES, COUNTRIES_BY_ID, REGIONS_LIST } from '@/src/data/countries/registry';
 import { TIER_1_VISA_PROFILES } from '@/src/data/immigration/visaRules';
 import { CORE_MODULES } from '@/src/data/modules';
 import { Link, useRouter } from '@/src/lib/router';
@@ -44,6 +44,10 @@ export function FinderModulePage() {
   const [region, setRegion] = useState<'ALL' | WorldRegion>('ALL');
   const [lang, setLang] = useState('ALL');
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const verifiedCountryCount = useMemo(
+    () => ALL_COUNTRIES.filter((c) => c.verificationStatus === 'OFFICIALLY_VERIFIED').length,
+    []
+  );
 
   const results = useMemo(() => {
     const query = q.trim().toLowerCase();
@@ -117,7 +121,7 @@ export function FinderModulePage() {
             onChange={(e) => setVerifiedOnly(e.target.checked)}
             className="rounded border-slate-300"
           />
-          <span>Tier-1 Verified Only (20)</span>
+          <span>Officially Verified Only ({verifiedCountryCount})</span>
         </label>
       </div>
 
@@ -174,8 +178,8 @@ export function VisaModulePage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <ModuleHeader
         moduleId={9}
-        title="Global Student Visa Finder"
-        description="Three-dimension visa lookup separating Nationality (Passport), Country of Current Residence, Study Destination, and Study Level across 61,752 routes."
+        title="Global Student Visa Requirements, Bank Balance & Processing Guide"
+        description="Three-dimension student visa lookup separating Nationality (Passport), Country of Current Residence, Study Destination, Proof of Funds, and Study Level across 61,752 routes."
         canonicalPath="/visa"
       />
 
@@ -234,11 +238,11 @@ export function VisaModulePage() {
       </div>
 
       <h2 className="mt-8 font-display font-bold text-xl text-slate-950">
-        All 20 Verified Priority Tier-1 Student Visa Routes
+        All {TIER_1_VISA_PROFILES.length} Officially Verified Student Visa Routes
       </h2>
       <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
         {TIER_1_VISA_PROFILES.map((profile) => {
-          const c = COUNTRIES_BY_ID[profile.countryId] ?? TIER_1_COUNTRIES[0];
+          const c = COUNTRIES_BY_ID[profile.countryId] ?? ALL_COUNTRIES[0];
           return (
             <div key={profile.id} className="border border-slate-200 rounded-lg p-5 bg-white flex flex-col justify-between">
               <div>

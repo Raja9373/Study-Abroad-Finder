@@ -1,4 +1,6 @@
 import type { InstitutionRecord } from '@/src/types/education';
+import { TIER_2_BATCH_1_INSTITUTIONS } from './tier2Institutions';
+import { TIER_2_BATCH_2_INSTITUTIONS } from './tier2Batch2Institutions';
 
 export const VERIFIED_INSTITUTIONS: InstitutionRecord[] = [
   // USA (3)
@@ -1182,6 +1184,8 @@ export const VERIFIED_INSTITUTIONS: InstitutionRecord[] = [
     verificationStatus: 'OFFICIALLY_VERIFIED',
     lastVerifiedDate: '2026-12-01',
   },
+  ...TIER_2_BATCH_1_INSTITUTIONS,
+  ...TIER_2_BATCH_2_INSTITUTIONS,
 ];
 
 export const INSTITUTIONS_BY_ID: Record<string, InstitutionRecord> = Object.fromEntries(
