@@ -1,0 +1,43 @@
+name: Weekly Official Link Audit & Sitemap Refresh
+
+on:
+  schedule:
+    - cron: '30 2 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit-links-and-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run automated official URL audit
+        run: node scripts/audit-links.mjs
+
+      - name: Regenerate XML sitemap and robots.txt
+        run: node scripts/generate-sitemap.mjs
+
+      - name: Commit updated link audit report and sitemap if changed
+        run: |
+          if git diff --quiet public/link-health-report.json public/sitemap.xml public/robots.txt; then
+            echo "No changes detected in public/link-health-report.json or public/sitemap.xml."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/link-health-report.json public/sitemap.xml public/robots.txt
+            git commit -m "chore: weekly automated link audit & sitemap refresh"
+            git push
+          fi

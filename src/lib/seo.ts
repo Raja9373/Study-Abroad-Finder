@@ -3,6 +3,8 @@ import { ALL_COUNTRIES } from '@/src/data/countries/registry';
 import { VERIFIED_COURSES, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { CORE_MODULES } from '@/src/data/modules';
+import { KNOWLEDGE_GUIDES } from '@/src/data/postStudy/knowledgeCentre';
+import { SUPPORTED_LOCALES } from '@/src/lib/i18n';
 
 export interface SeoConfig {
   title: string;
@@ -11,37 +13,80 @@ export interface SeoConfig {
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
+export const TRUST_LEGAL_PATHS = [
+  '/about',
+  '/methodology',
+  '/privacy-policy',
+  '/terms-of-use',
+  '/affiliate-disclosure',
+  '/contact',
+] as const;
+
+function upsertMeta(attr: 'name' | 'property', key: string, value: string) {
+  let el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', value);
+}
+
 export function usePageSeo({ title, description, canonicalPath, jsonLd }: SeoConfig) {
   useEffect(() => {
     if (typeof document === 'undefined') return;
 
     document.title = title;
 
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', description);
+    upsertMeta('name', 'description', description);
+    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:site_name', 'StudyAbroadFinder.com');
+    upsertMeta('property', 'og:title', title);
+    upsertMeta('property', 'og:description', description);
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:title', title);
+    upsertMeta('name', 'twitter:description', description);
 
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', title);
+    const origin = window.location.origin;
+    const resolvedPath = canonicalPath ?? window.location.pathname;
+    const cleanPath = resolvedPath.length > 1 ? resolvedPath.replace(/\/+$/, '') : '/';
+    const canonicalUrl = `${origin}${cleanPath}`;
 
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', description);
+    upsertMeta('property', 'og:url', canonicalUrl);
 
-    const twTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twTitle) twTitle.setAttribute('content', title);
-
-    const twDesc = document.querySelector('meta[name="twitter:description"]');
-    if (twDesc) twDesc.setAttribute('content', description);
-
-    if (canonicalPath) {
-      let canonical = document.querySelector('link[rel="canonical"]');
-      if (!canonical) {
-        canonical = document.createElement('link');
-        canonical.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonical);
-      }
-      canonical.setAttribute('href', `${window.location.origin}${canonicalPath}`);
+    // Ensure a single canonical <link> element
+    const existingCanonicals = document.querySelectorAll('link[rel="canonical"]');
+    existingCanonicals.forEach((node, idx) => {
+      if (idx > 0) node.remove();
+    });
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
     }
+    canonical.setAttribute('href', canonicalUrl);
 
+    // Emit clean multilingual hreflang alternates (en, es, de, fr, hi, ar, x-default) without duplicates
+    document.querySelectorAll('link[rel="alternate"][data-saf-hreflang="true"]').forEach((el) => {
+      el.remove();
+    });
+    for (const loc of SUPPORTED_LOCALES) {
+      const alt = document.createElement('link');
+      alt.setAttribute('rel', 'alternate');
+      alt.setAttribute('hreflang', loc.code);
+      alt.setAttribute('href', loc.code === 'en' ? canonicalUrl : `${canonicalUrl}?lang=${loc.code}`);
+      alt.setAttribute('data-saf-hreflang', 'true');
+      document.head.appendChild(alt);
+    }
+    const xDefault = document.createElement('link');
+    xDefault.setAttribute('rel', 'alternate');
+    xDefault.setAttribute('hreflang', 'x-default');
+    xDefault.setAttribute('href', canonicalUrl);
+    xDefault.setAttribute('data-saf-hreflang', 'true');
+    document.head.appendChild(xDefault);
+
+    // Single dynamic JSON-LD payload
     const existingScript = document.getElementById('saf-dynamic-jsonld');
     if (existingScript) existingScript.remove();
 
@@ -62,6 +107,7 @@ export function buildSitemapXml(baseUrl = 'https://studyabroadfinder.com'): stri
     '/compare',
     '/tools',
     '/data-audit',
+    ...TRUST_LEGAL_PATHS,
     ...CORE_MODULES.map((m) => m.path),
   ];
 
@@ -69,6 +115,7 @@ export function buildSitemapXml(baseUrl = 'https://studyabroadfinder.com'): stri
   const universityPaths = VERIFIED_INSTITUTIONS.map((i) => `/universities/${i.slug}`);
   const coursePaths = VERIFIED_COURSES.map((c) => `/courses/${c.slug}`);
   const scholarshipPaths = VERIFIED_SCHOLARSHIPS.map((s) => `/scholarships/${s.slug}`);
+  const guidePaths = KNOWLEDGE_GUIDES.map((g) => `/knowledge-centre/${g.slug}`);
 
   const allUrls = [
     ...new Set([
@@ -77,6 +124,7 @@ export function buildSitemapXml(baseUrl = 'https://studyabroadfinder.com'): stri
       ...universityPaths,
       ...coursePaths,
       ...scholarshipPaths,
+      ...guidePaths,
     ]),
   ];
 
@@ -85,7 +133,7 @@ export function buildSitemapXml(baseUrl = 'https://studyabroadfinder.com'): stri
       (path) => `  <url>
     <loc>${baseUrl}${path}</loc>
     <changefreq>${path === '/' || path === '/countries' ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${path === '/' ? '1.0' : path.startsWith('/countries/') || path.startsWith('/universities/') ? '0.8' : '0.9'}</priority>
+    <priority>${path === '/' ? '1.0' : path.startsWith('/countries/') || path.startsWith('/universities/') ? '0.8' : TRUST_LEGAL_PATHS.includes(path as (typeof TRUST_LEGAL_PATHS)[number]) ? '0.6' : '0.9'}</priority>
   </url>`
     )
     .join('\n');

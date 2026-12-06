@@ -20,13 +20,24 @@ import { ProofOfFundsPage } from '@/src/pages/ProofOfFundsPage';
 import { LanguageRequirementsPage } from '@/src/pages/LanguageRequirementsPage';
 import { LivingCostsPage } from '@/src/pages/LivingCostsPage';
 import { StudentWorkRightsPage } from '@/src/pages/StudentWorkRightsPage';
+import { VisaModulePage } from '@/src/pages/ModuleHubPages';
+import { FinderPage } from '@/src/pages/FinderPage';
+import { PostStudyWorkPage } from '@/src/pages/PostStudyWorkPage';
+import { JobsSalariesPage } from '@/src/pages/JobsSalariesPage';
+import { CitizenshipFamilyPage, PrPathwaysPage } from '@/src/pages/PrCitizenshipFamilyPage';
 import {
-  CountryDimensionModulePage,
+  DegreeRecognitionPage,
   ExchangeResearchPage,
-  FinderModulePage,
-  KnowledgeCentrePage,
-  VisaModulePage,
-} from '@/src/pages/ModuleHubPages';
+} from '@/src/pages/DegreeRecognitionExchangePage';
+import { KnowledgeCentrePage } from '@/src/pages/KnowledgeCentrePage';
+import {
+  AboutPage,
+  AffiliateDisclosurePage,
+  ContactPage,
+  MethodologyPage,
+  PrivacyPolicyPage,
+  TermsOfUsePage,
+} from '@/src/pages/TrustLegalPages';
 
 function AppRoutes() {
   const { pathname } = useRouter();
@@ -65,8 +76,8 @@ function AppRoutes() {
   if (cleanPath === '/tools') return <ToolsPage />;
   if (cleanPath === '/data-audit') return <DataAuditPage />;
 
-  // Remaining Modules
-  if (cleanPath === '/finder') return <FinderModulePage />;
+  // Phase 1–8 Modules
+  if (cleanPath === '/finder') return <FinderPage />;
   if (cleanPath === '/admissions/eligibility') return <AdmissionsEligibilityPage />;
   if (cleanPath === '/visa') return <VisaModulePage />;
 
@@ -74,64 +85,24 @@ function AppRoutes() {
   if (cleanPath === '/language-requirements') return <LanguageRequirementsPage />;
   if (cleanPath === '/costs') return <LivingCostsPage />;
   if (cleanPath === '/student-life') return <StudentWorkRightsPage />;
-  if (cleanPath === '/post-study-work') {
-    return (
-      <CountryDimensionModulePage
-        moduleId={14}
-        title="Post-Study Work Permit Finder"
-        description="Official post-graduation job search and work permit routes (OPT, Graduate Route, PGWP, Subclass 485, and more)."
-        canonicalPath="/post-study-work"
-        sectionKey="postStudyWork"
-      />
-    );
-  }
-  if (cleanPath === '/jobs-salaries') {
-    return (
-      <CountryDimensionModulePage
-        moduleId={15}
-        title="Graduate Jobs & Salary Explorer"
-        description="Post-study employment transition rules and official skilled-migration frameworks."
-        canonicalPath="/jobs-salaries"
-        sectionKey="postStudyWork"
-      />
-    );
-  }
-  if (cleanPath === '/pr-pathways') {
-    return (
-      <CountryDimensionModulePage
-        moduleId={16}
-        title="Study-to-PR Pathways"
-        description="Long-term permanent residence transitions and skilled immigration programs after graduation."
-        canonicalPath="/pr-pathways"
-        sectionKey="prPathways"
-      />
-    );
-  }
-  if (cleanPath === '/citizenship-family') {
-    return (
-      <CountryDimensionModulePage
-        moduleId={17}
-        title="Citizenship & Family Benefits"
-        description="Official immigration authority guidance on residence continuity, family rules, and naturalization."
-        canonicalPath="/citizenship-family"
-        sectionKey="prPathways"
-      />
-    );
-  }
-  if (cleanPath === '/degree-recognition') {
-    return (
-      <CountryDimensionModulePage
-        moduleId={18}
-        title="Degree Recognition & Qualification Equivalency"
-        description="National qualification frameworks (AQF, FHEQ, DQR, NFQ, NZQCF) and official equivalency bodies."
-        canonicalPath="/degree-recognition"
-        sectionKey="qualificationFramework"
-      />
-    );
-  }
-
+  if (cleanPath === '/post-study-work') return <PostStudyWorkPage />;
+  if (cleanPath === '/jobs-salaries') return <JobsSalariesPage />;
+  if (cleanPath === '/pr-pathways') return <PrPathwaysPage />;
+  if (cleanPath === '/citizenship-family') return <CitizenshipFamilyPage />;
+  if (cleanPath === '/degree-recognition') return <DegreeRecognitionPage />;
   if (cleanPath === '/exchange-research') return <ExchangeResearchPage />;
   if (cleanPath === '/knowledge-centre') return <KnowledgeCentrePage />;
+  if (cleanPath.startsWith('/knowledge-centre/')) {
+    return <KnowledgeCentrePage slug={cleanPath.slice('/knowledge-centre/'.length)} />;
+  }
+
+  // Phase 9: Legal, Compliance & Public Trust Pages
+  if (cleanPath === '/about') return <AboutPage />;
+  if (cleanPath === '/methodology') return <MethodologyPage />;
+  if (cleanPath === '/privacy-policy') return <PrivacyPolicyPage />;
+  if (cleanPath === '/terms-of-use') return <TermsOfUsePage />;
+  if (cleanPath === '/affiliate-disclosure') return <AffiliateDisclosurePage />;
+  if (cleanPath === '/contact') return <ContactPage />;
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center">

@@ -47,8 +47,9 @@ export function HomePage() {
       },
       {
         '@context': 'https://schema.org',
-        '@type': 'EducationalOrganization',
+        '@type': 'Organization',
         name: 'StudyAbroadFinder.com',
+        url: typeof window !== 'undefined' ? window.location.origin : 'https://studyabroadfinder.com',
         description: 'Independent public reference directory for global higher education.',
       },
     ],

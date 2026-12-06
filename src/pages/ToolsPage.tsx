@@ -1,146 +1,203 @@
-import { useState } from 'react';
-import { Calculator } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Calculator, ExternalLink } from 'lucide-react';
+import { ALL_COUNTRIES, COUNTRIES_BY_ID, TIER_1_COUNTRIES } from '@/src/data/countries/registry';
+import { INSTITUTIONS_BY_ID, VERIFIED_COURSES, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
+import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
+import { TIER_1_VISA_PROFILES } from '@/src/data/immigration/visaRules';
+import { PROOF_OF_FUNDS_RECORDS } from '@/src/data/immigration/proofOfFunds';
+import { LANGUAGE_RULES } from '@/src/data/immigration/languageRules';
+import { CITY_LIVING_COSTS } from '@/src/data/studentLife/livingCostsAndWork';
+import { POST_STUDY_WORK_RECORDS } from '@/src/data/postStudy/postStudyWork';
 import { CURRENCY_OPTIONS } from '@/src/lib/i18n';
 import { Link } from '@/src/lib/router';
-import { usePageSeo } from '@/src/lib/seo';
+import { SeoHead } from '@/src/components/SeoHead';
 import { AdSlot } from '@/src/components/AdSlot';
+import type { PostStudyDegreeLevel } from '@/src/types/education';
 
 type CalculatorKey =
-  | 'total-cost'
-  | 'currency-ref'
-  | 'blocked-account'
-  | 'gpa-converter'
-  | 'ects-credits'
-  | 'part-time-income'
-  | 'scholarship-net'
-  | 'loan-emi'
-  | 'intake-timeline'
-  | 'ielts-cefr'
-  | 'housing-split'
-  | 'psw-planner'
-  | 'family-buffer'
-  | 'application-fees'
-  | 'relocation-buffer';
+  | 'study-abroad-budget'
+  | 'tuition-fee'
+  | 'living-cost'
+  | 'currency-conversion'
+  | 'country-comparison'
+  | 'university-comparison'
+  | 'course-comparison'
+  | 'scholarship-eligibility'
+  | 'visa-checklist'
+  | 'proof-of-funds'
+  | 'ielts-alternatives'
+  | 'education-roi'
+  | 'study-duration'
+  | 'deadline-calendar'
+  | 'post-study-work';
 
 const CALCULATORS: Array<{ id: CalculatorKey; num: string; title: string; subtitle: string }> = [
-  { id: 'total-cost', num: '01', title: 'Tuition & Living Total Cost Estimator', subtitle: 'Annual tuition + 12-month living + health cover' },
-  { id: 'currency-ref', num: '02', title: 'Display Currency Reference Converter', subtitle: 'Indicative cross-currency reference (check bank rates)' },
-  { id: 'blocked-account', num: '03', title: 'Proof of Funds Monthly Split', subtitle: 'Divide annual immigration deposit by 12 months' },
-  { id: 'gpa-converter', num: '04', title: 'GPA / Percentage Scale Converter', subtitle: 'Convert % or 10-point GPA to 4.0 US / German Bavarian scale' },
-  { id: 'ects-credits', num: '05', title: 'ECTS to U.S. Credit-Hour Estimator', subtitle: 'Approximate academic credit transfer conversion' },
-  { id: 'part-time-income', num: '06', title: 'Part-Time Work Income Estimator', subtitle: 'Weekly legal hours × hourly wage × term weeks' },
-  { id: 'scholarship-net', num: '07', title: 'Scholarship Net Cost Reduction', subtitle: 'Calculate remaining out-of-pocket cost after award' },
-  { id: 'loan-emi', num: '08', title: 'Education Loan Monthly EMI Estimator', subtitle: 'Principal, annual rate %, and repayment months' },
-  { id: 'intake-timeline', num: '09', title: 'Intake & Document Countdown Planner', subtitle: 'Work backward from target term start month' },
-  { id: 'ielts-cefr', num: '10', title: 'IELTS / TOEFL / CEFR Equivalency', subtitle: 'Map English test bands to CEFR B1/B2/C1/C2' },
-  { id: 'housing-split', num: '11', title: 'Shared Accommodation Cost Split', subtitle: 'Rent, utilities, and deposit divided by roommates' },
-  { id: 'psw-planner', num: '12', title: 'Post-Study Runway Calculator', subtitle: 'Months of living buffer required after graduation' },
-  { id: 'family-buffer', num: '13', title: 'Dependent / Family Budget Buffer', subtitle: 'Estimate additional living reserve per dependent' },
-  { id: 'application-fees', num: '14', title: 'Application & Test Fee Budgeter', subtitle: 'Sum university fees, language tests, and transcripts' },
-  { id: 'relocation-buffer', num: '15', title: 'Flights & Initial Arrival Reserve', subtitle: 'One-off relocation costs for month one abroad' },
+  { id: 'study-abroad-budget', num: '01', title: 'Study Abroad Budget Calculator', subtitle: 'Annual tuition + 12-month living + mandatory health insurance + setup buffer' },
+  { id: 'tuition-fee', num: '02', title: 'Tuition Fee Calculator', subtitle: 'Multi-year tuition minus awarded scholarships and annual fee inflation buffer' },
+  { id: 'living-cost', num: '03', title: 'Living Cost Calculator', subtitle: 'Select any of 40 verified international student cities and adjust months' },
+  { id: 'currency-conversion', num: '04', title: 'Currency Conversion Calculator', subtitle: 'Indicative reference rates as of 2026-12-01 — confirm bank transfer rates' },
+  { id: 'country-comparison', num: '05', title: 'Country Comparison Tool', subtitle: 'Compare currency, work rights, post-study permit, and regulator side-by-side' },
+  { id: 'university-comparison', num: '06', title: 'University Comparison Tool', subtitle: 'Compare accreditation, founding year, sector, and portal URLs for 2 universities' },
+  { id: 'course-comparison', num: '07', title: 'Course Comparison Tool', subtitle: 'Compare duration, international tuition, English rules, and intakes for 2 degrees' },
+  { id: 'scholarship-eligibility', num: '08', title: 'Scholarship Eligibility Checker', subtitle: 'Instant count & matching list across all 28 verified scholarships' },
+  { id: 'visa-checklist', num: '09', title: 'Student Visa Checklist Generator', subtitle: 'Step-by-step official visa steps, fees, insurance, and biometrics for 20 destinations' },
+  { id: 'proof-of-funds', num: '10', title: 'Proof of Funds Calculator', subtitle: 'Statutory embassy financial minimum + tuition + family dependant buffer' },
+  { id: 'ielts-alternatives', num: '11', title: 'IELTS Score & Alternatives Tool', subtitle: 'IELTS / TOEFL / PTE / Duolingo CEFR equivalency + country MOI rules' },
+  { id: 'education-roi', num: '12', title: 'Education ROI Calculator', subtitle: 'Transparent tuition payback estimator (salary benchmarks vary and are not guaranteed)' },
+  { id: 'study-duration', num: '13', title: 'Study Duration Calculator', subtitle: 'Program length in semesters/months plus eligible post-study stay runway' },
+  { id: 'deadline-calendar', num: '14', title: 'Application Deadline Calendar', subtitle: 'Filter verified scholarship deadline windows by month and host country' },
+  { id: 'post-study-work', num: '15', title: 'Post-Study Work Information Finder', subtitle: 'Look up official graduate work permit validity, fees, and conditions' },
 ];
 
 export function ToolsPage() {
-  const [activeTool, setActiveTool] = useState<CalculatorKey>('total-cost');
+  const [activeTool, setActiveTool] = useState<CalculatorKey>('study-abroad-budget');
 
-  // Interactive calculator states
-  const [tuition, setTuition] = useState(18000);
-  const [monthlyLiving, setMonthlyLiving] = useState(1200);
-  const [insurance, setInsurance] = useState(650);
+  // 01 Study Abroad Budget
+  const [bTuition, setBTuition] = useState(18500);
+  const [bMonthlyLiving, setBMonthlyLiving] = useState(1300);
+  const [bInsurance, setBInsurance] = useState(800);
+  const [bFlightsSetup, setBFlightsSetup] = useState(2200);
 
-  const [convAmount, setConvAmount] = useState(10000);
+  // 02 Tuition Fee
+  const [tAnnualFee, setTAnnualFee] = useState(22000);
+  const [tYears, setTYears] = useState(2);
+  const [tScholarshipPerYear, setTScholarshipPerYear] = useState(5000);
+  const [tAnnualIndexPct, setTAnnualIndexPct] = useState(3);
+
+  // 03 Living Cost
+  const [selectedCityId, setSelectedCityId] = useState(CITY_LIVING_COSTS[0]?.id ?? '');
+  const [livingMonths, setLivingMonths] = useState(12);
+
+  // 04 Currency Conversion
+  const [convAmount, setConvAmount] = useState(15000);
   const [fromCurr, setFromCurr] = useState('USD');
   const [toCurr, setToCurr] = useState('EUR');
 
-  const [proofTotal, setProofTotal] = useState(11904);
-  const [proofMonths, setProofMonths] = useState(12);
+  // 05 Country Comparison
+  const [compCountryA, setCompCountryA] = useState('DE');
+  const [compCountryB, setCompCountryB] = useState('CA');
 
-  const [percentScore, setPercentScore] = useState(82);
+  // 06 University Comparison
+  const [compUniA, setCompUniA] = useState(VERIFIED_INSTITUTIONS[0]?.id ?? '');
+  const [compUniB, setCompUniB] = useState(VERIFIED_INSTITUTIONS[6]?.id ?? VERIFIED_INSTITUTIONS[1]?.id ?? '');
 
-  const [ectsCredits, setEctsCredits] = useState(60);
+  // 07 Course Comparison
+  const [compCourseA, setCompCourseA] = useState(VERIFIED_COURSES[0]?.id ?? '');
+  const [compCourseB, setCompCourseB] = useState(VERIFIED_COURSES[10]?.id ?? VERIFIED_COURSES[1]?.id ?? '');
 
-  const [hoursWeek, setHoursWeek] = useState(20);
-  const [hourlyWage, setHourlyWage] = useState(14);
-  const [weeksYear, setWeeksYear] = useState(40);
+  // 08 Scholarship Eligibility
+  const [scholLevel, setScholLevel] = useState<'Bachelor' | 'Master' | 'Doctorate'>('Master');
+  const [scholGpa, setScholGpa] = useState(3.5);
+  const [scholFunding, setScholFunding] = useState<'ALL' | 'FULLY_FUNDED'>('FULLY_FUNDED');
 
-  const [grossCost, setGrossCost] = useState(28000);
-  const [scholarshipAmt, setScholarshipAmt] = useState(12000);
+  // 09 Visa Checklist
+  const [visaCountryId, setVisaCountryId] = useState('DE');
 
-  const [loanPrincipal, setLoanPrincipal] = useState(30000);
-  const [loanRate, setLoanRate] = useState(8.5);
-  const [loanYears, setLoanYears] = useState(10);
+  // 10 Proof of Funds
+  const [pofCountryId, setPofCountryId] = useState('DE');
+  const [pofUnpaidTuition, setPofUnpaidTuition] = useState(0);
+  const [pofDependants, setPofDependants] = useState(0);
 
-  const [intakeMonth, setIntakeMonth] = useState(9);
-
+  // 11 IELTS & Alternatives
   const [ieltsBand, setIeltsBand] = useState(6.5);
+  const [langCountryId, setLangCountryId] = useState('GB');
 
-  const [rentTotal, setRentTotal] = useState(1800);
-  const [utilities, setUtilities] = useState(220);
-  const [roommates, setRoommates] = useState(3);
+  // 12 Education ROI
+  const [roiTotalInvestment, setRoiTotalInvestment] = useState(45000);
+  const [roiExpectedGrossSalary, setRoiExpectedGrossSalary] = useState(55000);
+  const [roiNetSavingsPct, setRoiNetSavingsPct] = useState(25);
 
-  const [pswMonths, setPswMonths] = useState(6);
-  const [pswBurn, setPswBurn] = useState(1400);
+  // 13 Study Duration
+  const [durMonths, setDurMonths] = useState(24);
+  const [durCountryId, setDurCountryId] = useState('CA');
 
-  const [dependents, setDependents] = useState(1);
-  const [depMonthly, setDepMonthly] = useState(650);
+  // 14 Deadline Calendar
+  const [calMonth, setCalMonth] = useState(11);
 
-  const [appCount, setAppCount] = useState(5);
-  const [avgAppFee, setAvgAppFee] = useState(75);
-  const [testFees, setTestFees] = useState(250);
+  // 15 Post-Study Work Finder
+  const [pswCountryId, setPswCountryId] = useState('AU');
+  const [pswLevel, setPswLevel] = useState<PostStudyDegreeLevel>('Taught Master');
 
-  const [flightCost, setFlightCost] = useState(900);
-  const [depositCost, setDepositCost] = useState(1500);
-  const [setupCost, setSetupCost] = useState(500);
+  // Computed outputs
+  const budgetTotal = bTuition + bMonthlyLiving * 12 + bInsurance + bFlightsSetup;
 
-  usePageSeo({
-    title: '15 Free Public Study Abroad Calculators — StudyAbroadFinder.com',
-    description:
-      'Free, zero-login student calculators for tuition costs, GPA conversion, proof of funds, part-time work income, loan EMI, and IELTS/CEFR bands.',
-    canonicalPath: '/tools',
-  });
+  const multiYearTuitionNet = useMemo(() => {
+    let sum = 0;
+    for (let y = 0; y < tYears; y++) {
+      const yrFee = tAnnualFee * Math.pow(1 + tAnnualIndexPct / 100, y);
+      sum += Math.max(0, yrFee - tScholarshipPerYear);
+    }
+    return Math.round(sum);
+  }, [tAnnualFee, tYears, tScholarshipPerYear, tAnnualIndexPct]);
+
+  const activeCity = CITY_LIVING_COSTS.find((c) => c.id === selectedCityId) ?? CITY_LIVING_COSTS[0];
 
   const fromRate = CURRENCY_OPTIONS.find((c) => c.code === fromCurr)?.approxPerUsd ?? 1;
   const toRate = CURRENCY_OPTIONS.find((c) => c.code === toCurr)?.approxPerUsd ?? 1;
   const convertedValue = (convAmount / fromRate) * toRate;
 
-  const monthlyRate = loanRate / 100 / 12;
-  const totalMonths = loanYears * 12;
-  const emi =
-    monthlyRate === 0
-      ? loanPrincipal / totalMonths
-      : (loanPrincipal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
-        (Math.pow(1 + monthlyRate, totalMonths) - 1);
+  const countryA = COUNTRIES_BY_ID[compCountryA] ?? TIER_1_COUNTRIES[0];
+  const countryB = COUNTRIES_BY_ID[compCountryB] ?? TIER_1_COUNTRIES[1];
 
-  const germanBavarian = Math.min(5, Math.max(1, 1 + (3 * (100 - percentScore)) / 50));
-  const usGpa4 = Math.min(4, Math.max(0, (percentScore / 100) * 4));
+  const uniA = VERIFIED_INSTITUTIONS.find((u) => u.id === compUniA) ?? VERIFIED_INSTITUTIONS[0];
+  const uniB = VERIFIED_INSTITUTIONS.find((u) => u.id === compUniB) ?? VERIFIED_INSTITUTIONS[1];
 
-  const cefrLabel =
+  const courseA = VERIFIED_COURSES.find((c) => c.id === compCourseA) ?? VERIFIED_COURSES[0];
+  const courseB = VERIFIED_COURSES.find((c) => c.id === compCourseB) ?? VERIFIED_COURSES[1];
+
+  const matchingScholarships = useMemo(() => {
+    return VERIFIED_SCHOLARSHIPS.filter((s) => {
+      if (!s.studyLevels.includes(scholLevel)) return false;
+      if (scholFunding === 'FULLY_FUNDED' && s.fundingType !== 'FULLY_FUNDED') return false;
+      if (s.minGpa4Scale !== null && scholGpa < s.minGpa4Scale) return false;
+      return true;
+    });
+  }, [scholLevel, scholGpa, scholFunding]);
+
+  const visaProfile = TIER_1_VISA_PROFILES.find((v) => v.countryId === visaCountryId) ?? TIER_1_VISA_PROFILES[0];
+  const pofRecord = PROOF_OF_FUNDS_RECORDS.find((p) => p.countryId === pofCountryId) ?? PROOF_OF_FUNDS_RECORDS[0];
+  const langRule = LANGUAGE_RULES.find((l) => l.countryId === langCountryId) ?? LANGUAGE_RULES[0];
+  const pswDurationMatch = POST_STUDY_WORK_RECORDS.find((p) => p.countryId === durCountryId);
+  const pswFinderRecord = POST_STUDY_WORK_RECORDS.find((p) => p.countryId === pswCountryId) ?? POST_STUDY_WORK_RECORDS[0];
+
+  const cefrSummary =
     ieltsBand >= 8.5
-      ? 'C2 (Mastery)'
+      ? { cefr: 'C2 (Mastery)', toefl: '115–120', pte: '85+', det: '150–160' }
       : ieltsBand >= 7.0
-        ? 'C1 (Effective Operational Proficiency)'
+        ? { cefr: 'C1 (Advanced)', toefl: '94–114', pte: '65–84', det: '125–145' }
         : ieltsBand >= 5.5
-          ? 'B2 (Upper Intermediate)'
-          : 'B1 (Intermediate)';
+          ? { cefr: 'B2 (Upper Intermediate)', toefl: '72–93', pte: '50–64', det: '100–120' }
+          : { cefr: 'B1 (Intermediate)', toefl: '42–71', pte: '36–49', det: '75–95' };
+
+  const annualNetSavings = (roiExpectedGrossSalary * roiNetSavingsPct) / 100;
+  const roiPaybackYears = annualNetSavings > 0 ? roiTotalInvestment / annualNetSavings : 0;
 
   const monthNames = [
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December',
   ];
-  const prepStartIdx = (intakeMonth - 1 - 9 + 12) % 12;
-  const visaStartIdx = (intakeMonth - 1 - 3 + 12) % 12;
+  const calendarScholarships = useMemo(
+    () => VERIFIED_SCHOLARSHIPS.filter((s) => s.deadlineMonths.includes(calMonth)),
+    [calMonth]
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <SeoHead
+        title="15 Free Public Study Abroad Tools & Calculators — StudyAbroadFinder.com"
+        description="15 zero-login calculators for study abroad budgeting, tuition, city living costs, currency conversion, comparisons, visa checklists, proof of funds, IELTS equivalency, ROI, deadlines, and post-study work."
+        canonicalPath="/tools"
+      />
+
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Free Public Tools
+          <Link to="/" className="hover:underline">Home</Link> / 15 Free Public Calculators
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          15 Free Study Abroad Calculators
+          15 Public Study Abroad Calculators &amp; Planning Tools
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Simple, client-side planning calculators with no sign-up required. Enter your own figures from official university or government pages.
+          Fast, transparent calculators backed by our verified Tier-1 datasets—no sign-ups, no lead capture, and clear disclaimers on every estimate.
         </p>
       </div>
 
@@ -183,32 +240,105 @@ export function ToolsPage() {
             </p>
 
             <div className="mt-6 pt-6 border-t border-slate-100">
-              {activeTool === 'total-cost' && (
+              {/* 01 Study Abroad Budget */}
+              {activeTool === 'study-abroad-budget' && (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <label className="block text-xs font-semibold text-slate-700">
                       Annual Tuition
-                      <input type="number" min={0} value={tuition} onChange={(e) => setTuition(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                      <input type="number" min={0} value={bTuition} onChange={(e) => setBTuition(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
                     </label>
                     <label className="block text-xs font-semibold text-slate-700">
                       Monthly Living Cost
-                      <input type="number" min={0} value={monthlyLiving} onChange={(e) => setMonthlyLiving(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                      <input type="number" min={0} value={bMonthlyLiving} onChange={(e) => setBMonthlyLiving(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
                     </label>
                     <label className="block text-xs font-semibold text-slate-700">
-                      Annual Health Insurance
-                      <input type="number" min={0} value={insurance} onChange={(e) => setInsurance(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                      Annual Insurance
+                      <input type="number" min={0} value={bInsurance} onChange={(e) => setBInsurance(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Flights &amp; Arrival Buffer
+                      <input type="number" min={0} value={bFlightsSetup} onChange={(e) => setBFlightsSetup(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
                     </label>
                   </div>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Estimated Annual Total</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">
-                      {(tuition + monthlyLiving * 12 + insurance).toLocaleString()} (in chosen unit)
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <p className="text-xs font-semibold text-slate-500">Estimated Total 1st-Year Budget</p>
+                    <p className="mt-1 font-mono font-bold text-2xl text-slate-950 tabular-nums">
+                      {budgetTotal.toLocaleString()} (in your selected currency)
+                    </p>
+                    <p className="mt-1 text-xs text-slate-600 tabular-nums">
+                      Tuition {bTuition.toLocaleString()} + 12-Month Living {(bMonthlyLiving * 12).toLocaleString()} + Insurance {bInsurance.toLocaleString()} + Arrival {bFlightsSetup.toLocaleString()}
                     </p>
                   </div>
                 </div>
               )}
 
-              {activeTool === 'currency-ref' && (
+              {/* 02 Tuition Fee Calculator */}
+              {activeTool === 'tuition-fee' && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Year-1 Official Tuition
+                      <input type="number" min={0} value={tAnnualFee} onChange={(e) => setTAnnualFee(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Program Years (1–6)
+                      <input type="number" min={1} max={6} value={tYears} onChange={(e) => setTYears(Math.min(6, Math.max(1, Number(e.target.value) || 1)))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Scholarship / Year
+                      <input type="number" min={0} value={tScholarshipPerYear} onChange={(e) => setTScholarshipPerYear(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Annual Fee Rise %
+                      <input type="number" min={0} max={15} step={0.5} value={tAnnualIndexPct} onChange={(e) => setTAnnualIndexPct(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                  </div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <p className="text-xs font-semibold text-slate-500">Projected Net Multi-Year Tuition</p>
+                    <p className="mt-1 font-mono font-bold text-2xl text-slate-950 tabular-nums">
+                      {multiYearTuitionNet.toLocaleString()} total across {tYears} academic year{tYears > 1 ? 's' : ''}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* 03 Living Cost Calculator */}
+              {activeTool === 'living-cost' && activeCity && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Select Verified Student City (40 Cities)
+                      <select value={selectedCityId} onChange={(e) => setSelectedCityId(e.target.value)} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                        {CITY_LIVING_COSTS.map((city) => (
+                          <option key={city.id} value={city.id}>
+                            {city.city} ({COUNTRIES_BY_ID[city.countryId]?.name ?? city.countryId}) — {city.currency}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Months Abroad
+                      <input type="number" min={1} max={60} value={livingMonths} onChange={(e) => setLivingMonths(Math.max(1, Number(e.target.value) || 1))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                  </div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-xs">
+                    <p className="font-semibold text-slate-500">
+                      {activeCity.city} Monthly Benchmark ({activeCity.currency}): <span className="text-slate-950">{activeCity.monthlyTotalRange}</span>
+                    </p>
+                    <p className="font-mono font-bold text-xl text-slate-950 tabular-nums">
+                      {livingMonths}-Month Estimate: {(activeCity.monthlyMinNum * livingMonths).toLocaleString()} – {(activeCity.monthlyMaxNum * livingMonths).toLocaleString()} {activeCity.currency}
+                    </p>
+                    <p className="text-slate-600">
+                      Accommodation: {activeCity.accommodationRange} · Food: {activeCity.foodRange} · Transport: {activeCity.transportRange}
+                    </p>
+                    <p className="text-slate-600">Source: {activeCity.sourceLabel} ({activeCity.priceReferenceDate})</p>
+                  </div>
+                </div>
+              )}
+
+              {/* 04 Currency Conversion Calculator */}
+              {activeTool === 'currency-conversion' && (
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <label className="block text-xs font-semibold text-slate-700">
@@ -217,305 +347,390 @@ export function ToolsPage() {
                     </label>
                     <label className="block text-xs font-semibold text-slate-700">
                       From Currency
-                      <select value={fromCurr} onChange={(e) => setFromCurr(e.target.value)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm">
-                        {CURRENCY_OPTIONS.map((c) => <option key={c.code} value={c.code}>{c.code}</option>)}
+                      <select value={fromCurr} onChange={(e) => setFromCurr(e.target.value)} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                        {CURRENCY_OPTIONS.map((c) => (
+                          <option key={c.code} value={c.code}>{c.code} ({c.symbol})</option>
+                        ))}
                       </select>
                     </label>
                     <label className="block text-xs font-semibold text-slate-700">
                       To Currency
-                      <select value={toCurr} onChange={(e) => setToCurr(e.target.value)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm">
-                        {CURRENCY_OPTIONS.map((c) => <option key={c.code} value={c.code}>{c.code}</option>)}
+                      <select value={toCurr} onChange={(e) => setToCurr(e.target.value)} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                        {CURRENCY_OPTIONS.map((c) => (
+                          <option key={c.code} value={c.code}>{c.code} ({c.symbol})</option>
+                        ))}
                       </select>
                     </label>
                   </div>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Indicative Reference Value</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">
-                      {convertedValue.toLocaleString(undefined, { maximumFractionDigits: 2 })} {toCurr}
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <p className="font-mono font-bold text-2xl text-slate-950 tabular-nums">
+                      {convAmount.toLocaleString()} {fromCurr} ≈ {convertedValue.toLocaleString(undefined, { maximumFractionDigits: 2 })} {toCurr}
                     </p>
-                    <p className="text-xs text-slate-500 mt-1">Reference rates only; official visa proof-of-funds conversions use central bank spot rates.</p>
-                  </div>
-                </div>
-              )}
-
-              {activeTool === 'blocked-account' && (
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Required Annual Proof of Funds
-                      <input type="number" min={0} value={proofTotal} onChange={(e) => setProofTotal(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Number of Months
-                      <input type="number" min={1} max={36} value={proofMonths} onChange={(e) => setProofMonths(Math.max(1, Number(e.target.value) || 1))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                  </div>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Monthly Living Allowance</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">
-                      {(proofTotal / proofMonths).toFixed(2)} / month
+                    <p className="mt-1 text-xs text-amber-900">
+                      Disclaimer: Reference rates as of 2026-12-01 — indicative only. Always check central bank or remittance rates before paying university fees.
                     </p>
                   </div>
                 </div>
               )}
 
-              {activeTool === 'gpa-converter' && (
+              {/* 05 Country Comparison Tool */}
+              {activeTool === 'country-comparison' && (
                 <div className="space-y-4">
-                  <label className="block text-xs font-semibold text-slate-700 max-w-xs">
-                    Your Percentage Score (50–100%)
-                    <input type="number" min={50} max={100} value={percentScore} onChange={(e) => setPercentScore(Math.min(100, Math.max(50, Number(e.target.value) || 50)))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                  </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                      <p className="text-xs text-slate-600">Approximate 4.0 Scale</p>
-                      <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">{usGpa4.toFixed(2)} / 4.00</p>
-                    </div>
-                    <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                      <p className="text-xs text-slate-600">German Modified Bavarian Scale (1.0 best)</p>
-                      <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">{germanBavarian.toFixed(2)}</p>
-                    </div>
+                    <select aria-label="Country A" value={compCountryA} onChange={(e) => setCompCountryA(e.target.value)} className="h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                      {ALL_COUNTRIES.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.id})</option>)}
+                    </select>
+                    <select aria-label="Country B" value={compCountryB} onChange={(e) => setCompCountryB(e.target.value)} className="h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                      {ALL_COUNTRIES.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.id})</option>)}
+                    </select>
                   </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    {[countryA, countryB].map((c) => (
+                      <div key={c.id} className="border border-slate-200 rounded-lg p-4 bg-slate-50 space-y-2">
+                        <p className="font-display font-bold text-base text-slate-950">{c.name} ({c.currencyCode})</p>
+                        <p><strong>Tuition:</strong> {c.tuitionOverview.summary}</p>
+                        <p><strong>Work Rights:</strong> {c.workRights.summary}</p>
+                        <p><strong>Post-Study:</strong> {c.postStudyWork.summary}</p>
+                        <Link to={`/countries/${c.slug}`} className="inline-block font-semibold text-blue-700 hover:underline">Full Guide →</Link>
+                      </div>
+                    ))}
+                  </div>
+                  <Link to="/compare" className="inline-block text-xs font-semibold text-blue-700 hover:underline">
+                    Open Full Multi-Country Matrix Comparator →
+                  </Link>
                 </div>
               )}
 
-              {activeTool === 'ects-credits' && (
+              {/* 06 University Comparison Tool */}
+              {activeTool === 'university-comparison' && uniA && uniB && (
                 <div className="space-y-4">
-                  <label className="block text-xs font-semibold text-slate-700 max-w-xs">
-                    European ECTS Credits
-                    <input type="number" min={0} value={ectsCredits} onChange={(e) => setEctsCredits(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                  </label>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Approximate U.S. Semester Credits (2:1 ratio)</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">{(ectsCredits / 2).toFixed(1)} US Credits</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <select aria-label="University A" value={compUniA} onChange={(e) => setCompUniA(e.target.value)} className="h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                      {VERIFIED_INSTITUTIONS.map((u) => <option key={u.id} value={u.id}>{u.name} ({u.countryId})</option>)}
+                    </select>
+                    <select aria-label="University B" value={compUniB} onChange={(e) => setCompUniB(e.target.value)} className="h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                      {VERIFIED_INSTITUTIONS.map((u) => <option key={u.id} value={u.id}>{u.name} ({u.countryId})</option>)}
+                    </select>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    {[uniA, uniB].map((u) => (
+                      <div key={u.id} className="border border-slate-200 rounded-lg p-4 bg-slate-50 space-y-1.5">
+                        <p className="font-display font-bold text-base text-slate-950">{u.name}</p>
+                        <p><strong>City / Country:</strong> {u.city}, {COUNTRIES_BY_ID[u.countryId]?.name ?? u.countryId}</p>
+                        <p><strong>Sector &amp; Founded:</strong> {u.publicOrPrivate} · Est. {u.establishmentYear}</p>
+                        <p><strong>Accreditation:</strong> {u.accreditationAuthority}</p>
+                        <p><strong>Framework:</strong> {u.qualificationFrameworkLevel}</p>
+                        <Link to={`/universities/${u.slug}`} className="inline-block pt-1 font-semibold text-blue-700 hover:underline">Open Profile →</Link>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
 
-              {activeTool === 'part-time-income' && (
+              {/* 07 Course Comparison Tool */}
+              {activeTool === 'course-comparison' && courseA && courseB && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <select aria-label="Course A" value={compCourseA} onChange={(e) => setCompCourseA(e.target.value)} className="h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                      {VERIFIED_COURSES.map((c) => <option key={c.id} value={c.id}>{c.title} — {INSTITUTIONS_BY_ID[c.institutionId]?.name ?? c.institutionId}</option>)}
+                    </select>
+                    <select aria-label="Course B" value={compCourseB} onChange={(e) => setCompCourseB(e.target.value)} className="h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                      {VERIFIED_COURSES.map((c) => <option key={c.id} value={c.id}>{c.title} — {INSTITUTIONS_BY_ID[c.institutionId]?.name ?? c.institutionId}</option>)}
+                    </select>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    {[courseA, courseB].map((c) => (
+                      <div key={c.id} className="border border-slate-200 rounded-lg p-4 bg-slate-50 space-y-1.5">
+                        <p className="font-display font-bold text-base text-slate-950">{c.title}</p>
+                        <p><strong>University:</strong> {INSTITUTIONS_BY_ID[c.institutionId]?.name ?? c.institutionId}</p>
+                        <p><strong>Duration:</strong> {c.durationLabel} ({c.degreeLevel})</p>
+                        <p><strong>Int’l Fee ({c.academicYear}):</strong> {c.internationalFee}</p>
+                        <p><strong>English Req:</strong> {c.englishRequirements}</p>
+                        <p><strong>Intakes:</strong> {c.intakes.join(', ')}</p>
+                        <Link to={`/courses/${c.slug}`} className="inline-block pt-1 font-semibold text-blue-700 hover:underline">Full Syllabus Link →</Link>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 08 Scholarship Eligibility Checker */}
+              {activeTool === 'scholarship-eligibility' && (
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <label className="block text-xs font-semibold text-slate-700">
-                      Permitted Hours / Week
-                      <input type="number" min={0} max={40} value={hoursWeek} onChange={(e) => setHoursWeek(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                      Study Level
+                      <select value={scholLevel} onChange={(e) => setScholLevel(e.target.value as 'Bachelor' | 'Master' | 'Doctorate')} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                        <option value="Bachelor">Bachelor</option>
+                        <option value="Master">Master</option>
+                        <option value="Doctorate">Doctorate</option>
+                      </select>
                     </label>
                     <label className="block text-xs font-semibold text-slate-700">
-                      Gross Hourly Wage
-                      <input type="number" min={0} value={hourlyWage} onChange={(e) => setHourlyWage(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                      Estimated GPA (4.0 Scale)
+                      <input type="number" min={2} max={4} step={0.1} value={scholGpa} onChange={(e) => setScholGpa(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
                     </label>
                     <label className="block text-xs font-semibold text-slate-700">
-                      Working Weeks / Year
-                      <input type="number" min={1} max={52} value={weeksYear} onChange={(e) => setWeeksYear(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                      Funding Preference
+                      <select value={scholFunding} onChange={(e) => setScholFunding(e.target.value as 'ALL' | 'FULLY_FUNDED')} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                        <option value="FULLY_FUNDED">Fully Funded Only</option>
+                        <option value="ALL">All Funding Tiers</option>
+                      </select>
                     </label>
                   </div>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Estimated Gross Annual Student Earnings</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">
-                      {(hoursWeek * hourlyWage * weeksYear).toLocaleString()} (before statutory taxes)
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
+                    <p className="text-xs font-semibold text-slate-700 tabular-nums">
+                      {matchingScholarships.length} Verified Scholarships Match Your Academic Baseline:
                     </p>
+                    <ul className="space-y-1.5 text-xs">
+                      {matchingScholarships.slice(0, 6).map((s) => (
+                        <li key={s.id} className="flex items-center justify-between gap-2 border-b border-slate-200 pb-1">
+                          <Link to={`/scholarships/${s.slug}`} className="font-semibold text-blue-700 hover:underline">
+                            {s.name} ({s.hostCountry})
+                          </Link>
+                          <span className="text-slate-600">{s.typicalDeadlineWindow}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link to="/scholarships/eligibility" className="inline-block text-xs font-semibold text-blue-700 hover:underline">
+                      Open Full Scholarship Eligibility Checker →
+                    </Link>
                   </div>
                 </div>
               )}
 
-              {activeTool === 'scholarship-net' && (
+              {/* 09 Student Visa Checklist Generator */}
+              {activeTool === 'visa-checklist' && (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Annual Study Cost
-                      <input type="number" min={0} value={grossCost} onChange={(e) => setGrossCost(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Scholarship / Grant Value
-                      <input type="number" min={0} value={scholarshipAmt} onChange={(e) => setScholarshipAmt(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                  </div>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Net Out-of-Pocket Balance</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">
-                      {Math.max(0, grossCost - scholarshipAmt).toLocaleString()}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {activeTool === 'loan-emi' && (
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Loan Principal
-                      <input type="number" min={0} value={loanPrincipal} onChange={(e) => setLoanPrincipal(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Annual Interest Rate (%)
-                      <input type="number" min={0} step="0.1" value={loanRate} onChange={(e) => setLoanRate(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Repayment Tenure (Years)
-                      <input type="number" min={1} max={30} value={loanYears} onChange={(e) => setLoanYears(Math.max(1, Number(e.target.value) || 1))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                  </div>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Estimated Monthly Payment (EMI)</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">
-                      {emi.toFixed(2)} / month
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {activeTool === 'intake-timeline' && (
-                <div className="space-y-4">
-                  <label className="block text-xs font-semibold text-slate-700 max-w-xs">
-                    Target Program Start Month
-                    <select value={intakeMonth} onChange={(e) => setIntakeMonth(Number(e.target.value))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm">
-                      {monthNames.map((m, idx) => <option key={m} value={idx + 1}>{m}</option>)}
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Destination Country (20 Verified Tier-1 Visa Frameworks)
+                    <select value={visaCountryId} onChange={(e) => setVisaCountryId(e.target.value)} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                      {TIER_1_VISA_PROFILES.map((v) => (
+                        <option key={v.id} value={v.countryId}>
+                          {COUNTRIES_BY_ID[v.countryId]?.name ?? v.countryId} — {v.visaSubclassOrName}
+                        </option>
+                      ))}
                     </select>
                   </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                      <p className="text-xs text-slate-600">Recommended Test & Application Start (~9 months prior)</p>
-                      <p className="text-lg font-display font-bold text-slate-950 mt-1">{monthNames[prepStartIdx]}</p>
-                    </div>
-                    <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                      <p className="text-xs text-slate-600">Typical Visa Filing Window (~3 months prior)</p>
-                      <p className="text-lg font-display font-bold text-slate-950 mt-1">{monthNames[visaStartIdx]}</p>
-                    </div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2.5 text-xs">
+                    <p className="font-display font-bold text-base text-slate-950">{visaProfile.visaSubclassOrName}</p>
+                    <p><strong>Official Fee:</strong> {visaProfile.visaFeeLocal}</p>
+                    <p><strong>Insurance:</strong> {visaProfile.healthInsuranceRequirement}</p>
+                    <p><strong>Biometrics / Medical:</strong> {visaProfile.biometricsAndMedical}</p>
+                    <ol className="list-decimal ps-4 space-y-1 text-slate-800 pt-1">
+                      {visaProfile.stepByStepChecklist.map((step) => <li key={step}>{step}</li>)}
+                    </ol>
+                    <a href={visaProfile.officialVisaUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline pt-1">
+                      <span>Official Visa Portal</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
                   </div>
                 </div>
               )}
 
-              {activeTool === 'ielts-cefr' && (
+              {/* 10 Proof of Funds Calculator */}
+              {activeTool === 'proof-of-funds' && (
                 <div className="space-y-4">
-                  <label className="block text-xs font-semibold text-slate-700 max-w-xs">
-                    IELTS Overall Band (4.0 – 9.0)
-                    <input type="number" min={4} max={9} step="0.5" value={ieltsBand} onChange={(e) => setIeltsBand(Math.min(9, Math.max(4, Number(e.target.value) || 4)))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Destination Country
+                      <select value={pofCountryId} onChange={(e) => setPofCountryId(e.target.value)} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                        {PROOF_OF_FUNDS_RECORDS.map((p) => (
+                          <option key={p.id} value={p.countryId}>
+                            {COUNTRIES_BY_ID[p.countryId]?.name ?? p.countryId} ({p.currency})
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Unpaid 1st-Yr Tuition ({pofRecord.currency})
+                      <input type="number" min={0} value={pofUnpaidTuition} onChange={(e) => setPofUnpaidTuition(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Accompanying Dependants
+                      <input type="number" min={0} max={5} value={pofDependants} onChange={(e) => setPofDependants(Math.max(0, Number(e.target.value) || 0))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                  </div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-xs">
+                    <p className="font-semibold text-slate-950">{pofRecord.schemeName}</p>
+                    <p className="font-mono font-bold text-lg text-blue-900 tabular-nums">
+                      {pofRecord.officialMinimumAmount !== null
+                        ? `Estimated Statutory Target: ${(pofRecord.officialMinimumAmount + pofUnpaidTuition + pofDependants * 6000).toLocaleString()} ${pofRecord.currency} (incl. indicative dependant buffer)`
+                        : pofRecord.officialMinimumLabel}
+                    </p>
+                    <p className="text-slate-700"><strong>Rule:</strong> {pofRecord.officialMinimumNote}</p>
+                    <p className="text-slate-700"><strong>Holding Period:</strong> {pofRecord.holdingPeriodRule}</p>
+                    <Link to="/visa/proof-of-funds" className="inline-block font-semibold text-blue-700 hover:underline">
+                      Open All 20 Proof of Funds Guides →
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {/* 11 IELTS Score & Alternatives */}
+              {activeTool === 'ielts-alternatives' && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      IELTS Academic Overall Band
+                      <input type="number" min={4.0} max={9.0} step={0.5} value={ieltsBand} onChange={(e) => setIeltsBand(Math.min(9, Math.max(4, Number(e.target.value) || 6.5)))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Inspect Country MOI &amp; Test Policy
+                      <select value={langCountryId} onChange={(e) => setLangCountryId(e.target.value)} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                        {LANGUAGE_RULES.map((l) => (
+                          <option key={l.id} value={l.countryId}>{COUNTRIES_BY_ID[l.countryId]?.name ?? l.countryId}</option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-xs">
+                    <p className="font-mono font-bold text-lg text-slate-950 tabular-nums">
+                      IELTS {ieltsBand.toFixed(1)} → CEFR {cefrSummary.cefr}
+                    </p>
+                    <p>Indicative Equivalents: TOEFL iBT {cefrSummary.toefl} · PTE Academic {cefrSummary.pte} · Duolingo DET {cefrSummary.det}</p>
+                    <p className="pt-1 text-slate-800"><strong>{langRule.scopeLabel}:</strong> {langRule.moiWaiverPolicy}</p>
+                    <Link to="/language-requirements" className="inline-block font-semibold text-blue-700 hover:underline">
+                      Full Language &amp; MOI Rules →
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {/* 12 Education ROI Calculator */}
+              {activeTool === 'education-roi' && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Total Degree Cost (Tuition + Living)
+                      <input type="number" min={0} value={roiTotalInvestment} onChange={(e) => setRoiTotalInvestment(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Expected Gross Annual Salary
+                      <input type="number" min={0} value={roiExpectedGrossSalary} onChange={(e) => setRoiExpectedGrossSalary(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Annual Net Savings Rate (%)
+                      <input type="number" min={1} max={80} value={roiNetSavingsPct} onChange={(e) => setRoiNetSavingsPct(Math.min(80, Math.max(1, Number(e.target.value) || 20)))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                  </div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <p className="text-xs font-semibold text-slate-500">Illustrative Cost-Recovery Horizon</p>
+                    <p className="mt-1 font-mono font-bold text-2xl text-slate-950 tabular-nums">
+                      {roiPaybackYears.toFixed(1)} years ({Math.round(annualNetSavings).toLocaleString()} saved/year)
+                    </p>
+                    <p className="mt-1 text-xs text-amber-900">
+                      Disclaimer: Illustrative arithmetic only. Graduate employment and salaries are never guaranteed—check Module 15 for official national wage benchmarks.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* 13 Study Duration Calculator */}
+              {activeTool === 'study-duration' && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Course Length (Months)
+                      <input type="number" min={6} max={72} value={durMonths} onChange={(e) => setDurMonths(Math.min(72, Math.max(6, Number(e.target.value) || 12)))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                    </label>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Destination Country (for Post-Study Timeline)
+                      <select value={durCountryId} onChange={(e) => setDurCountryId(e.target.value)} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                        {POST_STUDY_WORK_RECORDS.map((p) => (
+                          <option key={p.id} value={p.countryId}>{COUNTRIES_BY_ID[p.countryId]?.name ?? p.countryId}</option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs space-y-1.5">
+                    <p className="font-mono font-bold text-xl text-slate-950 tabular-nums">
+                      {(durMonths / 12).toFixed(1)} Academic Years ({Math.round(durMonths / 6)} Semesters)
+                    </p>
+                    {pswDurationMatch && (
+                      <p className="text-slate-700">
+                        <strong>Post-Study Permit Benchmark ({pswDurationMatch.permitName}):</strong> {pswDurationMatch.validityDuration}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* 14 Application Deadline Calendar */}
+              {activeTool === 'deadline-calendar' && (
+                <div className="space-y-4">
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Inspect Scholarships Closing in Month
+                    <select value={calMonth} onChange={(e) => setCalMonth(Number(e.target.value))} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                      {monthNames.map((m, i) => (
+                        <option key={m} value={i + 1}>{m}</option>
+                      ))}
+                    </select>
                   </label>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Corresponding CEFR Level</p>
-                    <p className="text-2xl font-display font-bold text-slate-950 mt-1">{cefrLabel}</p>
-                  </div>
-                </div>
-              )}
-
-              {activeTool === 'housing-split' && (
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Monthly Apartment Rent
-                      <input type="number" min={0} value={rentTotal} onChange={(e) => setRentTotal(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Monthly Utilities & Internet
-                      <input type="number" min={0} value={utilities} onChange={(e) => setUtilities(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Number of Residents
-                      <input type="number" min={1} max={10} value={roommates} onChange={(e) => setRoommates(Math.max(1, Number(e.target.value) || 1))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                  </div>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Monthly Share Per Student</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">
-                      {((rentTotal + utilities) / roommates).toFixed(2)} / month
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-xs">
+                    <p className="font-semibold text-slate-950">
+                      {calendarScholarships.length} Verified Scholarship Windows Closing in {monthNames[calMonth - 1]}:
                     </p>
+                    {calendarScholarships.length === 0 ? (
+                      <p className="text-slate-600">No major scholarship windows close in {monthNames[calMonth - 1]} in our verified registry.</p>
+                    ) : (
+                      <ul className="space-y-1.5">
+                        {calendarScholarships.map((s) => (
+                          <li key={s.id} className="flex items-center justify-between gap-2 border-b border-slate-200 pb-1">
+                            <Link to={`/scholarships/${s.slug}`} className="font-semibold text-blue-700 hover:underline">
+                              {s.name} ({s.hostCountry})
+                            </Link>
+                            <span className="text-slate-600">{s.typicalDeadlineWindow}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <Link to="/deadlines" className="inline-block font-semibold text-blue-700 hover:underline">
+                      Open Full 12-Month Deadlines Calendar →
+                    </Link>
                   </div>
                 </div>
               )}
 
-              {activeTool === 'psw-planner' && (
+              {/* 15 Post-Study Work Information Finder */}
+              {activeTool === 'post-study-work' && (
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <label className="block text-xs font-semibold text-slate-700">
-                      Job-Search Runway (Months)
-                      <input type="number" min={1} max={36} value={pswMonths} onChange={(e) => setPswMonths(Math.max(1, Number(e.target.value) || 1))} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                      Destination Country
+                      <select value={pswCountryId} onChange={(e) => setPswCountryId(e.target.value)} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                        {POST_STUDY_WORK_RECORDS.map((p) => (
+                          <option key={p.id} value={p.countryId}>{COUNTRIES_BY_ID[p.countryId]?.name ?? p.countryId}</option>
+                        ))}
+                      </select>
                     </label>
                     <label className="block text-xs font-semibold text-slate-700">
-                      Monthly Essential Living Expenses
-                      <input type="number" min={0} value={pswBurn} onChange={(e) => setPswBurn(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
+                      Your Qualification Level
+                      <select value={pswLevel} onChange={(e) => setPswLevel(e.target.value as PostStudyDegreeLevel)} className="mt-1 w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm">
+                        <option value="Bachelor">Bachelor</option>
+                        <option value="Taught Master">Taught Master</option>
+                        <option value="Research Master">Research Master</option>
+                        <option value="Doctorate">Doctorate</option>
+                      </select>
                     </label>
                   </div>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Recommended Post-Study Emergency Reserve</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">
-                      {(pswMonths * pswBurn).toLocaleString()}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {activeTool === 'family-buffer' && (
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Accompanying Dependents
-                      <input type="number" min={0} max={10} value={dependents} onChange={(e) => setDependents(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Monthly Living Cost Per Dependent
-                      <input type="number" min={0} value={depMonthly} onChange={(e) => setDepMonthly(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                  </div>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Annual Dependent Reserve</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">
-                      {(dependents * depMonthly * 12).toLocaleString()} / year
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {activeTool === 'application-fees' && (
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Number of Applications
-                      <input type="number" min={1} max={30} value={appCount} onChange={(e) => setAppCount(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Avg. Fee Per Application
-                      <input type="number" min={0} value={avgAppFee} onChange={(e) => setAvgAppFee(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Language / Entrance Tests
-                      <input type="number" min={0} value={testFees} onChange={(e) => setTestFees(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                  </div>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Total Pre-Admission Budget</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">
-                      {(appCount * avgAppFee + testFees).toLocaleString()}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {activeTool === 'relocation-buffer' && (
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      One-Way Airfare
-                      <input type="number" min={0} value={flightCost} onChange={(e) => setFlightCost(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      Housing Security Deposit
-                      <input type="number" min={0} value={depositCost} onChange={(e) => setDepositCost(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      SIM, Transit & Essentials
-                      <input type="number" min={0} value={setupCost} onChange={(e) => setSetupCost(Number(e.target.value) || 0)} className="mt-1 w-full h-10 px-3 border border-slate-300 rounded-md text-sm font-mono" />
-                    </label>
-                  </div>
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-md">
-                    <p className="text-xs text-slate-600">Total Arrival Cash Buffer</p>
-                    <p className="text-2xl font-mono tabular-nums font-bold text-slate-950 mt-1">
-                      {(flightCost + depositCost + setupCost).toLocaleString()}
-                    </p>
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-xs">
+                    <p className="font-display font-bold text-base text-slate-950">{pswFinderRecord.permitName}</p>
+                    <p><strong>Validity:</strong> {pswFinderRecord.validityDuration}</p>
+                    <p><strong>{pswLevel} Eligibility:</strong> {pswFinderRecord.eligibleQualificationLevels.includes(pswLevel) ? 'Eligible (verify course/institution conditions)' : 'Check permit rules'}</p>
+                    <p><strong>Level Summary:</strong> {pswFinderRecord.validityByLevelSummary}</p>
+                    <p><strong>Deadline:</strong> {pswFinderRecord.applicationDeadlineWindow}</p>
+                    <p className="text-amber-900">{pswFinderRecord.guaranteeNotice}</p>
+                    <Link to="/post-study-work" className="inline-block font-semibold text-blue-700 hover:underline">
+                      Compare All 20 Post-Study Work Permits →
+                    </Link>
                   </div>
                 </div>
               )}
             </div>
           </div>
 
-          <AdSlot slotId="tools-bottom-inline" format="inline" />
+          <AdSlot slotId="tools-bottom" format="inline" />
         </section>
       </div>
     </div>

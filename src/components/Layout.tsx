@@ -155,7 +155,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <footer className="border-t border-slate-200 bg-slate-50 mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
             <div className="md:col-span-2">
               <p className="font-display font-bold text-base text-slate-950">
                 StudyAbroadFinder.com
@@ -176,7 +176,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <ul className="mt-3 space-y-2 text-sm text-slate-600">
                 <li>
                   <Link to="/countries" className="hover:text-slate-950">
-                    All 249 Countries & Territories
+                    All 249 Countries &amp; Territories
                   </Link>
                 </li>
                 <li>
@@ -203,7 +203,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Transparency & Tools</h2>
+              <h2 className="text-sm font-semibold text-slate-900">Transparency &amp; Tools</h2>
               <ul className="mt-3 space-y-2 text-sm text-slate-600">
                 <li>
                   <Link to="/tools" className="hover:text-slate-950">
@@ -212,7 +212,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </li>
                 <li>
                   <Link to="/data-audit" className="hover:text-slate-950">
-                    Public Data Audit & Export
+                    Launch QA &amp; Link Audit
                   </Link>
                 </li>
                 <li>
@@ -229,6 +229,42 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <a href="/robots.txt" className="hover:text-slate-950">
                     Robots.txt
                   </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-sm font-semibold text-slate-900">Trust &amp; Legal</h2>
+              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                <li>
+                  <Link to="/about" className="hover:text-slate-950">
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/methodology" className="hover:text-slate-950">
+                    Verification Methodology
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/privacy-policy" className="hover:text-slate-950">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/terms-of-use" className="hover:text-slate-950">
+                    Terms of Use
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/affiliate-disclosure" className="hover:text-slate-950">
+                    Advertising Disclosure
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/contact" className="hover:text-slate-950">
+                    Contact &amp; Corrections
+                  </Link>
                 </li>
               </ul>
             </div>

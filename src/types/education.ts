@@ -340,3 +340,125 @@ export interface CoreModuleDefinition {
     | 'Visas & Language'
     | 'Costs, Work & Long-Term';
 }
+
+export type PostStudyDegreeLevel =
+  | 'Bachelor'
+  | 'Taught Master'
+  | 'Research Master'
+  | 'Doctorate';
+
+export interface PostStudyWorkRecord {
+  id: string;
+  countryId: string;
+  permitName: string;
+  eligibleQualificationLevels: PostStudyDegreeLevel[];
+  validityDuration: string;
+  validityByLevelSummary: string;
+  applicationDeadlineWindow: string;
+  officialFee: string;
+  workAndEmployerConditions: string;
+  guaranteeNotice: string;
+  publisher: string;
+  officialSourceUrl: string;
+  effectiveDate: string;
+  lastCheckedDate: string;
+  verificationStatus: VerificationStatus;
+}
+
+export type OccupationCluster =
+  | 'Software & AI Engineering'
+  | 'Data Science'
+  | 'Mechanical & Electrical Engineering'
+  | 'Healthcare & Nursing'
+  | 'Finance & Accounting'
+  | 'Biotechnology'
+  | 'Architecture & Civil'
+  | 'Renewable Energy';
+
+export interface GraduateOccupationBenchmarkRecord {
+  id: string;
+  countryId: string;
+  occupationCluster: OccupationCluster;
+  relevantDegrees: string[];
+  licensingRequirements: string;
+  shortageListReference: string;
+  startingRange: string;
+  medianReference: string;
+  experiencedRange: string;
+  currency: string;
+  dataYear: string;
+  officialSourceName: string;
+  officialSourceUrl: string;
+  lastCheckedDate: string;
+  verificationStatus: VerificationStatus;
+}
+
+export interface PrCitizenshipPathwayRecord {
+  id: string;
+  countryId: string;
+  skilledWorkTransitionPathways: string;
+  employerSponsorshipRules: string;
+  salaryOrPointsThresholdReference: string;
+  qualifyingPrResidenceDuration: string;
+  citizenshipQualifyingDuration: string;
+  studentResidenceCreditRule: string;
+  publisher: string;
+  officialImmigrationUrl: string;
+  effectiveDate: string;
+  lastCheckedDate: string;
+  verificationStatus: VerificationStatus;
+}
+
+export interface FamilyDependantRuleRecord {
+  id: string;
+  countryId: string;
+  spousePartnerEligibility: string;
+  childrenEligibility: string;
+  spouseWorkRights: string;
+  childrenPublicSchoolingRules: string;
+  additionalProofOfFundsRules: string;
+  studyLevelCaveat: string;
+  officialSourceUrl: string;
+  effectiveDate: string;
+  lastCheckedDate: string;
+  verificationStatus: VerificationStatus;
+}
+
+export interface DegreeRecognitionRecord {
+  id: string;
+  countryId: string;
+  nationalQualificationFramework: string;
+  officialRecognitionAuthority: string;
+  authorityUrl: string;
+  academicVsRegulatedProfessionNote: string;
+  credentialEvaluationSteps: string[];
+  lastCheckedDate: string;
+  verificationStatus: VerificationStatus;
+}
+
+export interface ExchangeProgramRecord {
+  id: string;
+  slug: string;
+  name: string;
+  hostRegionOrCountry: string;
+  programType: 'Academic Exchange' | 'Research Fellowship' | 'Pathway / Joint Degree';
+  eligibleLevels: string[];
+  fundingSummary: string;
+  officialUrl: string;
+  lastCheckedDate: string;
+  verificationStatus: VerificationStatus;
+}
+
+export interface KnowledgeGuideRecord {
+  id: string;
+  number: string;
+  slug: string;
+  title: string;
+  category: 'Planning & Discovery' | 'Applications & Essays' | 'Visas & Rights' | 'Travel & Settlement';
+  summary: string;
+  readingTimeMinutes: number;
+  lastUpdatedDate: string;
+  keyTakeaways: string[];
+  sections: Array<{ heading: string; body: string }>;
+  relatedModuleLinks: Array<{ label: string; to: string }>;
+}

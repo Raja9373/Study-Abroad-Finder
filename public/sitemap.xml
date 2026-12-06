@@ -26,6 +26,36 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://studyabroadfinder.com/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/methodology</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/privacy-policy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/terms-of-use</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/affiliate-disclosure</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://studyabroadfinder.com/finder</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -2407,6 +2437,81 @@
   </url>
   <url>
     <loc>https://studyabroadfinder.com/scholarships/swedish-institute-scholarships-global-professionals</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/how-to-choose-a-country</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/how-to-choose-a-university</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/how-to-compare-courses</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/admission-application-guidance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/scholarship-application-guidance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/sop-guidance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/lor-guidance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/cv-guidance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/visa-checklist</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/interview-preparation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/education-fraud-awareness</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/student-rights</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/travel-preparation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/accommodation-guidance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studyabroadfinder.com/knowledge-centre/pre-departure-checklist</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
