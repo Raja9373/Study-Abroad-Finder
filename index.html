@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var ownDesc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          var proto = Object.getPrototypeOf(window);
+          var protoDesc = proto ? Object.getOwnPropertyDescriptor(proto, 'fetch') : null;
+          var targetDesc = ownDesc || protoDesc;
+          if (targetDesc && targetDesc.get && !targetDesc.set && (!ownDesc || ownDesc.configurable)) {
+            var currentFetch = window.fetch;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: targetDesc.enumerable !== false,
+              get: function () {
+                return currentFetch;
+              },
+              set: function (next) {
+                currentFetch = next;
+              },
+            });
+          }
+        } catch (_) {}
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            var filename = event && typeof event.filename === 'string' ? event.filename : '';
+            var msg = event && typeof event.message === 'string' ? event.message : '';
+            if (
+              filename.indexOf('chrome-extension://') === 0 ||
+              msg.indexOf('Cannot set property fetch of') !== -1
+            ) {
+              event.preventDefault();
+              if (typeof event.stopImmediatePropagation === 'function') {
+                event.stopImmediatePropagation();
+              }
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>StudyAbroadFinder.com — Find Your Future. Anywhere in the World.</title>
+    <meta
+      name="description"
+      content="Explore verified study abroad data, official education regulators, visa authorities, scholarships, and public tools across 249 countries and territories."
+    />
+    <meta property="og:title" content="StudyAbroadFinder.com — Find Your Future. Anywhere in the World." />
+    <meta
+      property="og:description"
+      content="Explore verified study abroad data, official education regulators, visa authorities, scholarships, and public tools across 249 countries and territories."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StudyAbroadFinder.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="StudyAbroadFinder.com — Find Your Future. Anywhere in the World." />
+    <meta
+      name="twitter:description"
+      content="Official, transparent international education directory covering 249 ISO-3166 countries and 61,752 origin-to-destination routes."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

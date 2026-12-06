@@ -1,0 +1,164 @@
+import { ExternalLink } from 'lucide-react';
+import { COUNTRIES_BY_ID } from '@/src/data/countries/registry';
+import { SCHOLARSHIPS_BY_SLUG } from '@/src/data/scholarships';
+import { Link } from '@/src/lib/router';
+import { SeoHead } from '@/src/components/SeoHead';
+import { VerificationBadge } from '@/src/components/VerificationBadge';
+import { AdSlot } from '@/src/components/AdSlot';
+
+export function ScholarshipDetailPage({ slug }: { slug: string }) {
+  const scholarship = SCHOLARSHIPS_BY_SLUG[slug.toLowerCase()];
+  const country = scholarship ? COUNTRIES_BY_ID[scholarship.countryId] : undefined;
+
+  if (!scholarship) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
+        <SeoHead title="Scholarship Not Found — StudyAbroadFinder.com" description="Requested scholarship was not found." />
+        <h1 className="font-display font-bold text-2xl text-slate-950">Scholarship Not Found</h1>
+        <Link to="/scholarships" className="mt-6 inline-flex items-center px-4 py-2 bg-blue-700 text-white rounded-lg text-sm font-semibold">
+          Browse All Scholarships
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <SeoHead
+        title={`${scholarship.name} — Coverage, Eligibility & Official Portal | StudyAbroadFinder.com`}
+        description={`${scholarship.name} (${scholarship.fundingType.replace('_', ' ')}) provided by ${scholarship.provider} for study in ${scholarship.hostCountry}.`}
+        canonicalPath={`/scholarships/${scholarship.slug}`}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://studyabroadfinder.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Scholarships', item: 'https://studyabroadfinder.com/scholarships' },
+              { '@type': 'ListItem', position: 3, name: scholarship.name, item: `https://studyabroadfinder.com/scholarships/${scholarship.slug}` },
+            ],
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'MonetaryGrant',
+            name: scholarship.name,
+            funder: {
+              '@type': 'Organization',
+              name: scholarship.provider,
+            },
+            url: scholarship.officialApplicationUrl,
+          },
+        ]}
+      />
+
+      <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500">
+        <Link to="/" className="hover:underline">Home</Link>
+        <span className="mx-1.5">/</span>
+        <Link to="/scholarships" className="hover:underline">Scholarships</Link>
+        <span className="mx-1.5">/</span>
+        <span className="text-slate-900">{scholarship.name}</span>
+      </nav>
+
+      <div className="mt-4 border-b border-slate-200 pb-6 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
+              {scholarship.name}
+            </h1>
+            <VerificationBadge status={scholarship.verificationStatus} />
+          </div>
+          <p className="mt-2 text-sm text-slate-600">
+            Provider: <span className="font-semibold text-slate-900">{scholarship.provider}</span> · Host:{' '}
+            {country ? (
+              <Link to={`/countries/${country.slug}`} className="text-blue-700 hover:underline font-semibold">
+                {scholarship.hostCountry}
+              </Link>
+            ) : (
+              scholarship.hostCountry
+            )}
+            {' · '}
+            <span className="font-mono text-xs">{scholarship.fundingType.replace('_', ' ')}</span>
+          </p>
+        </div>
+
+        <a
+          href={scholarship.officialApplicationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold rounded-lg whitespace-nowrap shrink-0"
+        >
+          <span>Official Application Portal</span>
+          <ExternalLink className="w-4 h-4" />
+        </a>
+      </div>
+
+      {/* Funding Breakdown */}
+      <section className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="border border-slate-200 rounded-lg p-4 bg-white">
+          <p className="text-xs font-semibold text-slate-500">Tuition Coverage</p>
+          <p className="mt-1 text-sm text-slate-900 font-medium">{scholarship.tuitionCoverage}</p>
+        </div>
+        <div className="border border-slate-200 rounded-lg p-4 bg-white">
+          <p className="text-xs font-semibold text-slate-500">Living Stipend</p>
+          <p className="mt-1 text-sm text-slate-900 font-medium">{scholarship.livingStipend}</p>
+        </div>
+        <div className="border border-slate-200 rounded-lg p-4 bg-white">
+          <p className="text-xs font-semibold text-slate-500">Travel & Insurance</p>
+          <p className="mt-1 text-sm text-slate-900 font-medium">{scholarship.travelAllowance}</p>
+        </div>
+      </section>
+
+      {/* Rules & Eligibility Table */}
+      <section className="mt-6 border border-slate-200 rounded-lg overflow-hidden bg-white">
+        <div className="px-5 py-4 border-b border-slate-200 bg-slate-50">
+          <h2 className="font-display font-semibold text-lg text-slate-950">
+            Eligibility, Requirements & Conditions
+          </h2>
+        </div>
+        <dl className="divide-y divide-slate-100 text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+            <dt className="font-semibold text-slate-600">Eligible Nationalities</dt>
+            <dd className="sm:col-span-2 text-slate-900">{scholarship.eligibleNationalitySummary}</dd>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+            <dt className="font-semibold text-slate-600">Study Levels</dt>
+            <dd className="sm:col-span-2 text-slate-900">{scholarship.studyLevels.join(', ')}</dd>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+            <dt className="font-semibold text-slate-600">Academic Requirements</dt>
+            <dd className="sm:col-span-2 text-slate-900">{scholarship.academicRequirements}</dd>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+            <dt className="font-semibold text-slate-600">English / Language</dt>
+            <dd className="sm:col-span-2 text-slate-900">{scholarship.englishRequirements}</dd>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+            <dt className="font-semibold text-slate-600">Typical Deadline Window</dt>
+            <dd className="sm:col-span-2 text-slate-900">{scholarship.typicalDeadlineWindow}</dd>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+            <dt className="font-semibold text-slate-600">Key Conditions & Bonds</dt>
+            <dd className="sm:col-span-2 text-slate-900">{scholarship.conditions}</dd>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+            <dt className="font-semibold text-slate-600">Last Verified Date</dt>
+            <dd className="sm:col-span-2 font-mono text-slate-900">{scholarship.lastVerifiedDate}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div className="my-6">
+        <AdSlot slotId={`scholarship-${scholarship.id}-inline`} format="inline" />
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-4 border border-slate-200 rounded-lg p-5 bg-slate-50 text-xs font-semibold">
+        <Link to="/scholarships/eligibility" className="text-blue-700 hover:underline">
+          Run Interactive Scholarship Eligibility Checker →
+        </Link>
+        <Link to="/deadlines" className="text-slate-700 hover:underline">
+          View Full Deadline Calendar →
+        </Link>
+      </div>
+    </div>
+  );
+}

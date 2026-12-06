@@ -1,0 +1,166 @@
+import { ExternalLink } from 'lucide-react';
+import { COUNTRIES_BY_ID } from '@/src/data/countries/registry';
+import { COURSES_BY_SLUG, INSTITUTIONS_BY_ID } from '@/src/data/institutions';
+import { Link } from '@/src/lib/router';
+import { SeoHead } from '@/src/components/SeoHead';
+import { VerificationBadge } from '@/src/components/VerificationBadge';
+import { AdSlot } from '@/src/components/AdSlot';
+
+export function CourseDetailPage({ slug }: { slug: string }) {
+  const course = COURSES_BY_SLUG[slug.toLowerCase()];
+  const institution = course ? INSTITUTIONS_BY_ID[course.institutionId] : undefined;
+  const country = course ? COUNTRIES_BY_ID[course.countryId] : undefined;
+
+  if (!course) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
+        <SeoHead title="Course Not Found — StudyAbroadFinder.com" description="Requested course record was not found." />
+        <h1 className="font-display font-bold text-2xl text-slate-950">Course Not Found</h1>
+        <p className="mt-2 text-sm text-slate-600">No course matches the slug &ldquo;{slug}&rdquo;.</p>
+        <Link to="/courses" className="mt-6 inline-flex items-center px-4 py-2 bg-blue-700 text-white rounded-lg text-sm font-semibold">
+          Browse All Courses
+        </Link>
+      </div>
+    );
+  }
+
+  const fields: Array<{ label: string; value: string }> = [
+    { label: 'Canonical Course ID', value: course.id },
+    { label: 'Degree Level', value: course.degreeLevel },
+    { label: 'Award Type', value: course.awardType },
+    { label: 'Field of Study', value: course.fieldOfStudy },
+    { label: 'Duration (Months)', value: `${course.durationMonths} months (${course.durationLabel})` },
+    { label: 'Study Mode', value: course.studyMode },
+    { label: 'Instruction Language', value: course.instructionLanguage },
+    { label: 'Standard Intakes', value: course.intakes.join(', ') },
+    { label: 'Academic Year', value: course.academicYear },
+    { label: 'Campus Location', value: course.campusName },
+    { label: 'Qualification Framework', value: course.qualificationFrameworkLevel },
+    { label: 'Fee Currency', value: course.currency },
+    { label: 'Domestic Fee Policy', value: course.domesticFee },
+    { label: 'International Fee Policy', value: course.internationalFee },
+    { label: 'English Requirements', value: course.englishRequirements },
+    { label: 'Academic Eligibility', value: course.academicEligibility },
+    { label: 'Last Verified Date', value: course.lastVerifiedDate ?? 'Awaiting Official Verification' },
+  ];
+
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <SeoHead
+        title={`${course.title} (${institution?.name ?? ''}) — StudyAbroadFinder.com`}
+        description={`${course.awardType} in ${course.fieldOfStudy} at ${institution?.name ?? ''}, ${country?.name ?? ''}. Verify official entry requirements, duration, intakes, and tuition links.`}
+        canonicalPath={`/courses/${course.slug}`}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://studyabroadfinder.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Courses', item: 'https://studyabroadfinder.com/courses' },
+              { '@type': 'ListItem', position: 3, name: course.title, item: `https://studyabroadfinder.com/courses/${course.slug}` },
+            ],
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Course',
+            name: course.title,
+            description: `${course.degreeLevel} (${course.awardType}) in ${course.fieldOfStudy}.`,
+            provider: {
+              '@type': 'CollegeOrUniversity',
+              name: institution?.name ?? 'Verified Institution',
+              sameAs: institution?.officialWebsite,
+            },
+          },
+        ]}
+      />
+
+      <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500">
+        <Link to="/" className="hover:underline">Home</Link>
+        <span className="mx-1.5">/</span>
+        <Link to="/courses" className="hover:underline">Courses</Link>
+        <span className="mx-1.5">/</span>
+        <span className="text-slate-900">{course.title}</span>
+      </nav>
+
+      <div className="mt-4 border-b border-slate-200 pb-6 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
+              {course.title}
+            </h1>
+            <VerificationBadge status={course.verificationStatus} />
+          </div>
+          <p className="mt-2 text-sm text-slate-600">
+            {institution && (
+              <Link to={`/universities/${institution.slug}`} className="font-semibold text-blue-700 hover:underline">
+                {institution.name}
+              </Link>
+            )}
+            {' · '}
+            {country && (
+              <Link to={`/countries/${country.slug}`} className="hover:underline">
+                {country.name}
+              </Link>
+            )}
+            {' · '}
+            <span>{course.campusName}</span>
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-2 shrink-0">
+          <a
+            href={course.officialCourseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold rounded-lg whitespace-nowrap"
+          >
+            <span>Official University Course Page</span>
+            <ExternalLink className="w-4 h-4" />
+          </a>
+          {institution?.tuitionScheduleUrl && (
+            <a
+              href={institution.tuitionScheduleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 text-xs font-semibold rounded-lg whitespace-nowrap"
+            >
+              <span>Official Tuition Fee Schedule</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+        </div>
+      </div>
+
+      {/* Complete Normalized Specifications Table */}
+      <section className="mt-6 border border-slate-200 rounded-lg overflow-hidden bg-white">
+        <div className="px-5 py-4 border-b border-slate-200 bg-slate-50">
+          <h2 className="font-display font-semibold text-lg text-slate-950">
+            Verified Programme Specification
+          </h2>
+        </div>
+        <dl className="divide-y divide-slate-100 text-sm">
+          {fields.map((f) => (
+            <div key={f.label} className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+              <dt className="font-semibold text-slate-600">{f.label}</dt>
+              <dd className="sm:col-span-2 text-slate-900">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <div className="my-6">
+        <AdSlot slotId={`course-${course.id}-inline`} format="inline" />
+      </div>
+
+      <div className="border border-slate-200 rounded-lg p-5 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p className="text-xs text-slate-600">
+          Need to compare this programme against other universities or check scholarships in {country?.name}?
+        </p>
+        <div className="flex flex-wrap gap-3 text-xs font-semibold shrink-0">
+          <Link to="/compare" className="text-blue-700 hover:underline">Compare Courses</Link>
+          <Link to="/scholarships" className="text-slate-800 hover:underline">Browse Scholarships</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
