@@ -10,6 +10,7 @@ import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 
 /* Module 16: /pr-pathways */
 export function PrPathwaysPage() {
@@ -453,6 +454,8 @@ export function CitizenshipFamilyPage() {
           );
         })}
       </div>
+
+      <SisterVisaNotice className="mt-6" />
     </div>
   );
 }

@@ -77,6 +77,7 @@ for (const doc of INSTITUTION_DOCUMENT_LINKS) {
 for (const doc of OFFICIAL_DOCUMENT_LINKS) {
   push('sources', doc.title, doc.url);
 }
+push('sources', 'VisaApply.org — Sister Global Visa Information Portal', 'https://www.visaapply.org/');
 
 for (const course of VERIFIED_COURSES) {
   push('courses', course.title, course.officialCourseUrl);

@@ -2,7 +2,7 @@ import React from 'react';
 import { ExternalLink, Mail, ShieldCheck } from 'lucide-react';
 import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
-import { CONTACT_EMAIL } from '@/src/config/site';
+import { CONTACT_EMAIL, SISTER_SITE_NAME, SISTER_SITE_URL } from '@/src/config/site';
 
 function LegalShell({
   title,
@@ -105,6 +105,23 @@ export function AboutPage() {
             {CONTACT_EMAIL}
           </a>
           .
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-display font-bold text-xl text-slate-950">Our Public Information Network</h2>
+        <p>
+          Alongside StudyAbroadFinder.com (focused on international higher education, university admissions, scholarships, and student study permits), we also operate{' '}
+          <a
+            href={SISTER_SITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
+          >
+            <span>{SISTER_SITE_NAME}</span>
+            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>{' '}
+          (<span className="font-mono text-xs">{SISTER_SITE_URL}</span>), our sister public visa information portal covering general tourist, visitor, transit, and short-stay entry requirements worldwide. Both portals operate independently as informational references and never act as paid visa brokerages or immigration agencies.
         </p>
       </section>
     </LegalShell>
@@ -290,6 +307,23 @@ export function AffiliateDisclosurePage() {
             {CONTACT_EMAIL}
           </a>
           .
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-display font-bold text-xl text-slate-950">3. Our Public Information Network (Sister Site Disclosure)</h2>
+        <p>
+          For full transparency to readers and advertising reviewers, StudyAbroadFinder.com shares common editorial ownership with{' '}
+          <a
+            href={SISTER_SITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
+          >
+            <span>{SISTER_SITE_NAME}</span>
+            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>{' '}
+          (<span className="font-mono text-xs">{SISTER_SITE_URL}</span>), a sister global visa and travel entry information resource. Contextual cross-links to {SISTER_SITE_NAME} on student visa or travel-preparation pages are editorial network references—never paid placements—and never replace official government immigration authority portals.
         </p>
       </section>
     </LegalShell>

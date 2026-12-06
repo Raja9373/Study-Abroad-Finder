@@ -7,6 +7,7 @@ import { Link, useRouter } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import type { WorldRegion } from '@/src/types/education';
 
 function ModuleHeader({
@@ -268,6 +269,8 @@ export function VisaModulePage() {
           );
         })}
       </div>
+
+      <SisterVisaNotice className="mt-6" />
     </div>
   );
 }

@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ExternalLink, Search } from 'lucide-react';
 import { KNOWLEDGE_GUIDES, KNOWLEDGE_GUIDES_BY_SLUG } from '@/src/data/postStudy/knowledgeCentre';
 import { CORE_MODULES } from '@/src/data/modules';
+import { SISTER_SITE_NAME, SISTER_SITE_URL } from '@/src/config/site';
 import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import type { KnowledgeGuideRecord } from '@/src/types/education';
@@ -135,21 +136,48 @@ export function KnowledgeCentrePage({ slug }: { slug?: string }) {
         </div>
 
         {/* Related Official Tools & Modules */}
-        {guide.relatedModuleLinks.length > 0 && (
-          <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-white">
-            <h2 className="font-display font-bold text-sm text-slate-950">Related Tools &amp; Modules</h2>
-            <div className="mt-3 flex flex-wrap gap-3">
-              {guide.relatedModuleLinks.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-blue-200 bg-blue-50 text-blue-900 rounded-md text-xs font-semibold hover:bg-blue-100"
-                >
-                  <span>{link.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              ))}
-            </div>
+        {(guide.relatedModuleLinks.length > 0 ||
+          guide.slug === 'visa-checklist' ||
+          guide.slug === 'travel-preparation') && (
+          <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-white space-y-4">
+            {guide.relatedModuleLinks.length > 0 && (
+              <div>
+                <h2 className="font-display font-bold text-sm text-slate-950">Related Tools &amp; Modules</h2>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {guide.relatedModuleLinks.map((link) => (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-blue-200 bg-blue-50 text-blue-900 rounded-md text-xs font-semibold hover:bg-blue-100"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {(guide.slug === 'visa-checklist' || guide.slug === 'travel-preparation') && (
+              <div className="pt-3 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
+                <p className="font-semibold text-slate-900">
+                  Travel &amp; Visitor Visa Preparation Resources (Sister Portal)
+                </p>
+                <p className="mt-1">
+                  For parents accompanying students on short-stay visitor visas, transit rules, or non-study travel entry guidance, see{' '}
+                  <a
+                    href={SISTER_SITE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
+                  >
+                    <span>{SISTER_SITE_NAME}</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>{' '}
+                  — our sister global visa information portal. Always submit student study-permit applications exclusively through the official national immigration portal for your destination.
+                </p>
+              </div>
+            )}
           </section>
         )}
 

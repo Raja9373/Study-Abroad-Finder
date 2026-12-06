@@ -8,6 +8,7 @@ import { buildRoutePaaFaqs } from '@/src/lib/seoContent';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
+import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 
 type StudyLevelOption = 'Bachelor' | 'Master' | 'Doctorate' | 'Language / Foundation';
 
@@ -241,6 +242,8 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
           </div>
         </div>
       </section>
+
+      <SisterVisaNotice className="mt-5" />
 
       {/* Tier-1 Detailed Checklist, Health Insurance, Biometrics & Police Clearance */}
       {tier1Profile && (
