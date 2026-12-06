@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Globe, Menu, X } from 'lucide-react';
 import { Link, useRouter } from '@/src/lib/router';
 import { CURRENCY_OPTIONS, getUiStrings, SUPPORTED_LOCALES } from '@/src/lib/i18n';
+import { CONTACT_EMAIL } from '@/src/config/site';
 import type { DisplayCurrency, SupportedLocale } from '@/src/types/education';
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -168,6 +169,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 Non-affiliation notice: StudyAbroadFinder.com is not affiliated with any government
                 immigration department, university, or commercial education agency. Always confirm
                 final requirements directly on official government portals.
+              </p>
+              <p className="mt-3 text-xs text-slate-700">
+                Editorial &amp; Corrections:{' '}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-mono font-semibold text-blue-700 hover:underline"
+                >
+                  {CONTACT_EMAIL}
+                </a>
               </p>
             </div>
 

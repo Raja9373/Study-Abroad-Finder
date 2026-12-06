@@ -6,7 +6,7 @@ const OUTPUT_PATH = path.resolve('public/link-health-report.json');
 const CONCURRENCY = 12;
 const REQUEST_TIMEOUT_MS = 8000;
 const USER_AGENT =
-  'StudyAbroadFinder-LinkAuditor/1.0 (+https://studyabroadfinder.com/contact)';
+  'StudyAbroadFinder-LinkAudit/1.0 (+https://studyabroadfinder.com/methodology; mailto:info@studyabroadfinder.com)';
 
 /**
  * Extract all official external URLs across all PostgreSQL-ready TypeScript data modules

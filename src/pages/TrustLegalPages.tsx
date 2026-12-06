@@ -2,6 +2,7 @@ import React from 'react';
 import { ExternalLink, Mail, ShieldCheck } from 'lucide-react';
 import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
+import { CONTACT_EMAIL } from '@/src/config/site';
 
 function LegalShell({
   title,
@@ -98,6 +99,13 @@ export function AboutPage() {
         <p className="text-sm text-slate-700">
           Every verified university, degree course, tuition figure, visa fee, scholarship, and salary benchmark cites its primary government, statutory regulator, or university source. Where data for a country or module has not yet undergone primary verification, we display an explicit <strong>Awaiting Official Verification</strong> status badge and link strictly to the relevant national ministry or immigration portal.
         </p>
+        <p className="text-sm text-slate-700">
+          Accredited universities and government agencies wishing to submit official prospectus, tuition schedule, or accreditation register updates may email{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-mono font-semibold text-blue-700 hover:underline">
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </p>
       </section>
     </LegalShell>
   );
@@ -139,7 +147,11 @@ export function MethodologyPage() {
       <section className="space-y-3">
         <h2 className="font-display font-bold text-xl text-slate-950">3. Weekly Automated Link Health Auditing</h2>
         <p>
-          An automated Node.js verification workflow runs weekly every Sunday at 02:30 UTC via GitHub Actions to inspect external government and university links across all 16 structured datasets and publish live status diagnostics on our <Link to="/data-audit" className="text-blue-700 font-semibold hover:underline">Launch Readiness &amp; Data Audit Console</Link>.
+          An automated Node.js verification workflow runs weekly every Sunday at 02:30 UTC via GitHub Actions to inspect external government and university links across all 16 structured datasets and publish live status diagnostics on our <Link to="/data-audit" className="text-blue-700 font-semibold hover:underline">Launch Readiness &amp; Data Audit Console</Link>. Accredited institutions or regulators requesting record verification or URL updates can reach the editorial desk at{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-mono font-semibold text-blue-700 hover:underline">
+            {CONTACT_EMAIL}
+          </a>
+          .
         </p>
       </section>
     </LegalShell>
@@ -195,7 +207,11 @@ export function PrivacyPolicyPage() {
       <section className="space-y-3">
         <h2 className="font-display font-bold text-xl text-slate-950">4. GDPR &amp; International Privacy Inquiries</h2>
         <p>
-          If you contact us by email regarding a correction or privacy request, we use your email address solely to respond to your inquiry and do not sell or share contact details with third parties. See our <Link to="/contact" className="text-blue-700 font-semibold hover:underline">Contact page</Link> to reach the editorial maintainer.
+          For any privacy, cookie, or data inquiries, please contact us directly at{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-mono font-semibold text-blue-700 hover:underline">
+            {CONTACT_EMAIL}
+          </a>
+          . If you email us regarding a correction or privacy request, we use your address solely to respond to your inquiry and never sell or share contact details with third parties.
         </p>
       </section>
     </LegalShell>
@@ -233,9 +249,13 @@ export function TermsOfUsePage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-display font-bold text-xl text-slate-950">4. External Links &amp; Copyright</h2>
+        <h2 className="font-display font-bold text-xl text-slate-950">4. External Links, Intellectual Property &amp; Inquiries</h2>
         <p>
-          StudyAbroadFinder.com links directly to external university and government web pages rather than re-hosting copyrighted prospectuses or forms. External sites are governed by their own respective terms and privacy policies.
+          StudyAbroadFinder.com links directly to external university and government web pages rather than re-hosting copyrighted prospectuses or forms. External sites are governed by their own respective terms and privacy policies. For terms or intellectual property inquiries, write to{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-mono font-semibold text-blue-700 hover:underline">
+            {CONTACT_EMAIL}
+          </a>
+          .
         </p>
       </section>
     </LegalShell>
@@ -265,7 +285,11 @@ export function AffiliateDisclosurePage() {
       <section className="space-y-3">
         <h2 className="font-display font-bold text-xl text-slate-950">2. Google AdSense &amp; Potential Referral Links</h2>
         <p>
-          We participate in Google AdSense (verified via <a href="/ads.txt" className="text-blue-700 font-semibold hover:underline">/ads.txt</a>) and may occasionally reference vetted student services (such as regulated remittance, insurance, or language preparation tools). Where any commercial referral link is ever used, it is transparently labeled as sponsored or affiliate, and never influences our official university, scholarship, or government directories.
+          We participate in Google AdSense (verified via <a href="/ads.txt" className="text-blue-700 font-semibold hover:underline">/ads.txt</a>) and may occasionally reference vetted student services (such as regulated remittance, insurance, or language preparation tools). Where any commercial referral link is ever used, it is transparently labeled as sponsored or affiliate, and never influences our official university, scholarship, or government directories. For partnership or sponsorship inquiries, contact{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-mono font-semibold text-blue-700 hover:underline">
+            {CONTACT_EMAIL}
+          </a>
+          .
         </p>
       </section>
     </LegalShell>
@@ -284,19 +308,22 @@ export function ContactPage() {
       <section className="border border-slate-200 bg-slate-50 rounded-lg p-6 space-y-3">
         <div className="flex items-center gap-2 font-display font-bold text-lg text-slate-950">
           <Mail className="w-5 h-5 text-blue-700 shrink-0" aria-hidden="true" />
-          <h2>Editorial Corrections &amp; Public Inquiries</h2>
+          <h2>Official Contact, Data Updates &amp; Broken-Link Reports</h2>
         </div>
         <p className="text-sm text-slate-700">
-          We welcome corrections backed by primary official government, regulator, or accredited university URLs:
+          We welcome broken-link reports, university or government data updates, and general inquiries backed by primary official sources:
         </p>
         <dl className="text-sm space-y-2 pt-2">
           <div>
-            <dt className="font-semibold text-slate-950">Editorial &amp; Data Verification Desk</dt>
-            <dd className="font-mono text-blue-800">editorial@studyabroadfinder.com</dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-slate-950">Privacy &amp; Compliance Inquiries</dt>
-            <dd className="font-mono text-blue-800">privacy@studyabroadfinder.com</dd>
+            <dt className="font-semibold text-slate-950">Official Contact Email</dt>
+            <dd className="mt-0.5">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="font-mono font-semibold text-blue-700 hover:underline"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </dd>
           </div>
         </dl>
       </section>

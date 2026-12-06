@@ -31,28 +31,19 @@ export function HomePage() {
     description:
       'Public, non-commercial study abroad intelligence across all 249 ISO-3166 countries and territories. Official regulators, visas, universities, and scholarships.',
     canonicalPath: '/',
-    jsonLd: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'StudyAbroadFinder.com',
-        url: typeof window !== 'undefined' ? window.location.origin : 'https://studyabroadfinder.com',
-        description:
-          'Public international education reference covering 249 countries and 61,752 origin-to-destination routes.',
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: `${typeof window !== 'undefined' ? window.location.origin : 'https://studyabroadfinder.com'}/finder?q={search_term_string}`,
-          'query-input': 'required name=search_term_string',
-        },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'StudyAbroadFinder.com',
+      url: typeof window !== 'undefined' ? window.location.origin : 'https://studyabroadfinder.com',
+      description:
+        'Public international education reference covering 249 countries and 61,752 origin-to-destination routes.',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${typeof window !== 'undefined' ? window.location.origin : 'https://studyabroadfinder.com'}/finder?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'StudyAbroadFinder.com',
-        url: typeof window !== 'undefined' ? window.location.origin : 'https://studyabroadfinder.com',
-        description: 'Independent public reference directory for global higher education.',
-      },
-    ],
+    },
   });
 
   const liveMatches = useMemo(() => {

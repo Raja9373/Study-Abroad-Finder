@@ -5,6 +5,7 @@ import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { CORE_MODULES } from '@/src/data/modules';
 import { KNOWLEDGE_GUIDES } from '@/src/data/postStudy/knowledgeCentre';
 import { SUPPORTED_LOCALES } from '@/src/lib/i18n';
+import { CONTACT_EMAIL, SITE_NAME } from '@/src/config/site';
 
 export interface SeoConfig {
   title: string;
@@ -40,7 +41,7 @@ export function usePageSeo({ title, description, canonicalPath, jsonLd }: SeoCon
 
     upsertMeta('name', 'description', description);
     upsertMeta('property', 'og:type', 'website');
-    upsertMeta('property', 'og:site_name', 'StudyAbroadFinder.com');
+    upsertMeta('property', 'og:site_name', SITE_NAME);
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
@@ -86,7 +87,28 @@ export function usePageSeo({ title, description, canonicalPath, jsonLd }: SeoCon
     xDefault.setAttribute('data-saf-hreflang', 'true');
     document.head.appendChild(xDefault);
 
-    // Single dynamic JSON-LD payload
+    // Site-wide Schema.org Organization JSON-LD with verified contactPoint
+    const existingOrgScript = document.getElementById('saf-org-jsonld');
+    if (existingOrgScript) existingOrgScript.remove();
+    const orgScript = document.createElement('script');
+    orgScript.id = 'saf-org-jsonld';
+    orgScript.type = 'application/ld+json';
+    orgScript.text = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: origin,
+      email: CONTACT_EMAIL,
+      description: 'Independent public reference directory for global higher education.',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: CONTACT_EMAIL,
+        contactType: 'editorial and user support',
+      },
+    });
+    document.head.appendChild(orgScript);
+
+    // Single route-specific dynamic JSON-LD payload
     const existingScript = document.getElementById('saf-dynamic-jsonld');
     if (existingScript) existingScript.remove();
 
