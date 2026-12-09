@@ -98,6 +98,25 @@ function buildSitemap() {
     }
   }
 
+  const additionalSendingOrigins = ['vietnam', 'brazil', 'china', 'philippines', 'ghana', 'kenya'];
+  const top30DestSlugs = [
+    'united-states', 'united-kingdom', 'canada', 'australia', 'germany', 'france',
+    'netherlands', 'ireland', 'sweden', 'finland', 'norway', 'denmark',
+    'switzerland', 'italy', 'spain', 'austria', 'belgium', 'poland',
+    'czechia', 'hungary', 'portugal', 'japan', 'south-korea', 'singapore',
+    'malaysia', 'united-arab-emirates', 'saudi-arabia', 'new-zealand', 'china', 'india',
+  ];
+  for (const orig of additionalSendingOrigins) {
+    for (const dest of top30DestSlugs) {
+      if (orig !== dest) {
+        const corridor = `/routes/${orig}-to-${dest}`;
+        if (!routePaths.includes(corridor)) {
+          routePaths.push(corridor);
+        }
+      }
+    }
+  }
+
   const featuredGscCorridors = [
     '/routes/qatar-to-germany',
     '/routes/qatar-to-new-zealand',

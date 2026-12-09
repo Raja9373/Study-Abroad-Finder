@@ -1,8 +1,8 @@
 {
-  "runTimestamp": "2026-12-09T19:35:53.811Z",
-  "totalReferencesScanned": 6600,
-  "totalChecked": 2315,
-  "workingCount": 2315,
+  "runTimestamp": "2026-12-09T20:15:19.542Z",
+  "totalReferencesScanned": 7390,
+  "totalChecked": 2666,
+  "workingCount": 2666,
   "redirectedCount": 0,
   "brokenCount": 0,
   "timeoutCount": 0,
@@ -1891,9 +1891,10 @@
     {
       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada.html",
       "datasets": [
-        "countries"
+        "countries",
+        "evergreenGuides"
       ],
-      "recordCount": 1,
+      "recordCount": 2,
       "sampleSource": "Canada (Immigration)",
       "status": "WORKING",
       "httpCode": 200,
@@ -5101,7 +5102,7 @@
         "languageRules",
         "evergreenGuides"
       ],
-      "recordCount": 5,
+      "recordCount": 6,
       "sampleSource": "Italy (Education System)",
       "status": "WORKING",
       "httpCode": 200,
@@ -10528,9 +10529,10 @@
       "datasets": [
         "countries",
         "visaRules",
-        "workRights"
+        "workRights",
+        "evergreenGuides"
       ],
-      "recordCount": 4,
+      "recordCount": 5,
       "sampleSource": "United Kingdom (Immigration)",
       "status": "WORKING",
       "httpCode": 200,
@@ -21211,6 +21213,3019 @@
       "checkedAt": "2026-12-09T19:05:11.867Z"
     },
     {
+      "url": "https://www.harvard.edu/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Harvard University (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.harvard.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://college.harvard.edu/admissions",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Harvard University (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://college.harvard.edu/admissions",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://college.harvard.edu/financial-aid/how-aid-works",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Harvard University (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://college.harvard.edu/financial-aid/how-aid-works",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.columbia.edu/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Columbia University in the City of New York (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.columbia.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://undergrad.admissions.columbia.edu/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Columbia University in the City of New York (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://undergrad.admissions.columbia.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://cc-seas.financialaid.columbia.edu/cost",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Columbia University in the City of New York (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://cc-seas.financialaid.columbia.edu/cost",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.cmu.edu/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Carnegie Mellon University (CMU) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.cmu.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.cmu.edu/admission/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Carnegie Mellon University (CMU) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.cmu.edu/admission/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.cmu.edu/sfs/tuition/index.html",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Carnegie Mellon University (CMU) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.cmu.edu/sfs/tuition/index.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucla.edu/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of California, Los Angeles (UCLA) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucla.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://admission.ucla.edu/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of California, Los Angeles (UCLA) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://admission.ucla.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://admission.ucla.edu/tuition-aid/tuition-fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of California, Los Angeles (UCLA) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://admission.ucla.edu/tuition-aid/tuition-fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://umich.edu/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Michigan (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://umich.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://admissions.umich.edu/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Michigan (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://admissions.umich.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://finaid.umich.edu/getting-started/estimating-costs",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Michigan (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://finaid.umich.edu/getting-started/estimating-costs",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.gatech.edu/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Georgia Institute of Technology (Georgia Tech) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.gatech.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://admission.gatech.edu/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Georgia Institute of Technology (Georgia Tech) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://admission.gatech.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.bursar.gatech.edu/tuition-fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Georgia Institute of Technology (Georgia Tech) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.bursar.gatech.edu/tuition-fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.utexas.edu/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "The University of Texas at Austin (UT Austin) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.utexas.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://admissions.utexas.edu/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "The University of Texas at Austin (UT Austin) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://admissions.utexas.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://onestop.utexas.edu/managing-costs/cost-tuition-rates/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "The University of Texas at Austin (UT Austin) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://onestop.utexas.edu/managing-costs/cost-tuition-rates/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://illinois.edu/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Illinois Urbana-Champaign (UIUC) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://illinois.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.Admissions.illinois.edu/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Illinois Urbana-Champaign (UIUC) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.Admissions.illinois.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://registrar.illinois.edu/tuition-fees/tuition-fee-rates/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Illinois Urbana-Champaign (UIUC) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://registrar.illinois.edu/tuition-fees/tuition-fee-rates/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucl.ac.uk/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University College London (UCL) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucl.ac.uk/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucl.ac.uk/prospective-students",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University College London (UCL) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucl.ac.uk/prospective-students",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucl.ac.uk/students/fees-and-funding",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University College London (UCL) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucl.ac.uk/students/fees-and-funding",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ed.ac.uk/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "The University of Edinburgh (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ed.ac.uk/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ed.ac.uk/studying",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "The University of Edinburgh (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ed.ac.uk/studying",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ed.ac.uk/tuition-fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "The University of Edinburgh (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ed.ac.uk/tuition-fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.manchester.ac.uk/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "The University of Manchester (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.manchester.ac.uk/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.manchester.ac.uk/study/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "The University of Manchester (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.manchester.ac.uk/study/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.manchester.ac.uk/study/international/finance-and-scholarships/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "The University of Manchester (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.manchester.ac.uk/study/international/finance-and-scholarships/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.kcl.ac.uk/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "King’s College London (KCL) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.kcl.ac.uk/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.kcl.ac.uk/study",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "King’s College London (KCL) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.kcl.ac.uk/study",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.kcl.ac.uk/study/undergraduate/fees-and-funding",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "King’s College London (KCL) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.kcl.ac.uk/study/undergraduate/fees-and-funding",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.lse.ac.uk/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "London School of Economics and Political Science (LSE) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.lse.ac.uk/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.lse.ac.uk/study-at-lse",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "London School of Economics and Political Science (LSE) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.lse.ac.uk/study-at-lse",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.lse.ac.uk/study-at-lse/Graduate/fees-and-funding",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "London School of Economics and Political Science (LSE) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.lse.ac.uk/study-at-lse/Graduate/fees-and-funding",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://warwick.ac.uk/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "The University of Warwick (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://warwick.ac.uk/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://warwick.ac.uk/study/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "The University of Warwick (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://warwick.ac.uk/study/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://warwick.ac.uk/services/academicoffice/finance/fees/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "The University of Warwick (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://warwick.ac.uk/services/academicoffice/finance/fees/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.bristol.ac.uk/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Bristol (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.bristol.ac.uk/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.bristol.ac.uk/study/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Bristol (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.bristol.ac.uk/study/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.bristol.ac.uk/students/support/finances/tuition-fees/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Bristol (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.bristol.ac.uk/students/support/finances/tuition-fees/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uwaterloo.ca/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Waterloo (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uwaterloo.ca/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uwaterloo.ca/future-students/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Waterloo (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uwaterloo.ca/future-students/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uwaterloo.ca/finance/student-financial-services/tuition-fee-schedules",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Waterloo (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uwaterloo.ca/finance/student-financial-services/tuition-fee-schedules",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ualberta.ca/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Alberta (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ualberta.ca/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ualberta.ca/admissions/index.html",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Alberta (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ualberta.ca/admissions/index.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ualberta.ca/admissions-programs/tuition/index.html",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Alberta (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ualberta.ca/admissions-programs/tuition/index.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.mcmaster.ca/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "McMaster University (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.mcmaster.ca/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://future.mcmaster.ca/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "McMaster University (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://future.mcmaster.ca/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://registrar.mcmaster.ca/fees/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "McMaster University (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://registrar.mcmaster.ca/fees/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.umontreal.ca/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Université de Montréal (UdeM) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.umontreal.ca/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://admission.umontreal.ca/en/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Université de Montréal (UdeM) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://admission.umontreal.ca/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://registraire.umontreal.ca/droits-de-scolarite/couts-des-etudes/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Université de Montréal (UdeM) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://registraire.umontreal.ca/droits-de-scolarite/couts-des-etudes/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucalgary.ca/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Calgary (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucalgary.ca/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucalgary.ca/future-students",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Calgary (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucalgary.ca/future-students",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucalgary.ca/registrar/finances/tuition-and-fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Calgary (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucalgary.ca/registrar/finances/tuition-and-fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sydney.edu.au/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "The University of Sydney (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sydney.edu.au/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sydney.edu.au/study.html",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "The University of Sydney (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sydney.edu.au/study.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sydney.edu.au/study/fees-and-loans.html",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "The University of Sydney (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sydney.edu.au/study/fees-and-loans.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.monash.edu/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Monash University (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.monash.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.monash.edu/study",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Monash University (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.monash.edu/study",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.monash.edu/students/admin/fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Monash University (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.monash.edu/students/admin/fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uq.edu.au/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "The University of Queensland (UQ) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uq.edu.au/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://study.uq.edu.au/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "The University of Queensland (UQ) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://study.uq.edu.au/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://study.uq.edu.au/admissions/fees-scholarships",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "The University of Queensland (UQ) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://study.uq.edu.au/admissions/fees-scholarships",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uwa.edu.au/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "The University of Western Australia (UWA) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uwa.edu.au/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uwa.edu.au/study",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "The University of Western Australia (UWA) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uwa.edu.au/study",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uwa.edu.au/study/fees-and-scholarships",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "The University of Western Australia (UWA) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uwa.edu.au/study/fees-and-scholarships",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.adelaide.edu.au/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "The University of Adelaide (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.adelaide.edu.au/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.adelaide.edu.au/study/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "The University of Adelaide (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.adelaide.edu.au/study/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.adelaide.edu.au/study/international-students/fees-and-finance",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "The University of Adelaide (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.adelaide.edu.au/study/international-students/fees-and-finance",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.canterbury.ac.nz/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Canterbury (UC) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.canterbury.ac.nz/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.canterbury.ac.nz/study/getting-started/international-students",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Canterbury (UC) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.canterbury.ac.nz/study/getting-started/international-students",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.canterbury.ac.nz/study/getting-started/study-costs/tuition-fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Canterbury (UC) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.canterbury.ac.nz/study/getting-started/study-costs/tuition-fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rwth-aachen.de/go/id/a/?lidx=1",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "RWTH Aachen University (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rwth-aachen.de/go/id/a/?lidx=1",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/~bHj/Bewerbung/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "RWTH Aachen University (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/~bHj/Bewerbung/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rwth-aachen.de/cms/root/studium/Im-Studium/~ehk/Rueckmeldung/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "RWTH Aachen University (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rwth-aachen.de/cms/root/studium/Im-Studium/~ehk/Rueckmeldung/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.kit.edu/english/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Karlsruhe Institute of Technology (KIT) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.kit.edu/english/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sle.kit.edu/english/vorstudium/application.php",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Karlsruhe Institute of Technology (KIT) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sle.kit.edu/english/vorstudium/application.php",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sle.kit.edu/english/vorstudium/tuition-fees-international.php",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Karlsruhe Institute of Technology (KIT) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sle.kit.edu/english/vorstudium/tuition-fees-international.php",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tu.berlin/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Technische Universität Berlin (TU Berlin) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tu.berlin/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tu.berlin/en/studying/applying-and-enrolling",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Technische Universität Berlin (TU Berlin) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tu.berlin/en/studying/applying-and-enrolling",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tu.berlin/en/studying/organizing-your-studies/re-registration-and-semester-fee",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Technische Universität Berlin (TU Berlin) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tu.berlin/en/studying/organizing-your-studies/re-registration-and-semester-fee",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.hu-berlin.de/en",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Humboldt-Universität zu Berlin (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.hu-berlin.de/en",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.hu-berlin.de/en/studies/admission",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Humboldt-Universität zu Berlin (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.hu-berlin.de/en/studies/admission",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.hu-berlin.de/en/studies/organisational-matters/re-registration",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Humboldt-Universität zu Berlin (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.hu-berlin.de/en/studies/organisational-matters/re-registration",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uni-freiburg.de/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Freiburg (Albert-Ludwigs-Universität Freiburg) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uni-freiburg.de/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uni-freiburg.de/en/studies/applying/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Freiburg (Albert-Ludwigs-Universität Freiburg) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uni-freiburg.de/en/studies/applying/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uni-freiburg.de/en/studies/tuition-fees/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Freiburg (Albert-Ludwigs-Universität Freiburg) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uni-freiburg.de/en/studies/tuition-fees/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uni-bonn.de/en",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Bonn (Rheinische Friedrich-Wilhelms-Universität Bonn) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uni-bonn.de/en",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uni-bonn.de/en/studying/application-admission-and-enrollment",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Bonn (Rheinische Friedrich-Wilhelms-Universität Bonn) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uni-bonn.de/en/studying/application-admission-and-enrollment",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uni-bonn.de/en/studying/organizing-your-studies/formalities/social-contribution",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Bonn (Rheinische Friedrich-Wilhelms-Universität Bonn) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uni-bonn.de/en/studying/organizing-your-studies/formalities/social-contribution",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.universite-paris-saclay.fr/en",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Université Paris-Saclay (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.universite-paris-saclay.fr/en",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.universite-paris-saclay.fr/en/admissions",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Université Paris-Saclay (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.universite-paris-saclay.fr/en/admissions",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.universite-paris-saclay.fr/en/admissions/tuition-fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Université Paris-Saclay (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.universite-paris-saclay.fr/en/admissions/tuition-fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sciencespo.fr/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Sciences Po (Institut d’Études Politiques de Paris) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sciencespo.fr/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sciencespo.fr/en/admissions/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Sciences Po (Institut d’Études Politiques de Paris) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sciencespo.fr/en/admissions/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sciencespo.fr/students/en/fees-funding/tuition-fees/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Sciences Po (Institut d’Études Politiques de Paris) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sciencespo.fr/students/en/fees-funding/tuition-fees/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tue.nl/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Eindhoven University of Technology (TU/e) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tue.nl/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Eindhoven University of Technology (TU/e) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Eindhoven University of Technology (TU/e) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.eur.nl/en",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Erasmus University Rotterdam (EUR) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.eur.nl/en",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.eur.nl/en/education/admissions",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Erasmus University Rotterdam (EUR) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.eur.nl/en/education/admissions",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.eur.nl/en/education/practical-matters/financial-matters/tuition-fee",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Erasmus University Rotterdam (EUR) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.eur.nl/en/education/practical-matters/financial-matters/tuition-fee",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rug.nl/?lang=en",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Groningen (Rijksuniversiteit Groningen — UG) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rug.nl/?lang=en",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rug.nl/education/application-enrolment-and-tuition-fee",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Groningen (Rijksuniversiteit Groningen — UG) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rug.nl/education/application-enrolment-and-tuition-fee",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rug.nl/education/tuition-fee/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Groningen (Rijksuniversiteit Groningen — UG) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rug.nl/education/tuition-fee/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.wur.nl/en.htm",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Wageningen University & Research (WUR) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.wur.nl/en.htm",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.wur.nl/en/education-programmes/master/admission.htm",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Wageningen University & Research (WUR) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.wur.nl/en/education-programmes/master/admission.htm",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.wur.nl/en/education-programmes/tuition-fees-and-study-finances.htm",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Wageningen University & Research (WUR) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.wur.nl/en/education-programmes/tuition-fees-and-study-finances.htm",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucc.ie/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University College Cork (UCC) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucc.ie/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucc.ie/en/international/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University College Cork (UCC) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucc.ie/en/international/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucc.ie/en/financeoffice/fees/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University College Cork (UCC) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucc.ie/en/financeoffice/fees/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.dcu.ie/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Dublin City University (DCU) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.dcu.ie/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.dcu.ie/international",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Dublin City University (DCU) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.dcu.ie/international",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.dcu.ie/fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Dublin City University (DCU) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.dcu.ie/fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.chalmers.se/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Chalmers University of Technology (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.chalmers.se/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.chalmers.se/en/education/application-and-admission/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Chalmers University of Technology (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.chalmers.se/en/education/application-and-admission/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.chalmers.se/en/education/application-and-admission/tuition-fees-and-scholarships/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Chalmers University of Technology (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.chalmers.se/en/education/application-and-admission/tuition-fees-and-scholarships/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://international.au.dk/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Aarhus University (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://international.au.dk/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://masters.au.dk/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Aarhus University (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://masters.au.dk/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://masters.au.dk/admission/tuitionfees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Aarhus University (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://masters.au.dk/admission/tuitionfees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tuni.fi/en",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Tampere University (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tuni.fi/en",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tuni.fi/en/study-with-us/how-to-apply",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Tampere University (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tuni.fi/en/study-with-us/how-to-apply",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tuni.fi/en/study-with-us/tuition-fees-and-scholarships",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Tampere University (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tuni.fi/en/study-with-us/tuition-fees-and-scholarships",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uib.no/en",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Bergen (Universitetet i Bergen — UiB) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uib.no/en",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uib.no/en/education/admission",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Bergen (Universitetet i Bergen — UiB) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uib.no/en/education/admission",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uib.no/en/education/tuition-fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Bergen (Universitetet i Bergen — UiB) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uib.no/en/education/tuition-fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.unige.ch/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Geneva (Université de Genève — UNIGE) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.unige.ch/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.unige.ch/admissions/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Geneva (Université de Genève — UNIGE) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.unige.ch/admissions/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.unige.ch/admissions/informations/taxes/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Geneva (Université de Genève — UNIGE) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.unige.ch/admissions/informations/taxes/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.unibas.ch/en.html",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Basel (Universität Basel) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.unibas.ch/en.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.unibas.ch/en/Studies/Application-Admission.html",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Basel (Universität Basel) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.unibas.ch/en/Studies/Application-Admission.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.unibas.ch/en/Studies/Application-Admission/Tuition-Fees.html",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Basel (Universität Basel) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.unibas.ch/en/Studies/Application-Admission/Tuition-Fees.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uibk.ac.at/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Innsbruck (Universität Innsbruck) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uibk.ac.at/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uibk.ac.at/en/study/application/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Innsbruck (Universität Innsbruck) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uibk.ac.at/en/study/application/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uibk.ac.at/en/study/organisation/tuition-fees/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Innsbruck (Universität Innsbruck) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uibk.ac.at/en/study/organisation/tuition-fees/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uclouvain.be/en/index.html",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "UCLouvain (Université catholique de Louvain) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uclouvain.be/en/index.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uclouvain.be/en/study/inscriptions",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "UCLouvain (Université catholique de Louvain) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uclouvain.be/en/study/inscriptions",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uclouvain.be/en/study/inscriptions/tuition-fees.html",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "UCLouvain (Université catholique de Louvain) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uclouvain.be/en/study/inscriptions/tuition-fees.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.unipd.it/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Padua (Università degli Studi di Padova) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.unipd.it/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.unipd.it/en/how-apply",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Padua (Università degli Studi di Padova) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.unipd.it/en/how-apply",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.unipd.it/en/tuition-fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Padua (Università degli Studi di Padova) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.unipd.it/en/tuition-fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.polito.it/en",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Politecnico di Torino (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.polito.it/en",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.polito.it/en/education/applying-studying-graduating/admissions",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Politecnico di Torino (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.polito.it/en/education/applying-studying-graduating/admissions",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.polito.it/en/education/applying-studying-graduating/tuition-fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Politecnico di Torino (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.polito.it/en/education/applying-studying-graduating/tuition-fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.upf.edu/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Pompeu Fabra University (Universitat Pompeu Fabra — UPF) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.upf.edu/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.upf.edu/web/admissions",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Pompeu Fabra University (Universitat Pompeu Fabra — UPF) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.upf.edu/web/admissions",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.upf.edu/web/masters-universitaris/preus",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Pompeu Fabra University (Universitat Pompeu Fabra — UPF) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.upf.edu/web/masters-universitaris/preus",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uc3m.es/Home",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Universidad Carlos III de Madrid (UC3M) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uc3m.es/Home",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uc3m.es/bachelor-degree/admissions",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Universidad Carlos III de Madrid (UC3M) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uc3m.es/bachelor-degree/admissions",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uc3m.es/postgraduate/admissions",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Universidad Carlos III de Madrid (UC3M) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uc3m.es/postgraduate/admissions",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uc.pt/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Coimbra (Universidade de Coimbra) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uc.pt/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uc.pt/en/applications/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Coimbra (Universidade de Coimbra) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uc.pt/en/applications/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uc.pt/en/academic-services/tuition-fees/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Coimbra (Universidade de Coimbra) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uc.pt/en/academic-services/tuition-fees/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.pw.edu.pl/engpw",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Warsaw University of Technology (Politechnika Warszawska — WUT) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.pw.edu.pl/engpw",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.students.pw.edu.pl/index.php/Admission",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Warsaw University of Technology (Politechnika Warszawska — WUT) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.students.pw.edu.pl/index.php/Admission",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.students.pw.edu.pl/index.php/Fees-and-Scholarships",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Warsaw University of Technology (Politechnika Warszawska — WUT) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.students.pw.edu.pl/index.php/Fees-and-Scholarships",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.muni.cz/en",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Masaryk University (Masarykova univerzita — MUNI) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.muni.cz/en",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.muni.cz/en/admissions",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Masaryk University (Masarykova univerzita — MUNI) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.muni.cz/en/admissions",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.muni.cz/en/admissions/bachelors-and-Masters-studies/tuition-fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Masaryk University (Masarykova univerzita — MUNI) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.muni.cz/en/admissions/bachelors-and-Masters-studies/tuition-fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://edu.unideb.hu/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "University of Debrecen (Debreceni Egyetem) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://edu.unideb.hu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://edu.unideb.hu/p/application-procedure",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "University of Debrecen (Debreceni Egyetem) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://edu.unideb.hu/p/application-procedure",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://edu.unideb.hu/p/tuition-fee",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "University of Debrecen (Debreceni Egyetem) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://edu.unideb.hu/p/tuition-fee",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.osaka-u.ac.jp/en",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Osaka University (Handai) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.osaka-u.ac.jp/en",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.osaka-u.ac.jp/en/admissions",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Osaka University (Handai) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.osaka-u.ac.jp/en/admissions",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.osaka-u.ac.jp/en/guide/student/tuition/tuition",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Osaka University (Handai) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.osaka-u.ac.jp/en/guide/student/tuition/tuition",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tohoku.ac.jp/en/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Tohoku University (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tohoku.ac.jp/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.insc.tohoku.ac.jp/english/degree/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Tohoku University (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.insc.tohoku.ac.jp/english/degree/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tohoku.ac.jp/en/admissions/financial_aid.html",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Tohoku University (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tohoku.ac.jp/en/admissions/financial_aid.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.korea.edu/mbshome/mbs/en/index.do",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Korea University (KU) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.korea.edu/mbshome/mbs/en/index.do",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://oia.korea.ac.kr/main.do",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Korea University (KU) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://oia.korea.ac.kr/main.do",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://graduate2.korea.ac.kr/gradeng/index.do",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Korea University (KU) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://graduate2.korea.ac.kr/gradeng/index.do",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.skku.edu/eng/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Sungkyunkwan University (SKKU) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.skku.edu/eng/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://admission-global.skku.edu/eng/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Sungkyunkwan University (SKKU) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://admission-global.skku.edu/eng/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.skku.edu/eng/Education/tuition.do",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Sungkyunkwan University (SKKU) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.skku.edu/eng/Education/tuition.do",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sutd.edu.sg/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Singapore University of Technology and Design (SUTD) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sutd.edu.sg/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sutd.edu.sg/Admissions",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Singapore University of Technology and Design (SUTD) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sutd.edu.sg/Admissions",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sutd.edu.sg/Admissions/Undergraduate/Fees-Financial-Matters",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Singapore University of Technology and Design (SUTD) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sutd.edu.sg/Admissions/Undergraduate/Fees-Financial-Matters",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://en.sjtu.edu.cn/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Shanghai Jiao Tong University (SJTU) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://en.sjtu.edu.cn/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://isc.sjtu.edu.cn/EN/",
+      "datasets": [
+        "institutions",
+        "documentLinks",
+        "courses"
+      ],
+      "recordCount": 5,
+      "sampleSource": "Shanghai Jiao Tong University (SJTU) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://isc.sjtu.edu.cn/EN/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://isc.sjtu.edu.cn/EN/content.aspx?info_lb=303&flag=2",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Shanghai Jiao Tong University (SJTU) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://isc.sjtu.edu.cn/EN/content.aspx?info_lb=303&flag=2",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.zju.edu.cn/english/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Zhejiang University (ZJU) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.zju.edu.cn/english/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://iczu.zju.edu.cn/iczuen/",
+      "datasets": [
+        "institutions",
+        "documentLinks",
+        "courses"
+      ],
+      "recordCount": 5,
+      "sampleSource": "Zhejiang University (ZJU) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://iczu.zju.edu.cn/iczuen/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://iczu.zju.edu.cn/iczuen/2020/1112/c41022a2217008/page.htm",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Zhejiang University (ZJU) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://iczu.zju.edu.cn/iczuen/2020/1112/c41022a2217008/page.htm",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.cuhk.edu.hk/english/index.html",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "The Chinese University of Hong Kong (CUHK) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.cuhk.edu.hk/english/index.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "The Chinese University of Hong Kong (CUHK) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://admission.cuhk.edu.hk/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.gs.cuhk.edu.hk/admissions/scholarships-fees/tuition-fees",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "The Chinese University of Hong Kong (CUHK) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.gs.cuhk.edu.hk/admissions/scholarships-fees/tuition-fees",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.nycu.edu.tw/nycu/en/index",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "National Yang Ming Chiao Tung University (NYCU) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.nycu.edu.tw/nycu/en/index",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://oia.nycu.edu.tw/en/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "National Yang Ming Chiao Tung University (NYCU) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://oia.nycu.edu.tw/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://oia.nycu.edu.tw/en/degree-seeking/international-students/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "National Yang Ming Chiao Tung University (NYCU) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://oia.nycu.edu.tw/en/degree-seeking/international-students/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://home.iitd.ac.in/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Indian Institute of Technology Delhi (IIT Delhi) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://home.iitd.ac.in/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://international.iitd.ac.in/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Indian Institute of Technology Delhi (IIT Delhi) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://international.iitd.ac.in/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://international.iitd.ac.in/tuition-fees-and-scholarships",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Indian Institute of Technology Delhi (IIT Delhi) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://international.iitd.ac.in/tuition-fees-and-scholarships",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.iitm.ac.in/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Indian Institute of Technology Madras (IIT Madras) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.iitm.ac.in/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://ge.iitm.ac.in/international-admissions/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Indian Institute of Technology Madras (IIT Madras) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://ge.iitm.ac.in/international-admissions/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://ge.iitm.ac.in/scholarships/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Indian Institute of Technology Madras (IIT Madras) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://ge.iitm.ac.in/scholarships/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.utm.my/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Universiti Teknologi Malaysia (UTM) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.utm.my/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://admission.utm.my/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Universiti Teknologi Malaysia (UTM) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://admission.utm.my/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://admission.utm.my/international-postgraduate-fees/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Universiti Teknologi Malaysia (UTM) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://admission.utm.my/international-postgraduate-fees/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://mbzuai.ac.ae/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://mbzuai.ac.ae/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://mbzuai.ac.ae/study/admission-process/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 4,
+      "sampleSource": "Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://mbzuai.ac.ae/study/admission-process/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://mbzuai.ac.ae/study/scholarships/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://mbzuai.ac.ae/study/scholarships/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.kfupm.edu.sa/",
+      "datasets": [
+        "institutions",
+        "campuses",
+        "documentLinks"
+      ],
+      "recordCount": 3,
+      "sampleSource": "King Fahd University of Petroleum and Minerals (KFUPM) (Website)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.kfupm.edu.sa/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://cgis.kfupm.edu.sa/",
+      "datasets": [
+        "institutions",
+        "documentLinks",
+        "courses"
+      ],
+      "recordCount": 5,
+      "sampleSource": "King Fahd University of Petroleum and Minerals (KFUPM) (Admissions)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://cgis.kfupm.edu.sa/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://cgis.kfupm.edu.sa/financial-support/",
+      "datasets": [
+        "institutions",
+        "documentLinks"
+      ],
+      "recordCount": 2,
+      "sampleSource": "King Fahd University of Petroleum and Minerals (KFUPM) (Tuition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://cgis.kfupm.edu.sa/financial-support/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
       "url": "https://www.utm.utoronto.ca/",
       "datasets": [
         "campuses"
@@ -21699,7 +24714,7 @@
         "visaApplyIntegration",
         "evergreenGuides"
       ],
-      "recordCount": 11,
+      "recordCount": 16,
       "sampleSource": "VisaApply.org — Student Visa & University Pathway Hub",
       "status": "WORKING",
       "httpCode": 200,
@@ -22789,9 +25804,10 @@
     {
       "url": "https://www.visaapply.org/immigration/de/student",
       "datasets": [
-        "visaApplyIntegration"
+        "visaApplyIntegration",
+        "evergreenGuides"
       ],
-      "recordCount": 1,
+      "recordCount": 2,
       "sampleSource": "Germany (DE) — VisaApply.org Student Visa Pathway",
       "status": "WORKING",
       "httpCode": 200,
@@ -27936,6 +30952,1644 @@
       "checkedAt": "2026-12-09T19:05:11.867Z"
     },
     {
+      "url": "https://seas.harvard.edu/applied-computation/graduate-programs/masters-data-science",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Science (S.M.) in Data Science (SEAS)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://seas.harvard.edu/applied-computation/graduate-programs/masters-data-science",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.hks.harvard.edu/educational-programs/masters-programs/master-public-policy",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master in Public Policy (MPP — Harvard Kennedy School)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.hks.harvard.edu/educational-programs/masters-programs/master-public-policy",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.cs.columbia.edu/education/ms/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.S. in Computer Science (Machine Learning & AI Track)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.cs.columbia.edu/education/ms/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://ieor.columbia.edu/programs/masters-science/financial-engineering",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.S. in Financial Engineering (Quantitative FinTech & Risk)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://ieor.columbia.edu/programs/masters-science/financial-engineering",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://msaii.cs.cmu.edu/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.S. in Artificial Intelligence and Innovation (MSAII)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://msaii.cs.cmu.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.cmu.edu/ini/academics/msis/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.S. in Information Security (MSIS — Cybersecurity & Privacy)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.cmu.edu/ini/academics/msis/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://samueli.ucla.edu/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Engineering (M.Eng.) in Artificial Intelligence & Data Science",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://samueli.ucla.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://nursing.ucla.edu/academics",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Science in Nursing (MSN — Clinical Nurse Specialist & Healthcare)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://nursing.ucla.edu/academics",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://michiganross.umich.edu/graduate/master-of-supply-chain-management",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Supply Chain Management (MSCM — STEM-Designated)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://michiganross.umich.edu/graduate/master-of-supply-chain-management",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://midas.umich.edu/certificate-and-degree-programs/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Data Science (LSA & College of Engineering)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://midas.umich.edu/certificate-and-degree-programs/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://scp.cc.gatech.edu/ms-cybersecurity/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.S. in Cybersecurity (Information Security & Cyber-Physical Systems)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://scp.cc.gatech.edu/ms-cybersecurity/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.isye.gatech.edu/academics/masters/ms-supply-chain-engineering",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.S. in Supply Chain Engineering (ISyE #1 Ranked Industrial Engineering)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.isye.gatech.edu/academics/masters/ms-supply-chain-engineering",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.cs.utexas.edu/graduate-program",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.S. in Artificial Intelligence (Department of Computer Science)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.cs.utexas.edu/graduate-program",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.jsg.utexas.edu/eer/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.S. in Energy and Earth Resources (Clean Energy & Grid Transition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.jsg.utexas.edu/eer/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://siebelschool.illinois.edu/academics/graduate/professional-mcs",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Professional Master of Computer Science (MCS — Data Science & Cloud Track)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://siebelschool.illinois.edu/academics/graduate/professional-mcs",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://msfe.illinois.edu/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.S. in Financial Engineering (MSFE — Quantitative Finance & FinTech)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://msfe.illinois.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/machine-learning-msc",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Machine Learning (Department of Computer Science)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/machine-learning-msc",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/financial-technology-msc",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Financial Technology (FinTech & Blockchain Systems)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/financial-technology-msc",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ed.ac.uk/studying/postgraduate/degrees/index.php?r=site/view&id=107",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Artificial Intelligence (School of Informatics)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ed.ac.uk/studying/postgraduate/degrees/index.php?r=site/view&id=107",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ed.ac.uk/studying/postgraduate/degrees/index.php?r=site/view&id=929",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Cyber Security, Privacy and Trust (NCSC-Certified)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ed.ac.uk/studying/postgraduate/degrees/index.php?r=site/view&id=929",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.manchester.ac.uk/study/masters/courses/list/08344/msc-advanced-computer-science/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Advanced Computer Science (Artificial Intelligence & Data Analytics)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.manchester.ac.uk/study/masters/courses/list/08344/msc-advanced-computer-science/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.manchester.ac.uk/study/masters/courses/list/09800/msc-renewable-energy-and-clean-technology/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Renewable Energy and Clean Technology",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.manchester.ac.uk/study/masters/courses/list/09800/msc-renewable-energy-and-clean-technology/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.kcl.ac.uk/study/postgraduate-taught/courses/cyber-security-msc",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Cyber Security (Department of Informatics)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.kcl.ac.uk/study/postgraduate-taught/courses/cyber-security-msc",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.kcl.ac.uk/study/postgraduate-taught/courses/clinical-nursing-msc",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Clinical Nursing (Florence Nightingale Faculty of Nursing)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.kcl.ac.uk/study/postgraduate-taught/courses/clinical-nursing-msc",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.lse.ac.uk/study-at-lse/Graduate/degree-programmes-2024/Master-of-Public-Policy",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Public Policy (MPP — LSE School of Public Policy)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.lse.ac.uk/study-at-lse/Graduate/degree-programmes-2024/Master-of-Public-Policy",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.lse.ac.uk/study-at-lse/Graduate/degree-programmes-2024/MSc-Data-Science",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Data Science (Department of Statistics)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.lse.ac.uk/study-at-lse/Graduate/degree-programmes-2024/MSc-Data-Science",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://warwick.ac.uk/fac/sci/wmg/education/wmgmasters/courses/masters_supply_chain_and_logistics_management/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Supply Chain and Logistics Management (WMG)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://warwick.ac.uk/fac/sci/wmg/education/wmgmasters/courses/masters_supply_chain_and_logistics_management/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.wbs.ac.uk/courses/postgraduate/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Finance and Information Technology / FinTech (Warwick Business School)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.wbs.ac.uk/courses/postgraduate/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.bristol.ac.uk/study/postgraduate/taught/msc-data-science/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Data Science (School of Computer Science)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.bristol.ac.uk/study/postgraduate/taught/msc-data-science/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.bristol.ac.uk/study/postgraduate/taught/msc-cyber-security/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MSc Cyber Security (System & Network Security)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.bristol.ac.uk/study/postgraduate/taught/msc-cyber-security/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uwaterloo.ca/data-science/graduate-programs",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MMath in Data Science and Artificial Intelligence (Cheriton School of CS)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uwaterloo.ca/data-science/graduate-programs",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uwaterloo.ca/electrical-computer-engineering/graduate-studies",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "MEng in Electrical and Computer Engineering (Cybersecurity & Cryptography)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uwaterloo.ca/electrical-computer-engineering/graduate-studies",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ualberta.ca/computing-science/graduate-studies/programs-and-admissions/statistical-machine-learning.html",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computing Science (Statistical Machine Learning & AI)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ualberta.ca/computing-science/graduate-studies/programs-and-admissions/statistical-machine-learning.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ualberta.ca/engineering/graduate-studies/index.html",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Eng. in Civil & Clean Energy Systems Engineering",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ualberta.ca/engineering/graduate-studies/index.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://nursing.mcmaster.ca/programs/graduate",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Nursing & Global Health Systems",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://nursing.mcmaster.ca/programs/graduate",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.eng.mcmaster.ca/cas/programs/degree-options/meng-computing-and-software/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Eng. in Computing and Software (AI & Machine Learning)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.eng.mcmaster.ca/cas/programs/degree-options/meng-computing-and-software/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://diro.umontreal.ca/english/programs-courses/graduate-programs/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computer Science (Mila Machine Learning & Deep Learning Track)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://diro.umontreal.ca/english/programs-courses/graduate-programs/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://espum.umontreal.ca/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Public Health (ESPUM — Global Health & Epidemiology)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://espum.umontreal.ca/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://science.ucalgary.ca/data-science",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Data Science and Analytics (MDSA — Health & Financial Analytics)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://science.ucalgary.ca/data-science",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://grad.ucalgary.ca/future-students/explore-programs/sustainable-energy-development-msc",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Sustainable Energy Development (SEDV — Clean Energy & Policy)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://grad.ucalgary.ca/future-students/explore-programs/sustainable-energy-development-msc",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sydney.edu.au/courses/courses/pc/master-of-data-science.html",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Data Science (School of Computer Science)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sydney.edu.au/courses/courses/pc/master-of-data-science.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sydney.edu.au/courses/courses/pc/master-of-nursing.html",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Nursing (Graduate Entry — NMBA Accredited Registered Nurse Pathway)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sydney.edu.au/courses/courses/pc/master-of-nursing.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.monash.edu/study/courses/find-a-course/artificial-intelligence-c6007",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Artificial Intelligence (Faculty of Information Technology)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.monash.edu/study/courses/find-a-course/artificial-intelligence-c6007",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.monash.edu/study/courses",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Business (Supply Chain and Operations Management)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.monash.edu/study/courses",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://study.uq.edu.au/study-options/programs/master-cyber-security-5712",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Cyber Security (Cryptography, Cyber Defence & Leadership)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://study.uq.edu.au/study-options/programs/master-cyber-security-5712",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://study.uq.edu.au/study-options/programs/master-sustainable-energy-5687",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Sustainable Energy (Clean Energy Transition & Policy)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://study.uq.edu.au/study-options/programs/master-sustainable-energy-5687",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uwa.edu.au/study/courses/master-of-data-science",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Data Science (Regional Post-Study Work Eligible in Perth)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uwa.edu.au/study/courses/master-of-data-science",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uwa.edu.au/study/courses/master-of-renewable-and-future-energy",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Renewable and Future Energy",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uwa.edu.au/study/courses/master-of-renewable-and-future-energy",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.adelaide.edu.au/degree-finder/maiml_maiml.html",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Artificial Intelligence and Machine Learning (AIML Institute)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.adelaide.edu.au/degree-finder/maiml_maiml.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.adelaide.edu.au/degree-finder/mcybs_mcybsec.html",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Cyber Security",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.adelaide.edu.au/degree-finder/mcybs_mcybsec.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.canterbury.ac.nz/study/academic-study/qualifications/master-of-artificial-intelligence",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Artificial Intelligence (MAI)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.canterbury.ac.nz/study/academic-study/qualifications/master-of-artificial-intelligence",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.canterbury.ac.nz/study/academic-study/engineering",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Engineering Studies (Renewable Energy)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.canterbury.ac.nz/study/academic-study/engineering",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/Studiengaenge/Liste-Aktuelle-Studiengaenge/Studiengangbeschreibung/~bnhd/Data-Science-M-Sc-/?lidx=1",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Data Science",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/Studiengaenge/Liste-Aktuelle-Studiengaenge/Studiengangbeschreibung/~bnhd/Data-Science-M-Sc-/?lidx=1",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.elektrotechnik.rwth-aachen.de/cms/~mpbe/ Elektrotechnik-und-Informationstechnik/?lidx=1",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Electrical Engineering, Information Technology and Computer Engineering (Sustainable Energy)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.elektrotechnik.rwth-aachen.de/cms/~mpbe/ Elektrotechnik-und-Informationstechnik/?lidx=1",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.informatik.kit.edu/english/studying.php",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computer Science (Artificial Intelligence & Robotics)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.informatik.kit.edu/english/studying.php",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.kit.edu/english/before_study.php",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Energy Technologies (ENTECH — Renewable & Smart Grids)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.kit.edu/english/before_study.php",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tu.berlin/en/studying/study-programs/all-programs-offered/study-course/computer-science-informatik-m-sc",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computer Science (Informatik — 100% English Track)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tu.berlin/en/studying/study-programs/all-programs-offered/study-course/computer-science-informatik-m-sc",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tu.berlin/en/studying/study-programs/all-programs-offered",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Regenerative Energy Systems",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tu.berlin/en/studying/study-programs/all-programs-offered",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.wiwi.hu-berlin.de/en/Study/mems/mstat",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Statistics (Data Science & Econometrics)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.wiwi.hu-berlin.de/en/Study/mems/mstat",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sowi.hu-berlin.de/en",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.A. in European Politics and Public Policy (Euromasters / GeSoWi)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sowi.hu-berlin.de/en",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tf.uni-freiburg.de/en/study-programs/computer-science/m-sc-computer-science",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computer Science (Artificial Intelligence & Robotics Specialization)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tf.uni-freiburg.de/en/study-programs/computer-science/m-sc-computer-science",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rem.uni-freiburg.de/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Renewable Energy Engineering and Management (REM)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rem.uni-freiburg.de/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.informatik.uni-bonn.de/en/for-students/master-of-science-in-computer-science",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computer Science (Intelligent Systems & Cyber Security)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.informatik.uni-bonn.de/en/for-students/master-of-science-in-computer-science",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.econ.uni-bonn.de/en/study/msc",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Economics (Quantitative Finance & Economic Policy)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.econ.uni-bonn.de/en/study/msc",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.universite-paris-saclay.fr/en/education/master/computer-science/M2-artificial-intelligence",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master in Computer Science — Artificial Intelligence Track (M1/M2)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.universite-paris-saclay.fr/en/education/master/computer-science/M2-artificial-intelligence",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.universite-paris-saclay.fr/en/education/master/energy",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master in Energy — Materials & Renewable Energy Systems",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.universite-paris-saclay.fr/en/education/master/energy",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sciencespo.fr/public/en/academics/master-public-policy.html",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master in Public Policy (School of Public Affairs — Digital, New Technology & Public Policy)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sciencespo.fr/public/en/academics/master-public-policy.html",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sciencespo.fr/emi/en/academics/master-finance-and-strategy/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master in Finance and Strategy (School of Management and Impact)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sciencespo.fr/emi/en/academics/master-finance-and-strategy/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tue.nl/en/education/graduate-school/master-data-science-and-artificial-intelligence",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Data Science and Artificial Intelligence (DS&AI)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tue.nl/en/education/graduate-school/master-data-science-and-artificial-intelligence",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tue.nl/en/education/graduate-school/master-operations-management-and-logistics",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Operations Management and Logistics (Supply Chain Engineering)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tue.nl/en/education/graduate-school/master-operations-management-and-logistics",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rsm.nl/master/msc-programmes/msc-supply-chain-management/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Supply Chain Management (Rotterdam School of Management — RSM)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rsm.nl/master/msc-programmes/msc-supply-chain-management/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rsm.nl/master/msc-programmes/msc-finance-investments/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Finance & Investments (FinTech & Quantitative Finance Track)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rsm.nl/master/msc-programmes/msc-finance-investments/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rug.nl/masters/artificial-intelligence/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Artificial Intelligence",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rug.nl/masters/artificial-intelligence/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.rug.nl/masters/energy-and-environmental-sciences/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Energy and Environmental Sciences",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.rug.nl/masters/energy-and-environmental-sciences/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.wur.nl/en/education-programmes/master/msc-programmes/msc-biotechnology.htm",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Biotechnology (Bioprocess, Medical & Environmental)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.wur.nl/en/education-programmes/master/msc-programmes/msc-biotechnology.htm",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.wur.nl/en/education-programmes/master/msc-programmes/msc-data-science-for-food-and-health.htm",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Data Science for Food and Health",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.wur.nl/en/education-programmes/master/msc-programmes/msc-data-science-for-food-and-health.htm",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucc.ie/en/ckr49/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Data Science and Analytics",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucc.ie/en/ckr49/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ucc.ie/en/ckx32/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Nursing (Non-EU International Track — Brookfield Health Sciences)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ucc.ie/en/ckx32/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.dcu.ie/courses/postgraduate/school-computing/msc-computing",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computing (Secure Software Engineering & Cybersecurity)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.dcu.ie/courses/postgraduate/school-computing/msc-computing",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://business.dcu.ie/course/master-of-science-in-fintech-and-financial-innovation/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Financial Technology and Innovation (FinTech)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://business.dcu.ie/course/master-of-science-in-fintech-and-financial-innovation/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.chalmers.se/en/education/find-masters-programme/data-science-and-ai-msc/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Data Science and AI",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.chalmers.se/en/education/find-masters-programme/data-science-and-ai-msc/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.chalmers.se/en/education/find-masters-programme/supply-chain-management-msc/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Supply Chain Management",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.chalmers.se/en/education/find-masters-programme/supply-chain-management-msc/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://masters.au.dk/datascience",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Data Science",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://masters.au.dk/datascience",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://masters.au.dk/finance",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Finance (Aarhus BSS — Quantitative & Sustainable Finance)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://masters.au.dk/finance",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tuni.fi/en/study-with-us/machine-learning-computing-sciences",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. (Tech) in Computing Sciences — Machine Learning & Data Science",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tuni.fi/en/study-with-us/machine-learning-computing-sciences",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.tuni.fi/en/study-with-us/public-and-global-health-health-sciences",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Public and Global Health",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.tuni.fi/en/study-with-us/public-and-global-health-health-sciences",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uib.no/en/studies/MAMN-INF",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Informatics (Machine Learning & Algorithms)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uib.no/en/studies/MAMN-INF",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uib.no/en/studies/MAMN-ENERG",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Energy (Renewable Energy & Subsurface Transition)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uib.no/en/studies/MAMN-ENERG",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.unige.ch/medecine/igh/en/teaching/master-global-health/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master of Science in Global Health (Institute of Global Health — UN/WHO Hub)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.unige.ch/medecine/igh/en/teaching/master-global-health/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.unige.ch/sciences/informatique/en/enseignements/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computer Science (Artificial Intelligence & Data Science)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.unige.ch/sciences/informatique/en/enseignements/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://dmi.unibas.ch/en/studies/computer-science/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computer Science (Machine Intelligence & Distributed Systems)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://dmi.unibas.ch/en/studies/computer-science/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.biozentrum.unibas.ch/education/degree-programs/master-in-molecular-biology",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Molecular Biology (Biozentrum Basel)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.biozentrum.unibas.ch/education/degree-programs/master-in-molecular-biology",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uibk.ac.at/en/studies/master-computer-science/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computer Science (Data Science, Security & Software Engineering)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uibk.ac.at/en/studies/master-computer-science/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uibk.ac.at/en/studies/master-banking-and-finance/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Banking and Finance",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uibk.ac.at/en/studies/master-banking-and-finance/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uclouvain.be/en-prog-2024-date2m",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master in Data Science: Engineering (EPL Louvain School of Engineering)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uclouvain.be/en-prog-2024-date2m",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://uclouvain.be/en-prog-2024-cyb2m",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master in Cybersecurity (Joint UCLouvain / ULB / UNamur Track)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://uclouvain.be/en-prog-2024-cyb2m",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://degrees.unipd.it/master-degrees/cybersecurity",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Cybersecurity (Laurea Magistrale in English)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://degrees.unipd.it/master-degrees/cybersecurity",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://degrees.unipd.it/master-degrees/data-science",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Data Science (Laurea Magistrale in English)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://degrees.unipd.it/master-degrees/data-science",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.polito.it/en/education/master-s-degree-programmes/data-science-and-engineering",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Data Science and Engineering (Artificial Intelligence)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.polito.it/en/education/master-s-degree-programmes/data-science-and-engineering",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.polito.it/en/education/master-s-degree-programmes/energy-and-nuclear-engineering",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Energy and Nuclear Engineering — Renewable Energy Systems Track",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.polito.it/en/education/master-s-degree-programmes/energy-and-nuclear-engineering",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.upf.edu/web/iis",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Intelligent Interactive Systems (Artificial Intelligence & Machine Learning)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.upf.edu/web/iis",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.upf.edu/en/web/masters",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.A. in Public and Social Policy (UPF – Johns Hopkins University Collaboration)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.upf.edu/en/web/masters",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uc3m.es/master/cybersecurity",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Cybersecurity (Bilingual / English Track)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uc3m.es/master/cybersecurity",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uc3m.es/master/applied-artificial-intelligence",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Applied Artificial Intelligence",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uc3m.es/master/applied-artificial-intelligence",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://apps.uc.pt/courses/EN/course/8901",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Data Science and Engineering (FCTUC)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://apps.uc.pt/courses/EN/course/8901",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://apps.uc.pt/courses/EN/course/5641",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Energy for Sustainability",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://apps.uc.pt/courses/EN/course/5641",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.students.pw.edu.pl/index.php/Offer/M.Sc.-studies",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 2,
+      "sampleSource": "M.Sc. in Data Science (Faculty of Mathematics and Information Science)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.students.pw.edu.pl/index.php/Offer/M.Sc.-studies",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.muni.cz/en/bachelors-and-masters-study-programmes/24542-computer-systems-communication-and-security",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computer Systems, Communication and Security (Cybersecurity)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.muni.cz/en/bachelors-and-masters-study-programmes/24542-computer-systems-communication-and-security",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.muni.cz/en/bachelors-and-masters-study-programmes/23354-public-policy-and-human-resources",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.A. in Public Policy and Human Resources",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.muni.cz/en/bachelors-and-masters-study-programmes/23354-public-policy-and-human-resources",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://edu.unideb.hu/p/computer-science-msc",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Computer Science (Artificial Intelligence & Data Science)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://edu.unideb.hu/p/computer-science-msc",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://edu.unideb.hu/p/nursing-and-patient-care-bsc",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "B.Sc. in Nursing and Patient Care (EU-Recognized Registered Nurse Degree)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://edu.unideb.hu/p/nursing-and-patient-care-bsc",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.ist.osaka-u.ac.jp/english/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Information Science and Technology (IPC English Track — AI & Data Science)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.ist.osaka-u.ac.jp/english/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.bio.eng.osaka-u.ac.jp/ipfb/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Biotechnology (International Program of Frontier Biotechnology)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.bio.eng.osaka-u.ac.jp/ipfb/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.is.tohoku.ac.jp/en/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Information Sciences (English Graduate Program in AI & Data Science)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.is.tohoku.ac.jp/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.kankyo.tohoku.ac.jp/en/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Environmental Studies (International Graduate Program in Clean Energy & Sustainability)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.kankyo.tohoku.ac.jp/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://sec.korea.ac.kr/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Information Security & Cyber Defense (School of Cybersecurity)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://sec.korea.ac.kr/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "http://xai.korea.ac.kr/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Artificial Intelligence (Department of AI)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "http://xai.korea.ac.kr/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://ai.skku.edu/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Artificial Intelligence (College of Computing and Informatics)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://ai.skku.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://gsb.skku.edu/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in FinTech & Financial Engineering (SKK GSB / Graduate School)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://gsb.skku.edu/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.sutd.edu.sg/Admissions/Graduate/Masters-Programmes/Master-of-Science-in-Security-by-Design",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "B.Sc. in Design and Artificial Intelligence (DAI) / M.Sc. in Security by Design (Cybersecurity)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.sutd.edu.sg/Admissions/Graduate/Masters-Programmes/Master-of-Science-in-Security-by-Design",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://fintech.erg.cuhk.edu.hk/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Financial Technology (FinTech — Faculty of Engineering)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://fintech.erg.cuhk.edu.hk/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://eecs.nycu.edu.tw/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Electrical Engineering and Computer Science (EECS International Graduate Program — AI & Semiconductors)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://eecs.nycu.edu.tw/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://scai.iitd.ac.in/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Tech. in Machine Intelligence and Data Science (MINDS — Yardi School of AI)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://scai.iitd.ac.in/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://dsai.iitm.ac.in/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Interdisciplinary M.Tech. in Data Science and AI (Wadhwani School of Data Science & AI)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://dsai.iitm.ac.in/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://computing.utm.my/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Cyber Security (Faculty of Computing)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://computing.utm.my/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://mbzuai.ac.ae/study/msc-programs/master-of-science-in-machine-learning/",
+      "datasets": [
+        "courses"
+      ],
+      "recordCount": 1,
+      "sampleSource": "M.Sc. in Machine Learning (100% Fully Funded AI Fellowship)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://mbzuai.ac.ae/study/msc-programs/master-of-science-in-machine-learning/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
       "url": "https://www.polimi.it/en/education/laurea-magistrale-equivalent-to-master-of-science/programme-catalogue",
       "datasets": [
         "courses"
@@ -28020,7 +32674,7 @@
         "exchangePrograms",
         "evergreenGuides"
       ],
-      "recordCount": 3,
+      "recordCount": 4,
       "sampleSource": "Fulbright Foreign Student Program",
       "status": "WORKING",
       "httpCode": 200,
@@ -31406,7 +36060,7 @@
         "degreeRecognition",
         "evergreenGuides"
       ],
-      "recordCount": 2,
+      "recordCount": 3,
       "sampleSource": "DE — Zentralstelle für ausländisches Bildungswesen (ZAB) & Anabin Database (KMK)",
       "status": "WORKING",
       "httpCode": 200,
@@ -31589,7 +36243,7 @@
         "exchangePrograms",
         "evergreenGuides"
       ],
-      "recordCount": 2,
+      "recordCount": 3,
       "sampleSource": "Erasmus Mundus Joint Masters (EMJM)",
       "status": "WORKING",
       "httpCode": 200,
@@ -31693,7 +36347,7 @@
       "datasets": [
         "evergreenGuides"
       ],
-      "recordCount": 1,
+      "recordCount": 2,
       "sampleSource": "Study in Germany for Free: Public University Tuition, APS Certificate & Blocked Account Guide — Academic Evaluation Centre India (APS India)",
       "status": "WORKING",
       "httpCode": 200,
@@ -31914,7 +36568,7 @@
       "datasets": [
         "evergreenGuides"
       ],
-      "recordCount": 1,
+      "recordCount": 2,
       "sampleSource": "Statement of Purpose (SOP) & Academic Transcript Verification Standards (WES, ENIC-NARIC, Apostille) — ENIC-NARIC Networks — Official European & Global Recognition Portal",
       "status": "WORKING",
       "httpCode": 200,
@@ -31986,6 +36640,201 @@
       "finalUrl": "https://icp.gov.ae/en/services/golden-visa/",
       "errorMessage": null,
       "checkedAt": "2026-12-09T19:05:11.867Z"
+    },
+    {
+      "url": "https://www.make-it-in-germany.com/en/study-vocational-training/studies-in-germany",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Study in Canada vs. Germany vs. UK in 2026–2027: Tuition, Living Costs & Post-Study Work Compared — Make it in Germany — Official Federal Study & EU Blue Card Portal",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.make-it-in-germany.com/en/study-vocational-training/studies-in-germany",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 2,
+      "sampleSource": "Study in Canada vs. Germany vs. UK in 2026–2027: Tuition, Living Costs & Post-Study Work Compared — DAAD — International Programmes in Germany Official Directory",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.aps.org.cn/",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "How to Get an APS Certificate for Germany (India, Vietnam & China Official Process & Timeline) — APS China — Official Academic Evaluation Centre Beijing & Shanghai",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.aps.org.cn/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://vietnam.diplo.de/vn-vi/service/aps",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "How to Get an APS Certificate for Germany (India, Vietnam & China Official Process & Timeline) — German missions in Vietnam — Official APS Hanoi Guidelines",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://vietnam.diplo.de/vn-vi/service/aps",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://cataloguelangue.campusfrance.org/",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master's in Data Science & AI in Europe: Tuition-Free & Low-Tuition Public Universities — Campus France — Taught in English Catalogue (Data Science & AI)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://cataloguelangue.campusfrance.org/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://studyinaustria.at/en/",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Master's in Data Science & AI in Europe: Tuition-Free & Low-Tuition Public Universities — Study in Austria (OeAD) — Official English-Taught Degree Database",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://studyinaustria.at/en/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.study-in-germany.de/en/plan-your-studies/requirements/health-insurance/",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Student Health Insurance & Blocked Account Rules in Germany, France, Netherlands & Australia — Study in Germany — Official Health Insurance & Blocked Account Rules",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.study-in-germany.de/en/plan-your-studies/requirements/health-insurance/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://etudiant-etranger.ameli.fr/",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Student Health Insurance & Blocked Account Rules in Germany, France, Netherlands & Australia — Ameli France — Official Registration Portal for International Students",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://etudiant-etranger.ameli.fr/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.studyinnl.org/plan-your-stay/insurance",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Student Health Insurance & Blocked Account Rules in Germany, France, Netherlands & Australia — Study in NL (Nuffic) — Official Dutch Student Health Insurance & Work Rules",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.studyinnl.org/plan-your-stay/insurance",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.health.gov.au/resources/collections/overseas-student-health-cover-oshc-resources",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Student Health Insurance & Blocked Account Rules in Germany, France, Netherlands & Australia — Australian Department of Health & Home Affairs — Official OSHC Guidelines",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.health.gov.au/resources/collections/overseas-student-health-cover-oshc-resources",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.daad.de/en/study-and-research-in-germany/plan-your-studies/Apply-for-a-scholarship/",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "How to Write a Winning Scholarship Motivation Letter (DAAD, Erasmus Mundus, Chevening & Fulbright) — DAAD — Official Guidelines on Writing a Letter of Motivation",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.daad.de/en/study-and-research-in-germany/plan-your-studies/Apply-for-a-scholarship/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.chevening.org/scholarships/guidance/",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "How to Write a Winning Scholarship Motivation Letter (DAAD, Erasmus Mundus, Chevening & Fulbright) — Chevening — Official Application Essay Guidance & Eligibility Criteria",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.chevening.org/scholarships/guidance/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://education.ec.europa.eu/education-levels/higher-education/inclusive-and-connected-higher-education/european-credit-transfer-and-accumulation-system",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Credit Transfer, ECTS Grading Scale & GPA Conversion Guide for International Applicants — European Commission — Official ECTS Users’ Guide (European Higher Education Area)",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://education.ec.europa.eu/education-levels/higher-education/inclusive-and-connected-higher-education/european-credit-transfer-and-accumulation-system",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.uni-assist.de/en/tools/glossary-of-terms/description/details/modified-bavarian-formula/",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Credit Transfer, ECTS Grading Scale & GPA Conversion Guide for International Applicants — uni-assist e.V. — Official Modified Bavarian Formula & Grade Conversion Rules",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.uni-assist.de/en/tools/glossary-of-terms/description/details/modified-bavarian-formula/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
+    },
+    {
+      "url": "https://www.wes.org/grade-conversion-guide/",
+      "datasets": [
+        "evergreenGuides"
+      ],
+      "recordCount": 1,
+      "sampleSource": "Credit Transfer, ECTS Grading Scale & GPA Conversion Guide for International Applicants — WES iGPA Calculator & Country-by-Country Grading Scale Reference",
+      "status": "WORKING",
+      "httpCode": 200,
+      "finalUrl": "https://www.wes.org/grade-conversion-guide/",
+      "errorMessage": null,
+      "checkedAt": "2026-12-09T20:15:19.542Z"
     }
   ]
 }

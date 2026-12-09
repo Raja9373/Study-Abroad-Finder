@@ -3,6 +3,7 @@ import { TIER_2_COURSE_SEEDS } from './tier2Courses';
 import { TIER_2_BATCH_2_COURSE_SEEDS } from './tier2Batch2Courses';
 import { TIER_2_BATCH_3_COURSE_SEEDS } from './tier2Batch3Courses';
 import { TIER_2_BATCH_4_COURSE_SEEDS } from './tier2Batch4Courses';
+import { TIER_2_BATCH_5_COURSE_SEEDS } from './tier2Batch5Courses';
 import { GSC_PRIORITY_COURSES } from '../institutions/gscPriorityEnrichment';
 
 const TIER_2_COURSE_IDS = new Set([
@@ -13,6 +14,7 @@ const TIER_2_COURSE_IDS = new Set([
 const TIER_2_BATCH_3_COURSE_IDS = new Set([
   ...TIER_2_BATCH_3_COURSE_SEEDS.map((s) => s[0]),
   ...TIER_2_BATCH_4_COURSE_SEEDS.map((s) => s[0]),
+  ...TIER_2_BATCH_5_COURSE_SEEDS.map((s) => s[0]),
 ]);
 
 type CourseSeed = [
@@ -243,6 +245,7 @@ const BASE_VERIFIED_COURSES: CourseRecord[] = [
   ...TIER_2_BATCH_2_COURSE_SEEDS,
   ...TIER_2_BATCH_3_COURSE_SEEDS,
   ...TIER_2_BATCH_4_COURSE_SEEDS,
+  ...TIER_2_BATCH_5_COURSE_SEEDS,
 ].map(
   ([
     id,

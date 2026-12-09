@@ -1,6 +1,10 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, ChevronDown, ExternalLink, ShieldAlert } from 'lucide-react';
-import { ALL_COUNTRIES, getCountryBySlug } from '@/src/data/countries/registry';
+import { ALL_COUNTRIES, COUNTRIES_BY_ID, getCountryBySlug } from '@/src/data/countries/registry';
+import {
+  getCountryDepthProfile,
+  MAJOR_SENDING_CORRIDOR_ORIGINS,
+} from '@/src/data/countries/top30CountryDepth';
 import { VERIFIED_COURSES, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { OFFICIAL_SOURCES } from '@/src/data/sources';
@@ -61,6 +65,25 @@ export function CountryDetailPage({ slug }: { slug: string }) {
     () => (country ? buildCountryPaaFaqs(country) : []),
     [country]
   );
+
+  const depthProfile = useMemo(
+    () => (country ? getCountryDepthProfile(country) : null),
+    [country]
+  );
+
+  const peerProfiles = useMemo(() => {
+    if (!depthProfile) return [];
+    return depthProfile.peerComparisonIds
+      .map((pid) => {
+        const peerCountry = COUNTRIES_BY_ID[pid];
+        if (!peerCountry) return null;
+        return {
+          country: peerCountry,
+          profile: getCountryDepthProfile(peerCountry),
+        };
+      })
+      .filter((item): item is NonNullable<typeof item> => Boolean(item));
+  }, [depthProfile]);
 
   const localizedSeo = useMemo(() => {
     if (!country) {
@@ -325,6 +348,177 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {/* 2026–2027 Intake Timelines, Proof of Funds, Work Rights & Post-Study Work Benchmarks */}
+      {depthProfile && (
+        <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-white">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
+            <div>
+              <p className="text-xs font-mono font-semibold text-blue-800 uppercase">
+                {depthProfile.isTop30Flagship
+                  ? 'Top-30 Flagship Destination Benchmark · 2026–2027'
+                  : 'Verified Statutory Academic & Visa Benchmark · 2026–2027'}
+              </p>
+              <h2 className="mt-1 font-display font-bold text-xl text-slate-950">
+                {country.name} 2026–2027 Academic Intakes, Proof of Funds &amp; Post-Study Work Summary
+              </h2>
+            </div>
+            <Link
+              to="/compare"
+              className="text-xs font-semibold text-blue-700 hover:underline shrink-0"
+            >
+              Compare Side-by-Side →
+            </Link>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="border border-slate-200 rounded-lg p-3.5 bg-slate-50/70">
+              <p className="text-xs font-mono font-semibold text-slate-500 uppercase">
+                Primary &amp; Secondary Intakes
+              </p>
+              <p className="mt-1.5 text-xs font-semibold text-slate-950 leading-relaxed">
+                Primary: {depthProfile.primaryIntake2026}
+              </p>
+              <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                Secondary: {depthProfile.secondaryIntake2027}
+              </p>
+              <p className="mt-1.5 text-[11px] font-mono text-blue-800">
+                Deadlines: {depthProfile.applicationWindow2026}
+              </p>
+            </div>
+
+            <div className="border border-slate-200 rounded-lg p-3.5 bg-slate-50/70">
+              <p className="text-xs font-mono font-semibold text-slate-500 uppercase">
+                Proof of Funds Threshold
+              </p>
+              <p className="mt-1.5 text-xs font-semibold text-slate-950 leading-relaxed">
+                {depthProfile.proofOfFundsThreshold}
+              </p>
+              <p className="mt-1.5 text-[11px] text-slate-600">
+                Visa Lead Time: {depthProfile.visaFilingLeadTime}
+              </p>
+            </div>
+
+            <div className="border border-slate-200 rounded-lg p-3.5 bg-slate-50/70">
+              <p className="text-xs font-mono font-semibold text-slate-500 uppercase">
+                International Tuition Band
+              </p>
+              <p className="mt-1.5 text-xs font-semibold text-slate-950 leading-relaxed">
+                {depthProfile.tuitionBandBenchmark}
+              </p>
+              <p className="mt-1.5 text-[11px] text-slate-600">
+                Part-Time Work: {depthProfile.partTimeWorkBenchmark}
+              </p>
+            </div>
+
+            <div className="border border-slate-200 rounded-lg p-3.5 bg-slate-50/70">
+              <p className="text-xs font-mono font-semibold text-slate-500 uppercase">
+                Post-Study Work Duration
+              </p>
+              <p className="mt-1.5 text-xs font-semibold text-slate-950 leading-relaxed">
+                {depthProfile.postStudyWorkBenchmark}
+              </p>
+              <Link
+                to="/post-study-work"
+                className="mt-2 inline-block text-[11px] font-semibold text-blue-700 hover:underline"
+              >
+                Full Post-Study Work Directory →
+              </Link>
+            </div>
+          </div>
+
+          {/* Direct Comparison Matrix Against Peer Destinations */}
+          {peerProfiles.length > 0 && (
+            <div className="mt-6 pt-5 border-t border-slate-200">
+              <h3 className="font-display font-semibold text-base text-slate-950">
+                Direct Comparison Matrix: {country.name} vs. Peer Study Destinations (2026–2027)
+              </h3>
+              <p className="mt-0.5 text-xs text-slate-600">
+                Side-by-side benchmark of international tuition bands, statutory proof-of-funds thresholds, student work hours, and post-study work duration against peer study hubs.
+              </p>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-slate-500 font-mono">
+                      <th className="py-2.5 pe-3">Benchmark Metric</th>
+                      <th className="py-2.5 pe-3 bg-blue-50/70 text-blue-950 font-semibold px-2">
+                        {country.name} ({country.id})
+                      </th>
+                      {peerProfiles.map((p) => (
+                        <th key={p.country.id} className="py-2.5 pe-3 font-semibold text-slate-900">
+                          <Link
+                            to={`/countries/${p.country.slug}`}
+                            className="text-blue-700 hover:underline"
+                          >
+                            {p.country.name} ({p.country.id})
+                          </Link>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <td className="py-2.5 pe-3 font-semibold text-slate-800">Primary 2026 Intake</td>
+                      <td className="py-2.5 pe-3 bg-blue-50/40 px-2 font-medium text-slate-950">
+                        {depthProfile.primaryIntake2026}
+                      </td>
+                      {peerProfiles.map((p) => (
+                        <td key={p.country.id} className="py-2.5 pe-3 text-slate-700">
+                          {p.profile.primaryIntake2026}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 pe-3 font-semibold text-slate-800">Annual Tuition Band</td>
+                      <td className="py-2.5 pe-3 bg-blue-50/40 px-2 font-medium text-slate-950">
+                        {depthProfile.tuitionBandBenchmark}
+                      </td>
+                      {peerProfiles.map((p) => (
+                        <td key={p.country.id} className="py-2.5 pe-3 text-slate-700">
+                          {p.profile.tuitionBandBenchmark}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 pe-3 font-semibold text-slate-800">Proof of Funds (2026–2027)</td>
+                      <td className="py-2.5 pe-3 bg-blue-50/40 px-2 font-medium text-slate-950">
+                        {depthProfile.proofOfFundsThreshold}
+                      </td>
+                      {peerProfiles.map((p) => (
+                        <td key={p.country.id} className="py-2.5 pe-3 text-slate-700">
+                          {p.profile.proofOfFundsThreshold}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 pe-3 font-semibold text-slate-800">Part-Time Work Rights</td>
+                      <td className="py-2.5 pe-3 bg-blue-50/40 px-2 font-medium text-slate-950">
+                        {depthProfile.partTimeWorkBenchmark}
+                      </td>
+                      {peerProfiles.map((p) => (
+                        <td key={p.country.id} className="py-2.5 pe-3 text-slate-700">
+                          {p.profile.partTimeWorkBenchmark}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 pe-3 font-semibold text-slate-800">Post-Study Work Permit</td>
+                      <td className="py-2.5 pe-3 bg-blue-50/40 px-2 font-medium text-slate-950">
+                        {depthProfile.postStudyWorkBenchmark}
+                      </td>
+                      {peerProfiles.map((p) => (
+                        <td key={p.country.id} className="py-2.5 pe-3 text-slate-700">
+                          {p.profile.postStudyWorkBenchmark}
+                        </td>
+                      ))}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Structured 7 Sections */}
       <section className="mt-8 space-y-4">
         <h2 className="font-display font-bold text-xl text-slate-950">
@@ -524,7 +718,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
               to="/guides"
               className="text-xs font-semibold text-blue-700 hover:underline shrink-0"
             >
-              All 10 Official-Source Guides →
+              All 16 Official-Source Guides →
             </Link>
           </div>
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -632,17 +826,46 @@ export function CountryDetailPage({ slug }: { slug: string }) {
 
         <div className="pt-4 border-t border-slate-100">
           <h3 className="font-display font-semibold text-sm text-slate-950">
-            Top Student Visa Routes to {country.name}
+            Bilateral Student Visa Pathways from Major Sending Countries to {country.name}
           </h3>
-          <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
-            {TOP_ORIGIN_ROUTE_TARGETS.filter((o) => o.id !== country.id).map((orig) => (
-              <Link
+          <p className="mt-0.5 text-xs text-slate-600">
+            Country-specific credential attestation, APS/Apostille, proof-of-funds, and embassy student visa filing pathways paired with VisaApply.org immigration corridors.
+          </p>
+          <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            {MAJOR_SENDING_CORRIDOR_ORIGINS.filter((o) => o.id !== country.id).map((orig) => (
+              <div
                 key={orig.id}
-                to={`/routes/${orig.slug}-to-${country.slug}`}
-                className="px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50 text-blue-700 hover:bg-blue-50 font-medium"
+                className="border border-slate-200 rounded-md p-3 bg-slate-50/70 flex flex-col justify-between gap-2"
               >
-                {orig.name} to {country.name} Visa →
-              </Link>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-slate-950">
+                      {orig.name} ({orig.id}) → {country.name} ({country.id})
+                    </span>
+                    <span className="font-mono text-[11px] text-blue-800">2026–2027 Corridor</span>
+                  </div>
+                  <p className="mt-1 text-slate-600 leading-relaxed">
+                    {orig.complianceHighlight(country.id, country.name)}
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 font-semibold">
+                  <Link
+                    to={`/routes/${orig.slug}-to-${country.slug}`}
+                    className="text-blue-700 hover:underline"
+                  >
+                    {orig.name} to {country.name} Route Guide →
+                  </Link>
+                  <a
+                    href={`https://www.visaapply.org/immigration/${country.id.toLowerCase()}/student`}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-1 text-slate-700 hover:text-blue-700 hover:underline"
+                  >
+                    <span>VisaApply.org ({orig.id}→{country.id})</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
             ))}
           </div>
         </div>

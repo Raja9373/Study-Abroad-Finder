@@ -3,6 +3,7 @@ import { TIER_2_BATCH_1_INSTITUTIONS } from './tier2Institutions';
 import { TIER_2_BATCH_2_INSTITUTIONS } from './tier2Batch2Institutions';
 import { TIER_2_BATCH_3_INSTITUTIONS } from './tier2Batch3Institutions';
 import { TIER_2_BATCH_4_INSTITUTIONS } from './tier2Batch4Institutions';
+import { TIER_2_BATCH_5_INSTITUTIONS } from './tier2Batch5Institutions';
 import { INSTITUTION_SLUG_ALIASES } from './gscPriorityEnrichment';
 
 export const VERIFIED_INSTITUTIONS: InstitutionRecord[] = [
@@ -1191,6 +1192,7 @@ export const VERIFIED_INSTITUTIONS: InstitutionRecord[] = [
   ...TIER_2_BATCH_2_INSTITUTIONS,
   ...TIER_2_BATCH_3_INSTITUTIONS,
   ...TIER_2_BATCH_4_INSTITUTIONS,
+  ...TIER_2_BATCH_5_INSTITUTIONS,
 ];
 
 export const INSTITUTIONS_BY_ID: Record<string, InstitutionRecord> = Object.fromEntries(

@@ -738,10 +738,53 @@ export function ToolsPage() {
 
           <AdSlot slotId="tools-bottom" format="inline" />
 
+          {/* Bidirectional Topic Cluster: Companion Evergreen Guides for Student Calculators */}
+          <div className="border border-slate-200 rounded-lg p-5 bg-white">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="font-display font-bold text-base text-slate-950">
+                  Companion Official-Source Methodology &amp; Study Guides (/guides)
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-600">
+                  Deep-dive statutory formulas and regulatory rules backing our 15 public calculators.
+                </p>
+              </div>
+              <Link to="/guides" className="text-xs font-semibold text-blue-700 hover:underline shrink-0">
+                View All 16 Official-Source Guides →
+              </Link>
+            </div>
+            <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs font-semibold">
+              <Link
+                to="/guides/credit-transfer-ects-grading-scale-and-gpa-conversion-guide"
+                className="p-3 border border-slate-200 rounded-md bg-slate-50 text-slate-900 hover:border-blue-300 hover:text-blue-700"
+              >
+                Guide #16: Credit Transfer, ECTS Grading Scale &amp; Bavarian GPA Conversion Formula →
+              </Link>
+              <Link
+                to="/guides/study-in-canada-vs-germany-vs-uk-2026-2027-comparison"
+                className="p-3 border border-slate-200 rounded-md bg-slate-50 text-slate-900 hover:border-blue-300 hover:text-blue-700"
+              >
+                Guide #11: Study in Canada vs. Germany vs. UK in 2026–2027 (Tuition, Proof of Funds &amp; PGWP) →
+              </Link>
+              <Link
+                to="/guides/student-health-insurance-and-blocked-account-rules-germany-france-netherlands-australia"
+                className="p-3 border border-slate-200 rounded-md bg-slate-50 text-slate-900 hover:border-blue-300 hover:text-blue-700"
+              >
+                Guide #14: Student Health Insurance &amp; Blocked Account Rules (DE, FR, NL &amp; AU) →
+              </Link>
+              <Link
+                to="/guides/how-to-get-aps-certificate-for-germany-india-vietnam-china"
+                className="p-3 border border-slate-200 rounded-md bg-slate-50 text-slate-900 hover:border-blue-300 hover:text-blue-700"
+              >
+                Guide #12: How to Get an APS Certificate for Germany (India, Vietnam &amp; China) →
+              </Link>
+            </div>
+          </div>
+
           <CiteDataBox
             pageTitle="15 Free Study Abroad Calculators & International Student Planning Tools"
             canonicalPath="/tools"
-            verifiedDate="2026-12-06"
+            verifiedDate="2026-12-09"
           />
         </section>
       </div>

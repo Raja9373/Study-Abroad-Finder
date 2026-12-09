@@ -215,7 +215,50 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
         <AdSlot slotId={`scholarship-${scholarship.id}-inline`} format="inline" />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 border border-slate-200 rounded-lg p-5 bg-slate-50 text-xs font-semibold">
+      {/* Bidirectional Topic Cluster: Scholarship Motivation Letter, GPA & Application Guides */}
+      <section className="mt-6 border border-slate-200 rounded-lg p-5 bg-white">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 className="font-display font-semibold text-base text-slate-950">
+              Official-Source Scholarship Essay, GPA Conversion &amp; Visa Guides
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-600">
+              Step-by-step motivation letter rubrics, Modified Bavarian / 4.0 GPA conversion formulas, and credential verification guides for {scholarship.name} applicants.
+            </p>
+          </div>
+          <Link to="/guides" className="text-xs font-semibold text-blue-700 hover:underline shrink-0">
+            All 16 Evergreen Guides →
+          </Link>
+        </div>
+        <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <Link
+            to="/guides/how-to-write-winning-scholarship-motivation-letter-daad-erasmus-chevening-fulbright"
+            className="p-3 border border-slate-200 rounded-md bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 font-semibold text-slate-900"
+          >
+            Guide #15: How to Write a Winning Scholarship Motivation Letter (DAAD, Erasmus Mundus, Chevening &amp; Fulbright) →
+          </Link>
+          <Link
+            to="/guides/fully-funded-government-scholarships-chevening-fulbright-daad-erasmus-mext"
+            className="p-3 border border-slate-200 rounded-md bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 font-semibold text-slate-900"
+          >
+            Guide #3: Fully Funded Government Scholarships Guide (Stipends, Quotas &amp; Selection Timelines) →
+          </Link>
+          <Link
+            to="/guides/credit-transfer-ects-grading-scale-and-gpa-conversion-guide"
+            className="p-3 border border-slate-200 rounded-md bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 font-semibold text-slate-900"
+          >
+            Guide #16: Credit Transfer, ECTS Grading Scale &amp; GPA Conversion Guide →
+          </Link>
+          <Link
+            to="/tools"
+            className="p-3 border border-slate-200 rounded-md bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 font-semibold text-blue-800"
+          >
+            Interactive GPA, ECTS &amp; Scholarship Eligibility Calculators (/tools) →
+          </Link>
+        </div>
+      </section>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-slate-200 rounded-lg p-5 bg-slate-50 text-xs font-semibold">
         <Link to="/scholarships/eligibility" className="text-blue-700 hover:underline">
           Run Interactive Scholarship Eligibility Checker →
         </Link>

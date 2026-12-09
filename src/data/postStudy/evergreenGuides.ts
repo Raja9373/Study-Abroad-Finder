@@ -1,3 +1,5 @@
+import { BATCH_5_EVERGREEN_GUIDES } from './batch5EvergreenGuides';
+
 export interface EvergreenGuideSource {
   label: string;
   authority: string;
@@ -1022,6 +1024,7 @@ export const EVERGREEN_GUIDES: EvergreenGuideRecord[] = [
       },
     ],
   },
+  ...BATCH_5_EVERGREEN_GUIDES,
 ];
 
 export const EVERGREEN_GUIDES_BY_SLUG: Record<string, EvergreenGuideRecord> =

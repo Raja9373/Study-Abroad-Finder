@@ -20,7 +20,10 @@ import {
   GSC_EVERGREEN_GLOSSARY_FAQS,
   TrendingCorridorsAndGlossary,
 } from '@/src/components/TrendingCorridorsAndGlossary';
-import { getGuideTopCountryHubs } from '@/src/lib/topicalCluster';
+import {
+  getGuideRelatedUniversitiesAndScholarships,
+  getGuideTopCountryHubs,
+} from '@/src/lib/topicalCluster';
 
 const GUIDE_CATEGORIES: Array<'ALL' | EvergreenGuideRecord['category']> = [
   'ALL',
@@ -70,14 +73,14 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
           </h1>
           <p className="mt-2 text-sm text-slate-600">
             We could not find an evergreen guide matching &ldquo;{slug}&rdquo;.
-            Browse all 10 official-source study guides below.
+            Browse all 16 official-source study guides below.
           </p>
           <Link
             to="/guides"
             className="mt-5 inline-flex items-center gap-1.5 px-4 py-2 bg-blue-700 text-white rounded-md text-sm font-semibold"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>All 10 Official-Source Study Guides</span>
+            <span>All 16 Official-Source Study Guides</span>
           </Link>
         </div>
       );
@@ -87,6 +90,10 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
     const prevGuide = idx > 0 ? EVERGREEN_GUIDES[idx - 1] : null;
     const nextGuide =
       idx < EVERGREEN_GUIDES.length - 1 ? EVERGREEN_GUIDES[idx + 1] : null;
+    const {
+      universities: relatedUniversities,
+      scholarships: relatedScholarships,
+    } = getGuideRelatedUniversitiesAndScholarships(guide.slug);
 
     const jsonLd = [
       {
@@ -378,24 +385,71 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
           </div>
         </section>
 
-        {/* Related Modules & Companion Visa Portal Notice */}
+        {/* Related Modules, Featured Universities, Scholarships & Calculators */}
         <section className="mt-8 space-y-4">
-          <div className="border border-slate-200 rounded-lg p-5 bg-white">
-            <h2 className="font-display font-bold text-sm text-slate-950">
-              Explore Related StudyAbroadFinder Directories &amp; Calculators
-            </h2>
-            <div className="mt-3 flex flex-wrap gap-2.5">
-              {guide.relatedModuleLinks.map((link) => (
+          <div className="border border-slate-200 rounded-lg p-5 bg-white space-y-5">
+            <div>
+              <h2 className="font-display font-bold text-sm text-slate-950">
+                Explore Related StudyAbroadFinder Directories &amp; Student Calculators
+              </h2>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {guide.relatedModuleLinks.map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-blue-200 bg-blue-50 text-blue-900 rounded-md text-xs font-semibold hover:bg-blue-100"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                ))}
                 <Link
-                  key={link.to}
-                  to={link.to}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-blue-200 bg-blue-50 text-blue-900 rounded-md text-xs font-semibold hover:bg-blue-100"
+                  to="/tools"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-slate-200 bg-slate-50 text-slate-800 rounded-md text-xs font-semibold hover:bg-blue-50 hover:text-blue-800"
                 >
-                  <span>{link.label}</span>
+                  <span>15 Public Study-Abroad Calculators (GPA, ECTS, Proof of Funds &amp; ROI)</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-              ))}
+              </div>
             </div>
+
+            {relatedUniversities.length > 0 && (
+              <div className="pt-4 border-t border-slate-100">
+                <h3 className="font-display font-semibold text-xs text-slate-700 uppercase font-mono">
+                  Featured Accredited Universities Covered in This Guide
+                </h3>
+                <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
+                  {relatedUniversities.map((u) => (
+                    <Link
+                      key={u.id}
+                      to={`/universities/${u.slug}`}
+                      className="px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50 text-slate-800 hover:text-blue-700 hover:border-blue-300 font-medium"
+                    >
+                      {u.name} ({u.countryId}) →
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {relatedScholarships.length > 0 && (
+              <div className="pt-4 border-t border-slate-100">
+                <h3 className="font-display font-semibold text-xs text-slate-700 uppercase font-mono">
+                  Featured Government &amp; University Scholarships for These Destinations
+                </h3>
+                <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
+                  {relatedScholarships.map((s) => (
+                    <Link
+                      key={s.id}
+                      to={`/scholarships/${s.slug}`}
+                      className="px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50 text-slate-800 hover:text-blue-700 hover:border-blue-300 font-medium"
+                    >
+                      {s.name} ({s.countryId}) →
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="mt-8">
@@ -422,7 +476,7 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
               to="/guides"
               className="px-4 py-2.5 border border-slate-300 rounded-md text-xs font-semibold text-slate-800 hover:bg-slate-50"
             >
-              ← All 10 Official-Source Study Guides
+              ← All 16 Official-Source Study Guides
             </Link>
           )}
           {nextGuide && (
@@ -443,7 +497,7 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: '10 Evergreen Official-Source Study-Abroad Guides — StudyAbroadFinder.com',
+      name: '16 Evergreen Official-Source Study-Abroad Guides — StudyAbroadFinder.com',
       description:
         'Deeply researched, factual study-abroad guides citing official higher-education ministries, ENIC-NARIC & WES credential evaluators, and national immigration authorities.',
       url: 'https://www.studyabroadfinder.com/guides',
@@ -483,8 +537,8 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="10 Official-Source Evergreen Study-Abroad Guides — StudyAbroadFinder.com"
-        description="Factual, citation-backed guides on tuition-free German public universities, UK Graduate Route vs Canada PGWP vs Australia Subclass 485, Chevening/Fulbright/DAAD/Erasmus/MEXT scholarships, IELTS/TOEFL/PTE/Duolingo benchmarks, MOI waivers, MBBS accreditation, student work rights, and WES/ENIC-NARIC verification."
+        title="16 Official-Source Evergreen Study-Abroad Guides (2026–2027) — StudyAbroadFinder.com"
+        description="16 factual, citation-backed study-abroad guides covering Canada vs Germany vs UK, APS certificates (India, Vietnam, China), tuition-free European AI/Data Science Master's, health insurance & blocked accounts, DAAD/Chevening/Erasmus/Fulbright motivation letters, ECTS & Bavarian GPA conversion, and post-study work rules."
         canonicalPath="/guides"
         jsonLd={indexJsonLd}
       />
@@ -497,7 +551,7 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
           / Evergreen Official-Source Study Guides
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          10 Evergreen Official-Source Study-Abroad Guides
+          16 Evergreen Official-Source Study-Abroad Guides (2026–2027)
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
           Deeply researched reference guides cross-checked against higher-education
