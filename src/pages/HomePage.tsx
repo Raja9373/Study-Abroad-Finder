@@ -12,6 +12,7 @@ import {
 import { ALL_COUNTRIES, TIER_1_COUNTRIES, getVerificationAuditStats } from '@/src/data/countries/registry';
 import { VERIFIED_COURSES, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
+import { EVERGREEN_GUIDES } from '@/src/data/postStudy/evergreenGuides';
 import { CORE_MODULES } from '@/src/data/modules';
 import { Link, useRouter } from '@/src/lib/router';
 import { getUiStrings } from '@/src/lib/i18n';
@@ -445,6 +446,50 @@ export function HomePage() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* 10 Evergreen Official-Source Study-Abroad Guides */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 className="font-display font-bold text-2xl text-slate-950">
+              10 Evergreen Official-Source Study-Abroad Guides
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Deeply researched reference guides citing higher-education ministries, ENIC-NARIC &amp; WES credential evaluators, and national immigration authorities.
+            </p>
+          </div>
+          <Link
+            to="/guides"
+            className="text-sm font-semibold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+          >
+            <span>Browse all 10 official-source guides</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {EVERGREEN_GUIDES.map((g) => (
+            <Link
+              key={g.id}
+              to={`/guides/${g.slug}`}
+              className="group border border-slate-200 rounded-lg p-4 bg-white hover:border-blue-300 transition-colors flex items-start justify-between gap-3"
+            >
+              <div>
+                <p className="text-xs font-mono font-semibold text-blue-800">
+                  Guide #{g.number} · {g.category}
+                </p>
+                <h3 className="mt-1 font-display font-semibold text-sm sm:text-base text-slate-950 group-hover:text-blue-700 leading-snug">
+                  {g.title}
+                </h3>
+              </div>
+              <ArrowRight
+                className="w-4 h-4 text-slate-400 group-hover:text-blue-700 shrink-0 mt-1"
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
         </div>
       </section>
 

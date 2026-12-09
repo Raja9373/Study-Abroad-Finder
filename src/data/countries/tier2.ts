@@ -2,6 +2,7 @@ import type { CountryRecord, WorldRegion } from '@/src/types/education';
 import { TIER_2_BATCH_1_VERIFIED } from './tier2Batch1';
 import { TIER_2_BATCH_2_VERIFIED } from './tier2Batch2';
 import { TIER_2_BATCH_3_SEEDS, TIER_2_BATCH_3_VERIFIED } from './tier2Batch3';
+import { TIER_2_BATCH_4_SEEDS, TIER_2_BATCH_4_VERIFIED } from './tier2Batch4';
 
 interface Tier2Seed {
   id: string;
@@ -234,7 +235,11 @@ const TIER_2_SEEDS: Tier2Seed[] = [
   },
 ];
 
-export const TIER_2_COUNTRIES: CountryRecord[] = [...TIER_2_SEEDS, ...TIER_2_BATCH_3_SEEDS].map((s) => {
+export const TIER_2_COUNTRIES: CountryRecord[] = [
+  ...TIER_2_SEEDS,
+  ...TIER_2_BATCH_3_SEEDS,
+  ...TIER_2_BATCH_4_SEEDS,
+].map((s) => {
   const base: CountryRecord = {
     id: s.id,
     alpha3: s.alpha3,
@@ -307,6 +312,7 @@ export const TIER_2_COUNTRIES: CountryRecord[] = [...TIER_2_SEEDS, ...TIER_2_BAT
   const verifiedOverride =
     TIER_2_BATCH_1_VERIFIED[s.id] ??
     TIER_2_BATCH_2_VERIFIED[s.id] ??
-    TIER_2_BATCH_3_VERIFIED[s.id];
+    TIER_2_BATCH_3_VERIFIED[s.id] ??
+    TIER_2_BATCH_4_VERIFIED[s.id];
   return verifiedOverride ? { ...base, ...verifiedOverride } : base;
 });

@@ -126,6 +126,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 Study Finder
               </Link>
               <Link
+                to="/guides"
+                onClick={() => setMobileOpen(false)}
+                className="px-3 py-2.5 rounded-md text-sm font-medium bg-slate-50 border border-slate-200 text-slate-700"
+              >
+                10 Study Guides
+              </Link>
+              <Link
                 to="/data-audit"
                 onClick={() => setMobileOpen(false)}
                 className="px-3 py-2.5 rounded-md text-sm font-medium bg-slate-50 border border-slate-200 text-slate-700"
@@ -215,6 +222,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h2 className="text-sm font-semibold text-slate-900">Transparency &amp; Tools</h2>
               <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                <li>
+                  <Link to="/guides" className="hover:text-slate-950">
+                    10 Evergreen Study Guides
+                  </Link>
+                </li>
                 <li>
                   <Link to="/tools" className="hover:text-slate-950">
                     15 Free Student Calculators

@@ -1,7 +1,11 @@
 import type { CountryRecord, WorldRegion } from '@/src/types/education';
 import { TIER_2_BATCH_3_SEEDS } from './tier2Batch3';
+import { TIER_2_BATCH_4_SEEDS } from './tier2Batch4';
 
-const BATCH_3_PROMOTED_IDS = new Set(TIER_2_BATCH_3_SEEDS.map((s) => s.id));
+const BATCH_3_PROMOTED_IDS = new Set([
+  ...TIER_2_BATCH_3_SEEDS.map((s) => s.id),
+  ...TIER_2_BATCH_4_SEEDS.map((s) => s.id),
+]);
 
 type CompactTier3Tuple = [
   id: string,

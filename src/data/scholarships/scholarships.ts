@@ -1,6 +1,7 @@
 import type { ScholarshipRecord } from '@/src/types/education';
 import { BATCH_3_SCHOLARSHIPS } from './batch3Scholarships';
 import { BATCH_4_SCHOLARSHIPS } from './batch4Scholarships';
+import { BATCH_5_SCHOLARSHIPS } from './batch5Scholarships';
 
 export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
   {
@@ -687,6 +688,7 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
   },
   ...BATCH_3_SCHOLARSHIPS,
   ...BATCH_4_SCHOLARSHIPS,
+  ...BATCH_5_SCHOLARSHIPS,
 ];
 
 export const SCHOLARSHIPS_BY_SLUG: Record<string, ScholarshipRecord> = Object.fromEntries(

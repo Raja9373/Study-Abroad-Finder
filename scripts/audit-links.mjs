@@ -40,6 +40,7 @@ import {
   DEGREE_RECOGNITION_RECORDS,
   EXCHANGE_RESEARCH_PROGRAMS,
 } from './src/data/postStudy/degreeRecognitionAndExchange.ts';
+import { EVERGREEN_GUIDES } from './src/data/postStudy/evergreenGuides.ts';
 
 const rows = [];
 const push = (dataset, sampleSource, url) => {
@@ -139,6 +140,12 @@ for (const rec of DEGREE_RECOGNITION_RECORDS) {
 
 for (const ex of EXCHANGE_RESEARCH_PROGRAMS) {
   push('exchangePrograms', ex.name, ex.officialUrl);
+}
+
+for (const eg of EVERGREEN_GUIDES) {
+  for (const src of eg.officialSources) {
+    push('evergreenGuides', eg.title + ' — ' + src.label, src.url);
+  }
 }
 
 process.stdout.write(JSON.stringify(rows));

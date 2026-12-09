@@ -3,15 +3,16 @@
  * StudyAbroadFinder.com — Dynamic XML Sitemap & Sitemap Index Generator
  * Regenerates public/sitemap.xml and public/sitemap-index.xml directly from the
  * typed TypeScript registries via tsx:
- *  - Core static & legal trust routes (14)
+ *  - Core static & legal trust routes (15, including /guides)
  *  - All 20 platform module hub routes (18 unique)
- *  - 80 Officially Verified country hubs (/countries/:slug) — unverified Tier-3 countries are kept strictly noindex & excluded
- *  - 180 verified university profiles (/universities/:slug)
- *  - 360 verified degree courses (/courses/:slug)
- *  - 100 verified scholarships (/scholarships/:slug)
- *  - 100 student city cost-of-living profiles (/costs/:cityId)
+ *  - 130 Officially Verified country hubs (/countries/:slug) — unverified Tier-3 countries are kept strictly noindex & excluded
+ *  - 280 verified university profiles (/universities/:slug)
+ *  - 560 verified degree courses (/courses/:slug)
+ *  - 150 verified scholarships (/scholarships/:slug)
+ *  - 150 student city cost-of-living profiles (/costs/:cityId)
  *  - 15 student knowledge centre guides (/knowledge-centre/:slug)
- *  - 316 verified origin-to-destination visa route guides (/routes/:origin-to-:dest)
+ *  - 10 evergreen official-source study guides (/guides/:slug)
+ *  - 516 verified origin-to-destination visa route guides (/routes/:origin-to-:dest)
  */
 
 import fs from 'node:fs';
@@ -33,6 +34,7 @@ import { VERIFIED_INSTITUTIONS, VERIFIED_COURSES } from './src/data/institutions
 import { VERIFIED_SCHOLARSHIPS } from './src/data/scholarships.ts';
 import { CITY_LIVING_COSTS } from './src/data/visaRules.ts';
 import { KNOWLEDGE_GUIDES } from './src/data/postStudy/knowledgeCentre.ts';
+import { EVERGREEN_GUIDES } from './src/data/postStudy/evergreenGuides.ts';
 import { CORE_MODULES } from './src/data/modules.ts';
 
 const verifiedCountries = ALL_COUNTRIES.filter((c) => c.verificationStatus === 'OFFICIALLY_VERIFIED');
@@ -45,6 +47,7 @@ console.log(JSON.stringify({
   scholarshipSlugs: VERIFIED_SCHOLARSHIPS.map((s) => s.slug),
   cityCostIds: CITY_LIVING_COSTS.map((c) => c.id),
   guideSlugs: KNOWLEDGE_GUIDES.map((g) => g.slug),
+  evergreenGuideSlugs: EVERGREEN_GUIDES.map((g) => g.slug),
 }));
 `;
   const stdout = execFileSync('npx', ['tsx', '-e', code], {
@@ -64,6 +67,7 @@ function buildSitemap() {
     scholarshipSlugs,
     cityCostIds,
     guideSlugs,
+    evergreenGuideSlugs,
   } = extractRegistryRoutes();
 
   const staticRoutes = [
@@ -71,6 +75,7 @@ function buildSitemap() {
     { path: '/countries', priority: '0.9', changefreq: 'weekly' },
     { path: '/compare', priority: '0.9', changefreq: 'monthly' },
     { path: '/tools', priority: '0.9', changefreq: 'monthly' },
+    { path: '/guides', priority: '0.9', changefreq: 'weekly' },
     { path: '/data-audit', priority: '0.9', changefreq: 'weekly' },
     { path: '/scholarships/fully-funded', priority: '0.8', changefreq: 'weekly' },
     { path: '/scholarships/eligibility', priority: '0.8', changefreq: 'monthly' },
@@ -115,6 +120,7 @@ function buildSitemap() {
   for (const s of scholarshipSlugs) addEntry(`/scholarships/${s}`, '0.8', 'weekly');
   for (const id of cityCostIds) addEntry(`/costs/${id}`, '0.7', 'monthly');
   for (const s of guideSlugs) addEntry(`/knowledge-centre/${s}`, '0.7', 'monthly');
+  for (const s of evergreenGuideSlugs) addEntry(`/guides/${s}`, '0.8', 'weekly');
   for (const p of routePaths) addEntry(p, '0.7', 'monthly');
 
   const xml = [
@@ -148,7 +154,8 @@ function buildSitemap() {
   console.log(
     `[generate-sitemap] Wrote ${entries.length} canonical URLs to public/sitemap.xml and public/sitemap-index.xml ` +
       `(verifiedCountries=${verifiedCountrySlugs.length}, universities=${uniSlugs.length}, courses=${courseSlugs.length}, ` +
-      `scholarships=${scholarshipSlugs.length}, cities=${cityCostIds.length}, guides=${guideSlugs.length}, routes=${routePaths.length})`
+      `scholarships=${scholarshipSlugs.length}, cities=${cityCostIds.length}, knowledgeGuides=${guideSlugs.length}, ` +
+      `evergreenGuides=${evergreenGuideSlugs.length}, routes=${routePaths.length})`
   );
 }
 

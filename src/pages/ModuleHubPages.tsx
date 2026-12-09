@@ -338,7 +338,7 @@ export function CountryDimensionModulePage({
             checked={tierOnly}
             onChange={(e) => setTierOnly(e.target.checked)}
           />
-          <span>Show Tier 1 & 2 (80 verified destinations)</span>
+          <span>Show Tier 1 & 2 (130 verified destinations)</span>
         </label>
       </div>
 

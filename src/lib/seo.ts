@@ -5,6 +5,7 @@ import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { CITY_LIVING_COSTS } from '@/src/data/studentLife/livingCostsAndWork';
 import { CORE_MODULES } from '@/src/data/modules';
 import { KNOWLEDGE_GUIDES } from '@/src/data/postStudy/knowledgeCentre';
+import { EVERGREEN_GUIDES } from '@/src/data/postStudy/evergreenGuides';
 import { SUPPORTED_LOCALES } from '@/src/lib/i18n';
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from '@/src/config/site';
 
@@ -146,6 +147,7 @@ export function buildSitemapXml(baseUrl = SITE_URL): string {
     '/countries',
     '/compare',
     '/tools',
+    '/guides',
     '/data-audit',
     '/scholarships/fully-funded',
     '/scholarships/eligibility',
@@ -163,6 +165,7 @@ export function buildSitemapXml(baseUrl = SITE_URL): string {
   const scholarshipPaths = VERIFIED_SCHOLARSHIPS.map((s) => `/scholarships/${s.slug}`);
   const cityCostPaths = CITY_LIVING_COSTS.map((c) => `/costs/${c.id}`);
   const guidePaths = KNOWLEDGE_GUIDES.map((g) => `/knowledge-centre/${g.slug}`);
+  const evergreenGuidePaths = EVERGREEN_GUIDES.map((g) => `/guides/${g.slug}`);
 
   const topOrigins = ['india', 'nigeria', 'pakistan', 'bangladesh'];
   const topRoutePaths: string[] = [];
@@ -183,6 +186,7 @@ export function buildSitemapXml(baseUrl = SITE_URL): string {
       ...scholarshipPaths,
       ...cityCostPaths,
       ...guidePaths,
+      ...evergreenGuidePaths,
       ...topRoutePaths,
     ]),
   ];

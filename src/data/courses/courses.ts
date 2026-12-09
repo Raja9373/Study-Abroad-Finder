@@ -2,15 +2,17 @@ import type { CourseRecord } from '@/src/types/education';
 import { TIER_2_COURSE_SEEDS } from './tier2Courses';
 import { TIER_2_BATCH_2_COURSE_SEEDS } from './tier2Batch2Courses';
 import { TIER_2_BATCH_3_COURSE_SEEDS } from './tier2Batch3Courses';
+import { TIER_2_BATCH_4_COURSE_SEEDS } from './tier2Batch4Courses';
 
 const TIER_2_COURSE_IDS = new Set([
   ...TIER_2_COURSE_SEEDS.map((s) => s[0]),
   ...TIER_2_BATCH_2_COURSE_SEEDS.map((s) => s[0]),
 ]);
 
-const TIER_2_BATCH_3_COURSE_IDS = new Set(
-  TIER_2_BATCH_3_COURSE_SEEDS.map((s) => s[0])
-);
+const TIER_2_BATCH_3_COURSE_IDS = new Set([
+  ...TIER_2_BATCH_3_COURSE_SEEDS.map((s) => s[0]),
+  ...TIER_2_BATCH_4_COURSE_SEEDS.map((s) => s[0]),
+]);
 
 type CourseSeed = [
   id: string,
@@ -239,6 +241,7 @@ export const VERIFIED_COURSES: CourseRecord[] = [
   ...TIER_2_COURSE_SEEDS,
   ...TIER_2_BATCH_2_COURSE_SEEDS,
   ...TIER_2_BATCH_3_COURSE_SEEDS,
+  ...TIER_2_BATCH_4_COURSE_SEEDS,
 ].map(
   ([
     id,

@@ -31,6 +31,7 @@ import {
   ExchangeResearchPage,
 } from '@/src/pages/DegreeRecognitionExchangePage';
 import { KnowledgeCentrePage } from '@/src/pages/KnowledgeCentrePage';
+import { EvergreenGuidesPage } from '@/src/pages/EvergreenGuidesPage';
 import {
   AboutPage,
   AffiliateDisclosurePage,
@@ -98,6 +99,10 @@ function AppRoutes() {
   if (cleanPath === '/knowledge-centre') return <KnowledgeCentrePage />;
   if (cleanPath.startsWith('/knowledge-centre/')) {
     return <KnowledgeCentrePage slug={cleanPath.slice('/knowledge-centre/'.length)} />;
+  }
+  if (cleanPath === '/guides') return <EvergreenGuidesPage />;
+  if (cleanPath.startsWith('/guides/')) {
+    return <EvergreenGuidesPage slug={cleanPath.slice('/guides/'.length)} />;
   }
 
   // Phase 9: Legal, Compliance & Public Trust Pages
