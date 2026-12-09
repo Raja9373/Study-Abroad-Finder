@@ -10,12 +10,14 @@ import { buildCountryPaaFaqs, TOP_ORIGIN_ROUTE_TARGETS } from '@/src/lib/seoCont
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
+import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import type { CountrySectionSummary } from '@/src/types/education';
 
 export function CountryDetailPage({ slug }: { slug: string }) {
   const { navigate } = useRouter();
   const country = getCountryBySlug(slug);
   const [originSlug, setOriginSlug] = useState('india');
+  const isVerifiedCountry = country?.verificationStatus === 'OFFICIALLY_VERIFIED';
 
   const institutions = useMemo(
     () => (country ? VERIFIED_INSTITUTIONS.filter((i) => i.countryId === country.id) : []),
@@ -50,6 +52,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
       ? `Study in ${country.name} (${country.id}): cost of studying & living, student visa requirements & proof of funds, English/IELTS rules, work rights, post-study work visa & PR pathways.`
       : 'Requested country record was not found in the ISO-3166 registry.',
     canonicalPath: country ? `/countries/${country.slug}` : '/countries',
+    noindex: !isVerifiedCountry,
     jsonLd: country
       ? [
           {
@@ -61,6 +64,21 @@ export function CountryDetailPage({ slug }: { slug: string }) {
               { '@type': 'ListItem', position: 3, name: country.name, item: `https://www.studyabroadfinder.com/countries/${country.slug}` },
             ],
           },
+          ...(isVerifiedCountry
+            ? [
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'EducationalOrganization',
+                  name: country.educationRegulator.name,
+                  url: country.educationRegulator.url || `https://www.studyabroadfinder.com/countries/${country.slug}`,
+                  description: `Official higher education quality assurance and regulatory authority for international study in ${country.name}.`,
+                  address: {
+                    '@type': 'PostalAddress',
+                    addressCountry: country.id,
+                  },
+                },
+              ]
+            : []),
           ...(paaFaqs.length > 0
             ? [
                 {
@@ -443,6 +461,14 @@ export function CountryDetailPage({ slug }: { slug: string }) {
           </div>
         )}
       </section>
+
+      {isVerifiedCountry && (
+        <SisterVisaNotice
+          countryId={country.id}
+          countryName={country.name}
+          className="mt-6"
+        />
+      )}
 
       {/* Internal Linking Graph: Modules, Courses & Top Origin Student Visa Routes */}
       <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-white space-y-5">

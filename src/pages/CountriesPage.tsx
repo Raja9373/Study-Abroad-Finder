@@ -113,10 +113,10 @@ export function CountriesPage() {
             }
             className="w-full h-10 px-3 bg-white border border-slate-300 rounded-md text-sm"
           >
-            <option value="ALL">All Tiers (249)</option>
-            <option value="1">Tier 1 — Priority (20)</option>
-            <option value="2">Tier 2 — Secondary (30)</option>
-            <option value="3">Tier 3 — Registry Baseline (199)</option>
+            <option value="ALL">All Tiers ({stats.total})</option>
+            <option value="1">Tier 1 — Priority ({stats.tier1Count})</option>
+            <option value="2">Tier 2 — Secondary ({stats.tier2Count})</option>
+            <option value="3">Tier 3 — Registry Baseline ({stats.tier3Count})</option>
           </select>
         </div>
 

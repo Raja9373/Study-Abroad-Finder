@@ -6,9 +6,15 @@ import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
 
-export function LivingCostsPage() {
-  const [countryFilter, setCountryFilter] = useState('ALL');
-  const [cityA, setCityA] = useState('city-de-munich');
+export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
+  const matchedCity = useMemo(
+    () => (citySlug ? CITY_LIVING_COSTS.find((c) => c.id.toLowerCase() === citySlug.toLowerCase()) : undefined),
+    [citySlug]
+  );
+  const matchedCountry = matchedCity ? COUNTRIES_BY_ID[matchedCity.countryId] : undefined;
+
+  const [countryFilter, setCountryFilter] = useState(matchedCity?.countryId ?? 'ALL');
+  const [cityA, setCityA] = useState(matchedCity?.id ?? 'city-de-munich');
   const [cityB, setCityB] = useState('city-gb-london');
   const [cityC, setCityC] = useState('city-ca-toronto');
 
@@ -23,28 +29,61 @@ export function LivingCostsPage() {
   }, [countryFilter]);
 
   const compareList = useMemo(() => {
-    return [cityA, cityB, cityC]
+    const activeA = matchedCity?.id ?? cityA;
+    return [activeA, cityB, cityC]
       .map((id) => CITY_LIVING_COSTS.find((c) => c.id === id))
       .filter((c): c is NonNullable<typeof c> => Boolean(c));
-  }, [cityA, cityB, cityC]);
+  }, [matchedCity, cityA, cityB, cityC]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Education Cost & City Living Comparator (Module 12) — StudyAbroadFinder.com"
-        description={`Compare city-by-city student accommodation, food, transit, utilities, and mandatory healthcare across ${CITY_LIVING_COSTS.length} major international study cities in ${countriesWithCities.length} verified countries.`}
-        canonicalPath="/costs"
+        title={
+          matchedCity
+            ? `Student Cost of Living in ${matchedCity.city}, ${matchedCountry?.name ?? matchedCity.countryId} (${matchedCity.monthlyTotalRange}/mo) — StudyAbroadFinder.com`
+            : 'Education Cost & City Living Comparator (Module 12) — StudyAbroadFinder.com'
+        }
+        description={
+          matchedCity
+            ? `Monthly international student cost of living in ${matchedCity.city} (${matchedCountry?.name ?? matchedCity.countryId}): accommodation (${matchedCity.accommodationRange}), food (${matchedCity.foodRange}), transit (${matchedCity.transportRange}), utilities (${matchedCity.utilitiesRange}), and health insurance.`
+            : `Compare city-by-city student accommodation, food, transit, utilities, and mandatory healthcare across ${CITY_LIVING_COSTS.length} major international study cities in ${countriesWithCities.length} verified countries.`
+        }
+        canonicalPath={matchedCity ? `/costs/${matchedCity.id}` : '/costs'}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+            { '@type': 'ListItem', position: 2, name: 'City Living Costs', item: 'https://www.studyabroadfinder.com/costs' },
+            ...(matchedCity
+              ? [
+                  {
+                    '@type': 'ListItem',
+                    position: 3,
+                    name: `${matchedCity.city} Student Living Costs`,
+                    item: `https://www.studyabroadfinder.com/costs/${matchedCity.id}`,
+                  },
+                ]
+              : []),
+          ],
+        }}
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 12 · City Living Cost Comparator
+          <Link to="/" className="hover:underline">Home</Link> /{' '}
+          <Link to="/costs" className="hover:underline">Module 12 · City Living Cost Comparator</Link>
+          {matchedCity ? ` / ${matchedCity.city}` : ''}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          City-by-City Student Living Cost Comparator
+          {matchedCity
+            ? `Student Cost of Living in ${matchedCity.city}, ${matchedCountry?.name ?? matchedCity.countryId}`
+            : 'City-by-City Student Living Cost Comparator'}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Inspect monthly student living benchmarks across {CITY_LIVING_COSTS.length} major university cities in {countriesWithCities.length} verified destinations — strictly separated from statutory visa proof-of-funds rules.
+          {matchedCity
+            ? `Verified monthly student budget profile for ${matchedCity.city} (${matchedCity.monthlyTotalRange}/month in ${matchedCity.currency}), including rent, food, transit, utilities, and mandatory student health insurance.`
+            : `Inspect monthly student living benchmarks across ${CITY_LIVING_COSTS.length} major university cities in ${countriesWithCities.length} verified destinations — strictly separated from statutory visa proof-of-funds rules.`}
         </p>
       </div>
 
@@ -189,7 +228,9 @@ export function LivingCostsPage() {
                 return (
                   <tr key={city.id} className="hover:bg-slate-50/70 align-top">
                     <td className="py-3 px-4">
-                      <p className="font-semibold text-slate-950">{city.city}</p>
+                      <Link to={`/costs/${city.id}`} className="font-semibold text-slate-950 hover:text-blue-700">
+                        {city.city}
+                      </Link>
                       <p className="text-xs text-slate-500">
                         {country?.name ?? city.countryId} · {city.sourceLabel}
                       </p>

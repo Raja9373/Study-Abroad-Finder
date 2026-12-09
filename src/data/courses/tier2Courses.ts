@@ -16,7 +16,8 @@ export type Tier2CourseSeed = [
     | 'Biotechnology'
     | 'Renewable Energy'
     | 'Law'
-    | 'Architecture',
+    | 'Architecture'
+    | 'Humanities & Social Sciences',
   durationMonths: number,
   durationLabel: string,
   studyMode: 'Full-time' | 'Full-time / Part-time' | 'On-campus',

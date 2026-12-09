@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ExternalLink, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Search } from 'lucide-react';
 import { KNOWLEDGE_GUIDES, KNOWLEDGE_GUIDES_BY_SLUG } from '@/src/data/postStudy/knowledgeCentre';
 import { CORE_MODULES } from '@/src/data/modules';
-import { SISTER_SITE_NAME, SISTER_SITE_URL } from '@/src/config/site';
 import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
+import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import type { KnowledgeGuideRecord } from '@/src/types/education';
 
 const CATEGORIES: Array<'ALL' | KnowledgeGuideRecord['category']> = [
@@ -159,23 +159,8 @@ export function KnowledgeCentrePage({ slug }: { slug?: string }) {
             )}
 
             {(guide.slug === 'visa-checklist' || guide.slug === 'travel-preparation') && (
-              <div className="pt-3 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
-                <p className="font-semibold text-slate-900">
-                  Travel &amp; Visitor Visa Preparation Resources (Sister Portal)
-                </p>
-                <p className="mt-1">
-                  For parents accompanying students on short-stay visitor visas, transit rules, or non-study travel entry guidance, see{' '}
-                  <a
-                    href={SISTER_SITE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
-                  >
-                    <span>{SISTER_SITE_NAME}</span>
-                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                  </a>{' '}
-                  — our sister global visa information portal. Always submit student study-permit applications exclusively through the official national immigration portal for your destination.
-                </p>
+              <div className="pt-3 border-t border-slate-100">
+                <SisterVisaNotice />
               </div>
             )}
           </section>

@@ -85,6 +85,9 @@ function AppRoutes() {
   if (cleanPath === '/visa/proof-of-funds') return <ProofOfFundsPage />;
   if (cleanPath === '/language-requirements') return <LanguageRequirementsPage />;
   if (cleanPath === '/costs') return <LivingCostsPage />;
+  if (cleanPath.startsWith('/costs/')) {
+    return <LivingCostsPage citySlug={cleanPath.slice('/costs/'.length)} />;
+  }
   if (cleanPath === '/student-life') return <StudentWorkRightsPage />;
   if (cleanPath === '/post-study-work') return <PostStudyWorkPage />;
   if (cleanPath === '/jobs-salaries') return <JobsSalariesPage />;

@@ -30,6 +30,17 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
     : VERIFIED_INSTITUTIONS.filter((inst) => inst.countryId === scholarship.countryId)
   );
 
+  const scholarshipFaqs = [
+    {
+      question: `What does ${scholarship.name} cover for international students in ${scholarship.hostCountry}?`,
+      answer: `${scholarship.name} (${scholarship.fundingType.replace('_', ' ')}) provided by ${scholarship.provider} covers: Tuition (${scholarship.tuitionCoverage}), Living Stipend (${scholarship.livingStipend}), and Travel/Insurance (${scholarship.travelAllowance}).`,
+    },
+    {
+      question: `Who is eligible for ${scholarship.name} and when is the typical application deadline?`,
+      answer: `Eligible nationalities: ${scholarship.eligibleNationalitySummary} Study levels: ${scholarship.studyLevels.join(', ')}. Typical application deadline window: ${scholarship.typicalDeadlineWindow}.`,
+    },
+  ];
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
@@ -51,10 +62,22 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
             '@type': 'MonetaryGrant',
             name: scholarship.name,
             funder: {
-              '@type': 'Organization',
+              '@type': 'EducationalOrganization',
               name: scholarship.provider,
             },
             url: scholarship.officialApplicationUrl,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: scholarshipFaqs.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: f.answer,
+              },
+            })),
           },
         ]}
       />

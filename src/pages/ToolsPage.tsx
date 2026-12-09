@@ -13,6 +13,7 @@ import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { AdSlot } from '@/src/components/AdSlot';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
+import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import type { PostStudyDegreeLevel } from '@/src/types/education';
 
 type CalculatorKey =
@@ -526,6 +527,10 @@ export function ToolsPage() {
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
+                  <SisterVisaNotice
+                    countryId={visaProfile.countryId}
+                    countryName={COUNTRIES_BY_ID[visaProfile.countryId]?.name ?? visaProfile.countryId}
+                  />
                 </div>
               )}
 

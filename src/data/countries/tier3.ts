@@ -1,4 +1,7 @@
 import type { CountryRecord, WorldRegion } from '@/src/types/education';
+import { TIER_2_BATCH_3_SEEDS } from './tier2Batch3';
+
+const BATCH_3_PROMOTED_IDS = new Set(TIER_2_BATCH_3_SEEDS.map((s) => s.id));
 
 type CompactTier3Tuple = [
   id: string,
@@ -214,7 +217,9 @@ const TIER_3_TUPLES: CompactTier3Tuple[] = [
   ['ZW', 'ZWE', 'zimbabwe', 'Zimbabwe', 'Africa', 'Eastern Africa', 'ZWL', 'Z$', ['English', 'Shona', 'Ndebele']],
 ];
 
-export const TIER_3_COUNTRIES: CountryRecord[] = TIER_3_TUPLES.map(
+export const TIER_3_COUNTRIES: CountryRecord[] = TIER_3_TUPLES.filter(
+  ([id]) => !BATCH_3_PROMOTED_IDS.has(id)
+).map(
   ([id, alpha3, slug, name, region, subregion, currencyCode, currencySymbol, officialLanguages]) => ({
     id,
     alpha3,

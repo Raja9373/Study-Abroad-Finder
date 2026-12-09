@@ -156,8 +156,8 @@ export function MethodologyPage() {
         <h2 className="font-display font-bold text-xl text-slate-950">2. Global Tier Coverage Policy (249 Jurisdictions)</h2>
         <ul className="list-disc ps-5 space-y-2">
           <li><strong>Tier 1 (20 Priority Destinations):</strong> Full multi-module verification covering accredited universities, official degree programs, scholarships, student visa checklists, proof-of-funds rules, language/MOI guidance, city living benchmarks, work rights, post-study work permits, graduate wage statistics, PR/citizenship rules, family dependant policies, and degree recognition bodies.</li>
-          <li><strong>Tier 2 (30 Secondary Destinations):</strong> Verified baseline country profiles, statutory regulators, and official immigration portals with granular modules transparently queued.</li>
-          <li><strong>Tier 3 (199 Remaining Territories &amp; States):</strong> Canonical ISO-3166 registry records displaying <em>Awaiting Official Verification</em> status badges without invented tuition or visa rules.</li>
+          <li><strong>Tier 2 (60 Secondary Destinations):</strong> Verified country profiles, accredited universities, degree courses, scholarships, city living benchmarks, student work rights, statutory regulators, and official immigration portals.</li>
+          <li><strong>Tier 3 (169 Remaining Territories &amp; States):</strong> Canonical ISO-3166 registry records displaying <em>Awaiting Official Verification</em> status badges without invented tuition or visa rules.</li>
         </ul>
       </section>
 

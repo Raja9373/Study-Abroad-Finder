@@ -1,11 +1,16 @@
 import type { CourseRecord } from '@/src/types/education';
 import { TIER_2_COURSE_SEEDS } from './tier2Courses';
 import { TIER_2_BATCH_2_COURSE_SEEDS } from './tier2Batch2Courses';
+import { TIER_2_BATCH_3_COURSE_SEEDS } from './tier2Batch3Courses';
 
 const TIER_2_COURSE_IDS = new Set([
   ...TIER_2_COURSE_SEEDS.map((s) => s[0]),
   ...TIER_2_BATCH_2_COURSE_SEEDS.map((s) => s[0]),
 ]);
+
+const TIER_2_BATCH_3_COURSE_IDS = new Set(
+  TIER_2_BATCH_3_COURSE_SEEDS.map((s) => s[0])
+);
 
 type CourseSeed = [
   id: string,
@@ -233,6 +238,7 @@ export const VERIFIED_COURSES: CourseRecord[] = [
   ...SEEDS,
   ...TIER_2_COURSE_SEEDS,
   ...TIER_2_BATCH_2_COURSE_SEEDS,
+  ...TIER_2_BATCH_3_COURSE_SEEDS,
 ].map(
   ([
     id,
@@ -279,7 +285,11 @@ export const VERIFIED_COURSES: CourseRecord[] = [
     campusName,
     officialCourseUrl,
     verificationStatus: 'OFFICIALLY_VERIFIED',
-    lastVerifiedDate: TIER_2_COURSE_IDS.has(id) ? '2026-12-06' : '2026-11-20',
+    lastVerifiedDate: TIER_2_BATCH_3_COURSE_IDS.has(id)
+      ? '2026-12-09'
+      : TIER_2_COURSE_IDS.has(id)
+        ? '2026-12-06'
+        : '2026-11-20',
   })
 );
 

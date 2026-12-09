@@ -78,6 +78,16 @@ for (const doc of OFFICIAL_DOCUMENT_LINKS) {
   push('sources', doc.title, doc.url);
 }
 push('sources', 'VisaApply.org — Sister Global Visa Information Portal', 'https://www.visaapply.org/');
+push('visaApplyIntegration', 'VisaApply.org — Student Visa & University Pathway Hub', 'https://www.visaapply.org/student-visa-university');
+for (const c of ALL_COUNTRIES) {
+  if (c.verificationStatus === 'OFFICIALLY_VERIFIED') {
+    push(
+      'visaApplyIntegration',
+      c.name + ' (' + c.id + ') — VisaApply.org Student Visa Pathway',
+      'https://www.visaapply.org/immigration/' + c.id.toLowerCase() + '/student'
+    );
+  }
+}
 
 for (const course of VERIFIED_COURSES) {
   push('courses', course.title, course.officialCourseUrl);

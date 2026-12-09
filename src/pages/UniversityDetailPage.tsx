@@ -13,6 +13,7 @@ import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 
 export function UniversityDetailPage({ slug }: { slug: string }) {
   const institution = INSTITUTIONS_BY_SLUG[slug.toLowerCase()];
@@ -82,6 +83,17 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
     );
   }
 
+  const uniFaqs = [
+    {
+      question: `Is ${institution.name} officially accredited in ${country?.name ?? institution.countryId}?`,
+      answer: `Yes. ${institution.name} (${institution.city}, established ${institution.establishmentYear}) is a ${institution.publicOrPrivate.toLowerCase()} ${institution.institutionType.toLowerCase()} accredited under ${institution.accreditationAuthority} (${institution.qualificationFrameworkLevel}).`,
+    },
+    {
+      question: `Where can international students verify tuition fees and English-taught degrees at ${institution.name}?`,
+      answer: `International students can inspect ${courses.length} indexed degree programmes below and verify official tuition schedules directly on ${institution.officialWebsite}.`,
+    },
+  ];
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
@@ -100,7 +112,8 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
           },
           {
             '@context': 'https://schema.org',
-            '@type': 'CollegeOrUniversity',
+            '@type': 'EducationalOrganization',
+            additionalType: 'https://schema.org/CollegeOrUniversity',
             name: institution.name,
             url: institution.officialWebsite,
             foundingDate: String(institution.establishmentYear),
@@ -110,6 +123,18 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
               addressRegion: institution.stateOrRegion,
               addressCountry: institution.countryId,
             },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: uniFaqs.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: f.answer,
+              },
+            })),
           },
         ]}
       />
@@ -433,6 +458,12 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
           </div>
         )}
       </section>
+
+      <SisterVisaNotice
+        countryId={institution.countryId}
+        countryName={country?.name ?? institution.countryId}
+        className="mt-6"
+      />
     </div>
   );
 }

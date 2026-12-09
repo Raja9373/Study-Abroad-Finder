@@ -243,7 +243,11 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
         </div>
       </section>
 
-      <SisterVisaNotice className="mt-5" />
+      <SisterVisaNotice
+        countryId={destination.id}
+        countryName={destination.name}
+        className="mt-5"
+      />
 
       {/* Tier-1 Detailed Checklist, Health Insurance, Biometrics & Police Clearance */}
       {tier1Profile && (

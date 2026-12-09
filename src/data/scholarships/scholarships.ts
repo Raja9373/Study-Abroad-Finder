@@ -1,5 +1,6 @@
 import type { ScholarshipRecord } from '@/src/types/education';
 import { BATCH_3_SCHOLARSHIPS } from './batch3Scholarships';
+import { BATCH_4_SCHOLARSHIPS } from './batch4Scholarships';
 
 export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
   {
@@ -685,6 +686,7 @@ export const VERIFIED_SCHOLARSHIPS: ScholarshipRecord[] = [
     lastVerifiedDate: '2026-11-20',
   },
   ...BATCH_3_SCHOLARSHIPS,
+  ...BATCH_4_SCHOLARSHIPS,
 ];
 
 export const SCHOLARSHIPS_BY_SLUG: Record<string, ScholarshipRecord> = Object.fromEntries(

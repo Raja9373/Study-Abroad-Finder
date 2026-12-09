@@ -29,6 +29,7 @@ const SUBJECTS: Array<CourseRecord['fieldOfStudy']> = [
   'Renewable Energy',
   'Law',
   'Architecture',
+  'Humanities & Social Sciences',
 ];
 
 export function FinderPage() {

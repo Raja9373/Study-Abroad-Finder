@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ALL_COUNTRIES } from '@/src/data/countries/registry';
 import { VERIFIED_COURSES, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
+import { CITY_LIVING_COSTS } from '@/src/data/studentLife/livingCostsAndWork';
 import { CORE_MODULES } from '@/src/data/modules';
 import { KNOWLEDGE_GUIDES } from '@/src/data/postStudy/knowledgeCentre';
 import { SUPPORTED_LOCALES } from '@/src/lib/i18n';
@@ -153,16 +154,20 @@ export function buildSitemapXml(baseUrl = SITE_URL): string {
     ...CORE_MODULES.map((m) => m.path),
   ];
 
-  const countryPaths = ALL_COUNTRIES.map((c) => `/countries/${c.slug}`);
+  const verifiedCountries = ALL_COUNTRIES.filter(
+    (c) => c.verificationStatus === 'OFFICIALLY_VERIFIED'
+  );
+  const countryPaths = verifiedCountries.map((c) => `/countries/${c.slug}`);
   const universityPaths = VERIFIED_INSTITUTIONS.map((i) => `/universities/${i.slug}`);
   const coursePaths = VERIFIED_COURSES.map((c) => `/courses/${c.slug}`);
   const scholarshipPaths = VERIFIED_SCHOLARSHIPS.map((s) => `/scholarships/${s.slug}`);
+  const cityCostPaths = CITY_LIVING_COSTS.map((c) => `/costs/${c.id}`);
   const guidePaths = KNOWLEDGE_GUIDES.map((g) => `/knowledge-centre/${g.slug}`);
 
-  const tier1Destinations = ALL_COUNTRIES.filter((c) => c.tier === 1);
+  const topOrigins = ['india', 'nigeria', 'pakistan', 'bangladesh'];
   const topRoutePaths: string[] = [];
-  for (const originSlug of TOP_ORIGIN_SLUGS) {
-    for (const dest of tier1Destinations) {
+  for (const originSlug of topOrigins) {
+    for (const dest of verifiedCountries) {
       if (dest.slug !== originSlug) {
         topRoutePaths.push(`/routes/${originSlug}-to-${dest.slug}`);
       }
@@ -176,12 +181,13 @@ export function buildSitemapXml(baseUrl = SITE_URL): string {
       ...universityPaths,
       ...coursePaths,
       ...scholarshipPaths,
+      ...cityCostPaths,
       ...guidePaths,
       ...topRoutePaths,
     ]),
   ];
 
-  const lastModDate = '2026-12-08';
+  const lastModDate = '2026-12-09';
 
   const entries = allUrls
     .map((path) => {

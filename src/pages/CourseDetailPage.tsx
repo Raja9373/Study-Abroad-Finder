@@ -56,6 +56,17 @@ export function CourseDetailPage({ slug }: { slug: string }) {
     (s) => s.countryId === course.countryId
   );
 
+  const courseFaqs = [
+    {
+      question: `What are the tuition fees and intake windows for ${course.title} at ${institution?.name ?? 'this university'}?`,
+      answer: `${course.title} (${course.degreeLevel} · ${course.awardType}, ${course.durationLabel}) lists international tuition as "${course.internationalFee}" with standard intakes in ${course.intakes.join(', ')}.`,
+    },
+    {
+      question: `What are the English and academic requirements for ${course.title}?`,
+      answer: `Academic eligibility: ${course.academicEligibility} English proficiency requirement: ${course.englishRequirements}`,
+    },
+  ];
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
@@ -78,10 +89,22 @@ export function CourseDetailPage({ slug }: { slug: string }) {
             name: course.title,
             description: `${course.degreeLevel} (${course.awardType}) in ${course.fieldOfStudy}.`,
             provider: {
-              '@type': 'CollegeOrUniversity',
+              '@type': 'EducationalOrganization',
               name: institution?.name ?? 'Verified Institution',
               sameAs: institution?.officialWebsite,
             },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: courseFaqs.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: f.answer,
+              },
+            })),
           },
         ]}
       />

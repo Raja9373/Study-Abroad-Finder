@@ -74,7 +74,7 @@ interface LinkHealthReport {
 const LAUNCH_CERTIFICATION_RULES: Array<{ id: string; rule: string; evidence: string }> = [
   { id: 'R01', rule: 'Public Information Only (No Agent Logins / CRM / Uploads)', evidence: 'Zero auth routes, zero student dashboards, read-only public access' },
   { id: 'R02', rule: 'Zero Fake Universities, Courses, Tuition, or Placement %', evidence: `${VERIFIED_INSTITUTIONS.length} accredited universities, ${VERIFIED_COURSES.length} official courses` },
-  { id: 'R03', rule: 'Explicit "Awaiting Official Verification" on Unaudited Entities', evidence: 'All 50 Tier-1 + Tier-2 destinations officially verified; 199 Tier-3 jurisdictions flagged Awaiting Verification' },
+  { id: 'R03', rule: 'Explicit "Awaiting Official Verification" on Unaudited Entities', evidence: 'All 80 Tier-1 + Tier-2 destinations officially verified; 169 Tier-3 jurisdictions flagged Awaiting Verification' },
   { id: 'R04', rule: 'Zero External Database Dependency (PostgreSQL-Ready Modules)', evidence: 'Normalized TypeScript records in src/data/ ready for 1:1 SQL migration' },
   { id: 'R05', rule: 'Zero Hosted PDFs or Copyrighted Prospectuses', evidence: `${INSTITUTION_DOCUMENT_LINKS.length + OFFICIAL_DOCUMENT_LINKS.length} verified external official document links` },
   { id: 'R06', rule: '3-Dimension Student Visa Lookup (Nationality × Residence × Dest)', evidence: `61,752 origin-to-destination route matrices + ${TIER_1_VISA_PROFILES.length} full visa profiles` },

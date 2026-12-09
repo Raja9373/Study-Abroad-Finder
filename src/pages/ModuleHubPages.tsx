@@ -270,7 +270,11 @@ export function VisaModulePage() {
         })}
       </div>
 
-      <SisterVisaNotice className="mt-6" />
+      <SisterVisaNotice
+        countryId={ALL_COUNTRIES.find((c) => c.slug === dest)?.id}
+        countryName={ALL_COUNTRIES.find((c) => c.slug === dest)?.name}
+        className="mt-6"
+      />
     </div>
   );
 }
@@ -334,7 +338,7 @@ export function CountryDimensionModulePage({
             checked={tierOnly}
             onChange={(e) => setTierOnly(e.target.checked)}
           />
-          <span>Show Tier 1 & 2 (50 destinations)</span>
+          <span>Show Tier 1 & 2 (80 verified destinations)</span>
         </label>
       </div>
 

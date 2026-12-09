@@ -41,7 +41,7 @@ export function AdmissionsEligibilityPage() {
       stem: ['Computer Science', 'Data Science & AI', 'Engineering', 'Renewable Energy'],
       business: ['Business / MBA', 'Finance'],
       life_sciences: ['Biotechnology', 'Public Health'],
-      humanities_law: ['Law', 'Architecture'],
+      humanities_law: ['Law', 'Architecture', 'Humanities & Social Sciences'],
     };
     const allowedFields = fieldMap[subjectBg];
     return VERIFIED_COURSES.filter(
