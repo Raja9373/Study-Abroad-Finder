@@ -18,6 +18,7 @@ import { getUiStrings } from '@/src/lib/i18n';
 import { usePageSeo } from '@/src/lib/seo';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { SITE_URL } from '@/src/config/site';
 
 export function HomePage() {
   const { locale, navigate } = useRouter();
@@ -35,12 +36,12 @@ export function HomePage() {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'StudyAbroadFinder.com',
-      url: typeof window !== 'undefined' ? window.location.origin : 'https://studyabroadfinder.com',
+      url: `${SITE_URL}/`,
       description:
         'Public international education reference covering 249 countries and 61,752 origin-to-destination routes.',
       potentialAction: {
         '@type': 'SearchAction',
-        target: `${typeof window !== 'undefined' ? window.location.origin : 'https://studyabroadfinder.com'}/finder?q={search_term_string}`,
+        target: `${SITE_URL}/finder?q={search_term_string}`,
         'query-input': 'required name=search_term_string',
       },
     },

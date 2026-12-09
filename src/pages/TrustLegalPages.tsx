@@ -23,8 +23,8 @@ function LegalShell({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://studyabroadfinder.com/' },
-      { '@type': 'ListItem', position: 2, name: breadcrumb, item: `https://studyabroadfinder.com${canonicalPath}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+      { '@type': 'ListItem', position: 2, name: breadcrumb, item: `https://www.studyabroadfinder.com${canonicalPath}` },
     ],
   };
 

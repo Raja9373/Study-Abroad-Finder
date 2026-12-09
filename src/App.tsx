@@ -1,4 +1,5 @@
 import { Layout } from '@/src/components/Layout';
+import { SeoHead } from '@/src/components/SeoHead';
 import { RouterProvider, useRouter, Link } from '@/src/lib/router';
 import { HomePage } from '@/src/pages/HomePage';
 import { CountriesPage } from '@/src/pages/CountriesPage';
@@ -106,6 +107,12 @@ function AppRoutes() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center">
+      <SeoHead
+        title="Page Not Found (404) — StudyAbroadFinder.com"
+        description="The requested URL does not exist on StudyAbroadFinder.com."
+        canonicalPath={cleanPath}
+        noindex
+      />
       <h1 className="font-display font-bold text-2xl text-slate-950">Page Not Found</h1>
       <p className="mt-2 text-sm text-slate-600">
         The requested route ({cleanPath}) is not registered. Return to the global homepage or explore all 249 countries.

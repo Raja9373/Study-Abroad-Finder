@@ -67,9 +67,9 @@ export function CourseDetailPage({ slug }: { slug: string }) {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://studyabroadfinder.com/' },
-              { '@type': 'ListItem', position: 2, name: 'Courses', item: 'https://studyabroadfinder.com/courses' },
-              { '@type': 'ListItem', position: 3, name: course.title, item: `https://studyabroadfinder.com/courses/${course.slug}` },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Courses', item: 'https://www.studyabroadfinder.com/courses' },
+              { '@type': 'ListItem', position: 3, name: course.title, item: `https://www.studyabroadfinder.com/courses/${course.slug}` },
             ],
           },
           {

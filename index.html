@@ -47,21 +47,53 @@
     <title>StudyAbroadFinder.com — Find Your Future. Anywhere in the World.</title>
     <meta
       name="description"
-      content="Explore verified study abroad data, official education regulators, visa authorities, scholarships, and public tools across 249 countries and territories."
+      content="Explore verified study abroad data, official education regulators, student visas, universities, and scholarships across 249 countries and territories."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.studyabroadfinder.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.studyabroadfinder.com/" />
+    <meta property="og:site_name" content="StudyAbroadFinder.com" />
     <meta property="og:title" content="StudyAbroadFinder.com — Find Your Future. Anywhere in the World." />
     <meta
       property="og:description"
-      content="Explore verified study abroad data, official education regulators, visa authorities, scholarships, and public tools across 249 countries and territories."
+      content="Explore verified study abroad data, official education regulators, student visas, universities, and scholarships across 249 countries and territories."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="StudyAbroadFinder.com" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="StudyAbroadFinder.com — Find Your Future. Anywhere in the World." />
     <meta
       name="twitter:description"
       content="Official, transparent international education directory covering 249 ISO-3166 countries and 61,752 origin-to-destination routes."
     />
+    <script id="saf-org-jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "StudyAbroadFinder.com",
+        "url": "https://www.studyabroadfinder.com/",
+        "email": "info@studyabroadfinder.com",
+        "description": "Independent public reference directory for global higher education.",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "info@studyabroadfinder.com",
+          "contactType": "editorial and user support"
+        }
+      }
+    </script>
+    <script id="saf-dynamic-jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "StudyAbroadFinder.com",
+        "url": "https://www.studyabroadfinder.com/",
+        "description": "Public international education reference covering 249 countries and 61,752 origin-to-destination routes.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.studyabroadfinder.com/finder?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9048615701580913"
@@ -76,6 +108,24 @@
   </head>
   <body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 800px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif;">
+        <h1>StudyAbroadFinder.com — Find Your Future. Anywhere in the World.</h1>
+        <p>
+          Independent public international higher education directory covering all 249 ISO-3166 countries and territories, verified universities, official degree programs, scholarships, student visa requirements, proof of funds, and post-study work rules.
+        </p>
+        <nav aria-label="Primary directory sections">
+          <ul>
+            <li><a href="https://www.studyabroadfinder.com/countries">249 Countries &amp; Territories</a></li>
+            <li><a href="https://www.studyabroadfinder.com/universities">Verified Universities</a></li>
+            <li><a href="https://www.studyabroadfinder.com/courses">Official Degree Courses</a></li>
+            <li><a href="https://www.studyabroadfinder.com/scholarships">Global Scholarships</a></li>
+            <li><a href="https://www.studyabroadfinder.com/visa">Student Visa &amp; Route Finder</a></li>
+            <li><a href="https://www.studyabroadfinder.com/tools">15 Public Study Abroad Calculators</a></li>
+          </ul>
+        </nav>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

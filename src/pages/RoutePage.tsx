@@ -45,9 +45,9 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://studyabroadfinder.com/' },
-              { '@type': 'ListItem', position: 2, name: 'Visa Finder', item: 'https://studyabroadfinder.com/visa' },
-              { '@type': 'ListItem', position: 3, name: `${resolved.origin.name} to ${resolved.destination.name}`, item: `https://studyabroadfinder.com/routes/${routeSlug}` },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Visa Finder', item: 'https://www.studyabroadfinder.com/visa' },
+              { '@type': 'ListItem', position: 3, name: `${resolved.origin.name} to ${resolved.destination.name}`, item: `https://www.studyabroadfinder.com/routes/${routeSlug}` },
             ],
           },
           ...(routeFaqs.length > 0

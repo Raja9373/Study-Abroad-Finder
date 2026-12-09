@@ -5,12 +5,13 @@ import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { CORE_MODULES } from '@/src/data/modules';
 import { KNOWLEDGE_GUIDES } from '@/src/data/postStudy/knowledgeCentre';
 import { SUPPORTED_LOCALES } from '@/src/lib/i18n';
-import { CONTACT_EMAIL, SITE_NAME } from '@/src/config/site';
+import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from '@/src/config/site';
 
 export interface SeoConfig {
   title: string;
   description: string;
   canonicalPath?: string;
+  noindex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -33,13 +34,14 @@ function upsertMeta(attr: 'name' | 'property', key: string, value: string) {
   el.setAttribute('content', value);
 }
 
-export function usePageSeo({ title, description, canonicalPath, jsonLd }: SeoConfig) {
+export function usePageSeo({ title, description, canonicalPath, noindex = false, jsonLd }: SeoConfig) {
   useEffect(() => {
     if (typeof document === 'undefined') return;
 
     document.title = title;
 
     upsertMeta('name', 'description', description);
+    upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:site_name', SITE_NAME);
     upsertMeta('property', 'og:title', title);
@@ -48,10 +50,9 @@ export function usePageSeo({ title, description, canonicalPath, jsonLd }: SeoCon
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
 
-    const origin = window.location.origin;
     const resolvedPath = canonicalPath ?? window.location.pathname;
     const cleanPath = resolvedPath.length > 1 ? resolvedPath.replace(/\/+$/, '') : '/';
-    const canonicalUrl = `${origin}${cleanPath}`;
+    const canonicalUrl = cleanPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${cleanPath}`;
 
     upsertMeta('property', 'og:url', canonicalUrl);
 
@@ -72,20 +73,22 @@ export function usePageSeo({ title, description, canonicalPath, jsonLd }: SeoCon
     document.querySelectorAll('link[rel="alternate"][data-saf-hreflang="true"]').forEach((el) => {
       el.remove();
     });
-    for (const loc of SUPPORTED_LOCALES) {
-      const alt = document.createElement('link');
-      alt.setAttribute('rel', 'alternate');
-      alt.setAttribute('hreflang', loc.code);
-      alt.setAttribute('href', loc.code === 'en' ? canonicalUrl : `${canonicalUrl}?lang=${loc.code}`);
-      alt.setAttribute('data-saf-hreflang', 'true');
-      document.head.appendChild(alt);
+    if (!noindex) {
+      for (const loc of SUPPORTED_LOCALES) {
+        const alt = document.createElement('link');
+        alt.setAttribute('rel', 'alternate');
+        alt.setAttribute('hreflang', loc.code);
+        alt.setAttribute('href', loc.code === 'en' ? canonicalUrl : `${canonicalUrl}?lang=${loc.code}`);
+        alt.setAttribute('data-saf-hreflang', 'true');
+        document.head.appendChild(alt);
+      }
+      const xDefault = document.createElement('link');
+      xDefault.setAttribute('rel', 'alternate');
+      xDefault.setAttribute('hreflang', 'x-default');
+      xDefault.setAttribute('href', canonicalUrl);
+      xDefault.setAttribute('data-saf-hreflang', 'true');
+      document.head.appendChild(xDefault);
     }
-    const xDefault = document.createElement('link');
-    xDefault.setAttribute('rel', 'alternate');
-    xDefault.setAttribute('hreflang', 'x-default');
-    xDefault.setAttribute('href', canonicalUrl);
-    xDefault.setAttribute('data-saf-hreflang', 'true');
-    document.head.appendChild(xDefault);
 
     // Site-wide Schema.org Organization JSON-LD with verified contactPoint
     const existingOrgScript = document.getElementById('saf-org-jsonld');
@@ -97,7 +100,7 @@ export function usePageSeo({ title, description, canonicalPath, jsonLd }: SeoCon
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: SITE_NAME,
-      url: origin,
+      url: `${SITE_URL}/`,
       email: CONTACT_EMAIL,
       description: 'Independent public reference directory for global higher education.',
       contactPoint: {
@@ -119,7 +122,7 @@ export function usePageSeo({ title, description, canonicalPath, jsonLd }: SeoCon
       script.text = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-  }, [title, description, canonicalPath, jsonLd]);
+  }, [title, description, canonicalPath, noindex, jsonLd]);
 }
 
 const TOP_ORIGIN_SLUGS = [
@@ -135,7 +138,8 @@ const TOP_ORIGIN_SLUGS = [
   'south-korea',
 ];
 
-export function buildSitemapXml(baseUrl = 'https://studyabroadfinder.com'): string {
+export function buildSitemapXml(baseUrl = SITE_URL): string {
+  const normalizedBase = baseUrl.replace(/\/+$/, '');
   const staticPaths = [
     '/',
     '/countries',
@@ -177,7 +181,7 @@ export function buildSitemapXml(baseUrl = 'https://studyabroadfinder.com'): stri
     ]),
   ];
 
-  const lastModDate = '2026-12-06';
+  const lastModDate = '2026-12-08';
 
   const entries = allUrls
     .map((path) => {
@@ -191,7 +195,7 @@ export function buildSitemapXml(baseUrl = 'https://studyabroadfinder.com'): stri
               ? '0.6'
               : '0.9';
       return `  <url>
-    <loc>${baseUrl}${path}</loc>
+    <loc>${normalizedBase}${path}</loc>
     <lastmod>${lastModDate}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
@@ -206,10 +210,11 @@ ${entries}
 `;
 }
 
-export function buildRobotsTxt(baseUrl = 'https://studyabroadfinder.com'): string {
+export function buildRobotsTxt(baseUrl = SITE_URL): string {
+  const normalizedBase = baseUrl.replace(/\/+$/, '');
   return `User-agent: *
 Allow: /
 
-Sitemap: ${baseUrl}/sitemap.xml
+Sitemap: ${normalizedBase}/sitemap.xml
 `;
 }

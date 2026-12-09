@@ -24,8 +24,8 @@ export function CountriesPage() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://studyabroadfinder.com/' },
-        { '@type': 'ListItem', position: 2, name: 'Countries', item: 'https://studyabroadfinder.com/countries' },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Countries', item: 'https://www.studyabroadfinder.com/countries' },
       ],
     },
   });

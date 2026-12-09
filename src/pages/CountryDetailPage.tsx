@@ -56,9 +56,9 @@ export function CountryDetailPage({ slug }: { slug: string }) {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://studyabroadfinder.com/' },
-              { '@type': 'ListItem', position: 2, name: 'Countries', item: 'https://studyabroadfinder.com/countries' },
-              { '@type': 'ListItem', position: 3, name: country.name, item: `https://studyabroadfinder.com/countries/${country.slug}` },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Countries', item: 'https://www.studyabroadfinder.com/countries' },
+              { '@type': 'ListItem', position: 3, name: country.name, item: `https://www.studyabroadfinder.com/countries/${country.slug}` },
             ],
           },
           ...(paaFaqs.length > 0

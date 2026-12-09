@@ -1,8 +1,117 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "studyabroadfinder.com"
+        }
+      ],
+      "destination": "https://www.studyabroadfinder.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.studyabroadfinder.com"
+        },
+        {
+          "type": "header",
+          "key": "x-forwarded-proto",
+          "value": "http"
+        }
+      ],
+      "destination": "https://www.studyabroadfinder.com/:path*",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/cpanel",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/cpanel/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/whm",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/whm/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/webmail",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/webmail/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/cgi-bin/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wp-admin",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wp-admin/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wp-content/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/wp-includes/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/xmlrpc.php",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/((?!api/|assets/|robots\\.txt$|sitemap\\.xml$|ads\\.txt$|cpanel(?:/|$)|whm(?:/|$)|webmail(?:/|$)|cgi-bin(?:/|$)|wp-admin(?:/|$)|wp-login\\.php(?:/|$)|wp-content(?:/|$)|wp-includes(?:/|$)|xmlrpc\\.php(?:/|$)).*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
     }
   ]
 }

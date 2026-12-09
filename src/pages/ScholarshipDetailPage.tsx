@@ -41,9 +41,9 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://studyabroadfinder.com/' },
-              { '@type': 'ListItem', position: 2, name: 'Scholarships', item: 'https://studyabroadfinder.com/scholarships' },
-              { '@type': 'ListItem', position: 3, name: scholarship.name, item: `https://studyabroadfinder.com/scholarships/${scholarship.slug}` },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Scholarships', item: 'https://www.studyabroadfinder.com/scholarships' },
+              { '@type': 'ListItem', position: 3, name: scholarship.name, item: `https://www.studyabroadfinder.com/scholarships/${scholarship.slug}` },
             ],
           },
           {
