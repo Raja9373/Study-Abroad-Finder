@@ -1,5 +1,6 @@
 import type { InstitutionDocumentLinkRecord } from '@/src/types/education';
 import { VERIFIED_INSTITUTIONS } from './institutions';
+import { GSC_ACADEMIC_CALENDAR_BY_INSTITUTION_ID } from './gscPriorityEnrichment';
 
 /**
  * Official university prospectus, international guide, fee schedule, and calendar URLs.
@@ -9,6 +10,7 @@ export const INSTITUTION_DOCUMENT_LINKS: InstitutionDocumentLinkRecord[] =
   VERIFIED_INSTITUTIONS.flatMap((inst) => {
     const baseYear = '2026/2027';
     const checked = inst.lastVerifiedDate ?? '2026-11-20';
+    const calOverride = GSC_ACADEMIC_CALENDAR_BY_INSTITUTION_ID[inst.id];
     return [
       {
         id: `doc-${inst.id}-ug`,
@@ -58,9 +60,9 @@ export const INSTITUTION_DOCUMENT_LINKS: InstitutionDocumentLinkRecord[] =
         id: `doc-${inst.id}-cal`,
         institutionId: inst.id,
         countryId: inst.countryId,
-        title: `${inst.name} — Official Academic Calendar`,
+        title: `${inst.name} — Official 2026–2027 Academic Calendar`,
         documentType: 'Academic Calendar',
-        externalUrl: inst.officialWebsite,
+        externalUrl: calOverride?.officialCalendarUrl ?? inst.officialWebsite,
         academicYear: baseYear,
         status: 'WORKING',
         lastCheckedDate: checked,

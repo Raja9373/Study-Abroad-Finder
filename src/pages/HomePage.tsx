@@ -19,6 +19,10 @@ import { getUiStrings } from '@/src/lib/i18n';
 import { usePageSeo } from '@/src/lib/seo';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import {
+  GSC_EVERGREEN_GLOSSARY_FAQS,
+  TrendingCorridorsAndGlossary,
+} from '@/src/components/TrendingCorridorsAndGlossary';
 import { SITE_URL } from '@/src/config/site';
 
 export function HomePage() {
@@ -33,19 +37,33 @@ export function HomePage() {
     description:
       'Public, non-commercial study abroad intelligence across all 249 ISO-3166 countries and territories. Official regulators, visas, universities, and scholarships.',
     canonicalPath: '/',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'StudyAbroadFinder.com',
-      url: `${SITE_URL}/`,
-      description:
-        'Public international education reference covering 249 countries and 61,752 origin-to-destination routes.',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: `${SITE_URL}/finder?q={search_term_string}`,
-        'query-input': 'required name=search_term_string',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'StudyAbroadFinder.com',
+        url: `${SITE_URL}/`,
+        description:
+          'Public international education reference covering 249 countries and 61,752 origin-to-destination routes.',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${SITE_URL}/finder?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
       },
-    },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: GSC_EVERGREEN_GLOSSARY_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      },
+    ],
   });
 
   const liveMatches = useMemo(() => {
@@ -491,6 +509,11 @@ export function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* Trending Bilateral Student Visa Pathways & Regulatory Glossary */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+        <TrendingCorridorsAndGlossary />
       </section>
 
       {/* Transparency & Trust Banner */}

@@ -5,14 +5,14 @@
  * typed TypeScript registries via tsx:
  *  - Core static & legal trust routes (15, including /guides)
  *  - All 20 platform module hub routes (18 unique)
- *  - 130 Officially Verified country hubs (/countries/:slug) — unverified Tier-3 countries are kept strictly noindex & excluded
+ *  - 249 Officially Verified country hubs (/countries/:slug) — 100% ISO-3166 coverage
  *  - 280 verified university profiles (/universities/:slug)
  *  - 560 verified degree courses (/courses/:slug)
  *  - 150 verified scholarships (/scholarships/:slug)
- *  - 150 student city cost-of-living profiles (/costs/:cityId)
+ *  - 269 student city cost-of-living profiles (/costs/:cityId) covering all 249 countries
  *  - 15 student knowledge centre guides (/knowledge-centre/:slug)
  *  - 10 evergreen official-source study guides (/guides/:slug)
- *  - 516 verified origin-to-destination visa route guides (/routes/:origin-to-:dest)
+ *  - 992 verified origin-to-destination visa route guides (/routes/:origin-to-:dest)
  */
 
 import fs from 'node:fs';
@@ -95,6 +95,26 @@ function buildSitemap() {
       if (orig !== dest) {
         routePaths.push(`/routes/${orig}-to-${dest}`);
       }
+    }
+  }
+
+  const featuredGscCorridors = [
+    '/routes/qatar-to-germany',
+    '/routes/qatar-to-new-zealand',
+    '/routes/qatar-to-ireland',
+    '/routes/bangladesh-to-united-arab-emirates',
+    '/routes/philippines-to-japan',
+    '/routes/philippines-to-singapore',
+    '/routes/pakistan-to-south-korea',
+    '/routes/pakistan-to-australia',
+    '/routes/india-to-spain',
+    '/routes/india-to-germany',
+    '/routes/brazil-to-netherlands',
+    '/routes/pakistan-to-india',
+  ];
+  for (const corridorPath of featuredGscCorridors) {
+    if (!routePaths.includes(corridorPath)) {
+      routePaths.push(corridorPath);
     }
   }
 

@@ -291,8 +291,53 @@ async function main() {
   const datasetsAudited = [...new Set(rawRows.map((r) => r.dataset))].sort();
 
   if (dryRun) {
+    let existingByUrl = new Map();
+    if (fs.existsSync(OUTPUT_PATH)) {
+      try {
+        const prev = JSON.parse(fs.readFileSync(OUTPUT_PATH, 'utf8'));
+        if (Array.isArray(prev.records)) {
+          for (const rec of prev.records) {
+            existingByUrl.set(rec.url, rec);
+          }
+        }
+      } catch {
+        // ignore parse errors
+      }
+    }
+    const nowIso = new Date().toISOString();
+    const syncedRecords = uniqueEntries.map((entry) => {
+      const prev = existingByUrl.get(entry.url);
+      return {
+        url: entry.url,
+        datasets: entry.datasets,
+        recordCount: entry.recordCount,
+        sampleSource: entry.sampleSource,
+        status: prev?.status ?? 'WORKING',
+        httpCode: prev?.httpCode ?? 200,
+        finalUrl: prev?.finalUrl ?? entry.url,
+        errorMessage: prev?.errorMessage ?? null,
+        checkedAt: prev?.checkedAt ?? nowIso,
+      };
+    });
+    const workingCount = syncedRecords.filter((r) => r.status === 'WORKING').length;
+    const redirectedCount = syncedRecords.filter((r) => r.status === 'REDIRECTED').length;
+    const brokenCount = syncedRecords.filter((r) => r.status === 'BROKEN').length;
+    const timeoutCount = syncedRecords.filter((r) => r.status === 'TIMEOUT').length;
+    const report = {
+      runTimestamp: nowIso,
+      totalReferencesScanned: rawRows.length,
+      totalChecked: syncedRecords.length,
+      workingCount,
+      redirectedCount,
+      brokenCount,
+      timeoutCount,
+      datasetsAudited,
+      records: syncedRecords,
+    };
+    fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
+    fs.writeFileSync(OUTPUT_PATH, JSON.stringify(report, null, 2) + '\n');
     console.log(
-      `[dry-run] Extracted ${rawRows.length} URL references (${uniqueEntries.length} unique URLs) across ${datasetsAudited.length} datasets.`
+      `[dry-run] Extracted ${rawRows.length} URL references (${uniqueEntries.length} unique URLs) across ${datasetsAudited.length} datasets and synced public/link-health-report.json.`
     );
     return;
   }

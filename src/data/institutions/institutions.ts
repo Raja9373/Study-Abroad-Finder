@@ -3,6 +3,7 @@ import { TIER_2_BATCH_1_INSTITUTIONS } from './tier2Institutions';
 import { TIER_2_BATCH_2_INSTITUTIONS } from './tier2Batch2Institutions';
 import { TIER_2_BATCH_3_INSTITUTIONS } from './tier2Batch3Institutions';
 import { TIER_2_BATCH_4_INSTITUTIONS } from './tier2Batch4Institutions';
+import { INSTITUTION_SLUG_ALIASES } from './gscPriorityEnrichment';
 
 export const VERIFIED_INSTITUTIONS: InstitutionRecord[] = [
   // USA (3)
@@ -1196,6 +1197,15 @@ export const INSTITUTIONS_BY_ID: Record<string, InstitutionRecord> = Object.from
   VERIFIED_INSTITUTIONS.map((i) => [i.id, i])
 );
 
-export const INSTITUTIONS_BY_SLUG: Record<string, InstitutionRecord> = Object.fromEntries(
+const BASE_INSTITUTIONS_BY_SLUG: Record<string, InstitutionRecord> = Object.fromEntries(
   VERIFIED_INSTITUTIONS.map((i) => [i.slug, i])
 );
+
+export const INSTITUTIONS_BY_SLUG: Record<string, InstitutionRecord> = {
+  ...BASE_INSTITUTIONS_BY_SLUG,
+  ...Object.fromEntries(
+    Object.entries(INSTITUTION_SLUG_ALIASES)
+      .map(([alias, canonicalSlug]) => [alias, BASE_INSTITUTIONS_BY_SLUG[canonicalSlug]])
+      .filter((entry): entry is [string, InstitutionRecord] => Boolean(entry[1]))
+  ),
+};

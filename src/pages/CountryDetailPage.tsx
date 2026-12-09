@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ChevronDown, ExternalLink, ShieldAlert } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, ExternalLink, ShieldAlert } from 'lucide-react';
 import { ALL_COUNTRIES, getCountryBySlug } from '@/src/data/countries/registry';
 import { VERIFIED_COURSES, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { OFFICIAL_SOURCES } from '@/src/data/sources';
+import { CITY_LIVING_COSTS } from '@/src/data/visaRules';
 import { Link, useRouter } from '@/src/lib/router';
+import { buildLocalizedEntitySeo } from '@/src/lib/i18n';
 import { usePageSeo } from '@/src/lib/seo';
 import { buildCountryPaaFaqs, TOP_ORIGIN_ROUTE_TARGETS } from '@/src/lib/seoContent';
+import { getCountryRelevantGuides } from '@/src/lib/topicalCluster';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
@@ -14,7 +17,7 @@ import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import type { CountrySectionSummary } from '@/src/types/education';
 
 export function CountryDetailPage({ slug }: { slug: string }) {
-  const { navigate } = useRouter();
+  const { navigate, locale } = useRouter();
   const country = getCountryBySlug(slug);
   const [originSlug, setOriginSlug] = useState('india');
   const isVerifiedCountry = country?.verificationStatus === 'OFFICIALLY_VERIFIED';
@@ -39,22 +42,57 @@ export function CountryDetailPage({ slug }: { slug: string }) {
     [country]
   );
 
+  const countryCities = useMemo(
+    () => (country ? CITY_LIVING_COSTS.filter((c) => c.countryId === country.id) : []),
+    [country]
+  );
+
+  const relevantGuides = useMemo(
+    () =>
+      country
+        ? getCountryRelevantGuides(country, {
+            hasScholarships: scholarships.length > 0,
+          })
+        : [],
+    [country, scholarships.length]
+  );
+
   const paaFaqs = useMemo(
     () => (country ? buildCountryPaaFaqs(country) : []),
     [country]
   );
 
+  const localizedSeo = useMemo(() => {
+    if (!country) {
+      return {
+        title: 'Country Not Found — StudyAbroadFinder.com',
+        description: 'Requested country record was not found in the ISO-3166 registry.',
+      };
+    }
+    return buildLocalizedEntitySeo({
+      kind: 'country',
+      name: country.name,
+      locale,
+      englishTitle: `Study in ${country.name} for International Students 2026–2027: Visa, Fees & Scholarships`,
+      englishDescription: `Study in ${country.name} (${country.id}) for 2026–2027: international tuition fees, student visa requirements & proof of funds, scholarships, IELTS/MOI waiver rules, work rights & post-study work pathways.`,
+    });
+  }, [country, locale]);
+
   usePageSeo({
-    title: country
-      ? `Study in ${country.name} for International Students 2026–2027 — Tuition, Visa & Scholarships | StudyAbroadFinder.com`
-      : 'Country Not Found — StudyAbroadFinder.com',
-    description: country
-      ? `Study in ${country.name} (${country.id}): cost of studying & living, student visa requirements & proof of funds, English/IELTS rules, work rights, post-study work visa & PR pathways.`
-      : 'Requested country record was not found in the ISO-3166 registry.',
+    title: localizedSeo.title,
+    description: localizedSeo.description,
     canonicalPath: country ? `/countries/${country.slug}` : '/countries',
-    noindex: !isVerifiedCountry,
+    noindex: !country,
     jsonLd: country
       ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: `Study in ${country.name} for International Students (2026–2027)`,
+            url: `https://www.studyabroadfinder.com/countries/${country.slug}`,
+            description: `Verified higher education regulator, international tuition benchmarks, student visa pathway, work rights, and cost of living guide for ${country.name} (${country.id}).`,
+            dateModified: country.lastVerifiedDate ?? '2026-12-09',
+          },
           {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
@@ -470,11 +508,62 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         />
       )}
 
-      {/* Internal Linking Graph: Modules, Courses & Top Origin Student Visa Routes */}
+      {/* Topical Cluster: Essential Study-Abroad Planning Guides (/guides/:slug) */}
+      {relevantGuides.length > 0 && (
+        <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-white">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="font-display font-semibold text-lg text-slate-950">
+                Essential Study-Abroad Planning Guides for {country.name}
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-600">
+                Curated official-source guides covering tuition policies, language waivers, credential verification, and student work rights relevant to {country.name}.
+              </p>
+            </div>
+            <Link
+              to="/guides"
+              className="text-xs font-semibold text-blue-700 hover:underline shrink-0"
+            >
+              All 10 Official-Source Guides →
+            </Link>
+          </div>
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {relevantGuides.map((g) => (
+              <Link
+                key={g.id}
+                to={`/guides/${g.slug}`}
+                className="group border border-slate-200 rounded-lg p-4 bg-slate-50/70 hover:bg-blue-50/50 hover:border-blue-300 transition-colors flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-500">
+                    <span className="inline-flex items-center gap-1 text-blue-800 font-semibold">
+                      <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                      Guide #{g.number} · {g.category}
+                    </span>
+                    <span>{g.readingTimeMinutes} min read</span>
+                  </div>
+                  <h3 className="mt-1.5 font-display font-semibold text-sm text-slate-950 group-hover:text-blue-700 leading-snug">
+                    {g.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-600 line-clamp-2">
+                    {g.summary}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-700">
+                  <span>Read Official-Source Guide</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Internal Linking Graph: Modules, City Cost Profiles, Courses & Top Origin Student Visa Routes */}
       <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-white space-y-5">
         <div>
           <h2 className="font-display font-semibold text-lg text-slate-950">
-            Essential {country.name} Planning Guides, Cost &amp; Visa Resources
+            {country.name} Cost of Living, Work Rights &amp; Visa Calculators
           </h2>
           <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-semibold">
             <Link to="/visa/proof-of-funds" className="px-3 py-2.5 border border-slate-200 rounded-md bg-slate-50 text-blue-700 hover:bg-blue-50">
@@ -487,7 +576,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
               Cost of Studying &amp; Living in {country.name} →
             </Link>
             <Link to="/student-life" className="px-3 py-2.5 border border-slate-200 rounded-md bg-slate-50 text-blue-700 hover:bg-blue-50">
-              Student Work Rights &amp; Minimum Wage →
+              {country.name} Student Work Rights &amp; Hours →
             </Link>
             <Link to="/post-study-work" className="px-3 py-2.5 border border-slate-200 rounded-md bg-slate-50 text-blue-700 hover:bg-blue-50">
               Post-Study Work Visa in {country.name} →
@@ -497,6 +586,25 @@ export function CountryDetailPage({ slug }: { slug: string }) {
             </Link>
           </div>
         </div>
+
+        {countryCities.length > 0 && (
+          <div className="pt-4 border-t border-slate-100">
+            <h3 className="font-display font-semibold text-sm text-slate-950">
+              Student City Cost-of-Living Profiles in {country.name} ({countryCities.length})
+            </h3>
+            <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
+              {countryCities.map((city) => (
+                <Link
+                  key={city.id}
+                  to={`/costs/${city.id}`}
+                  className="px-2.5 py-1.5 rounded border border-slate-200 bg-slate-50 text-slate-800 hover:text-blue-700 hover:border-blue-300 font-medium"
+                >
+                  {city.city} Monthly Budget ({city.monthlyTotalRange}) →
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         {courses.length > 0 && (
           <div className="pt-4 border-t border-slate-100">

@@ -18,6 +18,10 @@ import {
   TIER_2_BATCH_4_CITIES,
   TIER_2_BATCH_4_WORK_RIGHTS,
 } from './tier2Batch4LivingAndWork';
+import {
+  TIER_3_BATCH_5_CITIES,
+  TIER_3_BATCH_5_WORK_RIGHTS,
+} from './tier3Wave5BLivingAndWork';
 
 export const CITY_LIVING_COSTS: CityLivingCostRecord[] = [
   // USA (3)
@@ -764,6 +768,7 @@ export const CITY_LIVING_COSTS: CityLivingCostRecord[] = [
   ...TIER_2_BATCH_2_CITIES,
   ...TIER_2_BATCH_3_CITIES,
   ...TIER_2_BATCH_4_CITIES,
+  ...TIER_3_BATCH_5_CITIES,
 ];
 
 export const STUDENT_WORK_RIGHTS: StudentWorkRightsRecord[] = [
@@ -1013,4 +1018,5 @@ export const STUDENT_WORK_RIGHTS: StudentWorkRightsRecord[] = [
   ...TIER_2_BATCH_2_WORK_RIGHTS,
   ...TIER_2_BATCH_3_WORK_RIGHTS,
   ...TIER_2_BATCH_4_WORK_RIGHTS,
+  ...TIER_3_BATCH_5_WORK_RIGHTS,
 ];

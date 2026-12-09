@@ -177,6 +177,26 @@ export function buildSitemapXml(baseUrl = SITE_URL): string {
     }
   }
 
+  const featuredGscCorridors = [
+    '/routes/qatar-to-germany',
+    '/routes/qatar-to-new-zealand',
+    '/routes/qatar-to-ireland',
+    '/routes/bangladesh-to-united-arab-emirates',
+    '/routes/philippines-to-japan',
+    '/routes/philippines-to-singapore',
+    '/routes/pakistan-to-south-korea',
+    '/routes/pakistan-to-australia',
+    '/routes/india-to-spain',
+    '/routes/india-to-germany',
+    '/routes/brazil-to-netherlands',
+    '/routes/pakistan-to-india',
+  ];
+  for (const corridorPath of featuredGscCorridors) {
+    if (!topRoutePaths.includes(corridorPath)) {
+      topRoutePaths.push(corridorPath);
+    }
+  }
+
   const allUrls = [
     ...new Set([
       ...staticPaths,

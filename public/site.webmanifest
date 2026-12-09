@@ -1,0 +1,17 @@
+{
+  "name": "StudyAbroadFinder.com — Public Global Higher Education Reference",
+  "short_name": "StudyAbroadFinder",
+  "description": "Independent public international higher education directory covering all 249 ISO-3166 countries and territories, verified universities, official degree programs, scholarships, and student visa rules.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
 import { COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import {
   COURSES_BY_SLUG,
@@ -10,6 +10,8 @@ import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
+import { getUniversityAndCourseGuideLinks } from '@/src/lib/topicalCluster';
 
 export function CourseDetailPage({ slug }: { slug: string }) {
   const course = COURSES_BY_SLUG[slug.toLowerCase()];
@@ -54,6 +56,10 @@ export function CourseDetailPage({ slug }: { slug: string }) {
   );
   const countryScholarships = VERIFIED_SCHOLARSHIPS.filter(
     (s) => s.countryId === course.countryId
+  );
+  const contextualGuideLinks = getUniversityAndCourseGuideLinks(
+    course.countryId,
+    course.fieldOfStudy
   );
 
   const courseFaqs = [
@@ -183,6 +189,49 @@ export function CourseDetailPage({ slug }: { slug: string }) {
         </dl>
       </section>
 
+      {/* Contextual Admissions, Tuition/Scholarships & Visa Preparation Guides */}
+      <section className="mt-6 border border-slate-200 rounded-lg p-5 bg-white">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <h2 className="font-display font-semibold text-base text-slate-950">
+              Admissions, Tuition &amp; Visa Preparation Guides for {course.title}
+            </h2>
+            <p className="text-xs text-slate-600">
+              Matched official-source planning guides for {course.fieldOfStudy} applicants in {country?.name ?? course.countryId}.
+            </p>
+          </div>
+          <Link to="/guides" className="text-xs font-semibold text-blue-700 hover:underline shrink-0">
+            All 10 Study Guides →
+          </Link>
+        </div>
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+          {contextualGuideLinks.map((item) => (
+            <Link
+              key={`${item.sectionLabel}-${item.guide.slug}`}
+              to={`/guides/${item.guide.slug}`}
+              className="border border-slate-200 rounded-md p-3.5 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/40 transition-colors flex flex-col justify-between"
+            >
+              <div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-blue-800 uppercase">
+                  <BookOpen className="w-3 h-3" aria-hidden="true" />
+                  {item.sectionLabel} · Guide #{item.guide.number}
+                </span>
+                <p className="mt-1.5 font-display font-bold text-xs sm:text-sm text-slate-950">
+                  {item.anchorText}
+                </p>
+                <p className="mt-1 text-xs text-slate-600 line-clamp-2">
+                  {item.guide.summary}
+                </p>
+              </div>
+              <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-blue-700">
+                <span>Read Official-Source Guide</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <div className="my-6">
         <AdSlot slotId={`course-${course.id}-inline`} format="inline" />
       </div>
@@ -242,6 +291,13 @@ export function CourseDetailPage({ slug }: { slug: string }) {
             </div>
           </div>
         )}
+      </div>
+
+      <div className="mt-6">
+        <SisterVisaNotice
+          countryId={course.countryId}
+          countryName={country?.name ?? course.countryId}
+        />
       </div>
     </div>
   );

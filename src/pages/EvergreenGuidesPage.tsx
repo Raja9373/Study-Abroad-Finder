@@ -16,6 +16,11 @@ import {
 import { Link } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
+import {
+  GSC_EVERGREEN_GLOSSARY_FAQS,
+  TrendingCorridorsAndGlossary,
+} from '@/src/components/TrendingCorridorsAndGlossary';
+import { getGuideTopCountryHubs } from '@/src/lib/topicalCluster';
 
 const GUIDE_CATEGORIES: Array<'ALL' | EvergreenGuideRecord['category']> = [
   'ALL',
@@ -106,7 +111,13 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
       {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: guide.faqs.map((faq) => ({
+        mainEntity: [
+          ...guide.faqs,
+          ...GSC_EVERGREEN_GLOSSARY_FAQS.map((g) => ({
+            question: g.question,
+            answer: g.answer,
+          })),
+        ].map((faq) => ({
           '@type': 'Question',
           name: faq.question,
           acceptedAnswer: {
@@ -310,6 +321,63 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
           </div>
         </section>
 
+        {/* Top Destination Country Hubs for This Guide (Bidirectional Internal Link Cluster) */}
+        <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-white">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <h2 className="font-display font-bold text-base text-slate-950">
+                Top Destination Country Hubs for This Guide
+              </h2>
+              <p className="text-xs text-slate-600">
+                Direct links to verified country hubs and student visa checklists covered in this guide.
+              </p>
+            </div>
+            <Link
+              to="/countries"
+              className="text-xs font-semibold text-blue-700 hover:underline shrink-0"
+            >
+              Browse All 249 Country Hubs →
+            </Link>
+          </div>
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {getGuideTopCountryHubs(guide.slug).map((c) => (
+              <div
+                key={c.id}
+                className="border border-slate-200 rounded-md p-3 bg-slate-50 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[11px] font-mono text-slate-500 uppercase">
+                    {c.id} · {c.region}
+                  </span>
+                  <Link
+                    to={`/countries/${c.slug}`}
+                    className="mt-0.5 block font-display font-bold text-sm text-slate-950 hover:text-blue-700"
+                  >
+                    Study in {c.name} →
+                  </Link>
+                </div>
+                <div className="mt-2.5 pt-2 border-t border-slate-200 flex items-center justify-between gap-2 text-[11px]">
+                  <Link
+                    to={`/countries/${c.slug}`}
+                    className="font-semibold text-blue-700 hover:underline"
+                  >
+                    Country Hub
+                  </Link>
+                  <a
+                    href={`https://www.visaapply.org/immigration/${c.id.toLowerCase()}/student`}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-0.5 font-mono text-slate-600 hover:text-blue-700 hover:underline"
+                  >
+                    <span>VisaApply.org</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Related Modules & Companion Visa Portal Notice */}
         <section className="mt-8 space-y-4">
           <div className="border border-slate-200 rounded-lg p-5 bg-white">
@@ -328,6 +396,10 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
                 </Link>
               ))}
             </div>
+          </div>
+
+          <div className="mt-8">
+            <TrendingCorridorsAndGlossary />
           </div>
 
           <SisterVisaNotice />
@@ -393,6 +465,18 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
           item: 'https://www.studyabroadfinder.com/guides',
         },
       ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: GSC_EVERGREEN_GLOSSARY_FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
     },
   ];
 
@@ -498,6 +582,10 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
             </div>
           </article>
         ))}
+      </div>
+
+      <div className="mt-10">
+        <TrendingCorridorsAndGlossary />
       </div>
 
       <div className="mt-8">

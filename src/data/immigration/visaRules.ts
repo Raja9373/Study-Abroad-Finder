@@ -545,11 +545,45 @@ export function resolveRouteIntelligence(
 
   const tier1Profile = TIER_1_VISA_BY_COUNTRY_ID[destination.id] ?? null;
   const proofOfFunds = PROOF_OF_FUNDS_BY_COUNTRY_ID[destination.id] ?? null;
-  const isVerifiedProfile =
-    destination.verificationStatus === 'OFFICIALLY_VERIFIED' && tier1Profile !== null;
-  const isTier2 = destination.tier === 2 && !isVerifiedProfile;
+  const isVerifiedDestination =
+    destination.verificationStatus === 'OFFICIALLY_VERIFIED';
+  const isTier2 = destination.tier === 2 && !isVerifiedDestination;
 
   const sameJurisdiction = origin.id === residence.id;
+
+  const bilateralSpecialNotes: Record<string, string> = {
+    'PK-IN':
+      'Cross-Border Regional Eligibility Fact (Pakistan → India): Pakistani nationals applying for an Indian Student Visa (S-1) fall under the Indian Ministry of Home Affairs (MHA) Prior Reference Category (PRC). Applications must be submitted at least 60–90 days in advance to the High Commission of India in Islamabad with a confirmed offer from a UGC/AICTE-recognized institution (or SAARC / ICCR track), requires prior MHA security clearance, port-of-entry restrictions (designated airports/Attari Check Post), and mandatory registration with the local FRRO/FRO within 14 days of arrival.',
+    'IN-DE':
+      'Bilateral Corridor Rule (India → Germany): Indian degree/diploma holders must obtain an Academic Evaluation Centre (APS India — aps-india.de) certificate BEFORE booking a German National Student Visa (§16b AufenthG) appointment at VFS Global / German Missions in India, alongside a €11,904/year (€992/month) German Blocked Account (Sperrkonto).',
+    'QA-DE':
+      'Bilateral Corridor Rule (Qatar → Germany): Applications are filed via the German Embassy Doha / VFS Global Doha for a §16b AufenthG National Student Visa with a €11,904/year (€992/month) Sperrkonto Blocked Account or official Qatari Ministry of Education / Amiri Scholarship guarantee letter.',
+    'QA-NZ':
+      'Bilateral Corridor Rule (Qatar → New Zealand): Applications are submitted online via Immigration New Zealand (INZ RealMe) for a Fee Paying Student Visa, requiring an Offer of Place from an NZQA-registered provider, NZ$20,000/year living maintenance proof, and approved student medical/travel insurance.',
+    'QA-IE':
+      'Bilateral Corridor Rule (Qatar → Ireland): Non-EEA residents/nationals in Qatar apply online via AVATS and submit biometrics at VFS Global Doha for an Irish Long Stay D Study Visa, demonstrating €10,000/year living funds, at least €6,000 tuition payment, and private medical insurance prior to IRP card registration.',
+    'BD-AE':
+      'Bilateral Corridor Rule (Bangladesh → UAE): Admitted students receive a 1-year renewable UAE Student Residence Visa sponsored directly by their CAA/KHDA-accredited UAE university via ICP or GDRFA Dubai, subject to Emirates ID biometrics and UAE medical fitness screening upon arrival.',
+    'PH-JP':
+      'Bilateral Corridor Rule (Philippines → Japan): The admitting Japanese university applies to the Immigration Services Agency (ISA) of Japan for a Certificate of Eligibility (CoE); once issued, Filipino students submit the CoE via accredited agencies to the Embassy of Japan in Manila for Student Visa issuance.',
+    'PH-SG':
+      'Bilateral Corridor Rule (Philippines → Singapore): Admitted students receive a SOLAR registration number from their Singapore Institute of Higher Learning (IHL) and apply online to the Immigration & Checkpoints Authority (ICA) for a Student’s Pass (STP).',
+    'PK-KR':
+      'Bilateral Corridor Rule (Pakistan → South Korea): Admitted students apply for a D-2 Degree Student Visa (or D-4-1 Language Visa) at the Embassy of the Republic of Korea in Islamabad with a Certificate of Admission, US$20,000 bank balance certificate, and HEC + MOFA Apostille academic verification.',
+    'PK-AU':
+      'Bilateral Corridor Rule (Pakistan → Australia): Pakistani applicants apply online via ImmiAccount for an Australian Student Visa (Subclass 500) using an electronic Confirmation of Enrolment (CoE), Genuine Student (GS) statement, Overseas Student Health Cover (OSHC), and AU$29,710/year statutory living funds proof.',
+    'IN-ES':
+      'Bilateral Corridor Rule (India → Spain): Indian students apply via BLS International Spain centers in India for a National Long-Stay Student Visa (Visado de Estudios >180 days), providing 100% IPREM (~€600/month = €7,200/year) financial proof, MEA Hague Apostilled PCC, and medical certificate.',
+    'BR-NL':
+      'Bilateral Corridor Rule (Brazil → Netherlands): Brazilian citizens are exempt from the provisional entry visa (MVV), while their Dutch host university sponsors the VVR Study Residence Permit directly with the IND upon proof of the €1,225+/month (~€14,700/year) IND study living norm.',
+  };
+
+  const corridorKey = `${origin.id}-${destination.id}`;
+  const specialNote = bilateralSpecialNotes[corridorKey];
+
+  const baseProcessingNote = sameJurisdiction
+    ? `Applying from your country of citizenship (${origin.name}): consular jurisdiction, local visa application center (VFS/TLS/BLS), and bank statement legalization fall under ${destination.name}'s mission accredited to ${origin.name}.`
+    : `Cross-border filing (${origin.name} passport residing in ${residence.name}): nationality governs visa exemptions and bilateral treaties, while lawful residence in ${residence.name} (valid residence permit required) governs which embassy processes biometrics, medicals, and local financial proof.`;
 
   const rule: VisaRuleRecord = {
     id: `route-${origin.id}-${residence.id}-${destination.id}`,
@@ -558,18 +592,18 @@ export function resolveRouteIntelligence(
     destinationCountryId: destination.id,
     visaCategoryName: tier1Profile
       ? tier1Profile.visaSubclassOrName
-      : `${destination.name} Student Entry Authorization (Awaiting Official Verification)`,
+      : isVerifiedDestination
+        ? `${destination.name} Student Visa & Study Residence Permit (${destination.immigrationAuthority.name})`
+        : `${destination.name} Student Entry Authorization (Awaiting Official Verification)`,
     officialVisaPortalUrl: tier1Profile?.officialVisaUrl ?? destination.immigrationAuthority.url,
     financialRequirementNote: proofOfFunds
       ? `${proofOfFunds.officialMinimumLabel} — ${proofOfFunds.officialMinimumNote}`
-      : isVerifiedProfile
-        ? destination.tuitionOverview.summary
+      : isVerifiedDestination
+        ? `${destination.tuitionOverview.summary} ${destination.visaSummary.summary}`
         : 'Awaiting Official Verification — consult the official consular portal of the destination country for exact proof-of-funds amounts.',
     workPermissionNote: destination.workRights.summary,
-    processingNote: sameJurisdiction
-      ? `Applying from your country of citizenship (${origin.name}): consular jurisdiction, local visa application center (VFS/TLS/BLS), and bank statement legalization fall under ${destination.name}'s mission accredited to ${origin.name}.`
-      : `Cross-border filing (${origin.name} passport residing in ${residence.name}): nationality governs visa exemptions and bilateral treaties, while lawful residence in ${residence.name} (valid residence permit required) governs which embassy processes biometrics, medicals, and local financial proof.`,
-    verificationStatus: isVerifiedProfile
+    processingNote: specialNote ? `${specialNote} ${baseProcessingNote}` : baseProcessingNote,
+    verificationStatus: isVerifiedDestination
       ? 'OFFICIALLY_VERIFIED'
       : isTier2
         ? 'SECONDARY_VERIFIED'

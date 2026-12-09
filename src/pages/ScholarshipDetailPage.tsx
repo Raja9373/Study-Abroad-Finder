@@ -2,12 +2,14 @@ import { ExternalLink } from 'lucide-react';
 import { COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { INSTITUTIONS_BY_ID, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { SCHOLARSHIPS_BY_SLUG } from '@/src/data/scholarships';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { buildLocalizedEntitySeo } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 
 export function ScholarshipDetailPage({ slug }: { slug: string }) {
+  const { locale } = useRouter();
   const scholarship = SCHOLARSHIPS_BY_SLUG[slug.toLowerCase()];
   const country = scholarship ? COUNTRIES_BY_ID[scholarship.countryId] : undefined;
 
@@ -41,11 +43,19 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
     },
   ];
 
+  const localizedSeo = buildLocalizedEntitySeo({
+    kind: 'scholarship',
+    name: scholarship.name,
+    locale,
+    englishTitle: `${scholarship.name} 2026–2027: Eligibility, Stipend Amount & Application Deadline`,
+    englishDescription: `${scholarship.name} 2026–2027 (${scholarship.fundingType.replace('_', ' ')}) by ${scholarship.provider} in ${scholarship.hostCountry}: ${scholarship.tuitionCoverage}, stipend (${scholarship.livingStipend}), eligibility rules, deadline (${scholarship.typicalDeadlineWindow}) & official portal link.`,
+  });
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={`${scholarship.name} Eligibility, Benefits & Application Link (2026–2027) | StudyAbroadFinder.com`}
-        description={`${scholarship.name} (${scholarship.fundingType.replace('_', ' ')}) by ${scholarship.provider} for ${scholarship.hostCountry}: ${scholarship.tuitionCoverage}, stipend benefits, deadlines, and official application link.`}
+        title={localizedSeo.title}
+        description={localizedSeo.description}
         canonicalPath={`/scholarships/${scholarship.slug}`}
         jsonLd={[
           {

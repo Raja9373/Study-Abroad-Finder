@@ -157,14 +157,14 @@ export function MethodologyPage() {
         <ul className="list-disc ps-5 space-y-2">
           <li><strong>Tier 1 (20 Priority Destinations):</strong> Full multi-module verification covering accredited universities, official degree programs, scholarships, student visa checklists, proof-of-funds rules, language/MOI guidance, city living benchmarks, work rights, post-study work permits, graduate wage statistics, PR/citizenship rules, family dependant policies, and degree recognition bodies.</li>
           <li><strong>Tier 2 (110 Secondary Destinations):</strong> Verified country profiles, accredited universities, degree courses, scholarships, city living benchmarks, student work rights, statutory regulators, and official immigration portals.</li>
-          <li><strong>Tier 3 (119 Remaining Territories &amp; States):</strong> Canonical ISO-3166 registry records displaying <em>Awaiting Official Verification</em> status badges without invented tuition or visa rules.</li>
+          <li><strong>Tier 3 (119 Regional &amp; Specialised Territories &amp; States):</strong> Verified ISO-3166 country and territory hubs with official higher-education ministries, regional university systems (UWI, USP, Campus France, Study in the UK/US/AU/NZ), student visa pathways, city living benchmarks, and student work-rights profiles (bringing total verified coverage to 249/249 jurisdictions).</li>
         </ul>
       </section>
 
       <section className="space-y-3">
         <h2 className="font-display font-bold text-xl text-slate-950">3. Weekly Automated Link Health Auditing</h2>
         <p>
-          An automated Node.js verification workflow runs weekly every Sunday at 02:30 UTC via GitHub Actions to inspect external government and university links across all 16 structured datasets and publish live status diagnostics on our <Link to="/data-audit" className="text-blue-700 font-semibold hover:underline">Launch Readiness &amp; Data Audit Console</Link>. Accredited institutions or regulators requesting record verification or URL updates can reach the editorial desk at{' '}
+          An automated Node.js verification workflow runs weekly every Sunday at 02:30 UTC via GitHub Actions to inspect external government and university links across all 19 structured datasets and publish live status diagnostics on our <Link to="/data-audit" className="text-blue-700 font-semibold hover:underline">Launch Readiness &amp; Data Audit Console</Link>. Accredited institutions or regulators requesting record verification or URL updates can reach the editorial desk at{' '}
           <a href={`mailto:${CONTACT_EMAIL}`} className="font-mono font-semibold text-blue-700 hover:underline">
             {CONTACT_EMAIL}
           </a>

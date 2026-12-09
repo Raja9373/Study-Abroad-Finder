@@ -50,6 +50,9 @@ function AppRoutes() {
   if (cleanPath.startsWith('/countries/')) {
     return <CountryDetailPage slug={cleanPath.slice('/countries/'.length)} />;
   }
+  if (cleanPath.startsWith('/country/')) {
+    return <CountryDetailPage slug={cleanPath.slice('/country/'.length)} />;
+  }
   if (cleanPath.startsWith('/routes/')) {
     return <RoutePage routeSlug={cleanPath.slice('/routes/'.length)} />;
   }
@@ -59,9 +62,15 @@ function AppRoutes() {
   if (cleanPath.startsWith('/universities/')) {
     return <UniversityDetailPage slug={cleanPath.slice('/universities/'.length)} />;
   }
+  if (cleanPath.startsWith('/university/')) {
+    return <UniversityDetailPage slug={cleanPath.slice('/university/'.length)} />;
+  }
   if (cleanPath === '/courses') return <CoursesPage />;
   if (cleanPath.startsWith('/courses/')) {
     return <CourseDetailPage slug={cleanPath.slice('/courses/'.length)} />;
+  }
+  if (cleanPath.startsWith('/course/')) {
+    return <CourseDetailPage slug={cleanPath.slice('/course/'.length)} />;
   }
 
   // Phase 3: Scholarships & Deadlines
@@ -70,6 +79,9 @@ function AppRoutes() {
   if (cleanPath === '/scholarships/eligibility') return <ScholarshipEligibilityPage />;
   if (cleanPath.startsWith('/scholarships/')) {
     return <ScholarshipDetailPage slug={cleanPath.slice('/scholarships/'.length)} />;
+  }
+  if (cleanPath.startsWith('/scholarship/')) {
+    return <ScholarshipDetailPage slug={cleanPath.slice('/scholarship/'.length)} />;
   }
   if (cleanPath === '/deadlines') return <DeadlinesPage />;
 

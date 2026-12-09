@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ExternalLink, Search } from 'lucide-react';
+import { ArrowRight, BookOpen, Calendar, Calculator, ExternalLink, Search } from 'lucide-react';
 import { COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import {
   INSTITUTION_DOCUMENT_LINKS,
@@ -8,14 +8,22 @@ import {
   VERIFIED_COURSES,
   VERIFIED_INSTITUTIONS,
 } from '@/src/data/institutions';
+import {
+  getInstitutionAcademicCalendar2026,
+  getInstitutionTuitionAndCostBreakdown,
+} from '@/src/data/institutions/gscPriorityEnrichment';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
-import { Link } from '@/src/lib/router';
+import { CITY_LIVING_COSTS } from '@/src/data/visaRules';
+import { Link, useRouter } from '@/src/lib/router';
+import { buildLocalizedEntitySeo } from '@/src/lib/i18n';
+import { getUniversityAndCourseGuideLinks } from '@/src/lib/topicalCluster';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 
 export function UniversityDetailPage({ slug }: { slug: string }) {
+  const { locale } = useRouter();
   const institution = INSTITUTIONS_BY_SLUG[slug.toLowerCase()];
   const [courseSearch, setCourseSearch] = useState('');
 
@@ -62,6 +70,26 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
     [institution]
   );
 
+  const contextualGuideLinks = useMemo(
+    () =>
+      institution ? getUniversityAndCourseGuideLinks(institution.countryId) : [],
+    [institution]
+  );
+
+  const calendarSummary = useMemo(
+    () =>
+      institution ? getInstitutionAcademicCalendar2026(institution, country) : null,
+    [institution, country]
+  );
+
+  const costBreakdown = useMemo(
+    () =>
+      institution
+        ? getInstitutionTuitionAndCostBreakdown(institution, country, CITY_LIVING_COSTS)
+        : null,
+    [institution, country]
+  );
+
   if (!institution) {
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
@@ -85,20 +113,36 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
 
   const uniFaqs = [
     {
+      question: `What are the tuition fees and 4-year total study costs at ${institution.name} for international and Indian students in 2026–2027?`,
+      answer: costBreakdown
+        ? `Estimated 1-year total cost (tuition + living in ${institution.city}): US$${costBreakdown.annualTotalUsdLow.toLocaleString()}–$${costBreakdown.annualTotalUsdHigh.toLocaleString()} (₹${costBreakdown.annualTotalInrLakhsLow}L–₹${costBreakdown.annualTotalInrLakhsHigh}L INR). Estimated 2-year Master’s total: US$${costBreakdown.twoYearMastersUsdLow.toLocaleString()}–$${costBreakdown.twoYearMastersUsdHigh.toLocaleString()} (₹${costBreakdown.twoYearMastersInrLakhsLow}L–₹${costBreakdown.twoYearMastersInrLakhsHigh}L). Estimated 4-year Bachelor’s total: US$${costBreakdown.fourYearTotalUsdLow.toLocaleString()}–$${costBreakdown.fourYearTotalUsdHigh.toLocaleString()} (₹${costBreakdown.fourYearTotalInrLakhsLow}L–₹${costBreakdown.fourYearTotalInrLakhsHigh}L). Verify exact programme fees on ${costBreakdown.officialTuitionSourceUrl}.`
+        : `Verify official tuition fee schedules directly on ${institution.officialWebsite}.`,
+    },
+    {
+      question: `What is the 2026–2027 academic calendar and application deadline for ${institution.name}?`,
+      answer: calendarSummary
+        ? `${calendarSummary.semesterStructure}. ${calendarSummary.term1Window}. ${calendarSummary.term2Window}. International application window: ${calendarSummary.internationalApplicationWindow}.`
+        : `Check official intake windows on ${institution.admissionsPortalUrl ?? institution.officialWebsite}.`,
+    },
+    {
       question: `Is ${institution.name} officially accredited in ${country?.name ?? institution.countryId}?`,
       answer: `Yes. ${institution.name} (${institution.city}, established ${institution.establishmentYear}) is a ${institution.publicOrPrivate.toLowerCase()} ${institution.institutionType.toLowerCase()} accredited under ${institution.accreditationAuthority} (${institution.qualificationFrameworkLevel}).`,
     },
-    {
-      question: `Where can international students verify tuition fees and English-taught degrees at ${institution.name}?`,
-      answer: `International students can inspect ${courses.length} indexed degree programmes below and verify official tuition schedules directly on ${institution.officialWebsite}.`,
-    },
   ];
+
+  const localizedSeo = buildLocalizedEntitySeo({
+    kind: 'university',
+    name: institution.name,
+    locale,
+    englishTitle: `${institution.name} Tuition Fees, Admission Requirements & Scholarships 2026–2027`,
+    englishDescription: `${institution.name} (${institution.city}, ${country?.name ?? ''}) 2026–2027: international & Indian student tuition fee breakdown, 4-year total cost estimator (USD & INR), admission requirements, academic calendar, scholarships & ${courses.length} verified courses.`,
+  });
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={`Tuition Fees, Admission Requirements, Scholarships & Courses at ${institution.name} | StudyAbroadFinder.com`}
-        description={`Verify tuition fees, admission requirements, scholarships, accreditation, and ${courses.length} degree courses at ${institution.name} (${institution.city}, ${country?.name ?? ''}).`}
+        title={localizedSeo.title}
+        description={localizedSeo.description}
         canonicalPath={`/universities/${institution.slug}`}
         jsonLd={[
           {
@@ -225,6 +269,149 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
           )}
         </div>
       </section>
+
+      {/* International & Indian Student Fee Breakdown + 4-Year Total Cost Estimator */}
+      {costBreakdown && (
+        <section className="mt-8 border border-slate-200 rounded-lg overflow-hidden bg-white">
+          <div className="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display font-semibold text-lg text-slate-950 flex items-center gap-2">
+                <Calculator className="w-5 h-5 text-blue-700 shrink-0" aria-hidden="true" />
+                <span>
+                  International &amp; Indian Student Fee Breakdown + 4-Year Total Cost Estimator (2026–2027)
+                </span>
+              </h2>
+              <p className="text-xs text-slate-600 mt-0.5">
+                Combined tuition + verified {institution.city} student living costs in USD and Indian Rupees (INR Lakhs), cross-referenced with official fee schedules.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <a
+                href={costBreakdown.officialTuitionSourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-md"
+              >
+                <span>Official Tuition Schedule</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <Link
+                to="/tools"
+                className="inline-flex items-center gap-1 px-3 py-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold rounded-md"
+              >
+                <span>Open Interactive Budget Calculator →</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="p-5 space-y-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="border border-slate-200 rounded-lg p-4 bg-slate-50/70">
+                <p className="text-xs font-mono font-semibold text-slate-500 uppercase">
+                  1-Year Total (Tuition + Living)
+                </p>
+                <p className="mt-1.5 font-display font-bold text-xl text-slate-950 tabular-nums">
+                  US${costBreakdown.annualTotalUsdLow.toLocaleString()} – ${costBreakdown.annualTotalUsdHigh.toLocaleString()}
+                </p>
+                <p className="mt-1 text-xs font-mono font-semibold text-blue-800 tabular-nums">
+                  Indian Student Benchmark: ₹{costBreakdown.annualTotalInrLakhsLow}L – ₹{costBreakdown.annualTotalInrLakhsHigh}L INR / year
+                </p>
+              </div>
+
+              <div className="border border-slate-200 rounded-lg p-4 bg-slate-50/70">
+                <p className="text-xs font-mono font-semibold text-slate-500 uppercase">
+                  2-Year Master’s Total Cost Estimate
+                </p>
+                <p className="mt-1.5 font-display font-bold text-xl text-slate-950 tabular-nums">
+                  US${costBreakdown.twoYearMastersUsdLow.toLocaleString()} – ${costBreakdown.twoYearMastersUsdHigh.toLocaleString()}
+                </p>
+                <p className="mt-1 text-xs font-mono font-semibold text-blue-800 tabular-nums">
+                  Indian Student Benchmark: ₹{costBreakdown.twoYearMastersInrLakhsLow}L – ₹{costBreakdown.twoYearMastersInrLakhsHigh}L INR (2 yrs)
+                </p>
+              </div>
+
+              <div className="border border-slate-200 rounded-lg p-4 bg-slate-50/70">
+                <p className="text-xs font-mono font-semibold text-slate-500 uppercase">
+                  4-Year Bachelor’s Total Cost Estimate
+                </p>
+                <p className="mt-1.5 font-display font-bold text-xl text-slate-950 tabular-nums">
+                  US${costBreakdown.fourYearTotalUsdLow.toLocaleString()} – ${costBreakdown.fourYearTotalUsdHigh.toLocaleString()}
+                </p>
+                <p className="mt-1 text-xs font-mono font-semibold text-blue-800 tabular-nums">
+                  Indian Student Benchmark: ₹{costBreakdown.fourYearTotalInrLakhsLow}L – ₹{costBreakdown.fourYearTotalInrLakhsHigh}L INR (4 yrs)
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm border-t border-slate-200 pt-4">
+              <div>
+                <p className="font-semibold text-slate-900">
+                  Host Country Tuition Policy ({costBreakdown.currencyCode})
+                </p>
+                <p className="mt-1 text-slate-600 leading-relaxed">
+                  {costBreakdown.annualTuitionRangeText}
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-slate-900">
+                  Verified Student Living Budget ({institution.city})
+                </p>
+                <p className="mt-1 text-slate-600 leading-relaxed">
+                  {costBreakdown.annualLivingRangeLocalText}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 2026–2027 Academic Calendar & Intake Timelines */}
+      {calendarSummary && (
+        <section className="mt-8 border border-slate-200 rounded-lg overflow-hidden bg-white">
+          <div className="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display font-semibold text-lg text-slate-950 flex items-center gap-2">
+                <Calendar className="w-5 h-5 text-blue-700 shrink-0" aria-hidden="true" />
+                <span>2026–2027 Academic Calendar &amp; International Intake Timeline</span>
+              </h2>
+              <p className="text-xs text-slate-600 mt-0.5">
+                Official semester dates, application windows, and examination schedules for {institution.name}.
+              </p>
+            </div>
+            <a
+              href={calendarSummary.officialCalendarUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 text-xs font-semibold rounded-md shrink-0"
+            >
+              <span>Official Registrar Calendar &amp; Admissions</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <dl className="divide-y divide-slate-100 text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+              <dt className="font-semibold text-slate-600">Academic Calendar Structure</dt>
+              <dd className="sm:col-span-2 text-slate-900">{calendarSummary.semesterStructure}</dd>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+              <dt className="font-semibold text-slate-600">Term 1 / Main Intake Window</dt>
+              <dd className="sm:col-span-2 text-slate-900">{calendarSummary.term1Window}</dd>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+              <dt className="font-semibold text-slate-600">Term 2 / Second Semester Window</dt>
+              <dd className="sm:col-span-2 text-slate-900">{calendarSummary.term2Window}</dd>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+              <dt className="font-semibold text-slate-600">2026–2027 Application Deadlines</dt>
+              <dd className="sm:col-span-2 text-slate-900 font-medium">{calendarSummary.internationalApplicationWindow}</dd>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-5 py-3">
+              <dt className="font-semibold text-slate-600">Exams, Breaks &amp; Visa Pre-Enrollment</dt>
+              <dd className="sm:col-span-2 text-slate-700">{calendarSummary.examAndBreakNotes}</dd>
+            </div>
+          </dl>
+        </section>
+      )}
 
       {/* Campuses Table */}
       <section className="mt-8 border border-slate-200 rounded-lg overflow-hidden bg-white">
@@ -415,16 +602,45 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
         </section>
       )}
 
-      {/* Cross-Linked Host Country Guides & Sibling Universities */}
-      <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-slate-50 space-y-4">
+      {/* Cross-Linked Host Country Guides, Contextual Study Guides & Sibling Universities */}
+      <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-slate-50 space-y-5">
         <div>
           <h2 className="font-display font-semibold text-base text-slate-950">
-            Host Country Visa, Cost &amp; Post-Study Guides ({country?.name ?? institution.countryId})
+            Admissions, Tuition, Scholarships &amp; Visa Preparation Guides for {institution.name}
           </h2>
+          <p className="mt-0.5 text-xs text-slate-600">
+            Official-source preparation guides covering transcript evaluation, language waivers, tuition scholarships, and post-study work rules in {country?.name ?? institution.countryId}.
+          </p>
+          <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+            {contextualGuideLinks.map((item) => (
+              <Link
+                key={item.guide.slug}
+                to={`/guides/${item.guide.slug}`}
+                className="p-3 rounded-md bg-white border border-slate-200 hover:border-blue-300 flex items-start justify-between gap-2"
+              >
+                <div>
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-blue-800">
+                    <BookOpen className="w-3 h-3" aria-hidden="true" />
+                    {item.sectionLabel} · Guide #{item.guide.number}
+                  </span>
+                  <p className="mt-0.5 font-semibold text-slate-950 hover:text-blue-700">
+                    {item.anchorText}
+                  </p>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-blue-700 shrink-0 mt-1" />
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-3 border-t border-slate-200">
+          <h3 className="font-display font-semibold text-sm text-slate-950">
+            Host Country Visa, Cost &amp; Post-Study Calculators ({country?.name ?? institution.countryId})
+          </h3>
           <div className="mt-2.5 flex flex-wrap gap-2.5 text-xs font-semibold">
             {country && (
               <Link to={`/countries/${country.slug}`} className="px-3 py-1.5 rounded bg-white border border-slate-200 text-blue-700 hover:border-blue-300">
-                Study in {country.name} Guide →
+                Study in {country.name} Hub →
               </Link>
             )}
             <Link to="/visa/proof-of-funds" className="px-3 py-1.5 rounded bg-white border border-slate-200 text-blue-700 hover:border-blue-300">

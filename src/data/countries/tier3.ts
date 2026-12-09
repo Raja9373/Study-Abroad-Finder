@@ -1,6 +1,7 @@
 import type { CountryRecord, WorldRegion } from '@/src/types/education';
 import { TIER_2_BATCH_3_SEEDS } from './tier2Batch3';
 import { TIER_2_BATCH_4_SEEDS } from './tier2Batch4';
+import { TIER_3_BATCH_5_VERIFIED } from './tier3Wave5B';
 
 const BATCH_3_PROMOTED_IDS = new Set([
   ...TIER_2_BATCH_3_SEEDS.map((s) => s.id),
@@ -224,66 +225,70 @@ const TIER_3_TUPLES: CompactTier3Tuple[] = [
 export const TIER_3_COUNTRIES: CountryRecord[] = TIER_3_TUPLES.filter(
   ([id]) => !BATCH_3_PROMOTED_IDS.has(id)
 ).map(
-  ([id, alpha3, slug, name, region, subregion, currencyCode, currencySymbol, officialLanguages]) => ({
-    id,
-    alpha3,
-    slug,
-    name,
-    region,
-    subregion,
-    tier: 3,
-    currencyCode,
-    currencySymbol,
-    officialLanguages,
-    educationRegulator: {
-      name: `National Education Authority (${name}) — Awaiting Official Verification`,
-      url: null,
+  ([id, alpha3, slug, name, region, subregion, currencyCode, currencySymbol, officialLanguages]) => {
+    const base: CountryRecord = {
+      id,
+      alpha3,
+      slug,
+      name,
+      region,
+      subregion,
+      tier: 3,
+      currencyCode,
+      currencySymbol,
+      officialLanguages,
+      educationRegulator: {
+        name: `National Education Authority (${name}) — Awaiting Official Verification`,
+        url: null,
+        verificationStatus: 'AWAITING_VERIFICATION',
+      },
+      immigrationAuthority: {
+        name: `National Immigration / Consular Authority (${name}) — Awaiting Official Verification`,
+        url: null,
+        verificationStatus: 'AWAITING_VERIFICATION',
+      },
+      officialStudyPortal: null,
       verificationStatus: 'AWAITING_VERIFICATION',
-    },
-    immigrationAuthority: {
-      name: `National Immigration / Consular Authority (${name}) — Awaiting Official Verification`,
-      url: null,
-      verificationStatus: 'AWAITING_VERIFICATION',
-    },
-    officialStudyPortal: null,
-    verificationStatus: 'AWAITING_VERIFICATION',
-    lastVerifiedDate: null,
-    dataCoveragePercent: 12,
-    educationSystem: {
-      summary: 'Awaiting Official Verification — ISO-3166 registry baseline indexed; official ministry accreditation and degree data are queued for primary verification.',
-      verificationStatus: 'AWAITING_VERIFICATION',
-      officialGuidanceUrl: null,
-    },
-    qualificationFramework: {
-      summary: 'Awaiting Official Verification — national qualification framework mapping is not yet published.',
-      verificationStatus: 'AWAITING_VERIFICATION',
-      officialGuidanceUrl: null,
-    },
-    tuitionOverview: {
-      summary: 'Awaiting Official Verification — no fee estimates are invented prior to official institution schedule verification.',
-      verificationStatus: 'AWAITING_VERIFICATION',
-      officialGuidanceUrl: null,
-    },
-    visaSummary: {
-      summary: 'Awaiting Official Verification — consult the nearest diplomatic mission or official government immigration portal for current student entry rules.',
-      verificationStatus: 'AWAITING_VERIFICATION',
-      officialGuidanceUrl: null,
-    },
-    workRights: {
-      summary: 'Awaiting Official Verification — student employment regulations have not yet been audited for this jurisdiction.',
-      verificationStatus: 'AWAITING_VERIFICATION',
-      officialGuidanceUrl: null,
-    },
-    postStudyWork: {
-      summary: 'Awaiting Official Verification — post-study work visa availability is not yet verified.',
-      verificationStatus: 'AWAITING_VERIFICATION',
-      officialGuidanceUrl: null,
-    },
-    prPathways: {
-      summary: 'Awaiting Official Verification — long-term residency pathways are not yet verified.',
-      verificationStatus: 'AWAITING_VERIFICATION',
-      officialGuidanceUrl: null,
-    },
-    faqs: [],
-  })
+      lastVerifiedDate: null,
+      dataCoveragePercent: 12,
+      educationSystem: {
+        summary: 'Awaiting Official Verification — ISO-3166 registry baseline indexed; official ministry accreditation and degree data are queued for primary verification.',
+        verificationStatus: 'AWAITING_VERIFICATION',
+        officialGuidanceUrl: null,
+      },
+      qualificationFramework: {
+        summary: 'Awaiting Official Verification — national qualification framework mapping is not yet published.',
+        verificationStatus: 'AWAITING_VERIFICATION',
+        officialGuidanceUrl: null,
+      },
+      tuitionOverview: {
+        summary: 'Awaiting Official Verification — no fee estimates are invented prior to official institution schedule verification.',
+        verificationStatus: 'AWAITING_VERIFICATION',
+        officialGuidanceUrl: null,
+      },
+      visaSummary: {
+        summary: 'Awaiting Official Verification — consult the nearest diplomatic mission or official government immigration portal for current student entry rules.',
+        verificationStatus: 'AWAITING_VERIFICATION',
+        officialGuidanceUrl: null,
+      },
+      workRights: {
+        summary: 'Awaiting Official Verification — student employment regulations have not yet been audited for this jurisdiction.',
+        verificationStatus: 'AWAITING_VERIFICATION',
+        officialGuidanceUrl: null,
+      },
+      postStudyWork: {
+        summary: 'Awaiting Official Verification — post-study work visa availability is not yet verified.',
+        verificationStatus: 'AWAITING_VERIFICATION',
+        officialGuidanceUrl: null,
+      },
+      prPathways: {
+        summary: 'Awaiting Official Verification — long-term residency pathways are not yet verified.',
+        verificationStatus: 'AWAITING_VERIFICATION',
+        officialGuidanceUrl: null,
+      },
+      faqs: [],
+    };
+    const verifiedOverride = TIER_3_BATCH_5_VERIFIED[id];
+    return verifiedOverride ? { ...base, ...verifiedOverride } : base;
+  }
 );

@@ -16,7 +16,19 @@ export type LinkStatus =
   | 'REDIRECTED'
   | 'AWAITING_VERIFICATION';
 
-export type SupportedLocale = 'en' | 'es' | 'de' | 'fr' | 'hi' | 'ar';
+export type SupportedLocale =
+  | 'en'
+  | 'es'
+  | 'de'
+  | 'fr'
+  | 'hi'
+  | 'ar'
+  | 'zh-CN'
+  | 'zh-TW'
+  | 'pt'
+  | 'no'
+  | 'da'
+  | 'sv';
 
 export type DisplayCurrency = 'USD' | 'EUR' | 'GBP' | 'AUD' | 'CAD' | 'INR';
 

@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { DisplayCurrency, SupportedLocale } from '@/src/types/education';
-import { getLocaleConfig } from './i18n';
+import { getLocaleConfig, resolveSupportedLocale } from './i18n';
 
 interface AppContextValue {
   pathname: string;
@@ -14,6 +14,17 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+function detectLocaleFromSearch(searchStr: string): SupportedLocale | null {
+  try {
+    const params = new URLSearchParams(searchStr);
+    const langParam = params.get('lang') || params.get('hl');
+    if (langParam) return resolveSupportedLocale(langParam);
+  } catch {
+    // ignore invalid query strings
+  }
+  return null;
+}
+
 export function RouterProvider({ children }: { children: React.ReactNode }) {
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname || '/' : '/'
@@ -21,13 +32,30 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   const [search, setSearch] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.search || '' : ''
   );
-  const [locale, setLocaleState] = useState<SupportedLocale>('en');
+  const [locale, setLocaleState] = useState<SupportedLocale>(() => {
+    if (typeof window !== 'undefined') {
+      const fromQuery = detectLocaleFromSearch(window.location.search || '');
+      if (fromQuery) return fromQuery;
+    }
+    return 'en';
+  });
   const [currency, setCurrency] = useState<DisplayCurrency>('USD');
 
   useEffect(() => {
+    const cfg = getLocaleConfig(locale);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = cfg.code;
+      document.documentElement.dir = cfg.dir;
+    }
+  }, [locale]);
+
+  useEffect(() => {
     const onPopState = () => {
+      const nextSearch = window.location.search || '';
       setPathname(window.location.pathname || '/');
-      setSearch(window.location.search || '');
+      setSearch(nextSearch);
+      const fromQuery = detectLocaleFromSearch(nextSearch);
+      if (fromQuery) setLocaleState(fromQuery);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);

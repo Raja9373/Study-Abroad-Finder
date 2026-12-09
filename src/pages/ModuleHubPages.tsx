@@ -301,7 +301,7 @@ export function CountryDimensionModulePage({
     | 'educationSystem';
 }) {
   const [q, setQ] = useState('');
-  const [tierOnly, setTierOnly] = useState(true);
+  const [tierOnly, setTierOnly] = useState(false);
 
   const countries = useMemo(() => {
     const query = q.trim().toLowerCase();
@@ -328,7 +328,7 @@ export function CountryDimensionModulePage({
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Filter by country or region..."
+          placeholder="Filter by country or region (all 249 verified jurisdictions)..."
           aria-label="Filter countries"
           className="flex-1 h-10 px-3 bg-white border border-slate-300 rounded-md text-sm"
         />
@@ -338,7 +338,7 @@ export function CountryDimensionModulePage({
             checked={tierOnly}
             onChange={(e) => setTierOnly(e.target.checked)}
           />
-          <span>Show Tier 1 & 2 (130 verified destinations)</span>
+          <span>Filter Tier 1 &amp; 2 only (130 major hubs; uncheck for all 249 verified)</span>
         </label>
       </div>
 
@@ -347,7 +347,7 @@ export function CountryDimensionModulePage({
       </div>
 
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-        {countries.slice(0, 60).map((c) => {
+        {countries.map((c) => {
           const sec = c[sectionKey];
           return (
             <div key={c.id} className="border border-slate-200 rounded-lg p-5 bg-white flex flex-col justify-between">
