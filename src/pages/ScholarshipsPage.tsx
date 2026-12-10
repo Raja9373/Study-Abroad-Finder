@@ -4,6 +4,7 @@ import { COUNTRIES_BY_ID, REGIONS_LIST } from '@/src/data/countries/registry';
 import { INSTITUTIONS_BY_ID } from '@/src/data/institutions';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
@@ -23,7 +24,8 @@ const QUARTER_MONTHS: Record<Exclude<IntakeQuarter, 'ALL'>, number[]> = {
 };
 
 export function ScholarshipsPage({ fullyFundedOnly = false }: { fullyFundedOnly?: boolean }) {
-  const { search } = useRouter();
+  const { search, locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const initialQ = new URLSearchParams(search).get('q') ?? '';
   const [q, setQ] = useState(initialQ);
   const [region, setRegion] = useState<'ALL' | WorldRegion>('ALL');
@@ -101,29 +103,40 @@ export function ScholarshipsPage({ fullyFundedOnly = false }: { fullyFundedOnly?
     nationalityGroup !== 'ALL' ||
     intakeQuarter !== 'ALL';
 
+  const fullyFundedCount = VERIFIED_SCHOLARSHIPS.filter((s) => s.fundingType === 'FULLY_FUNDED').length;
+  const hubMeta = getLocalizedHubMeta(
+    fullyFundedOnly ? 'scholarships-fully-funded' : 'scholarships',
+    locale,
+    {
+      title: fullyFundedOnly
+        ? `Fully Funded Scholarships for International Students 2026–2027 (${fullyFundedCount} Awards) | StudyAbroadFinder.com`
+        : `Fully Funded & Government Scholarships 2026–2027 (${VERIFIED_SCHOLARSHIPS.length} Programs) | StudyAbroadFinder.com`,
+      description: `Explore ${VERIFIED_SCHOLARSHIPS.length} fully funded scholarships for international students 2026–2027, government scholarships without IELTS options, stipends, and official portals.`,
+      h1: fullyFundedOnly
+        ? `Fully Funded Scholarships for International Students 2026–2027 (${fullyFundedCount} Awards)`
+        : `Global Scholarships & Government Fellowships 2026–2027 (${VERIFIED_SCHOLARSHIPS.length} Verified Awards)`,
+      subtitle:
+        'Verified government, bilateral, and university scholarships—including programmes without separate IELTS where university MOI rules apply. Fully funded scholarships (tuition + living stipend) are explicitly separated from partial stipends and tuition discounts.',
+    }
+  );
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={
-          fullyFundedOnly
-            ? `Fully Funded Scholarships for International Students 2026–2027 (${VERIFIED_SCHOLARSHIPS.filter((s) => s.fundingType === 'FULLY_FUNDED').length} Awards) | StudyAbroadFinder.com`
-            : `Fully Funded & Government Scholarships 2026–2027 (${VERIFIED_SCHOLARSHIPS.length} Programs) | StudyAbroadFinder.com`
-        }
-        description={`Explore ${VERIFIED_SCHOLARSHIPS.length} fully funded scholarships for international students 2026–2027, government scholarships without IELTS options, stipends, and official portals.`}
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath={fullyFundedOnly ? '/scholarships/fully-funded' : '/scholarships'}
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Scholarships
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {ui.scholarships}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          {fullyFundedOnly
-            ? `Fully Funded Scholarships for International Students 2026–2027 (${VERIFIED_SCHOLARSHIPS.filter((s) => s.fundingType === 'FULLY_FUNDED').length} Awards)`
-            : `Global Scholarships & Government Fellowships 2026–2027 (${VERIFIED_SCHOLARSHIPS.length} Verified Awards)`}
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Verified government, bilateral, and university scholarships—including programmes without separate IELTS where university MOI rules apply. Fully funded scholarships (tuition + living stipend) are explicitly separated from partial stipends and tuition discounts.
+          {hubMeta.subtitle}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold">

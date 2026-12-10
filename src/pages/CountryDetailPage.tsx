@@ -10,7 +10,7 @@ import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { OFFICIAL_SOURCES } from '@/src/data/sources';
 import { CITY_LIVING_COSTS } from '@/src/data/visaRules';
 import { Link, useRouter } from '@/src/lib/router';
-import { buildLocalizedEntitySeo } from '@/src/lib/i18n';
+import { buildLocalizedEntitySeo, getCountryDetailStrings } from '@/src/lib/i18n';
 import { usePageSeo } from '@/src/lib/seo';
 import { buildCountryPaaFaqs, TOP_ORIGIN_ROUTE_TARGETS } from '@/src/lib/seoContent';
 import { getCountryRelevantGuides } from '@/src/lib/topicalCluster';
@@ -22,6 +22,7 @@ import type { CountrySectionSummary } from '@/src/types/education';
 
 export function CountryDetailPage({ slug }: { slug: string }) {
   const { navigate, locale } = useRouter();
+  const cStrings = useMemo(() => getCountryDetailStrings(locale), [locale]);
   const country = getCountryBySlug(slug);
   const [originSlug, setOriginSlug] = useState('india');
   const isVerifiedCountry = country?.verificationStatus === 'OFFICIALLY_VERIFIED';
@@ -175,13 +176,13 @@ export function CountryDetailPage({ slug }: { slug: string }) {
   }
 
   const sections: Array<{ title: string; data: CountrySectionSummary }> = [
-    { title: '1. Education System & Accreditation', data: country.educationSystem },
-    { title: '2. Qualification Framework', data: country.qualificationFramework },
-    { title: '3. Tuition & Cost Overview', data: country.tuitionOverview },
-    { title: '4. Student Visa Summary', data: country.visaSummary },
-    { title: '5. Work Rights While Studying', data: country.workRights },
-    { title: '6. Post-Study Work Options', data: country.postStudyWork },
-    { title: '7. Study-to-PR & Long-Term Pathways', data: country.prPathways },
+    { title: cStrings.sectionTitles[0], data: country.educationSystem },
+    { title: cStrings.sectionTitles[1], data: country.qualificationFramework },
+    { title: cStrings.sectionTitles[2], data: country.tuitionOverview },
+    { title: cStrings.sectionTitles[3], data: country.visaSummary },
+    { title: cStrings.sectionTitles[4], data: country.workRights },
+    { title: cStrings.sectionTitles[5], data: country.postStudyWork },
+    { title: cStrings.sectionTitles[6], data: country.prPathways },
   ];
 
   const availableOrigins = ALL_COUNTRIES.filter((c) => c.slug !== country.slug);
@@ -189,9 +190,9 @@ export function CountryDetailPage({ slug }: { slug: string }) {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500">
-        <Link to="/" className="hover:underline">Home</Link>
+        <Link to="/" className="hover:underline">{cStrings.home}</Link>
         <span className="mx-1.5">/</span>
-        <Link to="/countries" className="hover:underline">Countries</Link>
+        <Link to="/countries" className="hover:underline">{cStrings.countries}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-slate-900">{country.name}</span>
       </nav>
@@ -201,7 +202,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-3xl sm:text-4xl text-slate-950">
-              Study in {country.name} for International Students (2026–2027)
+              {cStrings.h1(country.name)}
             </h1>
             <VerificationBadge status={country.verificationStatus} />
           </div>
@@ -218,7 +219,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
 
         <div className="border border-slate-200 rounded-lg p-4 bg-slate-50 min-w-[240px]">
           <div className="flex items-center justify-between text-xs text-slate-600">
-            <span>Data Coverage</span>
+            <span>{cStrings.dataCoverage}</span>
             <span className="font-mono tabular-nums font-semibold text-slate-950">
               {country.dataCoveragePercent}%
             </span>
@@ -230,7 +231,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
             />
           </div>
           <p className="mt-2 text-xs text-slate-500 font-mono tabular-nums">
-            Last verified: {country.lastVerifiedDate ?? 'Pending initial audit'}
+            {cStrings.lastVerified}: {country.lastVerifiedDate ?? cStrings.pendingInitialAudit}
           </p>
         </div>
       </div>
@@ -239,9 +240,9 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         <div className="mt-6 border border-amber-200 bg-amber-50 rounded-lg p-4 flex items-start gap-3">
           <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="text-sm text-amber-950">
-            <p className="font-semibold">Awaiting Official Verification</p>
+            <p className="font-semibold">{cStrings.awaitingVerificationTitle}</p>
             <p className="mt-1 text-amber-900">
-              This jurisdiction is currently indexed at ISO-3166 baseline level. Under our zero-fabrication policy, we do not publish estimated tuition, deadlines, or visa thresholds until verified against primary government sources.
+              {cStrings.awaitingVerificationBody}
             </p>
           </div>
         </div>
@@ -250,7 +251,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
       {/* Official Authorities Box */}
       <section className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="border border-slate-200 rounded-lg p-4 bg-white">
-          <p className="text-xs font-semibold text-slate-500">Official Education Regulator</p>
+          <p className="text-xs font-semibold text-slate-500">{cStrings.officialRegulator}</p>
           <p className="mt-1 text-sm font-semibold text-slate-950">{country.educationRegulator.name}</p>
           <div className="mt-2 flex items-center justify-between gap-2">
             <VerificationBadge status={country.educationRegulator.verificationStatus} compact />
@@ -261,7 +262,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
               >
-                <span>Official Site</span>
+                <span>{cStrings.officialSite}</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             )}
@@ -269,7 +270,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         </div>
 
         <div className="border border-slate-200 rounded-lg p-4 bg-white">
-          <p className="text-xs font-semibold text-slate-500">Official Immigration Authority</p>
+          <p className="text-xs font-semibold text-slate-500">{cStrings.officialImmigration}</p>
           <p className="mt-1 text-sm font-semibold text-slate-950">{country.immigrationAuthority.name}</p>
           <div className="mt-2 flex items-center justify-between gap-2">
             <VerificationBadge status={country.immigrationAuthority.verificationStatus} compact />
@@ -280,7 +281,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
               >
-                <span>Visa Portal</span>
+                <span>{cStrings.visaPortal}</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             )}
@@ -288,9 +289,9 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         </div>
 
         <div className="border border-slate-200 rounded-lg p-4 bg-white">
-          <p className="text-xs font-semibold text-slate-500">National Study Portal</p>
+          <p className="text-xs font-semibold text-slate-500">{cStrings.nationalStudyPortal}</p>
           <p className="mt-1 text-sm font-semibold text-slate-950">
-            {country.officialStudyPortal?.name ?? 'Awaiting Official Verification'}
+            {country.officialStudyPortal?.name ?? cStrings.awaitingVerificationTitle}
           </p>
           <div className="mt-2 flex items-center justify-between gap-2">
             <VerificationBadge
@@ -304,7 +305,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
               >
-                <span>Open Portal</span>
+                <span>{cStrings.openPortal}</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             )}
@@ -317,7 +318,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="flex-1">
             <h2 className="font-display font-semibold text-base text-slate-950">
-              Check Student Visa Route to {country.name}
+              {cStrings.checkRouteTitle(country.name)}
             </h2>
             <p className="mt-1 text-xs text-slate-600">
               Select your citizenship country to open the dedicated nationality-to-destination route intelligence page.
@@ -522,7 +523,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
       {/* Structured 7 Sections */}
       <section className="mt-8 space-y-4">
         <h2 className="font-display font-bold text-xl text-slate-950">
-          Structured Country Intelligence
+          {cStrings.structuredIntelligenceTitle}
         </h2>
         <div className="grid grid-cols-1 gap-4">
           {sections.map((sec) => (
@@ -562,7 +563,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
           {institutions.length > 0 && (
             <div className="border border-slate-200 rounded-lg p-5 bg-white">
               <h2 className="font-display font-semibold text-lg text-slate-950">
-                Verified Public & National Institutions
+                {cStrings.verifiedInstitutionsTitle}
               </h2>
               <ul className="mt-3 divide-y divide-slate-100">
                 {institutions.map((inst) => (
@@ -610,7 +611,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
           {scholarships.length > 0 && (
             <div className="border border-slate-200 rounded-lg p-5 bg-white">
               <h2 className="font-display font-semibold text-lg text-slate-950">
-                Official Government & National Scholarships
+                {cStrings.officialScholarshipsTitle}
               </h2>
               <ul className="mt-3 divide-y divide-slate-100">
                 {scholarships.map((sch) => (
@@ -650,7 +651,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
       {/* Official Sources Table */}
       <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-white">
         <h2 className="font-display font-semibold text-lg text-slate-950">
-          Official Government & Regulator Sources
+          {cStrings.officialCitationsTitle}
         </h2>
         {sources.length === 0 ? (
           <p className="mt-2 text-sm text-slate-600">

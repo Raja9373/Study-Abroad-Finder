@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { ExternalLink, Search, ShieldAlert } from 'lucide-react';
 import { ALL_COUNTRIES, COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { POST_STUDY_WORK_RECORDS } from '@/src/data/postStudy/postStudyWork';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
@@ -17,6 +18,8 @@ const DEGREE_LEVELS: Array<'ALL' | PostStudyDegreeLevel> = [
 ];
 
 export function PostStudyWorkPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [query, setQuery] = useState('');
   const [countryFilter, setCountryFilter] = useState('ALL');
   const [degreeLevel, setDegreeLevel] = useState<'ALL' | PostStudyDegreeLevel>('ALL');
@@ -52,23 +55,31 @@ export function PostStudyWorkPage() {
     });
   }, [query, countryFilter, degreeLevel, includeAwaiting, pswByCountryId]);
 
+  const hubMeta = getLocalizedHubMeta('post-study-work', locale, {
+    title: 'Post-Study Work Permit Finder (Module 14) — StudyAbroadFinder.com',
+    description: `Official post-graduation work visa durations, fees, deadlines, and conditions across ${POST_STUDY_WORK_RECORDS.length} officially verified destinations (OPT, Graduate Route, PGWP, Subclass 485, Zoekjaar, EU/Nordic & Asian permits) plus 249 global jurisdictions.`,
+    h1: 'Post-Study Work Permit & Graduate Visa Finder',
+    subtitle:
+      'Official post-graduation stay-back permits, application deadline windows, government fees, and degree-level validity rules verified against primary immigration portals.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Post-Study Work Permit Finder (Module 14) — StudyAbroadFinder.com"
-        description={`Official post-graduation work visa durations, fees, deadlines, and conditions across ${POST_STUDY_WORK_RECORDS.length} officially verified destinations (OPT, Graduate Route, PGWP, Subclass 485, Zoekjaar, EU/Nordic & Asian permits) plus 249 global jurisdictions.`}
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/post-study-work"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 14 · Post-Study Work Permit Finder
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {hubMeta.h1}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Post-Study Work Permit &amp; Graduate Visa Finder
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Official post-graduation stay-back permits, application deadline windows, government fees, and degree-level validity rules verified against primary immigration portals.
+          {hubMeta.subtitle}
         </p>
       </div>
 

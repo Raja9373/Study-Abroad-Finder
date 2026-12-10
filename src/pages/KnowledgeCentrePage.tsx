@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Search } from 'lucide-react';
 import { KNOWLEDGE_GUIDES, KNOWLEDGE_GUIDES_BY_SLUG } from '@/src/data/postStudy/knowledgeCentre';
 import { CORE_MODULES } from '@/src/data/modules';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import type { KnowledgeGuideRecord } from '@/src/types/education';
@@ -16,6 +17,8 @@ const CATEGORIES: Array<'ALL' | KnowledgeGuideRecord['category']> = [
 ];
 
 export function KnowledgeCentrePage({ slug }: { slug?: string }) {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [query, setQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'ALL' | KnowledgeGuideRecord['category']>('ALL');
 
@@ -90,7 +93,7 @@ export function KnowledgeCentrePage({ slug }: { slug?: string }) {
     return (
       <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         <SeoHead
-          title={`${guide.number}. ${guide.title} — Knowledge Centre | StudyAbroadFinder.com`}
+          title={`${guide.number}. ${guide.title} — ${ui.knowledgeCentre} | StudyAbroadFinder.com`}
           description={guide.summary}
           canonicalPath={`/knowledge-centre/${guide.slug}`}
           jsonLd={jsonLd}
@@ -98,8 +101,8 @@ export function KnowledgeCentrePage({ slug }: { slug?: string }) {
 
         <div className="border-b border-slate-200 pb-6">
           <p className="text-xs font-medium text-slate-500">
-            <Link to="/" className="hover:underline">Home</Link> /{' '}
-            <Link to="/knowledge-centre" className="hover:underline">Knowledge Centre</Link> / Guide {guide.number}
+            <Link to="/" className="hover:underline">{ui.home}</Link> /{' '}
+            <Link to="/knowledge-centre" className="hover:underline">{ui.knowledgeCentre}</Link> / {ui.guidePrefix(Number(guide.number))}
           </p>
           <p className="mt-3 text-xs font-mono text-blue-800">
             {guide.category} · {guide.readingTimeMinutes} min read · Updated {guide.lastUpdatedDate}
@@ -196,24 +199,33 @@ export function KnowledgeCentrePage({ slug }: { slug?: string }) {
     );
   }
 
+  const hubMeta = getLocalizedHubMeta('knowledge-centre', locale, {
+    title: 'Student Knowledge & Application Centre — 15 Guides (Module 20) — StudyAbroadFinder.com',
+    description:
+      'Plain-English handbook of 15 essential international student guides covering country selection, university accreditation checks, SOPs, LORs, CVs, visa interviews, scam prevention, housing, and pre-departure.',
+    h1: 'Student Knowledge & Application Handbook (15 Guides)',
+    subtitle:
+      'Clear, practical advice written for first-time international applicants—from verifying government accreditation and writing SOPs to spotting education fraud and planning arrival registration.',
+  });
+
   /* Index View: /knowledge-centre */
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Student Knowledge & Application Centre — 15 Guides (Module 20) — StudyAbroadFinder.com"
-        description="Plain-English handbook of 15 essential international student guides covering country selection, university accreditation checks, SOPs, LORs, CVs, visa interviews, scam prevention, housing, and pre-departure."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/knowledge-centre"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 20 · Student Knowledge &amp; Application Centre
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {ui.knowledgeCentre}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Student Knowledge &amp; Application Handbook (15 Guides)
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Clear, practical advice written for first-time international applicants—from verifying government accreditation and writing SOPs to spotting education fraud and planning arrival registration.
+          {hubMeta.subtitle}
         </p>
       </div>
 

@@ -4,11 +4,28 @@ import { ALL_COUNTRIES, COUNTRIES_BY_ID, REGIONS_LIST } from '@/src/data/countri
 import { TIER_1_VISA_PROFILES } from '@/src/data/immigration/visaRules';
 import { CORE_MODULES } from '@/src/data/modules';
 import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta, type HubKey } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import type { WorldRegion } from '@/src/types/education';
+
+const PATH_TO_HUB_KEY: Record<string, HubKey> = {
+  '/finder': 'finder',
+  '/visa': 'visa',
+  '/exchange-research': 'exchange-research',
+  '/knowledge-centre': 'knowledge-centre',
+  '/visa/proof-of-funds': 'proof-of-funds',
+  '/language-requirements': 'language-requirements',
+  '/costs': 'costs',
+  '/student-life': 'student-life',
+  '/post-study-work': 'post-study-work',
+  '/jobs-salaries': 'jobs-salaries',
+  '/pr-pathways': 'pr-pathways',
+  '/citizenship-family': 'citizenship-family',
+  '/degree-recognition': 'degree-recognition',
+};
 
 function ModuleHeader({
   moduleId,
@@ -21,18 +38,37 @@ function ModuleHeader({
   description: string;
   canonicalPath: string;
 }) {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
+  const hubKey = PATH_TO_HUB_KEY[canonicalPath];
+  const localized = hubKey
+    ? getLocalizedHubMeta(hubKey, locale, {
+        title: `${title} — StudyAbroadFinder.com`,
+        description,
+        h1: title,
+        subtitle: description,
+      })
+    : {
+        title: `${title} — StudyAbroadFinder.com`,
+        description,
+        h1: title,
+        subtitle: description,
+      };
+
   return (
     <div className="border-b border-slate-200 pb-6">
       <SeoHead
-        title={`${title} — StudyAbroadFinder.com`}
-        description={description}
+        title={localized.title}
+        description={localized.description}
         canonicalPath={canonicalPath}
       />
       <p className="text-xs font-medium text-slate-500">
-        <Link to="/" className="hover:underline">Home</Link> / Module {String(moduleId).padStart(2, '0')}
+        <Link to="/" className="hover:underline">{ui.home}</Link> / Module {String(moduleId).padStart(2, '0')}
       </p>
-      <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">{title}</h1>
-      <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">{description}</p>
+      <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">{localized.h1}</h1>
+      <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
+        {localized.subtitle ?? description}
+      </p>
     </div>
   );
 }

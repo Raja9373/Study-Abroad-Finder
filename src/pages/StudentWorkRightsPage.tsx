@@ -3,11 +3,14 @@ import { ExternalLink } from 'lucide-react';
 import { ALL_COUNTRIES, COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { TIER_1_VISA_BY_COUNTRY_ID } from '@/src/data/immigration/visaRules';
 import { STUDENT_WORK_RIGHTS } from '@/src/data/studentLife/livingCostsAndWork';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 
 export function StudentWorkRightsPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [query, setQuery] = useState('');
   const [showTier1Only, setShowTier1Only] = useState(true);
 
@@ -27,23 +30,31 @@ export function StudentWorkRightsPage() {
     });
   }, [query, showTier1Only, workByCountryId]);
 
+  const hubMeta = getLocalizedHubMeta('student-life', locale, {
+    title: 'Student Work Rights, Internships & Healthcare (Module 13) — StudyAbroadFinder.com',
+    description: `Statutory term-time weekly hour limits, vacation work rules, mandatory internship rules, minimum wages, and student health insurance requirements across ${STUDENT_WORK_RIGHTS.length} officially verified destinations.`,
+    h1: 'Student Work Rights, Internships & Healthcare',
+    subtitle:
+      'Statutory part-time work caps during academic terms and scheduled breaks, curriculum internship exemptions, minimum wage baselines, and mandatory health insurance rules.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Student Work Rights, Internships & Healthcare (Module 13) — StudyAbroadFinder.com"
-        description={`Statutory term-time weekly hour limits, vacation work rules, mandatory internship rules, minimum wages, and student health insurance requirements across ${STUDENT_WORK_RIGHTS.length} officially verified destinations.`}
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/student-life"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 13 · Student Life, Work Rights &amp; Healthcare
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {hubMeta.h1}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Student Work Rights, Internships &amp; Healthcare
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Statutory part-time work caps during academic terms and scheduled breaks, curriculum internship exemptions, minimum wage baselines, and mandatory health insurance rules.
+          {hubMeta.subtitle}
         </p>
       </div>
 

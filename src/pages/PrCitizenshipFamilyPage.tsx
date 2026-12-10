@@ -6,7 +6,8 @@ import {
   PR_CITIZENSHIP_PATHWAYS,
   PR_LEGAL_CAVEATS,
 } from '@/src/data/postStudy/prCitizenshipAndFamily';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
@@ -14,6 +15,8 @@ import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 
 /* Module 16: /pr-pathways */
 export function PrPathwaysPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [query, setQuery] = useState('');
   const [countryFilter, setCountryFilter] = useState('ALL');
   const [includeAwaiting, setIncludeAwaiting] = useState(false);
@@ -45,23 +48,32 @@ export function PrPathwaysPage() {
     });
   }, [query, countryFilter, includeAwaiting, prByCountryId]);
 
+  const hubMeta = getLocalizedHubMeta('pr-pathways', locale, {
+    title: 'Study-to-PR & Skilled Settlement Pathways (Module 16) — StudyAbroadFinder.com',
+    description:
+      'Official skilled work-to-permanent-residence rules, employer sponsorship requirements, qualifying years, and student residence credit rules across 20 Tier-1 destinations.',
+    h1: 'Study-to-Permanent Residence (PR) Pathways',
+    subtitle:
+      'Official long-term immigration pathways from post-study work permits to skilled work sponsorship and permanent residency across 20 verified destinations.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Study-to-PR & Skilled Settlement Pathways (Module 16) — StudyAbroadFinder.com"
-        description="Official skilled work-to-permanent-residence rules, employer sponsorship requirements, qualifying years, and student residence credit rules across 20 Tier-1 destinations."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/pr-pathways"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 16 · Study-to-PR Pathways
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {hubMeta.h1}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Study-to-Permanent Residence (PR) Pathways
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Official long-term immigration pathways from post-study work permits to skilled work sponsorship and permanent residency across 20 verified destinations.
+          {hubMeta.subtitle}
         </p>
       </div>
 
@@ -224,6 +236,8 @@ export function PrPathwaysPage() {
 
 /* Module 17: /citizenship-family */
 export function CitizenshipFamilyPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [query, setQuery] = useState('');
   const [countryFilter, setCountryFilter] = useState('ALL');
   const [spouseWorkFilter, setSpouseWorkFilter] = useState<'ALL' | 'WORK_ALLOWED' | 'PHD_OR_RESTRICTED'>('ALL');
@@ -272,23 +286,32 @@ export function CitizenshipFamilyPage() {
     });
   }, [query, countryFilter, spouseWorkFilter, includeAwaiting, familyByCountryId, prByCountryId]);
 
+  const hubMeta = getLocalizedHubMeta('citizenship-family', locale, {
+    title: 'Citizenship Rules, Student Dependants & Family Rights (Module 17) — StudyAbroadFinder.com',
+    description:
+      'Official rules on bringing a spouse or children on a student visa, spouse work authorization, child public schooling access, and naturalization residence clocks across 20 Tier-1 destinations.',
+    h1: 'Citizenship Continuity & Student Family / Dependant Rules',
+    subtitle:
+      'Verify before enrolling whether Bachelor’s, Taught Master’s, or PhD students may bring dependants, whether spouses may legally work, and how student years affect naturalization clocks.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Citizenship Rules, Student Dependants & Family Rights (Module 17) — StudyAbroadFinder.com"
-        description="Official rules on bringing a spouse or children on a student visa, spouse work authorization, child public schooling access, and naturalization residence clocks across 20 Tier-1 destinations."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/citizenship-family"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 17 · Citizenship &amp; Family Benefits
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {hubMeta.h1}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Citizenship Continuity &amp; Student Family / Dependant Rules
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Verify before enrolling whether Bachelor’s, Taught Master’s, or PhD students may bring dependants, whether spouses may legally work, and how student years affect naturalization clocks.
+          {hubMeta.subtitle}
         </p>
       </div>
 

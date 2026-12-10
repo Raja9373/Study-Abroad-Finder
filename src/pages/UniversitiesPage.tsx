@@ -3,12 +3,14 @@ import { ArrowRight, ExternalLink, Search } from 'lucide-react';
 import { ALL_COUNTRIES, COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { VERIFIED_COURSES, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 
 export function UniversitiesPage() {
-  const { search } = useRouter();
+  const { search, locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const initialQ = new URLSearchParams(search).get('q') ?? '';
   const [q, setQ] = useState(initialQ);
   const [countryId, setCountryId] = useState('ALL');
@@ -48,11 +50,18 @@ export function UniversitiesPage() {
     });
   }, [q, countryId, ownership, subject]);
 
+  const hubMeta = getLocalizedHubMeta('universities', locale, {
+    title: `Global University Directory (${VERIFIED_INSTITUTIONS.length} Verified Institutions) — StudyAbroadFinder.com`,
+    description: `Explore government-recognized universities across ${institutionCountries.length} priority countries with official accreditation authorities, campuses, prospectus links, and verified degree catalogs.`,
+    h1: `Global University Directory (${VERIFIED_INSTITUTIONS.length} Verified Institutions)`,
+    subtitle: 'Every institution below is mapped to its statutory national regulator, campus directory, official external document links, and verified course catalog.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={`Global University Directory (${VERIFIED_INSTITUTIONS.length} Verified Institutions) — StudyAbroadFinder.com`}
-        description={`Explore government-recognized universities across ${institutionCountries.length} priority countries with official accreditation authorities, campuses, prospectus links, and verified degree catalogs.`}
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/universities"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -66,13 +75,13 @@ export function UniversitiesPage() {
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Global University Directory
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {ui.universities}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Global University Directory ({VERIFIED_INSTITUTIONS.length} Verified Institutions)
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Every institution below is mapped to its statutory national regulator, campus directory, official external document links, and verified course catalog.
+          {hubMeta.subtitle}
         </p>
       </div>
 

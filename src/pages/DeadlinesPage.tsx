@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { ALL_COUNTRIES, COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import type { ScholarshipFundingType } from '@/src/types/education';
@@ -23,6 +24,8 @@ const MONTHS = [
 ];
 
 export function DeadlinesPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [selectedMonth, setSelectedMonth] = useState<number | 'ALL'>('ALL');
   const [hostCountry, setHostCountry] = useState('ALL');
   const [fundingType, setFundingType] = useState<'ALL' | ScholarshipFundingType>('ALL');
@@ -35,23 +38,30 @@ export function DeadlinesPage() {
   const visibleMonths =
     selectedMonth === 'ALL' ? MONTHS : MONTHS.filter((m) => m.num === selectedMonth);
 
+  const hubMeta = getLocalizedHubMeta('deadlines', locale, {
+    title: `Admission & Scholarship Deadline Calendar (${VERIFIED_SCHOLARSHIPS.length} Awards) — StudyAbroadFinder.com`,
+    description: `Monthly admission and scholarship deadline windows across ${VERIFIED_SCHOLARSHIPS.length} major global fellowships and national portals with official verification links.`,
+    h1: 'Admission & Scholarship Deadline Calendar',
+    subtitle: `All ${VERIFIED_SCHOLARSHIPS.length} verified scholarships grouped by typical annual application month. Because exact cutoff timestamps shift each academic cycle, always verify exact dates on the linked official portal.`,
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={`Admission & Scholarship Deadline Calendar (${VERIFIED_SCHOLARSHIPS.length} Awards) — StudyAbroadFinder.com`}
-        description={`Monthly admission and scholarship deadline windows across ${VERIFIED_SCHOLARSHIPS.length} major global fellowships and national portals with official verification links.`}
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/deadlines"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Deadlines Calendar
+          <Link to="/" className="hover:underline">{ui.home}</Link> / Deadlines Calendar
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Admission &amp; Scholarship Deadline Calendar
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          All {VERIFIED_SCHOLARSHIPS.length} verified scholarships grouped by typical annual application month. Because exact cutoff timestamps shift each academic cycle, always verify exact dates on the linked official portal.
+          {hubMeta.subtitle}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-1.5">

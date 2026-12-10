@@ -3,13 +3,14 @@ import { COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { INSTITUTIONS_BY_ID, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { SCHOLARSHIPS_BY_SLUG } from '@/src/data/scholarships';
 import { Link, useRouter } from '@/src/lib/router';
-import { buildLocalizedEntitySeo } from '@/src/lib/i18n';
+import { buildLocalizedEntitySeo, getEntityUiStrings } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 
 export function ScholarshipDetailPage({ slug }: { slug: string }) {
   const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const scholarship = SCHOLARSHIPS_BY_SLUG[slug.toLowerCase()];
   const country = scholarship ? COUNTRIES_BY_ID[scholarship.countryId] : undefined;
 
@@ -93,9 +94,9 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
       />
 
       <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500">
-        <Link to="/" className="hover:underline">Home</Link>
+        <Link to="/" className="hover:underline">{ui.home}</Link>
         <span className="mx-1.5">/</span>
-        <Link to="/scholarships" className="hover:underline">Scholarships</Link>
+        <Link to="/scholarships" className="hover:underline">{ui.scholarships}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-slate-900">{scholarship.name}</span>
       </nav>
@@ -108,6 +109,11 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
             </h1>
             <VerificationBadge status={scholarship.verificationStatus} />
           </div>
+          {locale !== 'en' && (
+            <p className="mt-1.5 text-sm font-medium text-blue-800">
+              {ui.scholarshipSubtitle(scholarship.name, scholarship.provider, scholarship.hostCountry)}
+            </p>
+          )}
           <p className="mt-2 text-sm text-slate-600">
             Provider: <span className="font-semibold text-slate-900">{scholarship.provider}</span> · Host:{' '}
             {country ? (

@@ -25,7 +25,8 @@ import {
   EXCHANGE_RESEARCH_PROGRAMS,
 } from '@/src/data/postStudy/degreeRecognitionAndExchange';
 import { KNOWLEDGE_GUIDES } from '@/src/data/postStudy/knowledgeCentre';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 
@@ -83,7 +84,7 @@ const LAUNCH_CERTIFICATION_RULES: Array<{ id: string; rule: string; evidence: st
   { id: 'R09', rule: '15 Public Student Calculators, Knowledge Centre & 10 Evergreen Guides', evidence: '15 client-side calculators + 15 handbook guides + 10 evergreen official-source study guides' },
   { id: 'R10', rule: 'Google AdSense ads.txt & 6 Legal / Trust Pages', evidence: 'public/ads.txt + /about, /methodology, /privacy-policy, /terms-of-use, /affiliate-disclosure, /contact' },
   { id: 'R11', rule: 'CLS-Safe AdSlot Governance', evidence: 'Fixed min-height Advertisement containers; excluded from legal & empty states' },
-  { id: 'R12', rule: 'Multilingual hreflang (en, es, de, fr, hi, ar, x-default)', evidence: 'Dynamic single-tag canonical, hreflang, OpenGraph, Twitter & JSON-LD' },
+  { id: 'R12', rule: 'Multilingual hreflang (en, zh-CN, zh-TW, es, de, ar, pt, fr, no, da, sv, hi, x-default)', evidence: 'Dynamic self-referencing canonical, 12-locale hreflang, OpenGraph, Twitter & JSON-LD' },
   { id: 'R13', rule: 'Automated Weekly Zero-Key Link Audit Pipeline', evidence: 'Sunday 02:30 UTC GitHub Actions workflow + public/link-health-report.json' },
   { id: 'R14', rule: 'Dynamic XML Sitemap & Robots.txt', evidence: 'scripts/generate-sitemap.mjs indexing countries, unis, courses, grants, guides & trust pages' },
   { id: 'R15', rule: 'Vercel SPA Deep-Link Routing Integrity', evidence: 'vercel.json rewrite rule preventing 404s on direct dynamic deep links' },
@@ -92,6 +93,8 @@ const LAUNCH_CERTIFICATION_RULES: Array<{ id: string; rule: string; evidence: st
 ];
 
 export function DataAuditPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const stats = useMemo(() => getVerificationAuditStats(), []);
   const [selectedDataset, setSelectedDataset] = useState<DatasetKey>('countries');
   const [linkReport, setLinkReport] = useState<LinkHealthReport | null>(null);
@@ -266,24 +269,32 @@ export function DataAuditPage() {
 
   const totalDocuments = OFFICIAL_DOCUMENT_LINKS.length + INSTITUTION_DOCUMENT_LINKS.length;
 
+  const hubMeta = getLocalizedHubMeta('data-audit', locale, {
+    title: 'Launch Readiness, Link Audit & Registry Export — StudyAbroadFinder.com',
+    description: `Live verification counts, 17-point Launch Certification Matrix, 20-module coverage, link health report, and 1-click JSON/CSV exports across all ${stats.total} countries.`,
+    h1: 'Launch Readiness & Transparency Console',
+    subtitle:
+      'Live verification coverage, 17 non-negotiable quality certifications, automated GitHub Actions link health diagnostics, and 1-click JSON/CSV exports across all 16 PostgreSQL-ready datasets.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
       <SeoHead
-        title="Launch Readiness, Link Audit & Registry Export — StudyAbroadFinder.com"
-        description={`Live verification counts, 17-point Launch Certification Matrix, 20-module coverage, link health report, and 1-click JSON/CSV exports across all ${stats.total} countries.`}
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/data-audit"
       />
 
       <div className="border-b border-slate-200 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <p className="text-xs font-medium text-slate-500">
-            <Link to="/" className="hover:underline">Home</Link> / Launch Readiness &amp; Public Data Audit
+            <Link to="/" className="hover:underline">{ui.home}</Link> / {hubMeta.h1}
           </p>
           <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-            Launch Readiness &amp; Transparency Console
+            {hubMeta.h1}
           </h1>
           <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-            Live verification coverage, 17 non-negotiable quality certifications, automated GitHub Actions link health diagnostics, and 1-click JSON/CSV exports across all 16 PostgreSQL-ready datasets.
+            {hubMeta.subtitle}
           </p>
         </div>
 

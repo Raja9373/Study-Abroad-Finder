@@ -58,6 +58,40 @@
     <link rel="canonical" href="https://www.studyabroadfinder.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.studyabroadfinder.com/" />
+    <script>
+      (function () {
+        try {
+          var LOCALES = ['en', 'zh-CN', 'zh-TW', 'es', 'de', 'ar', 'pt', 'fr', 'no', 'da', 'sv', 'hi'];
+          var params = new URLSearchParams(window.location.search || '');
+          var raw = (params.get('lang') || params.get('hl') || '').trim();
+          var resolved = 'en';
+          if (raw) {
+            var low = raw.toLowerCase();
+            for (var i = 0; i < LOCALES.length; i++) {
+              if (LOCALES[i].toLowerCase() === low) {
+                resolved = LOCALES[i];
+                break;
+              }
+            }
+            if (resolved === 'en') {
+              if (low.indexOf('zh-tw') === 0 || low.indexOf('zh-hk') === 0) resolved = 'zh-TW';
+              else if (low.indexOf('zh') === 0) resolved = 'zh-CN';
+              else if (low === 'nb' || low === 'nn') resolved = 'no';
+            }
+          }
+          document.documentElement.lang = resolved;
+          document.documentElement.dir = resolved === 'ar' ? 'rtl' : 'ltr';
+          var p = window.location.pathname || '/';
+          if (p.length > 1) p = p.replace(/\/+$/, '');
+          var base = 'https://www.studyabroadfinder.com' + (p === '/' ? '/' : p);
+          var selfUrl = resolved !== 'en' ? base + '?lang=' + resolved : base;
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) canon.setAttribute('href', selfUrl);
+          var ogUrl = document.querySelector('meta[property="og:url"]');
+          if (ogUrl) ogUrl.setAttribute('content', selfUrl);
+        } catch (_) {}
+      })();
+    </script>
     <meta property="og:site_name" content="StudyAbroadFinder.com" />
     <meta property="og:title" content="StudyAbroadFinder.com — Find Your Future. Anywhere in the World." />
     <meta

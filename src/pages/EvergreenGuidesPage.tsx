@@ -13,7 +13,8 @@ import {
   EVERGREEN_GUIDES_BY_SLUG,
   type EvergreenGuideRecord,
 } from '@/src/data/postStudy/evergreenGuides';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import {
@@ -34,6 +35,8 @@ const GUIDE_CATEGORIES: Array<'ALL' | EvergreenGuideRecord['category']> = [
 ];
 
 export function EvergreenGuidesPage({ slug }: { slug?: string }) {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [query, setQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<
     'ALL' | EvergreenGuideRecord['category']
@@ -162,7 +165,7 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
     return (
       <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         <SeoHead
-          title={`${guide.title} | Official Study Guide — StudyAbroadFinder.com`}
+          title={`${guide.title} | ${ui.guides} — StudyAbroadFinder.com`}
           description={guide.summary}
           canonicalPath={`/guides/${guide.slug}`}
           jsonLd={jsonLd}
@@ -171,13 +174,13 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
         <div className="border-b border-slate-200 pb-6">
           <p className="text-xs font-medium text-slate-500">
             <Link to="/" className="hover:underline">
-              Home
+              {ui.home}
             </Link>{' '}
             /{' '}
             <Link to="/guides" className="hover:underline">
-              Evergreen Study Guides
+              {ui.guides}
             </Link>{' '}
-            / Guide #{guide.number}
+            / {ui.guidePrefix(guide.number)}
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-mono">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
@@ -534,11 +537,20 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
     },
   ];
 
+  const hubMeta = getLocalizedHubMeta('guides', locale, {
+    title: '16 Official-Source Evergreen Study-Abroad Guides (2026–2027) — StudyAbroadFinder.com',
+    description:
+      '16 factual, citation-backed study-abroad guides covering Canada vs Germany vs UK, APS certificates (India, Vietnam, China), tuition-free European AI/Data Science Master\'s, health insurance & blocked accounts, DAAD/Chevening/Erasmus/Fulbright motivation letters, ECTS & Bavarian GPA conversion, and post-study work rules.',
+    h1: '16 Evergreen Official-Source Study-Abroad Guides (2026–2027)',
+    subtitle:
+      'Deeply researched reference guides cross-checked against higher-education ministries, credential evaluators (ENIC-NARIC, WES, ZAB Anabin, WDOMS), and national visa authorities.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="16 Official-Source Evergreen Study-Abroad Guides (2026–2027) — StudyAbroadFinder.com"
-        description="16 factual, citation-backed study-abroad guides covering Canada vs Germany vs UK, APS certificates (India, Vietnam, China), tuition-free European AI/Data Science Master's, health insurance & blocked accounts, DAAD/Chevening/Erasmus/Fulbright motivation letters, ECTS & Bavarian GPA conversion, and post-study work rules."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/guides"
         jsonLd={indexJsonLd}
       />
@@ -546,17 +558,15 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
           <Link to="/" className="hover:underline">
-            Home
+            {ui.home}
           </Link>{' '}
-          / Evergreen Official-Source Study Guides
+          / {ui.guides}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          16 Evergreen Official-Source Study-Abroad Guides (2026–2027)
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Deeply researched reference guides cross-checked against higher-education
-          ministries, credential evaluators (ENIC-NARIC, WES, ZAB Anabin, WDOMS),
-          and national visa authorities.
+          {hubMeta.subtitle}
         </p>
       </div>
 

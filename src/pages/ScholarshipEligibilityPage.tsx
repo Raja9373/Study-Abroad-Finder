@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, ExternalLink, HelpCircle } from 'lucide-react';
 import { ALL_COUNTRIES, COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import type { ScholarshipFundingType, ScholarshipRecord } from '@/src/types/education';
 
@@ -78,6 +79,8 @@ interface EvaluatedScholarship {
 }
 
 export function ScholarshipEligibilityPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [nationalityId, setNationalityId] = useState('IN');
   const [targetCountryId, setTargetCountryId] = useState('ALL');
   const [fundingFilter, setFundingFilter] = useState<'ALL' | ScholarshipFundingType>('ALL');
@@ -182,24 +185,32 @@ export function ScholarshipEligibilityPage() {
     return ALL_COUNTRIES.filter((c) => ids.has(c.id));
   }, []);
 
+  const hubMeta = getLocalizedHubMeta('scholarships-eligibility', locale, {
+    title: 'Scholarship Eligibility Checker — StudyAbroadFinder.com',
+    description:
+      'Interactive rule-by-rule scholarship eligibility pre-check based on nationality, target country, GPA, degree level, and English test status.',
+    h1: 'Scholarship Eligibility Checker',
+    subtitle: `Screen all ${VERIFIED_SCHOLARSHIPS.length} verified major scholarships against your academic and citizenship profile. This tool provides rule-based guidance with zero guarantees—always confirm final rules on the official portal.`,
+  });
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Scholarship Eligibility Checker — StudyAbroadFinder.com"
-        description="Interactive rule-by-rule scholarship eligibility pre-check based on nationality, target country, GPA, degree level, and English test status."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/scholarships/eligibility"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> /{' '}
-          <Link to="/scholarships" className="hover:underline">Scholarships</Link> / Eligibility Checker
+          <Link to="/" className="hover:underline">{ui.home}</Link> /{' '}
+          <Link to="/scholarships" className="hover:underline">{ui.scholarships}</Link>
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Scholarship Eligibility Checker
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Screen all {VERIFIED_SCHOLARSHIPS.length} verified major scholarships against your academic and citizenship profile. This tool provides rule-based guidance with zero guarantees—always confirm final rules on the official portal.
+          {hubMeta.subtitle}
         </p>
       </div>
 

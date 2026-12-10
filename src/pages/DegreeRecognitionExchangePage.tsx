@@ -5,7 +5,8 @@ import {
   DEGREE_RECOGNITION_RECORDS,
   EXCHANGE_RESEARCH_PROGRAMS,
 } from '@/src/data/postStudy/degreeRecognitionAndExchange';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
@@ -13,6 +14,8 @@ import type { ExchangeProgramRecord } from '@/src/types/education';
 
 /* Module 18: /degree-recognition */
 export function DegreeRecognitionPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [query, setQuery] = useState('');
   const [countryFilter, setCountryFilter] = useState('ALL');
   const [includeAwaiting, setIncludeAwaiting] = useState(false);
@@ -41,23 +44,32 @@ export function DegreeRecognitionPage() {
     });
   }, [query, countryFilter, includeAwaiting, recByCountryId]);
 
+  const hubMeta = getLocalizedHubMeta('degree-recognition', locale, {
+    title: 'Degree Recognition & Qualification Equivalency (Module 18) — StudyAbroadFinder.com',
+    description:
+      'Official national qualification frameworks (AQF, FHEQ, DQR, NFQ, NZQCF), ENIC-NARIC / WES / ZAB credential evaluation steps, and regulated profession licensing notes across 20 Tier-1 destinations.',
+    h1: 'Degree Recognition & Qualification Equivalency Guide',
+    subtitle:
+      'How to verify university accreditation, evaluate foreign diplomas through ENIC-NARIC / ZAB / WES / NZQA, and separate academic recognition from regulated profession licensure.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Degree Recognition & Qualification Equivalency (Module 18) — StudyAbroadFinder.com"
-        description="Official national qualification frameworks (AQF, FHEQ, DQR, NFQ, NZQCF), ENIC-NARIC / WES / ZAB credential evaluation steps, and regulated profession licensing notes across 20 Tier-1 destinations."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/degree-recognition"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 18 · Degree Recognition &amp; Equivalency
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {hubMeta.h1}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Degree Recognition &amp; Qualification Equivalency Guide
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          How to verify university accreditation, evaluate foreign diplomas through ENIC-NARIC / ZAB / WES / NZQA, and separate academic recognition from regulated profession licensure.
+          {hubMeta.subtitle}
         </p>
       </div>
 
@@ -201,6 +213,8 @@ export function DegreeRecognitionPage() {
 
 /* Module 19: /exchange-research */
 export function ExchangeResearchPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [query, setQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState<'ALL' | ExchangeProgramRecord['programType']>('ALL');
   const [levelFilter, setLevelFilter] = useState<'ALL' | 'Bachelor' | 'Master' | 'Doctorate'>('ALL');
@@ -221,23 +235,32 @@ export function ExchangeResearchPage() {
     });
   }, [query, typeFilter, levelFilter]);
 
+  const hubMeta = getLocalizedHubMeta('exchange-research', locale, {
+    title: 'Exchange, Research Fellowships & Joint Degrees (Module 19) — StudyAbroadFinder.com',
+    description:
+      'Verified international academic exchange programs, Erasmus Mundus Joint Masters, DAAD RISE, Mitacs Globalink, MSCA Doctoral Networks, Fulbright, and JSPS fellowships.',
+    h1: 'Exchange, Research Fellowships & Joint Degrees',
+    subtitle:
+      'Official cross-border academic exchanges, joint Erasmus Mundus degrees, and funded undergraduate/doctoral research fellowships indexed from statutory program agencies.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Exchange, Research Fellowships & Joint Degrees (Module 19) — StudyAbroadFinder.com"
-        description="Verified international academic exchange programs, Erasmus Mundus Joint Masters, DAAD RISE, Mitacs Globalink, MSCA Doctoral Networks, Fulbright, and JSPS fellowships."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/exchange-research"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 19 · Exchange, Research &amp; Alternative Pathways
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {hubMeta.h1}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Exchange, Research Fellowships &amp; Joint Degrees
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Official cross-border academic exchanges, joint Erasmus Mundus degrees, and funded undergraduate/doctoral research fellowships indexed from statutory program agencies.
+          {hubMeta.subtitle}
         </p>
       </div>
 

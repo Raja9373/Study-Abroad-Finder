@@ -6,8 +6,10 @@ import { CITY_LIVING_COSTS } from '@/src/data/studentLife/livingCostsAndWork';
 import { CORE_MODULES } from '@/src/data/modules';
 import { KNOWLEDGE_GUIDES } from '@/src/data/postStudy/knowledgeCentre';
 import { EVERGREEN_GUIDES } from '@/src/data/postStudy/evergreenGuides';
-import { SUPPORTED_LOCALES } from '@/src/lib/i18n';
+import { SUPPORTED_LOCALES, getLocaleConfig } from '@/src/lib/i18n';
+import { useRouter } from '@/src/lib/router';
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from '@/src/config/site';
+import type { SupportedLocale } from '@/src/types/education';
 
 export interface SeoConfig {
   title: string;
@@ -26,6 +28,27 @@ export const TRUST_LEGAL_PATHS = [
   '/contact',
 ] as const;
 
+const OG_LOCALE_MAP: Record<SupportedLocale, string> = {
+  en: 'en_US',
+  'zh-CN': 'zh_CN',
+  'zh-TW': 'zh_TW',
+  es: 'es_ES',
+  de: 'de_DE',
+  ar: 'ar_AR',
+  pt: 'pt_PT',
+  fr: 'fr_FR',
+  no: 'nb_NO',
+  da: 'da_DK',
+  sv: 'sv_SE',
+  hi: 'hi_IN',
+};
+
+export function buildCanonicalUrl(path: string, locale: SupportedLocale = 'en'): string {
+  const cleanPath = path.length > 1 ? path.replace(/\/+$/, '') : '/';
+  const baseEnglishUrl = cleanPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${cleanPath}`;
+  return locale !== 'en' ? `${baseEnglishUrl}?lang=${locale}` : baseEnglishUrl;
+}
+
 function upsertMeta(attr: 'name' | 'property', key: string, value: string) {
   let el = document.querySelector(`meta[${attr}="${key}"]`);
   if (!el) {
@@ -37,15 +60,21 @@ function upsertMeta(attr: 'name' | 'property', key: string, value: string) {
 }
 
 export function usePageSeo({ title, description, canonicalPath, noindex = false, jsonLd }: SeoConfig) {
+  const { locale } = useRouter();
+
   useEffect(() => {
     if (typeof document === 'undefined') return;
 
+    const localeCfg = getLocaleConfig(locale);
+    document.documentElement.lang = localeCfg.code;
+    document.documentElement.dir = localeCfg.dir;
     document.title = title;
 
     upsertMeta('name', 'description', description);
     upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:site_name', SITE_NAME);
+    upsertMeta('property', 'og:locale', OG_LOCALE_MAP[locale] ?? 'en_US');
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
@@ -54,11 +83,13 @@ export function usePageSeo({ title, description, canonicalPath, noindex = false,
 
     const resolvedPath = canonicalPath ?? window.location.pathname;
     const cleanPath = resolvedPath.length > 1 ? resolvedPath.replace(/\/+$/, '') : '/';
-    const canonicalUrl = cleanPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${cleanPath}`;
+    const baseEnglishUrl = cleanPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${cleanPath}`;
+    const canonicalUrl =
+      locale !== 'en' ? `${baseEnglishUrl}?lang=${locale}` : baseEnglishUrl;
 
     upsertMeta('property', 'og:url', canonicalUrl);
 
-    // Ensure a single canonical <link> element
+    // Ensure a single self-referencing canonical <link> element
     const existingCanonicals = document.querySelectorAll('link[rel="canonical"]');
     existingCanonicals.forEach((node, idx) => {
       if (idx > 0) node.remove();
@@ -71,23 +102,28 @@ export function usePageSeo({ title, description, canonicalPath, noindex = false,
     }
     canonical.setAttribute('href', canonicalUrl);
 
-    // Emit clean multilingual hreflang alternates (en, es, de, fr, hi, ar, x-default) without duplicates
-    document.querySelectorAll('link[rel="alternate"][data-saf-hreflang="true"]').forEach((el) => {
-      el.remove();
-    });
+    // Emit reciprocal multilingual hreflang alternates for all 12 supported locales + x-default
+    document
+      .querySelectorAll('link[rel="alternate"][data-saf-hreflang="true"], link[rel="alternate"][hreflang]')
+      .forEach((el) => {
+        el.remove();
+      });
     if (!noindex) {
       for (const loc of SUPPORTED_LOCALES) {
         const alt = document.createElement('link');
         alt.setAttribute('rel', 'alternate');
         alt.setAttribute('hreflang', loc.code);
-        alt.setAttribute('href', loc.code === 'en' ? canonicalUrl : `${canonicalUrl}?lang=${loc.code}`);
+        alt.setAttribute(
+          'href',
+          loc.code === 'en' ? baseEnglishUrl : `${baseEnglishUrl}?lang=${loc.code}`
+        );
         alt.setAttribute('data-saf-hreflang', 'true');
         document.head.appendChild(alt);
       }
       const xDefault = document.createElement('link');
       xDefault.setAttribute('rel', 'alternate');
       xDefault.setAttribute('hreflang', 'x-default');
-      xDefault.setAttribute('href', canonicalUrl);
+      xDefault.setAttribute('href', baseEnglishUrl);
       xDefault.setAttribute('data-saf-hreflang', 'true');
       document.head.appendChild(xDefault);
     }
@@ -124,7 +160,7 @@ export function usePageSeo({ title, description, canonicalPath, noindex = false,
       script.text = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-  }, [title, description, canonicalPath, noindex, jsonLd]);
+  }, [title, description, canonicalPath, noindex, jsonLd, locale]);
 }
 
 const TOP_ORIGIN_SLUGS = [

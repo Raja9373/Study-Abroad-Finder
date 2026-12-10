@@ -15,7 +15,7 @@ import {
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { CITY_LIVING_COSTS } from '@/src/data/visaRules';
 import { Link, useRouter } from '@/src/lib/router';
-import { buildLocalizedEntitySeo } from '@/src/lib/i18n';
+import { buildLocalizedEntitySeo, getEntityUiStrings } from '@/src/lib/i18n';
 import { getUniversityAndCourseGuideLinks } from '@/src/lib/topicalCluster';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
@@ -24,6 +24,7 @@ import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 
 export function UniversityDetailPage({ slug }: { slug: string }) {
   const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const institution = INSTITUTIONS_BY_SLUG[slug.toLowerCase()];
   const [courseSearch, setCourseSearch] = useState('');
 
@@ -184,9 +185,9 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
       />
 
       <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500">
-        <Link to="/" className="hover:underline">Home</Link>
+        <Link to="/" className="hover:underline">{ui.home}</Link>
         <span className="mx-1.5">/</span>
-        <Link to="/universities" className="hover:underline">Universities</Link>
+        <Link to="/universities" className="hover:underline">{ui.universities}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-slate-900">{institution.name}</span>
       </nav>
@@ -198,6 +199,11 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
             <h1 className="font-display font-bold text-3xl text-slate-950">{institution.name}</h1>
             <VerificationBadge status={institution.verificationStatus} />
           </div>
+          {locale !== 'en' && (
+            <p className="mt-1.5 text-sm font-medium text-blue-800">
+              {ui.universitySubtitle(institution.name, institution.city, country?.name ?? institution.countryId)}
+            </p>
+          )}
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 font-mono tabular-nums">
             <span className="font-sans">
               {institution.city}, {institution.stateOrRegion} ({country?.name})

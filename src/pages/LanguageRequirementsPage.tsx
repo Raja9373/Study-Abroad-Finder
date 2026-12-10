@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { AlertTriangle, ExternalLink } from 'lucide-react';
 import { COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { LANGUAGE_RULES } from '@/src/data/immigration/languageRules';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 
@@ -10,6 +11,8 @@ type TestFilter = 'ALL' | 'IELTS' | 'TOEFL' | 'PTE' | 'DUOLINGO' | 'CAMBRIDGE';
 type MoiFilter = 'ALL' | 'CASE_BY_CASE' | 'LIMITED' | 'NOT_ACCEPTED_FOR_VISA';
 
 export function LanguageRequirementsPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [countryId, setCountryId] = useState('ALL');
   const [moiFilter, setMoiFilter] = useState<MoiFilter>('ALL');
   const [testFocus, setTestFocus] = useState<TestFilter>('ALL');
@@ -22,23 +25,32 @@ export function LanguageRequirementsPage() {
     });
   }, [countryId, moiFilter]);
 
+  const hubMeta = getLocalizedHubMeta('language-requirements', locale, {
+    title: 'Language & IELTS Alternatives Finder (Module 11) — StudyAbroadFinder.com',
+    description:
+      'Compare IELTS Academic, TOEFL iBT, PTE Academic, Duolingo DET, Cambridge C1/C2, and Medium of Instruction (MOI) waiver policies across 20 Tier-1 destinations.',
+    h1: 'Language & IELTS Alternatives Finder',
+    subtitle:
+      'Compare IELTS Academic, TOEFL iBT, PTE Academic, Duolingo English Test (DET), Cambridge C1/C2, and Medium of Instruction (MOI) acceptance across admissions and immigration authorities.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Language & IELTS Alternatives Finder (Module 11) — StudyAbroadFinder.com"
-        description="Compare IELTS Academic, TOEFL iBT, PTE Academic, Duolingo DET, Cambridge C1/C2, and Medium of Instruction (MOI) waiver policies across 20 Tier-1 destinations."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/language-requirements"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 11 · Language &amp; IELTS Alternatives
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {hubMeta.h1}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Language &amp; IELTS Alternatives Finder
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Compare IELTS Academic, TOEFL iBT, PTE Academic, Duolingo English Test (DET), Cambridge C1/C2, and Medium of Instruction (MOI) acceptance across admissions and immigration authorities.
+          {hubMeta.subtitle}
         </p>
       </div>
 

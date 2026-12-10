@@ -2,13 +2,16 @@ import { useMemo, useState } from 'react';
 import { ExternalLink, Info, Search } from 'lucide-react';
 import { ALL_COUNTRIES, COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { GRADUATE_JOB_BENCHMARKS, OCCUPATION_CLUSTERS } from '@/src/data/postStudy/jobsAndSalaries';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import type { OccupationCluster } from '@/src/types/education';
 
 export function JobsSalariesPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [query, setQuery] = useState('');
   const [countryFilter, setCountryFilter] = useState('ALL');
   const [clusterFilter, setClusterFilter] = useState<'ALL' | OccupationCluster>('ALL');
@@ -40,23 +43,32 @@ export function JobsSalariesPage() {
     });
   }, [query, countryFilter, clusterFilter]);
 
+  const hubMeta = getLocalizedHubMeta('jobs-salaries', locale, {
+    title: 'Graduate Jobs & Official Salary Explorer (Module 15) — StudyAbroadFinder.com',
+    description:
+      'Official national labour statistics salary benchmarks, regulated profession licensing notes, and shortage list references across 20 Tier-1 destinations.',
+    h1: 'Graduate Occupation & Salary Benchmark Explorer',
+    subtitle:
+      'Official national labour statistics salary ranges, statutory licensing rules, and occupation shortage classifications across 8 graduate clusters in 20 Tier-1 destinations.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Graduate Jobs & Official Salary Explorer (Module 15) — StudyAbroadFinder.com"
-        description="Official national labour statistics salary benchmarks, regulated profession licensing notes, and shortage list references across 20 Tier-1 destinations."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/jobs-salaries"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 15 · Graduate Jobs &amp; Salary Explorer
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {hubMeta.h1}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Graduate Occupation &amp; Salary Benchmark Explorer
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Official national labour statistics salary ranges, statutory licensing rules, and occupation shortage classifications across 8 graduate clusters in 20 Tier-1 destinations.
+          {hubMeta.subtitle}
         </p>
       </div>
 

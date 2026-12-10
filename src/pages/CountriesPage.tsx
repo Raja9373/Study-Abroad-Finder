@@ -1,24 +1,37 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ExternalLink, Search } from 'lucide-react';
 import { ALL_COUNTRIES, REGIONS_LIST, getVerificationAuditStats } from '@/src/data/countries/registry';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getCountryDetailStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { usePageSeo } from '@/src/lib/seo';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import type { CountryTier, VerificationStatus, WorldRegion } from '@/src/types/education';
 
 export function CountriesPage() {
+  const { locale } = useRouter();
+  const cStrings = getCountryDetailStrings(locale);
   const [search, setSearch] = useState('');
   const [regionFilter, setRegionFilter] = useState<'ALL' | WorldRegion>('ALL');
   const [tierFilter, setTierFilter] = useState<'ALL' | CountryTier>('ALL');
   const [statusFilter, setStatusFilter] = useState<'ALL' | VerificationStatus>('ALL');
 
   const stats = useMemo(() => getVerificationAuditStats(), []);
+  const hubMeta = useMemo(
+    () =>
+      getLocalizedHubMeta('countries', locale, {
+        title: 'All 249 Countries & Territories — StudyAbroadFinder.com',
+        description:
+          'Search and filter all 249 ISO-3166 countries and territories by region, priority tier, currency, and official verification status.',
+        h1: `Global Countries & Territories Directory (${stats.total})`,
+        subtitle: `Every ISO-3166 country and territory indexed transparently. Tier 1 (${stats.tier1Count}) and Tier 2 (${stats.tier2Count}) include verified baseline regulators; Tier 3 (${stats.tier3Count}) are explicitly labeled Awaiting Official Verification until primary audit.`,
+      }),
+    [locale, stats.tier1Count, stats.tier2Count, stats.tier3Count, stats.total]
+  );
 
   usePageSeo({
-    title: 'All 249 Countries & Territories — StudyAbroadFinder.com',
-    description:
-      'Search and filter all 249 ISO-3166 countries and territories by region, priority tier, currency, and official verification status.',
+    title: hubMeta.title,
+    description: hubMeta.description,
     canonicalPath: '/countries',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -53,15 +66,13 @@ export function CountriesPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Countries Directory
+          <Link to="/" className="hover:underline">{cStrings.home}</Link> / {cStrings.countries}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Global Countries & Territories Directory ({stats.total})
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Every ISO-3166 country and territory indexed transparently. Tier 1 ({stats.tier1Count}) and
-          Tier 2 ({stats.tier2Count}) include verified baseline regulators; Tier 3 ({stats.tier3Count})
-          are explicitly labeled Awaiting Official Verification until primary audit.
+          {hubMeta.subtitle}
         </p>
       </div>
 

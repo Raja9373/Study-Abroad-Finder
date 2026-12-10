@@ -6,7 +6,8 @@ import {
   VERIFIED_COURSES,
 } from '@/src/data/institutions';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { buildLocalizedCourseSeo, getEntityUiStrings } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
@@ -14,6 +15,8 @@ import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import { getUniversityAndCourseGuideLinks } from '@/src/lib/topicalCluster';
 
 export function CourseDetailPage({ slug }: { slug: string }) {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const course = COURSES_BY_SLUG[slug.toLowerCase()];
   const institution = course ? INSTITUTIONS_BY_ID[course.institutionId] : undefined;
   const country = course ? COUNTRIES_BY_ID[course.countryId] : undefined;
@@ -73,11 +76,20 @@ export function CourseDetailPage({ slug }: { slug: string }) {
     },
   ];
 
+  const localizedCourseSeo = buildLocalizedCourseSeo({
+    title: course.title,
+    institutionName: institution?.name ?? '',
+    countryName: country?.name ?? course.countryId,
+    locale,
+    englishTitle: `${course.title} at ${institution?.name ?? ''} – Fees, Eligibility, Intakes & Career Outlook | StudyAbroadFinder.com`,
+    englishDescription: `${course.title} (${course.awardType}) at ${institution?.name ?? ''}, ${country?.name ?? ''}: international tuition fees (${course.internationalFee}), eligibility, ${course.intakes.join('/')} intakes, and career outlook.`,
+  });
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={`${course.title} at ${institution?.name ?? ''} – Fees, Eligibility, Intakes & Career Outlook | StudyAbroadFinder.com`}
-        description={`${course.title} (${course.awardType}) at ${institution?.name ?? ''}, ${country?.name ?? ''}: international tuition fees (${course.internationalFee}), eligibility, ${course.intakes.join('/')} intakes, and career outlook.`}
+        title={localizedCourseSeo.title}
+        description={localizedCourseSeo.description}
         canonicalPath={`/courses/${course.slug}`}
         jsonLd={[
           {
@@ -116,9 +128,9 @@ export function CourseDetailPage({ slug }: { slug: string }) {
       />
 
       <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500">
-        <Link to="/" className="hover:underline">Home</Link>
+        <Link to="/" className="hover:underline">{ui.home}</Link>
         <span className="mx-1.5">/</span>
-        <Link to="/courses" className="hover:underline">Courses</Link>
+        <Link to="/courses" className="hover:underline">{ui.courses}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-slate-900">{course.title}</span>
       </nav>
@@ -131,6 +143,11 @@ export function CourseDetailPage({ slug }: { slug: string }) {
             </h1>
             <VerificationBadge status={course.verificationStatus} />
           </div>
+          {locale !== 'en' && (
+            <p className="mt-1.5 text-sm font-medium text-blue-800">
+              {ui.courseSubtitle(course.title, institution?.name ?? '')}
+            </p>
+          )}
           <p className="mt-2 text-sm text-slate-600">
             {institution && (
               <Link to={`/universities/${institution.slug}`} className="font-semibold text-blue-700 hover:underline">

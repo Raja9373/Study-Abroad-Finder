@@ -2,11 +2,14 @@ import { useMemo, useState } from 'react';
 import { ExternalLink, Info } from 'lucide-react';
 import { COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { CITY_LIVING_COSTS } from '@/src/data/studentLife/livingCostsAndWork';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { buildLocalizedCitySeo, getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
 
 export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const matchedCity = useMemo(
     () => (citySlug ? CITY_LIVING_COSTS.find((c) => c.id.toLowerCase() === citySlug.toLowerCase()) : undefined),
     [citySlug]
@@ -35,19 +38,29 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
       .filter((c): c is NonNullable<typeof c> => Boolean(c));
   }, [matchedCity, cityA, cityB, cityC]);
 
+  const hubCostsMeta = getLocalizedHubMeta('costs', locale, {
+    title: 'Education Cost & City Living Comparator (Module 12) — StudyAbroadFinder.com',
+    description: `Compare city-by-city student accommodation, food, transit, utilities, and mandatory healthcare across ${CITY_LIVING_COSTS.length} major international study cities in ${countriesWithCities.length} verified countries.`,
+    h1: 'City-by-City Student Living Cost Comparator',
+    subtitle: `Inspect monthly student living benchmarks across ${CITY_LIVING_COSTS.length} major university cities in ${countriesWithCities.length} verified destinations — strictly separated from statutory visa proof-of-funds rules.`,
+  });
+
+  const citySeo = matchedCity
+    ? buildLocalizedCitySeo({
+        city: matchedCity.city,
+        countryName: matchedCountry?.name ?? matchedCity.countryId,
+        monthlyTotalRange: matchedCity.monthlyTotalRange,
+        locale,
+        englishTitle: `Student Cost of Living in ${matchedCity.city}, ${matchedCountry?.name ?? matchedCity.countryId} (${matchedCity.monthlyTotalRange}/mo) — StudyAbroadFinder.com`,
+        englishDescription: `Monthly international student cost of living in ${matchedCity.city} (${matchedCountry?.name ?? matchedCity.countryId}): accommodation (${matchedCity.accommodationRange}), food (${matchedCity.foodRange}), transit (${matchedCity.transportRange}), utilities (${matchedCity.utilitiesRange}), and health insurance.`,
+      })
+    : null;
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={
-          matchedCity
-            ? `Student Cost of Living in ${matchedCity.city}, ${matchedCountry?.name ?? matchedCity.countryId} (${matchedCity.monthlyTotalRange}/mo) — StudyAbroadFinder.com`
-            : 'Education Cost & City Living Comparator (Module 12) — StudyAbroadFinder.com'
-        }
-        description={
-          matchedCity
-            ? `Monthly international student cost of living in ${matchedCity.city} (${matchedCountry?.name ?? matchedCity.countryId}): accommodation (${matchedCity.accommodationRange}), food (${matchedCity.foodRange}), transit (${matchedCity.transportRange}), utilities (${matchedCity.utilitiesRange}), and health insurance.`
-            : `Compare city-by-city student accommodation, food, transit, utilities, and mandatory healthcare across ${CITY_LIVING_COSTS.length} major international study cities in ${countriesWithCities.length} verified countries.`
-        }
+        title={citySeo ? citySeo.title : hubCostsMeta.title}
+        description={citySeo ? citySeo.description : hubCostsMeta.description}
         canonicalPath={matchedCity ? `/costs/${matchedCity.id}` : '/costs'}
         jsonLd={{
           '@context': 'https://schema.org',
@@ -71,19 +84,19 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> /{' '}
-          <Link to="/costs" className="hover:underline">Module 12 · City Living Cost Comparator</Link>
+          <Link to="/" className="hover:underline">{ui.home}</Link> /{' '}
+          <Link to="/costs" className="hover:underline">{ui.cityCosts}</Link>
           {matchedCity ? ` / ${matchedCity.city}` : ''}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
           {matchedCity
-            ? `Student Cost of Living in ${matchedCity.city}, ${matchedCountry?.name ?? matchedCity.countryId}`
-            : 'City-by-City Student Living Cost Comparator'}
+            ? ui.cityCostH1(matchedCity.city, matchedCountry?.name ?? matchedCity.countryId)
+            : hubCostsMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
           {matchedCity
             ? `Verified monthly student budget profile for ${matchedCity.city} (${matchedCity.monthlyTotalRange}/month in ${matchedCity.currency}), including rent, food, transit, utilities, and mandatory student health insurance.`
-            : `Inspect monthly student living benchmarks across ${CITY_LIVING_COSTS.length} major university cities in ${countriesWithCities.length} verified destinations — strictly separated from statutory visa proof-of-funds rules.`}
+            : hubCostsMeta.subtitle}
         </p>
       </div>
 

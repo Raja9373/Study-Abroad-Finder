@@ -8,7 +8,8 @@ import {
   VERIFIED_COURSES,
   VERIFIED_INSTITUTIONS,
 } from '@/src/data/institutions';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
@@ -16,6 +17,8 @@ import { AdSlot } from '@/src/components/AdSlot';
 type CompareMode = 'COUNTRIES' | 'UNIVERSITIES' | 'COURSES';
 
 export function ComparePage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [mode, setMode] = useState<CompareMode>('COUNTRIES');
 
   // Countries
@@ -51,24 +54,32 @@ export function ComparePage() {
     COURSES_BY_SLUG[crsSlugC],
   ].filter(Boolean);
 
+  const hubMeta = getLocalizedHubMeta('compare', locale, {
+    title: 'Compare Countries, Universities & Courses — StudyAbroadFinder.com',
+    description:
+      'Side-by-side comparison hub for up to 3 countries, 3 universities, or 3 degree programmes using verified official data.',
+    h1: 'Side-by-Side Comparison Hub',
+    subtitle: 'Compare up to three Countries, Universities, or Courses side-by-side.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Compare Countries, Universities & Courses — StudyAbroadFinder.com"
-        description="Side-by-side comparison hub for up to 3 countries, 3 universities, or 3 degree programmes using verified official data."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/compare"
       />
 
       <div className="border-b border-slate-200 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p className="text-xs font-medium text-slate-500">
-            <Link to="/" className="hover:underline">Home</Link> / Compare Hub
+            <Link to="/" className="hover:underline">{ui.home}</Link> / Compare Hub
           </p>
           <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-            Side-by-Side Comparison Hub
+            {hubMeta.h1}
           </h1>
           <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
-            Compare up to three Countries, Universities, or Courses side-by-side.
+            {hubMeta.subtitle}
           </p>
         </div>
 

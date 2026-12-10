@@ -1,8 +1,18 @@
 import React from 'react';
 import { ExternalLink, Mail, ShieldCheck } from 'lucide-react';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta, type HubKey } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { CONTACT_EMAIL, SISTER_SITE_NAME, SISTER_SITE_URL } from '@/src/config/site';
+
+const LEGAL_PATH_TO_HUB: Record<string, HubKey> = {
+  '/about': 'about',
+  '/methodology': 'methodology',
+  '/privacy-policy': 'privacy-policy',
+  '/terms-of-use': 'terms-of-use',
+  '/affiliate-disclosure': 'affiliate-disclosure',
+  '/contact': 'contact',
+};
 
 function LegalShell({
   title,
@@ -19,6 +29,16 @@ function LegalShell({
   lastUpdated: string;
   children: React.ReactNode;
 }) {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
+  const hubKey = LEGAL_PATH_TO_HUB[canonicalPath] ?? 'about';
+  const localized = getLocalizedHubMeta(hubKey, locale, {
+    title: `${title} — StudyAbroadFinder.com`,
+    description,
+    h1: title,
+    subtitle: description,
+  });
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -31,18 +51,18 @@ function LegalShell({
   return (
     <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={`${title} — StudyAbroadFinder.com`}
-        description={description}
+        title={localized.title}
+        description={localized.description}
         canonicalPath={canonicalPath}
         jsonLd={jsonLd}
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / {breadcrumb}
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {breadcrumb}
         </p>
-        <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">{title}</h1>
-        <p className="mt-2 text-sm sm:text-base text-slate-600">{description}</p>
+        <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">{localized.h1}</h1>
+        <p className="mt-2 text-sm sm:text-base text-slate-600">{localized.subtitle ?? description}</p>
         <p className="mt-2 text-xs font-mono text-slate-500">Last Updated: {lastUpdated}</p>
       </div>
 

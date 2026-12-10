@@ -3,12 +3,14 @@ import { ArrowRight, ExternalLink, Search } from 'lucide-react';
 import { ALL_COUNTRIES, COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { INSTITUTIONS_BY_ID, VERIFIED_COURSES } from '@/src/data/institutions';
 import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 
 export function CoursesPage() {
-  const { search } = useRouter();
+  const { search, locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const initialQ = new URLSearchParams(search).get('q') ?? '';
   const [q, setQ] = useState(initialQ);
   const [countryId, setCountryId] = useState('ALL');
@@ -51,23 +53,30 @@ export function CoursesPage() {
     });
   }, [q, countryId, level, subject, durationFilter, studyMode]);
 
+  const hubMeta = getLocalizedHubMeta('courses', locale, {
+    title: `Course & Degree Finder (${VERIFIED_COURSES.length} Verified Programmes) — StudyAbroadFinder.com`,
+    description: "Search verified international Bachelor's, Master's, and PhD programmes by country, subject, duration, and study mode.",
+    h1: `Course & Degree Finder (${VERIFIED_COURSES.length} Verified Programmes)`,
+    subtitle: 'Browse verified degree programmes mapped to official university catalogues. Fees are never fabricated—click any course for full 24-field details and official tuition schedule links.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={`Course & Degree Finder (${VERIFIED_COURSES.length} Verified Programmes) — StudyAbroadFinder.com`}
-        description="Search verified international Bachelor's, Master's, and PhD programmes by country, subject, duration, and study mode."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/courses"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Course & Degree Finder
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {ui.courses}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Course & Degree Finder ({VERIFIED_COURSES.length} Verified Programmes)
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Browse verified degree programmes mapped to official university catalogues. Fees are never fabricated—click any course for full 24-field details and official tuition schedule links.
+          {hubMeta.subtitle}
         </p>
       </div>
 

@@ -3,7 +3,8 @@ import { AlertCircle, CheckCircle2, ExternalLink, HelpCircle, XCircle } from 'lu
 import { ALL_COUNTRIES } from '@/src/data/countries/registry';
 import { LANGUAGE_RULES } from '@/src/data/immigration/languageRules';
 import { VERIFIED_COURSES, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
-import { Link } from '@/src/lib/router';
+import { Link, useRouter } from '@/src/lib/router';
+import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 
@@ -18,6 +19,8 @@ type SubjectBg = 'stem' | 'business' | 'life_sciences' | 'humanities_law';
 type EnglishStatus = 'score_ready' | 'planning_test' | 'moi_only';
 
 export function AdmissionsEligibilityPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [targetSlug, setTargetSlug] = useState('germany');
   const [level, setLevel] = useState<'Bachelor' | 'Master' | 'Doctorate'>('Master');
   const [gradeBand, setGradeBand] = useState<GradeBand>('upper_mid');
@@ -195,23 +198,32 @@ export function AdmissionsEligibilityPage() {
 
   const StatusIcon = statusMeta.icon;
 
+  const hubMeta = getLocalizedHubMeta('admissions-eligibility', locale, {
+    title: 'Admission & Eligibility Checker (Module 04) — StudyAbroadFinder.com',
+    description:
+      'Deterministic academic eligibility screening across GPA bands, study gaps, backlogs, language tests, and verified Tier-1 national qualification frameworks.',
+    h1: 'Admission & Eligibility Checker',
+    subtitle:
+      'Screen academic level, grade band, subject background, study gaps, backlogs, and English testing against verified national qualification rules — with transparent status flags and zero invented cutoffs.',
+  });
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Admission & Eligibility Checker (Module 04) — StudyAbroadFinder.com"
-        description="Deterministic academic eligibility screening across GPA bands, study gaps, backlogs, language tests, and verified Tier-1 national qualification frameworks."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/admissions/eligibility"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 04 · Admission &amp; Eligibility Checker
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {hubMeta.h1}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Admission &amp; Eligibility Checker
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Screen academic level, grade band, subject background, study gaps, backlogs, and English testing against verified national qualification rules — with transparent status flags and zero invented cutoffs.
+          {hubMeta.subtitle}
         </p>
       </div>
 

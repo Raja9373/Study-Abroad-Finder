@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react';
 import { CheckSquare, ExternalLink, Info } from 'lucide-react';
 import { ALL_COUNTRIES, COUNTRIES_BY_ID } from '@/src/data/countries/registry';
 import { PROOF_OF_FUNDS_BY_COUNTRY_ID, PROOF_OF_FUNDS_RECORDS } from '@/src/data/immigration/proofOfFunds';
-import { CURRENCY_OPTIONS } from '@/src/lib/i18n';
-import { Link } from '@/src/lib/router';
+import { CURRENCY_OPTIONS, getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
+import { Link, useRouter } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
@@ -53,6 +53,8 @@ const APPROX_TO_USD: Record<string, number> = {
 };
 
 export function ProofOfFundsPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [countryId, setCountryId] = useState('DE');
   const [displayCurr, setDisplayCurr] = useState<DisplayCurrency>('USD');
   const [annualTuitionInput, setAnnualTuitionInput] = useState<number>(0);
@@ -75,23 +77,31 @@ export function ProofOfFundsPage() {
     };
   }, [annualTuitionInput, displayCurr, pof]);
 
+  const hubMeta = getLocalizedHubMeta('proof-of-funds', locale, {
+    title: 'Financial Requirements & Proof of Funds Checker (Module 10) — StudyAbroadFinder.com',
+    description: `Official student visa financial maintenance thresholds, blocked account norms, accepted bank documents, and holding periods across ${PROOF_OF_FUNDS_RECORDS.length} verified destinations.`,
+    h1: 'Financial Requirements & Proof of Funds Checker',
+    subtitle:
+      'Inspect official government immigration financial thresholds separately from practical city living estimates, with accepted document formats, holding periods, and sponsor rules.',
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="Financial Requirements & Proof of Funds Checker (Module 10) — StudyAbroadFinder.com"
-        description={`Official student visa financial maintenance thresholds, blocked account norms, accepted bank documents, and holding periods across ${PROOF_OF_FUNDS_RECORDS.length} verified destinations.`}
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/visa/proof-of-funds"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / Module 10 · Financial Requirements &amp; Proof of Funds
+          <Link to="/" className="hover:underline">{ui.home}</Link> / {hubMeta.h1}
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          Financial Requirements &amp; Proof of Funds Checker
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Inspect official government immigration financial thresholds separately from practical city living estimates, with accepted document formats, holding periods, and sponsor rules.
+          {hubMeta.subtitle}
         </p>
       </div>
 

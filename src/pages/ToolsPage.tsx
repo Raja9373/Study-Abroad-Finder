@@ -8,8 +8,8 @@ import { PROOF_OF_FUNDS_RECORDS } from '@/src/data/immigration/proofOfFunds';
 import { LANGUAGE_RULES } from '@/src/data/immigration/languageRules';
 import { CITY_LIVING_COSTS } from '@/src/data/studentLife/livingCostsAndWork';
 import { POST_STUDY_WORK_RECORDS } from '@/src/data/postStudy/postStudyWork';
-import { CURRENCY_OPTIONS } from '@/src/lib/i18n';
-import { Link } from '@/src/lib/router';
+import { CURRENCY_OPTIONS, getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
+import { Link, useRouter } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { AdSlot } from '@/src/components/AdSlot';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
@@ -52,6 +52,8 @@ const CALCULATORS: Array<{ id: CalculatorKey; num: string; title: string; subtit
 ];
 
 export function ToolsPage() {
+  const { locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const [activeTool, setActiveTool] = useState<CalculatorKey>('study-abroad-budget');
 
   // 01 Study Abroad Budget
@@ -183,23 +185,31 @@ export function ToolsPage() {
     [calMonth]
   );
 
+  const hubMeta = getLocalizedHubMeta('tools', locale, {
+    title: '15 Free Public Study Abroad Tools & Calculators — StudyAbroadFinder.com',
+    description:
+      '15 zero-login calculators for study abroad budgeting, tuition, city living costs, currency conversion, comparisons, visa checklists, proof of funds, IELTS equivalency, ROI, deadlines, and post-study work.',
+    h1: '15 Public Study Abroad Calculators & Planning Tools',
+    subtitle: `Fast, transparent calculators backed by our verified datasets across ${TIER_1_VISA_PROFILES.length} priority destinations—no sign-ups, no lead capture, and clear disclaimers on every estimate.`,
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title="15 Free Public Study Abroad Tools & Calculators — StudyAbroadFinder.com"
-        description="15 zero-login calculators for study abroad budgeting, tuition, city living costs, currency conversion, comparisons, visa checklists, proof of funds, IELTS equivalency, ROI, deadlines, and post-study work."
+        title={hubMeta.title}
+        description={hubMeta.description}
         canonicalPath="/tools"
       />
 
       <div className="border-b border-slate-200 pb-6">
         <p className="text-xs font-medium text-slate-500">
-          <Link to="/" className="hover:underline">Home</Link> / 15 Free Public Calculators
+          <Link to="/" className="hover:underline">{ui.home}</Link> / 15 Free Public Calculators
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          15 Public Study Abroad Calculators &amp; Planning Tools
+          {hubMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
-          Fast, transparent calculators backed by our verified datasets across {TIER_1_VISA_PROFILES.length} priority destinations—no sign-ups, no lead capture, and clear disclaimers on every estimate.
+          {hubMeta.subtitle}
         </p>
       </div>
 

@@ -3,6 +3,7 @@ import { CheckSquare, ChevronDown, ExternalLink, Info } from 'lucide-react';
 import { ALL_COUNTRIES } from '@/src/data/countries/registry';
 import { resolveRouteIntelligence } from '@/src/data/visaRules';
 import { Link, useRouter } from '@/src/lib/router';
+import { buildLocalizedRouteSeo, getEntityUiStrings } from '@/src/lib/i18n';
 import { usePageSeo } from '@/src/lib/seo';
 import { buildRoutePaaFaqs } from '@/src/lib/seoContent';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
@@ -13,7 +14,8 @@ import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 type StudyLevelOption = 'Bachelor' | 'Master' | 'Doctorate' | 'Language / Foundation';
 
 export function RoutePage({ routeSlug }: { routeSlug: string }) {
-  const { navigate } = useRouter();
+  const { navigate, locale } = useRouter();
+  const ui = getEntityUiStrings(locale);
   const parts = routeSlug.split('-to-');
   const originSlug = parts[0] || '';
   const destinationSlug = parts.slice(1).join('-to-') || '';
@@ -31,13 +33,22 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
     [resolved]
   );
 
+  const localizedRouteSeo = resolved
+    ? buildLocalizedRouteSeo({
+        originName: resolved.origin.name,
+        destinationName: resolved.destination.name,
+        locale,
+        englishTitle: `${resolved.origin.name} to ${resolved.destination.name} Student Visa Requirements, Bank Balance & Processing Guide | StudyAbroadFinder.com`,
+        englishDescription: `${resolved.origin.name} to ${resolved.destination.name} student visa requirements 2026–2027: official visa fees, bank balance / proof of funds, processing by country of residence, and checklist.`,
+      })
+    : {
+        title: 'Route Lookup — StudyAbroadFinder.com',
+        description: 'Explore all 61,752 origin-to-destination study abroad routes across 249 ISO-3166 countries.',
+      };
+
   usePageSeo({
-    title: resolved
-      ? `${resolved.origin.name} to ${resolved.destination.name} Student Visa Requirements, Bank Balance & Processing Guide | StudyAbroadFinder.com`
-      : 'Route Lookup — StudyAbroadFinder.com',
-    description: resolved
-      ? `${resolved.origin.name} to ${resolved.destination.name} student visa requirements 2026–2027: official visa fees, bank balance / proof of funds, processing by country of residence, and checklist.`
-      : 'Explore all 61,752 origin-to-destination study abroad routes across 249 ISO-3166 countries.',
+    title: localizedRouteSeo.title,
+    description: localizedRouteSeo.description,
     canonicalPath: `/routes/${routeSlug}`,
     jsonLd: resolved
       ? [
@@ -91,9 +102,9 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500">
-        <Link to="/" className="hover:underline">Home</Link>
+        <Link to="/" className="hover:underline">{ui.home}</Link>
         <span className="mx-1.5">/</span>
-        <Link to="/visa" className="hover:underline">Visa Finder</Link>
+        <Link to="/visa" className="hover:underline">{ui.visaFinder}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-slate-900">{origin.name} to {destination.name}</span>
       </nav>
@@ -101,12 +112,12 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
       <div className="mt-4 border-b border-slate-200 pb-6">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
-            {origin.name} to {destination.name} Student Visa Requirements &amp; Route Guide
+            {ui.routeH1(origin.name, destination.name)}
           </h1>
           <VerificationBadge status={rule.verificationStatus} />
         </div>
         <p className="mt-2 text-sm text-slate-600">
-          Part of the 249 × 248 (61,752 route) architecture separating Nationality, Country of Current Residence, Study Destination, and Study Level.
+          {ui.routeSubtitle}
         </p>
       </div>
 

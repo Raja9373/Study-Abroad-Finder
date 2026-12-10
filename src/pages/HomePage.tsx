@@ -15,7 +15,7 @@ import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { EVERGREEN_GUIDES } from '@/src/data/postStudy/evergreenGuides';
 import { CORE_MODULES } from '@/src/data/modules';
 import { Link, useRouter } from '@/src/lib/router';
-import { getUiStrings } from '@/src/lib/i18n';
+import { getHomeSeoMeta, getUiStrings } from '@/src/lib/i18n';
 import { usePageSeo } from '@/src/lib/seo';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
@@ -28,14 +28,14 @@ import { SITE_URL } from '@/src/config/site';
 export function HomePage() {
   const { locale, navigate } = useRouter();
   const t = getUiStrings(locale);
+  const homeSeo = useMemo(() => getHomeSeoMeta(locale), [locale]);
   const [query, setQuery] = useState('');
 
   const stats = useMemo(() => getVerificationAuditStats(), []);
 
   usePageSeo({
-    title: 'StudyAbroadFinder.com — Find Your Future. Anywhere in the World.',
-    description:
-      'Public, non-commercial study abroad intelligence across all 249 ISO-3166 countries and territories. Official regulators, visas, universities, and scholarships.',
+    title: homeSeo.title,
+    description: homeSeo.description,
     canonicalPath: '/',
     jsonLd: [
       {
@@ -43,8 +43,7 @@ export function HomePage() {
         '@type': 'WebSite',
         name: 'StudyAbroadFinder.com',
         url: `${SITE_URL}/`,
-        description:
-          'Public international education reference covering 249 countries and 61,752 origin-to-destination routes.',
+        description: homeSeo.description,
         potentialAction: {
           '@type': 'SearchAction',
           target: `${SITE_URL}/finder?q={search_term_string}`,
@@ -112,7 +111,7 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
           <div className="max-w-3xl">
             <p className="text-xs font-medium text-slate-600 tracking-wide">
-              Public International Education Index · 249 Countries & Territories · Zero Agencies
+              {homeSeo.eyebrow}
             </p>
             <h1 className="mt-3 font-display font-bold text-3xl sm:text-5xl tracking-tight text-slate-950 [text-wrap:balance]">
               {t.heroTitle}
@@ -236,14 +235,14 @@ export function HomePage() {
 
             {/* Clean quantitative summary strip */}
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 font-mono tabular-nums">
-              <span>{stats.total} ISO-3166 Countries</span>
+              <span>{stats.total} {homeSeo.countriesCountLabel}</span>
               <span aria-hidden="true">·</span>
-              <span>{stats.officiallyVerified} Officially Verified Destinations</span>
+              <span>{stats.officiallyVerified} {homeSeo.verifiedDestLabel}</span>
               <span aria-hidden="true">·</span>
-              <span>{stats.totalRoutes.toLocaleString()} Origin-to-Destination Routes</span>
+              <span>{stats.totalRoutes.toLocaleString()} {homeSeo.routesCountLabel}</span>
               <span aria-hidden="true">·</span>
               <Link to="/data-audit" className="text-blue-700 hover:underline font-sans font-medium">
-                View Public Data Audit
+                {homeSeo.viewAuditLabel}
               </Link>
             </div>
           </div>

@@ -561,3 +561,17 @@ export function buildLocalizedEntitySeo(params: {
   };
   return { title: titleByLocale[locale], description: descByLocale[locale] };
 }
+
+export {
+  getCountryDetailStrings,
+  getEntityUiStrings,
+  buildLocalizedCourseSeo,
+  buildLocalizedRouteSeo,
+  buildLocalizedCitySeo,
+  getHomeSeoMeta,
+  getLocalizedHubMeta,
+  type CountryDetailStrings,
+  type EntityUiStrings,
+  type HubKey,
+} from './i18nPages';
+
