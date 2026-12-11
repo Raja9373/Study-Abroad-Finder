@@ -13,6 +13,9 @@ import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import { getUniversityAndCourseGuideLinks } from '@/src/lib/topicalCluster';
+import { COURSE_SEO_OVERRIDES, COURSE_SNAPSHOTS } from '@/src/lib/gscStrikingDistance';
+import { SnapshotCard } from '@/src/components/SnapshotCard';
+import { FaqSection } from '@/src/components/FaqSection';
 
 export function CourseDetailPage({ slug }: { slug: string }) {
   const { locale } = useRouter();
@@ -65,6 +68,9 @@ export function CourseDetailPage({ slug }: { slug: string }) {
     course.fieldOfStudy
   );
 
+  const seoOverride = COURSE_SEO_OVERRIDES[course.slug];
+  const snapshot = COURSE_SNAPSHOTS[course.slug];
+
   const courseFaqs = [
     {
       question: `What are the tuition fees and intake windows for ${course.title} at ${institution?.name ?? 'this university'}?`,
@@ -74,6 +80,16 @@ export function CourseDetailPage({ slug }: { slug: string }) {
       question: `What are the English and academic requirements for ${course.title}?`,
       answer: `Academic eligibility: ${course.academicEligibility} English proficiency requirement: ${course.englishRequirements}`,
     },
+    {
+      question: `What student visa and part-time work rights apply while studying ${course.title} in ${country?.name ?? course.countryId}?`,
+      answer: country
+        ? `${country.visaSummary.summary} Work rights: ${country.workRights.summary}`
+        : `Verify national student visa and work-hour regulations with the host country immigration authority before enrollment.`,
+    },
+    {
+      question: `Are scholarships and post-study work pathways available for ${course.title} graduates?`,
+      answer: `${countryScholarships.length > 0 ? `Eligible awards in ${country?.name ?? course.countryId} include ${countryScholarships.slice(0, 3).map((s) => s.name).join(', ')}. ` : ''}${country ? `Post-study work policy: ${country.postStudyWork.summary}` : 'Check institutional financial aid and host post-study work rules prior to application.'}`,
+    },
   ];
 
   const localizedCourseSeo = buildLocalizedCourseSeo({
@@ -81,8 +97,12 @@ export function CourseDetailPage({ slug }: { slug: string }) {
     institutionName: institution?.name ?? '',
     countryName: country?.name ?? course.countryId,
     locale,
-    englishTitle: `${course.title} at ${institution?.name ?? ''} – Fees, Eligibility, Intakes & Career Outlook | StudyAbroadFinder.com`,
-    englishDescription: `${course.title} (${course.awardType}) at ${institution?.name ?? ''}, ${country?.name ?? ''}: international tuition fees (${course.internationalFee}), eligibility, ${course.intakes.join('/')} intakes, and career outlook.`,
+    englishTitle:
+      seoOverride?.title ??
+      `${course.title} at ${institution?.name ?? ''} – Fees, Eligibility, Intakes & Career Outlook | StudyAbroadFinder.com`,
+    englishDescription:
+      seoOverride?.description ??
+      `${course.title} (${course.awardType}) at ${institution?.name ?? ''}, ${country?.name ?? ''}: international tuition fees (${course.internationalFee}), eligibility, ${course.intakes.join('/')} intakes, and career outlook.`,
   });
 
   return (
@@ -139,7 +159,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
-              {course.title}
+              {locale === 'en' && seoOverride ? seoOverride.h1 : course.title}
             </h1>
             <VerificationBadge status={course.verificationStatus} />
           </div>
@@ -188,6 +208,8 @@ export function CourseDetailPage({ slug }: { slug: string }) {
           )}
         </div>
       </div>
+
+      {snapshot && <SnapshotCard snapshot={snapshot} />}
 
       {/* Complete Normalized Specifications Table */}
       <section className="mt-6 border border-slate-200 rounded-lg overflow-hidden bg-white">
@@ -309,6 +331,12 @@ export function CourseDetailPage({ slug }: { slug: string }) {
           </div>
         )}
       </div>
+
+      <FaqSection
+        title={`Frequently Asked Questions — ${course.title} (2026–2027)`}
+        subtitle={`Verified answers on tuition fees, eligibility, IELTS/GMAT thresholds, student visas, and post-study career options.`}
+        faqs={courseFaqs}
+      />
 
       <div className="mt-6">
         <SisterVisaNotice

@@ -8,6 +8,7 @@ import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
 import type {
   ScholarshipEligibilityGroup,
   ScholarshipFundingType,
@@ -155,7 +156,7 @@ export function ScholarshipsPage({ fullyFundedOnly = false }: { fullyFundedOnly?
           </Link>
           <span aria-hidden="true">·</span>
           <Link to="/scholarships/eligibility" className="text-slate-700 hover:text-blue-700">
-            Interactive Eligibility Checker →
+            Scholarships by Degree Level (UG / Masters / PhD) &amp; Eligibility →
           </Link>
           <span aria-hidden="true">·</span>
           <Link to="/deadlines" className="text-slate-700 hover:text-blue-700">
@@ -401,6 +402,8 @@ export function ScholarshipsPage({ fullyFundedOnly = false }: { fullyFundedOnly?
           );
         })}
       </div>
+
+      <MostSearchedGrid className="mt-10" />
     </div>
   );
 }

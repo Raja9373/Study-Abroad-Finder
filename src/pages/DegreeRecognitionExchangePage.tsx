@@ -10,6 +10,8 @@ import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
+import { QUALIFICATION_EQUIVALENCY_ROWS } from '@/src/lib/gscStrikingDistance';
 import type { ExchangeProgramRecord } from '@/src/types/education';
 
 /* Module 18: /degree-recognition */
@@ -19,6 +21,7 @@ export function DegreeRecognitionPage() {
   const [query, setQuery] = useState('');
   const [countryFilter, setCountryFilter] = useState('ALL');
   const [includeAwaiting, setIncludeAwaiting] = useState(false);
+  const [selectedSystem, setSelectedSystem] = useState('ALL');
 
   const recByCountryId = useMemo(
     () => Object.fromEntries(DEGREE_RECOGNITION_RECORDS.map((r) => [r.countryId, r])),
@@ -44,13 +47,21 @@ export function DegreeRecognitionPage() {
     });
   }, [query, countryFilter, includeAwaiting, recByCountryId]);
 
+  const visibleEquivalencyRows = useMemo(
+    () =>
+      selectedSystem === 'ALL'
+        ? QUALIFICATION_EQUIVALENCY_ROWS
+        : QUALIFICATION_EQUIVALENCY_ROWS.filter((r) => r.system === selectedSystem),
+    [selectedSystem]
+  );
+
   const hubMeta = getLocalizedHubMeta('degree-recognition', locale, {
-    title: 'Degree Recognition & Qualification Equivalency (Module 18) — StudyAbroadFinder.com',
+    title: 'International Qualifications Comparison & Foreign Degree Recognition Guide (2026)',
     description:
-      'Official national qualification frameworks (AQF, FHEQ, DQR, NFQ, NZQCF), ENIC-NARIC / WES / ZAB credential evaluation steps, and regulated profession licensing notes across 20 Tier-1 destinations.',
-    h1: 'Degree Recognition & Qualification Equivalency Guide',
+      'Compare international qualifications (US 4.0 GPA, UK First/2:1/2:2 Honours, ECTS grading scale, Indian CGPA/percentage, IB & A-Levels) and check ENIC-NARIC, WES, ZAB Anabin & SAQA recognition portals.',
+    h1: 'International Qualifications Comparison & Foreign Degree Recognition Guide (2026)',
     subtitle:
-      'How to verify university accreditation, evaluate foreign diplomas through ENIC-NARIC / ZAB / WES / NZQA, and separate academic recognition from regulated profession licensure.',
+      'Compare US 4.0 GPA, UK Honours classifications, European ECTS credits & grades, Indian CGPA/divisions, and IB/A-Levels alongside official national recognition authorities (ENIC-NARIC, ZAB anabin, WES & NZQA).',
   });
 
   return (
@@ -72,6 +83,68 @@ export function DegreeRecognitionPage() {
           {hubMeta.subtitle}
         </p>
       </div>
+
+      {/* International Qualifications Comparison Table */}
+      <section
+        aria-label="International Qualifications Comparison Table"
+        className="mt-6 border border-blue-200 rounded-lg overflow-hidden bg-white"
+      >
+        <div className="px-5 py-4 border-b border-blue-100 bg-blue-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display font-bold text-lg text-slate-950">
+              International Qualifications Equivalency Comparison (US GPA · UK Honours · ECTS · Indian CGPA · IB/A-Levels)
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-600">
+              Indicative academic grading and credit benchmarks for university admissions screening. Official transcript conversion is performed by ENIC-NARIC, WES, ZAB anabin, or the admitting university.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <label htmlFor="qual-system-select" className="sr-only">Filter qualification system</label>
+            <select
+              id="qual-system-select"
+              value={selectedSystem}
+              onChange={(e) => setSelectedSystem(e.target.value)}
+              className="h-9 px-3 bg-white border border-slate-300 rounded-md text-xs font-medium"
+            >
+              <option value="ALL">Compare All 5 Grading Systems</option>
+              {QUALIFICATION_EQUIVALENCY_ROWS.map((row) => (
+                <option key={row.system} value={row.system}>{row.system}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
+                <th className="py-3 px-4">Qualification / Grading System</th>
+                <th className="py-3 px-4">Top Distinction / First Class</th>
+                <th className="py-3 px-4">Upper Second (2:1 Equiv.)</th>
+                <th className="py-3 px-4">Lower Second (2:2 Equiv.)</th>
+                <th className="py-3 px-4">Minimum Pass</th>
+                <th className="py-3 px-4">Credit Load &amp; Recognition Notes</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {visibleEquivalencyRows.map((row) => (
+                <tr key={row.system} className="hover:bg-slate-50/70">
+                  <th scope="row" className="py-3 px-4 font-semibold text-slate-950 align-top">
+                    {row.system}
+                  </th>
+                  <td className="py-3 px-4 text-slate-800 align-top font-medium">{row.topTier}</td>
+                  <td className="py-3 px-4 text-slate-800 align-top">{row.upperSecond}</td>
+                  <td className="py-3 px-4 text-slate-700 align-top">{row.lowerSecond}</td>
+                  <td className="py-3 px-4 text-slate-600 align-top">{row.passThreshold}</td>
+                  <td className="py-3 px-4 text-slate-600 align-top">
+                    <p className="font-medium text-slate-900">{row.creditStructure}</p>
+                    <p className="mt-0.5 leading-relaxed">{row.recognitionNote}</p>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       {/* Filters */}
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 border border-slate-200 rounded-lg p-4">
@@ -207,6 +280,8 @@ export function DegreeRecognitionPage() {
           );
         })}
       </div>
+
+      <MostSearchedGrid className="mt-10" />
     </div>
   );
 }

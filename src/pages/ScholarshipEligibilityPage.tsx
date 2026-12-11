@@ -5,6 +5,7 @@ import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { Link, useRouter } from '@/src/lib/router';
 import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
+import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
 import type { ScholarshipFundingType, ScholarshipRecord } from '@/src/types/education';
 
 const HOST_CITIZEN_EXCLUSIONS: Record<string, string> = {
@@ -185,12 +186,50 @@ export function ScholarshipEligibilityPage() {
     return ALL_COUNTRIES.filter((c) => ids.has(c.id));
   }, []);
 
+  const degreeLevelBreakdown = useMemo(() => {
+    const levels: Array<{
+      level: 'Bachelor' | 'Master' | 'Doctorate' | 'Research';
+      label: string;
+      summary: string;
+    }> = [
+      {
+        level: 'Bachelor',
+        label: 'Undergraduate / Bachelor’s',
+        summary: 'Merit & need-based awards for high-school graduates entering 3–4 yr degrees.',
+      },
+      {
+        level: 'Master',
+        label: 'Postgraduate / Master’s',
+        summary: 'Chevening, Fulbright, DAAD, Erasmus Mundus & MEXT full tuition + stipend awards.',
+      },
+      {
+        level: 'Doctorate',
+        label: 'Doctoral / PhD',
+        summary: 'Fully funded salaried fellowships, research stipends & national tuition waivers.',
+      },
+      {
+        level: 'Research',
+        label: 'Research Fellowships',
+        summary: 'Postdoctoral, visiting & bilateral research mobility grants worldwide.',
+      },
+    ];
+    return levels.map((item) => {
+      const matching = VERIFIED_SCHOLARSHIPS.filter((s) => s.studyLevels.includes(item.level));
+      const fullyFunded = matching.filter((s) => s.fundingType === 'FULLY_FUNDED').length;
+      return {
+        ...item,
+        total: matching.length,
+        fullyFunded,
+      };
+    });
+  }, []);
+
   const hubMeta = getLocalizedHubMeta('scholarships-eligibility', locale, {
-    title: 'Scholarship Eligibility Checker — StudyAbroadFinder.com',
+    title: 'Study Abroad Scholarships by Degree Level (2026): Undergraduate, Masters & PhD Eligibility Guide',
     description:
-      'Interactive rule-by-rule scholarship eligibility pre-check based on nationality, target country, GPA, degree level, and English test status.',
-    h1: 'Scholarship Eligibility Checker',
-    subtitle: `Screen all ${VERIFIED_SCHOLARSHIPS.length} verified major scholarships against your academic and citizenship profile. This tool provides rule-based guidance with zero guarantees—always confirm final rules on the official portal.`,
+      'Compare 2026–2027 study abroad scholarships by degree level (Undergraduate, Masters, PhD & Research) and screen eligibility by nationality, GPA, and IELTS/MOI status.',
+    h1: 'Study Abroad Scholarships by Degree Level (2026): Undergraduate, Masters & PhD Eligibility Guide',
+    subtitle: `Compare verified awards across Bachelor, Master, PhD, and Research fellowships and screen all ${VERIFIED_SCHOLARSHIPS.length} scholarships against your nationality and GPA profile.`,
   });
 
   return (
@@ -213,6 +252,43 @@ export function ScholarshipEligibilityPage() {
           {hubMeta.subtitle}
         </p>
       </div>
+
+      {/* Above-the-Fold 2026 Scholarships by Degree Level Quick Summary */}
+      <section aria-label="Scholarships by Degree Level 2026" className="mt-6">
+        <h2 className="font-display font-semibold text-base text-slate-950">
+          Scholarships by Degree Level (2026–2027) — Select Level to Filter
+        </h2>
+        <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {degreeLevelBreakdown.map((item) => {
+            const active = studyLevel === item.level;
+            return (
+              <button
+                key={item.level}
+                type="button"
+                onClick={() => setStudyLevel(item.level)}
+                className={`text-left border rounded-lg p-4 transition-colors ${
+                  active
+                    ? 'border-blue-700 bg-blue-50/70'
+                    : 'border-slate-200 bg-white hover:border-blue-300'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display font-bold text-sm text-slate-950">
+                    {item.label}
+                  </span>
+                  <span className="font-mono text-xs font-semibold text-blue-800 tabular-nums">
+                    {item.total} awards
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-slate-600 leading-relaxed">{item.summary}</p>
+                <p className="mt-2 text-[11px] font-mono text-emerald-800 font-semibold">
+                  {item.fullyFunded} Fully Funded · Click to screen
+                </p>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Inputs */}
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-slate-50 border border-slate-200 rounded-lg p-5">
@@ -391,6 +467,8 @@ export function ScholarshipEligibilityPage() {
           );
         })}
       </div>
+
+      <MostSearchedGrid className="mt-10" />
     </div>
   );
 }

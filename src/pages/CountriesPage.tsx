@@ -6,6 +6,7 @@ import { getCountryDetailStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { usePageSeo } from '@/src/lib/seo';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
 import type { CountryTier, VerificationStatus, WorldRegion } from '@/src/types/education';
 
 export function CountriesPage() {
@@ -255,6 +256,8 @@ export function CountriesPage() {
           </table>
         </div>
       </div>
+
+      <MostSearchedGrid className="mt-8" />
     </div>
   );
 }

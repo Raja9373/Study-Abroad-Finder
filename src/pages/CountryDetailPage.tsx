@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, ChevronDown, ExternalLink, ShieldAlert } from 'lucide-react';
+import { ArrowRight, BookOpen, ExternalLink, ShieldAlert } from 'lucide-react';
 import { ALL_COUNTRIES, COUNTRIES_BY_ID, getCountryBySlug } from '@/src/data/countries/registry';
 import {
   getCountryDepthProfile,
@@ -12,12 +12,15 @@ import { CITY_LIVING_COSTS } from '@/src/data/visaRules';
 import { Link, useRouter } from '@/src/lib/router';
 import { buildLocalizedEntitySeo, getCountryDetailStrings } from '@/src/lib/i18n';
 import { usePageSeo } from '@/src/lib/seo';
-import { buildCountryPaaFaqs, TOP_ORIGIN_ROUTE_TARGETS } from '@/src/lib/seoContent';
+import { buildCountryPaaFaqs } from '@/src/lib/seoContent';
 import { getCountryRelevantGuides } from '@/src/lib/topicalCluster';
+import { COUNTRY_SEO_OVERRIDES, COUNTRY_SNAPSHOTS } from '@/src/lib/gscStrikingDistance';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
+import { SnapshotCard } from '@/src/components/SnapshotCard';
+import { FaqSection } from '@/src/components/FaqSection';
 import type { CountrySectionSummary } from '@/src/types/education';
 
 export function CountryDetailPage({ slug }: { slug: string }) {
@@ -86,6 +89,9 @@ export function CountryDetailPage({ slug }: { slug: string }) {
       .filter((item): item is NonNullable<typeof item> => Boolean(item));
   }, [depthProfile]);
 
+  const seoOverride = country ? COUNTRY_SEO_OVERRIDES[country.slug] : undefined;
+  const snapshot = country ? COUNTRY_SNAPSHOTS[country.slug] : undefined;
+
   const localizedSeo = useMemo(() => {
     if (!country) {
       return {
@@ -97,10 +103,14 @@ export function CountryDetailPage({ slug }: { slug: string }) {
       kind: 'country',
       name: country.name,
       locale,
-      englishTitle: `Study in ${country.name} for International Students 2026–2027: Visa, Fees & Scholarships`,
-      englishDescription: `Study in ${country.name} (${country.id}) for 2026–2027: international tuition fees, student visa requirements & proof of funds, scholarships, IELTS/MOI waiver rules, work rights & post-study work pathways.`,
+      englishTitle:
+        seoOverride?.title ??
+        `Study in ${country.name} for International Students 2026–2027: Visa, Fees & Scholarships`,
+      englishDescription:
+        seoOverride?.description ??
+        `Study in ${country.name} (${country.id}) for 2026–2027: international tuition fees, student visa requirements & proof of funds, scholarships, IELTS/MOI waiver rules, work rights & post-study work pathways.`,
     });
-  }, [country, locale]);
+  }, [country, locale, seoOverride]);
 
   usePageSeo({
     title: localizedSeo.title,
@@ -126,21 +136,17 @@ export function CountryDetailPage({ slug }: { slug: string }) {
               { '@type': 'ListItem', position: 3, name: country.name, item: `https://www.studyabroadfinder.com/countries/${country.slug}` },
             ],
           },
-          ...(isVerifiedCountry
-            ? [
-                {
-                  '@context': 'https://schema.org',
-                  '@type': 'EducationalOrganization',
-                  name: country.educationRegulator.name,
-                  url: country.educationRegulator.url || `https://www.studyabroadfinder.com/countries/${country.slug}`,
-                  description: `Official higher education quality assurance and regulatory authority for international study in ${country.name}.`,
-                  address: {
-                    '@type': 'PostalAddress',
-                    addressCountry: country.id,
-                  },
-                },
-              ]
-            : []),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'EducationalOrganization',
+            name: country.educationRegulator.name,
+            url: country.educationRegulator.url || `https://www.studyabroadfinder.com/countries/${country.slug}`,
+            description: `Official higher education quality assurance and regulatory authority for international study in ${country.name}.`,
+            address: {
+              '@type': 'PostalAddress',
+              addressCountry: country.id,
+            },
+          },
           ...(paaFaqs.length > 0
             ? [
                 {
@@ -202,7 +208,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-3xl sm:text-4xl text-slate-950">
-              {cStrings.h1(country.name)}
+              {locale === 'en' && seoOverride ? seoOverride.h1 : cStrings.h1(country.name)}
             </h1>
             <VerificationBadge status={country.verificationStatus} />
           </div>
@@ -247,6 +253,8 @@ export function CountryDetailPage({ slug }: { slug: string }) {
           </div>
         </div>
       )}
+
+      {snapshot && <SnapshotCard snapshot={snapshot} />}
 
       {/* Official Authorities Box */}
       <section className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -873,27 +881,11 @@ export function CountryDetailPage({ slug }: { slug: string }) {
       </section>
 
       {/* People Also Ask (PAA) Accordion + FAQPage Schema */}
-      {paaFaqs.length > 0 && (
-        <section aria-label="Frequently Asked Questions" className="mt-8 border border-slate-200 rounded-lg p-5 bg-white">
-          <h2 className="font-display font-semibold text-lg text-slate-950">
-            Frequently Asked Questions (People Also Ask) — Study in {country.name}
-          </h2>
-          <p className="mt-1 text-xs text-slate-500">
-            Verified answers on {country.name} tuition costs, student visa proof of funds, English waivers, part-time work, and post-study permits.
-          </p>
-          <div className="mt-4 divide-y divide-slate-100">
-            {paaFaqs.map((faq, idx) => (
-              <details key={faq.question} open={idx === 0} className="group py-3 first:pt-0 last:pb-0">
-                <summary className="cursor-pointer list-none flex items-center justify-between gap-3 font-semibold text-sm text-slate-950 hover:text-blue-700">
-                  <span>{faq.question}</span>
-                  <ChevronDown className="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
-                </summary>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-      )}
+      <FaqSection
+        title={`Frequently Asked Questions (People Also Ask) — Study in ${country.name}`}
+        subtitle={`Verified answers on ${country.name} tuition costs, student visa proof of funds, English waivers, part-time work, and post-study permits.`}
+        faqs={paaFaqs}
+      />
 
       <CiteDataBox
         pageTitle={`Study in ${country.name} for International Students (2026–2027)`}

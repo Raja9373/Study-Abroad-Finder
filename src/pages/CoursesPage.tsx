@@ -7,6 +7,7 @@ import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
 
 export function CoursesPage() {
   const { search, locale } = useRouter();
@@ -238,6 +239,8 @@ export function CoursesPage() {
           );
         })}
       </div>
+
+      <MostSearchedGrid className="mt-10" />
     </div>
   );
 }

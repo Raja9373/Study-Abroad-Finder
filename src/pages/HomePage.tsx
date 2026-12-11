@@ -23,6 +23,7 @@ import {
   GSC_EVERGREEN_GLOSSARY_FAQS,
   TrendingCorridorsAndGlossary,
 } from '@/src/components/TrendingCorridorsAndGlossary';
+import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
 import { SITE_URL } from '@/src/config/site';
 
 export function HomePage() {
@@ -414,6 +415,11 @@ export function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Most Searched Universities, Courses & Visa Guides (Internal Link Boost) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+        <MostSearchedGrid className="mt-2" />
+      </div>
 
       {/* Reserved CLS-safe Ad Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">

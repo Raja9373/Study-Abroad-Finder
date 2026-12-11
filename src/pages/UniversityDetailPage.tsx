@@ -17,10 +17,13 @@ import { CITY_LIVING_COSTS } from '@/src/data/visaRules';
 import { Link, useRouter } from '@/src/lib/router';
 import { buildLocalizedEntitySeo, getEntityUiStrings } from '@/src/lib/i18n';
 import { getUniversityAndCourseGuideLinks } from '@/src/lib/topicalCluster';
+import { UNIVERSITY_SEO_OVERRIDES, UNIVERSITY_SNAPSHOTS } from '@/src/lib/gscStrikingDistance';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
+import { SnapshotCard } from '@/src/components/SnapshotCard';
+import { FaqSection } from '@/src/components/FaqSection';
 
 export function UniversityDetailPage({ slug }: { slug: string }) {
   const { locale } = useRouter();
@@ -112,6 +115,9 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
     );
   }
 
+  const seoOverride = UNIVERSITY_SEO_OVERRIDES[institution.slug];
+  const snapshot = UNIVERSITY_SNAPSHOTS[institution.slug];
+
   const uniFaqs = [
     {
       question: `What are the tuition fees and 4-year total study costs at ${institution.name} for international and Indian students in 2026–2027?`,
@@ -126,8 +132,12 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
         : `Check official intake windows on ${institution.admissionsPortalUrl ?? institution.officialWebsite}.`,
     },
     {
-      question: `Is ${institution.name} officially accredited in ${country?.name ?? institution.countryId}?`,
-      answer: `Yes. ${institution.name} (${institution.city}, established ${institution.establishmentYear}) is a ${institution.publicOrPrivate.toLowerCase()} ${institution.institutionType.toLowerCase()} accredited under ${institution.accreditationAuthority} (${institution.qualificationFrameworkLevel}).`,
+      question: `What are the admission requirements, English proficiency scores, and scholarships at ${institution.name}?`,
+      answer: `${institution.name} evaluates recognized secondary diplomas (Bachelor's) or accredited undergraduate degrees (Master's/PhD) plus IELTS/TOEFL proficiency per programme. ${scholarships.length > 0 ? `Eligible international applicants can also apply for ${scholarships.slice(0, 3).map((s) => s.name).join(', ')}.` : `Check merit scholarships and financial aid on ${institution.admissionsPortalUrl ?? institution.officialWebsite}.`}`,
+    },
+    {
+      question: `Is ${institution.name} officially accredited in ${country?.name ?? institution.countryId}, and what visa pathway applies?`,
+      answer: `Yes. ${institution.name} (${institution.city}, established ${institution.establishmentYear}) is a ${institution.publicOrPrivate.toLowerCase()} ${institution.institutionType.toLowerCase()} accredited under ${institution.accreditationAuthority} (${institution.qualificationFrameworkLevel}). Admitted international students apply via ${country?.immigrationAuthority.name ?? 'the host national immigration authority'}.`,
     },
   ];
 
@@ -135,8 +145,12 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
     kind: 'university',
     name: institution.name,
     locale,
-    englishTitle: `${institution.name} Tuition Fees, Admission Requirements & Scholarships 2026–2027`,
-    englishDescription: `${institution.name} (${institution.city}, ${country?.name ?? ''}) 2026–2027: international & Indian student tuition fee breakdown, 4-year total cost estimator (USD & INR), admission requirements, academic calendar, scholarships & ${courses.length} verified courses.`,
+    englishTitle:
+      seoOverride?.title ??
+      `${institution.name} Tuition Fees, Admission Requirements & Scholarships 2026–2027`,
+    englishDescription:
+      seoOverride?.description ??
+      `${institution.name} (${institution.city}, ${country?.name ?? ''}) 2026–2027: international & Indian student tuition fee breakdown, 4-year total cost estimator (USD & INR), admission requirements, academic calendar, scholarships & ${courses.length} verified courses.`,
   });
 
   return (
@@ -196,7 +210,9 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
       <div className="mt-4 border-b border-slate-200 pb-6 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-display font-bold text-3xl text-slate-950">{institution.name}</h1>
+            <h1 className="font-display font-bold text-3xl text-slate-950">
+              {locale === 'en' && seoOverride ? seoOverride.h1 : institution.name}
+            </h1>
             <VerificationBadge status={institution.verificationStatus} />
           </div>
           {locale !== 'en' && (
@@ -243,6 +259,8 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
           )}
         </div>
       </div>
+
+      {snapshot && <SnapshotCard snapshot={snapshot} />}
 
       {/* Accreditation Evidence */}
       <section className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -680,6 +698,12 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
           </div>
         )}
       </section>
+
+      <FaqSection
+        title={`Frequently Asked Questions — ${institution.name} (2026–2027)`}
+        subtitle={`Verified answers on tuition fees, admission requirements, intake deadlines, scholarships, and accreditation for ${institution.name}.`}
+        faqs={uniFaqs}
+      />
 
       <SisterVisaNotice
         countryId={institution.countryId}

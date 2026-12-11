@@ -7,6 +7,9 @@ import { buildLocalizedEntitySeo, getEntityUiStrings } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { SnapshotCard } from '@/src/components/SnapshotCard';
+import { FaqSection } from '@/src/components/FaqSection';
+import { SCHOLARSHIP_SEO_OVERRIDES, SCHOLARSHIP_SNAPSHOTS } from '@/src/lib/gscStrikingDistance';
 
 export function ScholarshipDetailPage({ slug }: { slug: string }) {
   const { locale } = useRouter();
@@ -33,14 +36,25 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
     : VERIFIED_INSTITUTIONS.filter((inst) => inst.countryId === scholarship.countryId)
   );
 
+  const seoOverride = SCHOLARSHIP_SEO_OVERRIDES[scholarship.slug];
+  const snapshot = SCHOLARSHIP_SNAPSHOTS[scholarship.slug];
+
   const scholarshipFaqs = [
     {
       question: `What does ${scholarship.name} cover for international students in ${scholarship.hostCountry}?`,
       answer: `${scholarship.name} (${scholarship.fundingType.replace('_', ' ')}) provided by ${scholarship.provider} covers: Tuition (${scholarship.tuitionCoverage}), Living Stipend (${scholarship.livingStipend}), and Travel/Insurance (${scholarship.travelAllowance}).`,
     },
     {
-      question: `Who is eligible for ${scholarship.name} and when is the typical application deadline?`,
-      answer: `Eligible nationalities: ${scholarship.eligibleNationalitySummary} Study levels: ${scholarship.studyLevels.join(', ')}. Typical application deadline window: ${scholarship.typicalDeadlineWindow}.`,
+      question: `Who is eligible for ${scholarship.name} and which degree levels are supported?`,
+      answer: `Eligible nationalities: ${scholarship.eligibleNationalitySummary} Supported study levels: ${scholarship.studyLevels.join(', ')}. ${scholarship.eligibleInstitutionsSummary ?? `Applicable across eligible accredited institutions in ${scholarship.hostCountry}.`}`,
+    },
+    {
+      question: `What GPA, English test scores, and conditions apply to ${scholarship.name}?`,
+      answer: `Academic criteria: ${scholarship.academicRequirements} English/language requirement: ${scholarship.englishRequirements} Key terms & renewal conditions: ${scholarship.conditions}`,
+    },
+    {
+      question: `When is the ${scholarship.name} application deadline and how do recipients apply?`,
+      answer: `Typical deadline window: ${scholarship.typicalDeadlineWindow}. Submit applications directly through the official portal (${scholarship.officialApplicationUrl})${linkedInstitutions.length > 0 ? ` alongside admission to participating institutions such as ${linkedInstitutions.slice(0, 3).map((i) => i.name).join(', ')}` : ''}.`,
     },
   ];
 
@@ -48,8 +62,12 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
     kind: 'scholarship',
     name: scholarship.name,
     locale,
-    englishTitle: `${scholarship.name} 2026–2027: Eligibility, Stipend Amount & Application Deadline`,
-    englishDescription: `${scholarship.name} 2026–2027 (${scholarship.fundingType.replace('_', ' ')}) by ${scholarship.provider} in ${scholarship.hostCountry}: ${scholarship.tuitionCoverage}, stipend (${scholarship.livingStipend}), eligibility rules, deadline (${scholarship.typicalDeadlineWindow}) & official portal link.`,
+    englishTitle:
+      seoOverride?.title ??
+      `${scholarship.name} 2026–2027: Eligibility, Stipend Amount & Application Deadline`,
+    englishDescription:
+      seoOverride?.description ??
+      `${scholarship.name} 2026–2027 (${scholarship.fundingType.replace('_', ' ')}) by ${scholarship.provider} in ${scholarship.hostCountry}: ${scholarship.tuitionCoverage}, stipend (${scholarship.livingStipend}), eligibility rules, deadline (${scholarship.typicalDeadlineWindow}) & official portal link.`,
   });
 
   return (
@@ -105,7 +123,7 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
-              {scholarship.name}
+              {locale === 'en' && seoOverride ? seoOverride.h1 : scholarship.name}
             </h1>
             <VerificationBadge status={scholarship.verificationStatus} />
           </div>
@@ -138,6 +156,8 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
           <ExternalLink className="w-4 h-4" />
         </a>
       </div>
+
+      {snapshot && <SnapshotCard snapshot={snapshot} />}
 
       {/* Funding Breakdown */}
       <section className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -263,6 +283,12 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
           </Link>
         </div>
       </section>
+
+      <FaqSection
+        title={`Frequently Asked Questions — ${scholarship.name} (2026–2027)`}
+        subtitle={`Verified answers on stipend amount, nationality eligibility, GPA/language rules, deadlines, and application steps.`}
+        faqs={scholarshipFaqs}
+      />
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-slate-200 rounded-lg p-5 bg-slate-50 text-xs font-semibold">
         <Link to="/scholarships/eligibility" className="text-blue-700 hover:underline">

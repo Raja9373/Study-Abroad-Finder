@@ -66,6 +66,10 @@ export function buildCountryPaaFaqs(country: CountryRecord): CountryFaqItem[] {
         question: `Can I check origin-to-${country.name} student visa routes?`,
         answer: `Yes. Use the StudyAbroadFinder.com route selector to inspect passport nationality, country of current residence, and destination baseline rules for ${country.name}.`,
       },
+      {
+        question: `What currency, tuition policy, and qualification recognition rules apply in ${country.name}?`,
+        answer: `Local currency is ${country.currencyCode} (${country.currencySymbol}). Confirm institutional tuition schedules, degree equivalency, and credit transfer directly with ${country.educationRegulator.name} and your home-country ENIC-NARIC / WES recognition center.`,
+      },
     ];
     return [...country.faqs, ...baseline].slice(0, 6);
   }
