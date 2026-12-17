@@ -133,9 +133,7 @@ export function PrPathwaysPage() {
         </Link>
       </div>
 
-      <div className="mt-6">
-        <AdSlot slotId="mod-16-inline" format="inline" />
-      </div>
+      <AdSlot slotId="mod-16-inline" format="inline" />
 
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
         {filteredCountries.slice(0, 60).map((country) => {

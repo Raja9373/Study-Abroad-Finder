@@ -315,9 +315,7 @@ export function ScholarshipsPage({ fullyFundedOnly = false }: { fullyFundedOnly?
         Showing {filtered.length} of {VERIFIED_SCHOLARSHIPS.length} verified scholarships
       </p>
 
-      <div className="mt-4">
-        <AdSlot slotId="scholarships-top-inline" format="inline" />
-      </div>
+      <AdSlot slotId="scholarships-top-inline" format="inline" />
 
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
         {filtered.map((sch) => {

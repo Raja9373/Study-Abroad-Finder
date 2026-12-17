@@ -24,6 +24,7 @@ import {
   TrendingCorridorsAndGlossary,
 } from '@/src/components/TrendingCorridorsAndGlossary';
 import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
+import { HomeCalculatorsSection } from '@/src/components/HomeCalculatorsSection';
 import { SITE_URL } from '@/src/config/site';
 
 export function HomePage() {
@@ -338,6 +339,14 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Interactive 2026 Cost & Proof-of-Funds Calculator + International Grade / GPA Converter */}
+      <HomeCalculatorsSection />
+
+      {/* Top Searched 2026 Study Abroad Guides */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+        <MostSearchedGrid className="mt-0" />
+      </div>
+
       {/* Priority Destinations Grid (20 Tier 1) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
@@ -365,19 +374,21 @@ export function HomePage() {
               className="border border-slate-200 rounded-lg p-4 bg-white hover:border-slate-300 transition-colors flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex items-start justify-between gap-3">
                   <Link
                     to={`/countries/${country.slug}`}
-                    className="font-display font-semibold text-base text-slate-950 hover:text-blue-700"
+                    className="font-display font-semibold text-base text-slate-950 hover:text-blue-700 leading-snug"
                   >
                     {country.name}
                   </Link>
-                  <span className="font-mono text-xs text-slate-500 shrink-0">
-                    {country.id} · {country.currencyCode}
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 shrink-0 pt-0.5">
+                    <span>{country.id}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{country.currencyCode}</span>
                   </span>
                 </div>
 
-                <div className="mt-2">
+                <div className="mt-2.5">
                   <VerificationBadge status={country.verificationStatus} compact />
                 </div>
 
@@ -416,13 +427,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Most Searched Universities, Courses & Visa Guides (Internal Link Boost) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
-        <MostSearchedGrid className="mt-2" />
-      </div>
-
-      {/* Reserved CLS-safe Ad Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      {/* Collapsible AdSense Container (zero height when unfilled) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <AdSlot slotId="home-mid-leaderboard" format="leaderboard" />
       </div>
 
@@ -472,12 +478,12 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 10 Evergreen Official-Source Study-Abroad Guides */}
+      {/* 16 Evergreen Official-Source Study-Abroad Guides */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <h2 className="font-display font-bold text-2xl text-slate-950">
-              10 Evergreen Official-Source Study-Abroad Guides
+              16 Evergreen Official-Source Study-Abroad Guides
             </h2>
             <p className="mt-1 text-sm text-slate-600">
               Deeply researched reference guides citing higher-education ministries, ENIC-NARIC &amp; WES credential evaluators, and national immigration authorities.
@@ -485,9 +491,9 @@ export function HomePage() {
           </div>
           <Link
             to="/guides"
-            className="text-sm font-semibold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+            className="text-sm font-semibold text-blue-700 hover:text-blue-900 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
-            <span>Browse all 10 official-source guides</span>
+            <span>Browse all 16 official-source guides</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
@@ -534,7 +540,7 @@ export function HomePage() {
                 {t.trustBannerBody}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 shrink-0">
               <Link
                 to="/data-audit"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 whitespace-nowrap"

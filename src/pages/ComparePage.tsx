@@ -368,9 +368,7 @@ export function ComparePage() {
         </>
       )}
 
-      <div className="mt-8">
-        <AdSlot slotId="compare-bottom-leaderboard" format="leaderboard" />
-      </div>
+      <AdSlot slotId="compare-bottom-leaderboard" format="leaderboard" />
     </div>
   );
 }

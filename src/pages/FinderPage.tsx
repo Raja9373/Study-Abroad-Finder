@@ -387,11 +387,7 @@ export function FinderPage() {
         ))}
       </div>
 
-      {totalMatches > 0 && (
-        <div className="mt-6">
-          <AdSlot slotId="mod-01-inline" format="inline" />
-        </div>
-      )}
+      {totalMatches > 0 && <AdSlot slotId="mod-01-inline" format="inline" />}
 
       <div className="mt-6 space-y-10">
         {/* Courses Block */}

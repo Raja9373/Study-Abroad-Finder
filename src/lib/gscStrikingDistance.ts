@@ -25,28 +25,28 @@ export interface EntitySeoOverride {
 
 export const UNIVERSITY_SEO_OVERRIDES: Record<string, EntitySeoOverride> = {
   'american-university-in-cairo': {
-    title: 'American University in Cairo (AUC) Tuition Fees, Admission Requirements & Scholarships (2026)',
+    title: 'American University in Cairo (AUC) Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)',
     description:
-      'AUC Cairo 2026 tuition fees ($700–$735/credit UG & $627–$938/credit Grad), GPA 3.0+ & IELTS/TOEFL requirements, MSCHE/NAQAAE accreditation, and scholarship deadlines.',
-    h1: 'American University in Cairo (AUC): 2026 Tuition Fees, Admission Requirements & Scholarships',
+      'AUC Cairo 2026 tuition fees ($700–$735/credit UG & $627–$938/credit Grad), GPA 3.0+ & IELTS/TOEFL requirements, holistic acceptance review, MSCHE/NAQAAE accreditation & scholarship deadlines.',
+    h1: 'American University in Cairo (AUC) Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)',
   },
   'unam-mexico': {
-    title: 'UNAM University (National Autonomous University of Mexico): Tuition Fees, Courses & Admission (2026)',
+    title: 'UNAM Mexico Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)',
     description:
-      'UNAM Mexico City 2026–2027 guide: public autonomous tuition policy, DGAE undergraduate Convocatoria & Posgrado deadlines, English/Spanish degrees, and official portals.',
-    h1: 'UNAM University (National Autonomous University of Mexico): 2026 Tuition, Courses & Admission',
+      'UNAM Mexico City 2026 guide: public autonomous tuition policy, DGAE Convocatoria & Posgrado admission deadlines, entrance selectivity, English/Spanish degrees & official portals.',
+    h1: 'UNAM Mexico Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)',
   },
   'national-taiwan-university': {
-    title: 'National Taiwan University (NTU) 2026 Tuition Fees, English Courses & Scholarships',
+    title: 'National Taiwan University (NTU) Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)',
     description:
-      'National Taiwan University (NTU) 2026 international tuition fees (NTD 50,460–79,120/semester UG; NTD 51,280–72,460/semester Grad), OIA intake deadlines, and MOE scholarships.',
-    h1: 'National Taiwan University (NTU): 2026 International Tuition Fees, Courses & Scholarships',
+      'National Taiwan University (NTU) 2026 international tuition fees (NTD 50,460–79,120/semester UG; NTD 51,280–72,460/semester Grad), OIA intake deadlines & MOE scholarships.',
+    h1: 'National Taiwan University (NTU) Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)',
   },
   'university-of-cambridge': {
-    title: 'University of Cambridge 2026–2027 International Tuition Fees, Courses & Scholarships',
+    title: 'University of Cambridge Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)',
     description:
-      'University of Cambridge 2026–2027 overseas undergraduate tuition (£29,052–£70,554/year by group) plus College fees, MPhil/PhD tracks, Gates Cambridge deadlines, and IELTS/GPA criteria.',
-    h1: 'University of Cambridge: 2026–2027 International Tuition Fees, Courses & Scholarships',
+      'University of Cambridge 2026 overseas undergraduate tuition (£29,052–£70,554/year by group) plus College fees, UCAS Oct 15 & Gates Cambridge deadlines, and IELTS/GPA criteria.',
+    h1: 'University of Cambridge Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)',
   },
 };
 
@@ -213,10 +213,10 @@ export const UNIVERSITY_SNAPSHOTS: Record<string, StrikingDistanceSnapshot> = {
 
 export const COURSE_SEO_OVERRIDES: Record<string, EntitySeoOverride> = {
   'unimelb-master-of-business-administration': {
-    title: 'MBA in Melbourne — University of Melbourne (MBS) Tuition Fees, GMAT & Admission (2026)',
+    title: 'MBA at University of Melbourne (MBS) (2026): Fees, Eligibility, Salary ROI & Admission',
     description:
-      'Melbourne Business School (University of Melbourne) MBA 2026 guide: AUD $120,384 indicative international total tuition, GMAT (~695 cohort benchmark), August intake, and Subclass 485 PSW.',
-    h1: 'MBA in Melbourne — University of Melbourne (Melbourne Business School) (2026)',
+      'Melbourne Business School (University of Melbourne) MBA 2026 guide: AUD $120,384 indicative international total tuition, GMAT (~695 cohort benchmark), August intake & Subclass 485 PSW ROI.',
+    h1: 'MBA at University of Melbourne (Melbourne Business School) (2026): Fees, Eligibility & Admission',
   },
 };
 

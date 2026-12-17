@@ -110,7 +110,7 @@ const MOST_SEARCHED_LINKS: MostSearchedLink[] = [
 export function MostSearchedGrid({ className = 'mt-8' }: { className?: string }) {
   return (
     <section
-      aria-label="Most Searched Universities, Courses and Visa Guides"
+      aria-label="Top Searched 2026 Study Abroad Guides"
       className={`${className} border border-slate-200 rounded-lg p-5 sm:p-6 bg-slate-50/70`}
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
@@ -120,7 +120,7 @@ export function MostSearchedGrid({ className = 'mt-8' }: { className?: string })
             <span>High-Demand 2026–2027 Guides</span>
           </p>
           <h2 className="mt-1 font-display font-bold text-lg sm:text-xl text-slate-950">
-            Most Searched Universities, Courses &amp; Visa Guides (2026)
+            Top Searched 2026 Study Abroad Guides
           </h2>
         </div>
         <Link to="/guides" className="text-xs font-semibold text-blue-700 hover:underline shrink-0">

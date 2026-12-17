@@ -136,9 +136,7 @@ export function JobsSalariesPage() {
       </div>
 
       {!selectedUnverifiedCountry && filteredBenchmarks.length > 0 && (
-        <div className="mt-6">
-          <AdSlot slotId="mod-15-inline" format="inline" />
-        </div>
+        <AdSlot slotId="mod-15-inline" format="inline" />
       )}
 
       {selectedUnverifiedCountry ? (

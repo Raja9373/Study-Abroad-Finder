@@ -20,7 +20,9 @@ import { AdSlot } from '@/src/components/AdSlot';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import { SnapshotCard } from '@/src/components/SnapshotCard';
+import { QuickFactsCard } from '@/src/components/QuickFactsCard';
 import { FaqSection } from '@/src/components/FaqSection';
+import { buildCountryQuickFacts, buildCountrySeoSnippetFacts } from '@/src/lib/quickFactsBuilder';
 import type { CountrySectionSummary } from '@/src/types/education';
 
 export function CountryDetailPage({ slug }: { slug: string }) {
@@ -91,6 +93,14 @@ export function CountryDetailPage({ slug }: { slug: string }) {
 
   const seoOverride = country ? COUNTRY_SEO_OVERRIDES[country.slug] : undefined;
   const snapshot = country ? COUNTRY_SNAPSHOTS[country.slug] : undefined;
+  const quickFacts = useMemo(
+    () => (country ? buildCountryQuickFacts(country) : []),
+    [country]
+  );
+  const seoFactSnippets = useMemo(
+    () => (country ? buildCountrySeoSnippetFacts(country) : null),
+    [country]
+  );
 
   const localizedSeo = useMemo(() => {
     if (!country) {
@@ -105,12 +115,14 @@ export function CountryDetailPage({ slug }: { slug: string }) {
       locale,
       englishTitle:
         seoOverride?.title ??
-        `Study in ${country.name} for International Students 2026–2027: Visa, Fees & Scholarships`,
+        `Study in ${country.name} (2026): Tuition Fees, Student Visa Cost, Work Rights & Scholarships`,
       englishDescription:
         seoOverride?.description ??
-        `Study in ${country.name} (${country.id}) for 2026–2027: international tuition fees, student visa requirements & proof of funds, scholarships, IELTS/MOI waiver rules, work rights & post-study work pathways.`,
+        (country.verificationStatus === 'OFFICIALLY_VERIFIED' && seoFactSnippets
+          ? `Study in ${country.name} (2026): ${seoFactSnippets.tuitionShort}. Proof of funds: ${seoFactSnippets.pofShort}; Visa fee: ${seoFactSnippets.visaShort}; Work: ${seoFactSnippets.workShort}; PSW: ${seoFactSnippets.pswShort}.`
+          : `Study in ${country.name} (${country.id}) for 2026: verified national education regulator, student visa portal, and official study resources.`),
     });
-  }, [country, locale, seoOverride]);
+  }, [country, locale, seoOverride, seoFactSnippets]);
 
   usePageSeo({
     title: localizedSeo.title,
@@ -208,7 +220,10 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-3xl sm:text-4xl text-slate-950">
-              {locale === 'en' && seoOverride ? seoOverride.h1 : cStrings.h1(country.name)}
+              {locale === 'en'
+                ? (seoOverride?.h1 ??
+                  `Study in ${country.name} (2026): Tuition Fees, Student Visa Cost, Work Rights & Scholarships`)
+                : cStrings.h1(country.name)}
             </h1>
             <VerificationBadge status={country.verificationStatus} />
           </div>
@@ -241,6 +256,14 @@ export function CountryDetailPage({ slug }: { slug: string }) {
           </p>
         </div>
       </div>
+
+      {quickFacts.length > 0 && (
+        <QuickFactsCard
+          title={`${country.name} — 2026 Cost & Visa Snapshot`}
+          facts={quickFacts}
+          showCalculatorLinks
+        />
+      )}
 
       {country.verificationStatus === 'AWAITING_VERIFICATION' && (
         <div className="mt-6 border border-amber-200 bg-amber-50 rounded-lg p-4 flex items-start gap-3">
@@ -561,13 +584,11 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <div className="my-8">
-        <AdSlot slotId={`country-${country.id}-inline`} format="inline" />
-      </div>
+      <AdSlot slotId={`country-${country.id}-inline`} format="inline" />
 
       {/* Verified Universities & Scholarships in this country */}
       {(institutions.length > 0 || scholarships.length > 0) && (
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {institutions.length > 0 && (
             <div className="border border-slate-200 rounded-lg p-5 bg-white">
               <h2 className="font-display font-semibold text-lg text-slate-950">
@@ -786,6 +807,12 @@ export function CountryDetailPage({ slug }: { slug: string }) {
             </Link>
             <Link to="/pr-pathways" className="px-3 py-2.5 border border-slate-200 rounded-md bg-slate-50 text-blue-700 hover:bg-blue-50">
               Permanent Residency &amp; Citizenship Pathways →
+            </Link>
+            <Link to="/#cost-pof-calculator" className="px-3 py-2.5 border border-blue-200 rounded-md bg-blue-50/60 text-blue-800 hover:bg-blue-100/70">
+              2026 Cost &amp; Proof-of-Funds Calculator →
+            </Link>
+            <Link to="/#gpa-converter" className="px-3 py-2.5 border border-blue-200 rounded-md bg-blue-50/60 text-blue-800 hover:bg-blue-100/70">
+              International Grade / GPA Converter →
             </Link>
           </div>
         </div>

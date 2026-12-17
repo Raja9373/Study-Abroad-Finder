@@ -156,11 +156,7 @@ export function PostStudyWorkPage() {
         </div>
       </div>
 
-      {filteredCountries.length > 0 && (
-        <div className="mt-6">
-          <AdSlot slotId="mod-14-inline" format="inline" />
-        </div>
-      )}
+      {filteredCountries.length > 0 && <AdSlot slotId="mod-14-inline" format="inline" />}
 
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
         {filteredCountries.slice(0, 60).map((country) => {

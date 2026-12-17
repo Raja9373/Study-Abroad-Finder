@@ -15,7 +15,9 @@ import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import { getUniversityAndCourseGuideLinks } from '@/src/lib/topicalCluster';
 import { COURSE_SEO_OVERRIDES, COURSE_SNAPSHOTS } from '@/src/lib/gscStrikingDistance';
 import { SnapshotCard } from '@/src/components/SnapshotCard';
+import { QuickFactsCard } from '@/src/components/QuickFactsCard';
 import { FaqSection } from '@/src/components/FaqSection';
+import { buildCourseQuickFacts } from '@/src/lib/quickFactsBuilder';
 
 export function CourseDetailPage({ slug }: { slug: string }) {
   const { locale } = useRouter();
@@ -70,6 +72,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
 
   const seoOverride = COURSE_SEO_OVERRIDES[course.slug];
   const snapshot = COURSE_SNAPSHOTS[course.slug];
+  const quickFacts = buildCourseQuickFacts(course, institution, country);
 
   const courseFaqs = [
     {
@@ -99,10 +102,10 @@ export function CourseDetailPage({ slug }: { slug: string }) {
     locale,
     englishTitle:
       seoOverride?.title ??
-      `${course.title} at ${institution?.name ?? ''} – Fees, Eligibility, Intakes & Career Outlook | StudyAbroadFinder.com`,
+      `${course.title} at ${institution?.name ?? country?.name ?? ''} (2026): Fees, Eligibility, Salary ROI & Admission`,
     englishDescription:
       seoOverride?.description ??
-      `${course.title} (${course.awardType}) at ${institution?.name ?? ''}, ${country?.name ?? ''}: international tuition fees (${course.internationalFee}), eligibility, ${course.intakes.join('/')} intakes, and career outlook.`,
+      `${course.title} (${course.awardType}, ${course.durationLabel}) at ${institution?.name ?? ''}, ${country?.name ?? ''}: tuition (${course.internationalFee}), English (${course.englishRequirements}), ${course.intakes.join('/')} intakes & post-study work ROI.`,
   });
 
   return (
@@ -159,7 +162,10 @@ export function CourseDetailPage({ slug }: { slug: string }) {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
-              {locale === 'en' && seoOverride ? seoOverride.h1 : course.title}
+              {locale === 'en'
+                ? (seoOverride?.h1 ??
+                  `${course.title} at ${institution?.name ?? country?.name ?? ''} (2026): Fees, Eligibility & Admission`)
+                : course.title}
             </h1>
             <VerificationBadge status={course.verificationStatus} />
           </div>
@@ -209,6 +215,11 @@ export function CourseDetailPage({ slug }: { slug: string }) {
         </div>
       </div>
 
+      <QuickFactsCard
+        title={`${course.title} — 2026 Cost & Visa Snapshot`}
+        facts={quickFacts}
+      />
+
       {snapshot && <SnapshotCard snapshot={snapshot} />}
 
       {/* Complete Normalized Specifications Table */}
@@ -240,7 +251,7 @@ export function CourseDetailPage({ slug }: { slug: string }) {
             </p>
           </div>
           <Link to="/guides" className="text-xs font-semibold text-blue-700 hover:underline shrink-0">
-            All 10 Study Guides →
+            All 16 Study Guides →
           </Link>
         </div>
         <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -271,11 +282,9 @@ export function CourseDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <div className="my-6">
-        <AdSlot slotId={`course-${course.id}-inline`} format="inline" />
-      </div>
+      <AdSlot slotId={`course-${course.id}-inline`} format="inline" />
 
-      <div className="border border-slate-200 rounded-lg p-5 bg-slate-50 space-y-4">
+      <div className="mt-6 border border-slate-200 rounded-lg p-5 bg-slate-50 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p className="text-xs text-slate-600">
             Explore visa requirements, living budgets, post-study work rules, and scholarships for {country?.name}:

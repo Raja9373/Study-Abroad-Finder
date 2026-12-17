@@ -71,7 +71,16 @@ export function buildCountryPaaFaqs(country: CountryRecord): CountryFaqItem[] {
         answer: `Local currency is ${country.currencyCode} (${country.currencySymbol}). Confirm institutional tuition schedules, degree equivalency, and credit transfer directly with ${country.educationRegulator.name} and your home-country ENIC-NARIC / WES recognition center.`,
       },
     ];
-    return [...country.faqs, ...baseline].slice(0, 6);
+    const seenUnverified = new Set<string>();
+    const combinedUnverified: CountryFaqItem[] = [];
+    for (const item of [...country.faqs, ...baseline]) {
+      const key = item.question.toLowerCase().slice(0, 40);
+      if (!seenUnverified.has(key)) {
+        seenUnverified.add(key);
+        combinedUnverified.push(item);
+      }
+    }
+    return combinedUnverified.slice(0, 6);
   }
 
   const generated: CountryFaqItem[] = [

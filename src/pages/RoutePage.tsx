@@ -12,7 +12,9 @@ import { AdSlot } from '@/src/components/AdSlot';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import { SnapshotCard } from '@/src/components/SnapshotCard';
+import { QuickFactsCard } from '@/src/components/QuickFactsCard';
 import { FaqSection } from '@/src/components/FaqSection';
+import { buildCountrySeoSnippetFacts, buildRouteQuickFacts } from '@/src/lib/quickFactsBuilder';
 
 type StudyLevelOption = 'Bachelor' | 'Master' | 'Doctorate' | 'Language / Foundation';
 
@@ -37,6 +39,7 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
   );
 
   const routeOverride = ROUTE_SEO_OVERRIDES[routeSlug.toLowerCase()];
+  const destFacts = resolved ? buildCountrySeoSnippetFacts(resolved.destination) : null;
 
   const localizedRouteSeo = resolved
     ? buildLocalizedRouteSeo({
@@ -45,10 +48,10 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
         locale,
         englishTitle:
           routeOverride?.title ??
-          `${resolved.origin.name} to ${resolved.destination.name} Student Visa Requirements, Bank Balance & Processing Guide | StudyAbroadFinder.com`,
+          `Study in ${resolved.destination.name} from ${resolved.origin.name} (2026): Total Cost, Visa Checklist & Post-Study Work Visa`,
         englishDescription:
           routeOverride?.description ??
-          `${resolved.origin.name} to ${resolved.destination.name} student visa requirements 2026–2027: official visa fees, bank balance / proof of funds, processing by country of residence, and checklist.`,
+          `Study in ${resolved.destination.name} from ${resolved.origin.name} (2026): ${destFacts?.pofShort ?? 'verified proof of funds'}, visa cost (${destFacts?.visaShort ?? 'official fee'}), ${destFacts?.workShort ?? 'work rights'} & ${destFacts?.pswShort ?? 'post-study work'}.`,
       })
     : {
         title: 'Route Lookup — StudyAbroadFinder.com',
@@ -119,6 +122,7 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
   }
 
   const { origin, destination, residence, rule, tier1Profile, proofOfFunds } = resolved;
+  const routeQuickFacts = buildRouteQuickFacts(destination);
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
@@ -133,8 +137,9 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
       <div className="mt-4 border-b border-slate-200 pb-6">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
-            {locale === 'en' && routeOverride
-              ? routeOverride.h1
+            {locale === 'en'
+              ? (routeOverride?.h1 ??
+                `Study in ${destination.name} from ${origin.name} (2026): Total Cost, Visa Checklist & Post-Study Work Visa`)
               : ui.routeH1(origin.name, destination.name)}
           </h1>
           <VerificationBadge status={rule.verificationStatus} />
@@ -143,6 +148,12 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
           {ui.routeSubtitle}
         </p>
       </div>
+
+      <QuickFactsCard
+        title={`${origin.name} → ${destination.name}: 2026 Cost & Visa Snapshot`}
+        facts={routeQuickFacts}
+        showCalculatorLinks
+      />
 
       {routeSlug.toLowerCase() === 'india-to-australia' && COUNTRY_SNAPSHOTS.australia && (
         <SnapshotCard snapshot={COUNTRY_SNAPSHOTS.australia} />
@@ -335,21 +346,27 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
         </section>
       )}
 
-      <div className="my-6">
-        <AdSlot slotId="route-detail-inline" format="inline" />
-      </div>
+      <AdSlot slotId="route-detail-inline" format="inline" />
 
       {/* Proof of Funds */}
-      <section className="border border-slate-200 rounded-lg p-5 bg-white">
+      <section className="mt-6 border border-slate-200 rounded-lg p-5 bg-white">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display font-semibold text-base text-slate-950">
             Financial Proof &amp; Maintenance Rules
           </h2>
-          {proofOfFunds && (
-            <Link to="/visa/proof-of-funds" className="text-xs font-semibold text-blue-700 hover:underline">
-              Open Proof of Funds Calculator →
+          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+            {proofOfFunds && (
+              <Link to="/visa/proof-of-funds" className="text-blue-700 hover:underline">
+                Open Proof of Funds Directory →
+              </Link>
+            )}
+            <Link to="/#cost-pof-calculator" className="text-blue-700 hover:underline">
+              2026 Cost &amp; PoF Calculator →
             </Link>
-          )}
+            <Link to="/#gpa-converter" className="text-slate-700 hover:underline">
+              GPA / CGPA Converter →
+            </Link>
+          </div>
         </div>
         <p className="mt-2 text-sm text-slate-700">{rule.financialRequirementNote}</p>
         {proofOfFunds && (

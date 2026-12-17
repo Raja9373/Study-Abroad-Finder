@@ -35,7 +35,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-600"
+            className="hidden xl:flex items-center gap-3 2xl:gap-4 text-sm font-medium text-slate-600"
           >
             {navItems.map((item) => {
               const active =
@@ -44,7 +44,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-blue-700 ${
+                  className={`whitespace-nowrap shrink-0 px-1.5 py-1.5 border-b-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-blue-700 ${
                     active
                       ? 'border-blue-700 text-slate-950 font-semibold'
                       : 'border-transparent hover:text-slate-950 hover:border-slate-300'
@@ -103,7 +103,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         {mobileOpen && (
           <div className="xl:hidden border-t border-slate-200 bg-white px-4 py-4">
-            <nav aria-label="Mobile Navigation" className="grid grid-cols-2 gap-2">
+            <nav aria-label="Mobile Navigation" className="grid grid-cols-2 gap-2.5">
               {navItems.map((item) => (
                 <Link
                   key={item.to}
@@ -130,7 +130,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 onClick={() => setMobileOpen(false)}
                 className="px-3 py-2.5 rounded-md text-sm font-medium bg-slate-50 border border-slate-200 text-slate-700"
               >
-                10 Study Guides
+                16 Study Guides
               </Link>
               <Link
                 to="/data-audit"
@@ -190,7 +190,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
             <div>
               <h2 className="text-sm font-semibold text-slate-900">Core Directories</h2>
-              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+              <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
                 <li>
                   <Link to="/countries" className="hover:text-slate-950">
                     All 249 Countries &amp; Territories
@@ -221,10 +221,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
             <div>
               <h2 className="text-sm font-semibold text-slate-900">Transparency &amp; Tools</h2>
-              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+              <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
                 <li>
                   <Link to="/guides" className="hover:text-slate-950">
-                    10 Evergreen Study Guides
+                    16 Evergreen Official-Source Study-Abroad Guides
                   </Link>
                 </li>
                 <li>
@@ -243,8 +243,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 </li>
                 <li>
-                  <a href="/sitemap.xml" className="hover:text-slate-950">
-                    XML Sitemap
+                  <a href="/sitemap-index.xml" className="hover:text-slate-950">
+                    XML Sitemap Index
                   </a>
                 </li>
                 <li>
@@ -257,7 +257,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
             <div>
               <h2 className="text-sm font-semibold text-slate-900">Trust &amp; Legal</h2>
-              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+              <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
                 <li>
                   <Link to="/about" className="hover:text-slate-950">
                     About Us

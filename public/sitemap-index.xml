@@ -1,7 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://www.studyabroadfinder.com/sitemap.xml</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.studyabroadfinder.com/sitemap-core.xml</loc>
+    <lastmod>2026-12-17</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.studyabroadfinder.com/sitemap-countries.xml</loc>
+    <lastmod>2026-12-17</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.studyabroadfinder.com/sitemap-universities.xml</loc>
+    <lastmod>2026-12-17</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.studyabroadfinder.com/sitemap-courses.xml</loc>
+    <lastmod>2026-12-17</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.studyabroadfinder.com/sitemap-scholarships.xml</loc>
+    <lastmod>2026-12-17</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.studyabroadfinder.com/sitemap-routes.xml</loc>
+    <lastmod>2026-12-17</lastmod>
   </sitemap>
 </sitemapindex>

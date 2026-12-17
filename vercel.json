@@ -82,7 +82,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/((?!api/|assets/|robots\\.txt$|sitemap\\.xml$|ads\\.txt$|cpanel(?:/|$)|whm(?:/|$)|webmail(?:/|$)|cgi-bin(?:/|$)|wp-admin(?:/|$)|wp-login\\.php(?:/|$)|wp-content(?:/|$)|wp-includes(?:/|$)|xmlrpc\\.php(?:/|$)).*)",
+      "source": "/((?!api/|assets/|robots\\.txt$|sitemap\\.xml$|sitemap-index\\.xml$|sitemap-[a-z-]+\\.xml$|ads\\.txt$|cpanel(?:/|$)|whm(?:/|$)|webmail(?:/|$)|cgi-bin(?:/|$)|wp-admin(?:/|$)|wp-login\\.php(?:/|$)|wp-content(?:/|$)|wp-includes(?:/|$)|xmlrpc\\.php(?:/|$)).*)",
       "destination": "/index.html"
     }
   ],
@@ -102,6 +102,32 @@
     },
     {
       "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap-index.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap-:chunk.xml",
       "headers": [
         {
           "key": "Content-Type",

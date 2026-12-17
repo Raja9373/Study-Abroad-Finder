@@ -23,7 +23,9 @@ import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import { SnapshotCard } from '@/src/components/SnapshotCard';
+import { QuickFactsCard } from '@/src/components/QuickFactsCard';
 import { FaqSection } from '@/src/components/FaqSection';
+import { buildUniversityQuickFacts } from '@/src/lib/quickFactsBuilder';
 
 export function UniversityDetailPage({ slug }: { slug: string }) {
   const { locale } = useRouter();
@@ -117,6 +119,13 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
 
   const seoOverride = UNIVERSITY_SEO_OVERRIDES[institution.slug];
   const snapshot = UNIVERSITY_SNAPSHOTS[institution.slug];
+  const quickFacts = buildUniversityQuickFacts(
+    institution,
+    country,
+    costBreakdown
+      ? { low: costBreakdown.annualTotalUsdLow, high: costBreakdown.annualTotalUsdHigh }
+      : undefined
+  );
 
   const uniFaqs = [
     {
@@ -147,10 +156,10 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
     locale,
     englishTitle:
       seoOverride?.title ??
-      `${institution.name} Tuition Fees, Admission Requirements & Scholarships 2026–2027`,
+      `${institution.name} Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)`,
     englishDescription:
       seoOverride?.description ??
-      `${institution.name} (${institution.city}, ${country?.name ?? ''}) 2026–2027: international & Indian student tuition fee breakdown, 4-year total cost estimator (USD & INR), admission requirements, academic calendar, scholarships & ${courses.length} verified courses.`,
+      `${institution.name} (${institution.city}, ${country?.name ?? ''}) 2026: ${costBreakdown ? `est. US$${costBreakdown.annualTotalUsdLow.toLocaleString()}–$${costBreakdown.annualTotalUsdHigh.toLocaleString()}/yr total (₹${costBreakdown.annualTotalInrLakhsLow}L–₹${costBreakdown.annualTotalInrLakhsHigh}L), ` : ''}${calendarSummary ? `${calendarSummary.internationalApplicationWindow}, ` : ''}holistic admission selectivity, scholarships & ${courses.length} verified courses.`,
   });
 
   return (
@@ -210,8 +219,11 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
       <div className="mt-4 border-b border-slate-200 pb-6 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-display font-bold text-3xl text-slate-950">
-              {locale === 'en' && seoOverride ? seoOverride.h1 : institution.name}
+            <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
+              {locale === 'en'
+                ? (seoOverride?.h1 ??
+                  `${institution.name} Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)`)
+                : institution.name}
             </h1>
             <VerificationBadge status={institution.verificationStatus} />
           </div>
@@ -259,6 +271,11 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
           )}
         </div>
       </div>
+
+      <QuickFactsCard
+        title={`${institution.name} — 2026 Cost & Visa Snapshot`}
+        facts={quickFacts}
+      />
 
       {snapshot && <SnapshotCard snapshot={snapshot} />}
 
@@ -533,12 +550,10 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <div className="my-8">
-        <AdSlot slotId={`uni-${institution.id}-inline`} format="inline" />
-      </div>
+      <AdSlot slotId={`uni-${institution.id}-inline`} format="inline" />
 
       {/* Searchable Course Catalogue */}
-      <section className="border border-slate-200 rounded-lg overflow-hidden bg-white">
+      <section className="mt-8 border border-slate-200 rounded-lg overflow-hidden bg-white">
         <div className="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h2 className="font-display font-semibold text-lg text-slate-950">
             Verified Course Catalogue ({courses.length})

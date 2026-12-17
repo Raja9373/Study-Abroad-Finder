@@ -8,8 +8,10 @@ import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { SnapshotCard } from '@/src/components/SnapshotCard';
+import { QuickFactsCard } from '@/src/components/QuickFactsCard';
 import { FaqSection } from '@/src/components/FaqSection';
 import { SCHOLARSHIP_SEO_OVERRIDES, SCHOLARSHIP_SNAPSHOTS } from '@/src/lib/gscStrikingDistance';
+import { buildScholarshipQuickFacts } from '@/src/lib/quickFactsBuilder';
 
 export function ScholarshipDetailPage({ slug }: { slug: string }) {
   const { locale } = useRouter();
@@ -38,6 +40,7 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
 
   const seoOverride = SCHOLARSHIP_SEO_OVERRIDES[scholarship.slug];
   const snapshot = SCHOLARSHIP_SNAPSHOTS[scholarship.slug];
+  const quickFacts = buildScholarshipQuickFacts(scholarship, country);
 
   const scholarshipFaqs = [
     {
@@ -64,10 +67,10 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
     locale,
     englishTitle:
       seoOverride?.title ??
-      `${scholarship.name} 2026–2027: Eligibility, Stipend Amount & Application Deadline`,
+      `${scholarship.name} (2026): Full Coverage, Stipend Amount, Eligibility & How to Apply`,
     englishDescription:
       seoOverride?.description ??
-      `${scholarship.name} 2026–2027 (${scholarship.fundingType.replace('_', ' ')}) by ${scholarship.provider} in ${scholarship.hostCountry}: ${scholarship.tuitionCoverage}, stipend (${scholarship.livingStipend}), eligibility rules, deadline (${scholarship.typicalDeadlineWindow}) & official portal link.`,
+      `${scholarship.name} (2026) in ${scholarship.hostCountry}: ${scholarship.tuitionCoverage}, stipend (${scholarship.livingStipend}), eligibility (${scholarship.studyLevels.join(', ')}), deadline (${scholarship.typicalDeadlineWindow}) & official portal.`,
   });
 
   return (
@@ -85,6 +88,16 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
               { '@type': 'ListItem', position: 2, name: 'Scholarships', item: 'https://www.studyabroadfinder.com/scholarships' },
               { '@type': 'ListItem', position: 3, name: scholarship.name, item: `https://www.studyabroadfinder.com/scholarships/${scholarship.slug}` },
             ],
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'EducationalOrganization',
+            name: scholarship.provider,
+            url: scholarship.officialApplicationUrl,
+            address: {
+              '@type': 'PostalAddress',
+              addressCountry: scholarship.countryId,
+            },
           },
           {
             '@context': 'https://schema.org',
@@ -123,7 +136,10 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
-              {locale === 'en' && seoOverride ? seoOverride.h1 : scholarship.name}
+              {locale === 'en'
+                ? (seoOverride?.h1 ??
+                  `${scholarship.name} (2026): Full Coverage, Stipend Amount, Eligibility & How to Apply`)
+                : scholarship.name}
             </h1>
             <VerificationBadge status={scholarship.verificationStatus} />
           </div>
@@ -156,6 +172,11 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
           <ExternalLink className="w-4 h-4" />
         </a>
       </div>
+
+      <QuickFactsCard
+        title={`${scholarship.name} — 2026 Cost & Visa Snapshot`}
+        facts={quickFacts}
+      />
 
       {snapshot && <SnapshotCard snapshot={snapshot} />}
 
@@ -237,9 +258,7 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
         </dl>
       </section>
 
-      <div className="my-6">
-        <AdSlot slotId={`scholarship-${scholarship.id}-inline`} format="inline" />
-      </div>
+      <AdSlot slotId={`scholarship-${scholarship.id}-inline`} format="inline" />
 
       {/* Bidirectional Topic Cluster: Scholarship Motivation Letter, GPA & Application Guides */}
       <section className="mt-6 border border-slate-200 rounded-lg p-5 bg-white">

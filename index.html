@@ -63,7 +63,9 @@
         try {
           var LOCALES = ['en', 'zh-CN', 'zh-TW', 'es', 'de', 'ar', 'pt', 'fr', 'no', 'da', 'sv', 'hi'];
           var params = new URLSearchParams(window.location.search || '');
-          var raw = (params.get('lang') || params.get('hl') || '').trim();
+          var stored = '';
+          try { stored = window.localStorage.getItem('saf_locale') || ''; } catch (_) {}
+          var raw = (params.get('lang') || params.get('hl') || stored || '').trim();
           var resolved = 'en';
           if (raw) {
             var low = raw.toLowerCase();
@@ -83,12 +85,11 @@
           document.documentElement.dir = resolved === 'ar' ? 'rtl' : 'ltr';
           var p = window.location.pathname || '/';
           if (p.length > 1) p = p.replace(/\/+$/, '');
-          var base = 'https://www.studyabroadfinder.com' + (p === '/' ? '/' : p);
-          var selfUrl = resolved !== 'en' ? base + '?lang=' + resolved : base;
+          var cleanUrl = 'https://www.studyabroadfinder.com' + (p === '/' ? '/' : p);
           var canon = document.querySelector('link[rel="canonical"]');
-          if (canon) canon.setAttribute('href', selfUrl);
+          if (canon) canon.setAttribute('href', cleanUrl);
           var ogUrl = document.querySelector('meta[property="og:url"]');
-          if (ogUrl) ogUrl.setAttribute('content', selfUrl);
+          if (ogUrl) ogUrl.setAttribute('content', cleanUrl);
         } catch (_) {}
       })();
     </script>

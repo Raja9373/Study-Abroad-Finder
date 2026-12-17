@@ -170,9 +170,7 @@ export function CountriesPage() {
         )}
       </div>
 
-      <div className="mt-4">
-        <AdSlot slotId="countries-top-inline" format="inline" />
-      </div>
+      <AdSlot slotId="countries-top-inline" format="inline" />
 
       {/* Results Table */}
       <div className="mt-6 border border-slate-200 rounded-lg overflow-hidden bg-white">

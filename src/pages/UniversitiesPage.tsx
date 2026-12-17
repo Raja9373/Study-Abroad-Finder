@@ -164,9 +164,7 @@ export function UniversitiesPage() {
         </Link>
       </div>
 
-      <div className="mt-4">
-        <AdSlot slotId="universities-top-inline" format="inline" />
-      </div>
+      <AdSlot slotId="universities-top-inline" format="inline" />
 
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filtered.map((inst) => {

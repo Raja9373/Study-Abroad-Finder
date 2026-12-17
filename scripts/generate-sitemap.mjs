@@ -138,63 +138,86 @@ function buildSitemap() {
   }
 
   const seen = new Set();
-  const entries = [];
+  const chunks = {
+    core: [],
+    countries: [],
+    universities: [],
+    courses: [],
+    scholarships: [],
+    routes: [],
+  };
 
-  function addEntry(urlPath, priority = '0.7', changefreq = 'monthly') {
-    if (seen.has(urlPath)) return;
-    seen.add(urlPath);
-    entries.push({
-      loc: `${SITE_URL}${urlPath === '/' ? '/' : urlPath}`,
+  function addEntry(chunkName, urlPath, priority = '0.7', changefreq = 'monthly') {
+    const cleanPath = urlPath.split('?')[0].split('#')[0] || '/';
+    if (seen.has(cleanPath)) return;
+    seen.add(cleanPath);
+    chunks[chunkName].push({
+      loc: `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`,
       lastmod: TODAY,
       changefreq,
       priority,
     });
   }
 
-  for (const r of staticRoutes) addEntry(r.path, r.priority, r.changefreq);
-  for (const p of modulePaths) addEntry(p, '0.9', p === '/scholarships' ? 'weekly' : 'monthly');
-  for (const s of verifiedCountrySlugs) addEntry(`/countries/${s}`, '0.8', 'weekly');
-  for (const s of uniSlugs) addEntry(`/universities/${s}`, '0.8', 'monthly');
-  for (const s of courseSlugs) addEntry(`/courses/${s}`, '0.7', 'monthly');
-  for (const s of scholarshipSlugs) addEntry(`/scholarships/${s}`, '0.8', 'weekly');
-  for (const id of cityCostIds) addEntry(`/costs/${id}`, '0.7', 'monthly');
-  for (const s of guideSlugs) addEntry(`/knowledge-centre/${s}`, '0.7', 'monthly');
-  for (const s of evergreenGuideSlugs) addEntry(`/guides/${s}`, '0.8', 'weekly');
-  for (const p of routePaths) addEntry(p, '0.7', 'monthly');
+  for (const r of staticRoutes) addEntry('core', r.path, r.priority, r.changefreq);
+  for (const p of modulePaths) addEntry('core', p, '0.9', p === '/scholarships' ? 'weekly' : 'monthly');
+  for (const id of cityCostIds) addEntry('core', `/costs/${id}`, '0.7', 'monthly');
+  for (const s of guideSlugs) addEntry('core', `/knowledge-centre/${s}`, '0.7', 'monthly');
+  for (const s of evergreenGuideSlugs) addEntry('core', `/guides/${s}`, '0.8', 'weekly');
 
-  const xml = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...entries.map(
-      (e) =>
-        `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`
-    ),
-    '</urlset>',
-    '',
-  ].join('\n');
+  for (const s of verifiedCountrySlugs) addEntry('countries', `/countries/${s}`, '0.8', 'weekly');
+  for (const s of uniSlugs) addEntry('universities', `/universities/${s}`, '0.8', 'monthly');
+  for (const s of courseSlugs) addEntry('courses', `/courses/${s}`, '0.7', 'monthly');
+  for (const s of scholarshipSlugs) addEntry('scholarships', `/scholarships/${s}`, '0.8', 'weekly');
+  for (const p of routePaths) addEntry('routes', p, '0.7', 'monthly');
 
-  const outPath = path.join(ROOT, 'public/sitemap.xml');
-  fs.writeFileSync(outPath, xml, 'utf8');
+  const renderUrlset = (items) =>
+    [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...items.map(
+        (e) =>
+          `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`
+      ),
+      '</urlset>',
+      '',
+    ].join('\n');
+
+  const chunkFiles = [
+    { name: 'core', file: 'sitemap-core.xml' },
+    { name: 'countries', file: 'sitemap-countries.xml' },
+    { name: 'universities', file: 'sitemap-universities.xml' },
+    { name: 'courses', file: 'sitemap-courses.xml' },
+    { name: 'scholarships', file: 'sitemap-scholarships.xml' },
+    { name: 'routes', file: 'sitemap-routes.xml' },
+  ];
+
+  const allEntries = [];
+  for (const { name, file } of chunkFiles) {
+    const items = chunks[name];
+    allEntries.push(...items);
+    fs.writeFileSync(path.join(ROOT, 'public', file), renderUrlset(items), 'utf8');
+  }
+
+  fs.writeFileSync(path.join(ROOT, 'public/sitemap.xml'), renderUrlset(allEntries), 'utf8');
 
   const sitemapIndexXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    '  <sitemap>',
-    `    <loc>${SITE_URL}/sitemap.xml</loc>`,
-    `    <lastmod>${TODAY}</lastmod>`,
-    '  </sitemap>',
+    ...chunkFiles.map(
+      ({ file }) =>
+        `  <sitemap>\n    <loc>${SITE_URL}/${file}</loc>\n    <lastmod>${TODAY}</lastmod>\n  </sitemap>`
+    ),
     '</sitemapindex>',
     '',
   ].join('\n');
 
-  const indexOutPath = path.join(ROOT, 'public/sitemap-index.xml');
-  fs.writeFileSync(indexOutPath, sitemapIndexXml, 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'public/sitemap-index.xml'), sitemapIndexXml, 'utf8');
 
   console.log(
-    `[generate-sitemap] Wrote ${entries.length} canonical URLs to public/sitemap.xml and public/sitemap-index.xml ` +
-      `(verifiedCountries=${verifiedCountrySlugs.length}, universities=${uniSlugs.length}, courses=${courseSlugs.length}, ` +
-      `scholarships=${scholarshipSlugs.length}, cities=${cityCostIds.length}, knowledgeGuides=${guideSlugs.length}, ` +
-      `evergreenGuides=${evergreenGuideSlugs.length}, routes=${routePaths.length})`
+    `[generate-sitemap] Wrote ${allEntries.length} canonical URLs across 6 chunked sitemaps + sitemap-index.xml ` +
+      `(core=${chunks.core.length}, countries=${chunks.countries.length}, universities=${chunks.universities.length}, ` +
+      `courses=${chunks.courses.length}, scholarships=${chunks.scholarships.length}, routes=${chunks.routes.length})`
   );
 }
 

@@ -188,9 +188,7 @@ export function DegreeRecognitionPage() {
         {filteredCountries.length} destination{filteredCountries.length === 1 ? '' : 's'} shown
       </p>
 
-      <div className="mt-6">
-        <AdSlot slotId="mod-18-inline" format="inline" />
-      </div>
+      <AdSlot slotId="mod-18-inline" format="inline" />
 
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5">
         {filteredCountries.slice(0, 60).map((country) => {

@@ -81,9 +81,9 @@ const LAUNCH_CERTIFICATION_RULES: Array<{ id: string; rule: string; evidence: st
   { id: 'R06', rule: '3-Dimension Student Visa Lookup (Nationality × Residence × Dest)', evidence: `61,752 origin-to-destination route matrices + ${TIER_1_VISA_PROFILES.length} full visa profiles` },
   { id: 'R07', rule: 'Official National Labour Salary Benchmarks Only', evidence: `${GRADUATE_JOB_BENCHMARKS.length} BLS/ONS/StatCan/ABS/Destatis/MHLW cited benchmarks` },
   { id: 'R08', rule: 'Legal PR & Citizenship Eligibility vs. Processing Caveats', evidence: '3 statutory caveats + study-level dependant restrictions displayed' },
-  { id: 'R09', rule: '15 Public Student Calculators, Knowledge Centre & 10 Evergreen Guides', evidence: '15 client-side calculators + 15 handbook guides + 10 evergreen official-source study guides' },
+  { id: 'R09', rule: '15 Public Student Calculators, Knowledge Centre & 16 Evergreen Guides', evidence: '15 client-side calculators + 15 handbook guides + 16 evergreen official-source study guides' },
   { id: 'R10', rule: 'Google AdSense ads.txt & 6 Legal / Trust Pages', evidence: 'public/ads.txt + /about, /methodology, /privacy-policy, /terms-of-use, /affiliate-disclosure, /contact' },
-  { id: 'R11', rule: 'CLS-Safe AdSlot Governance', evidence: 'Fixed min-height Advertisement containers; excluded from legal & empty states' },
+  { id: 'R11', rule: 'Collapsible AdSlot Governance', evidence: 'Ad containers collapse to 0px when unfilled; excluded from legal & empty states' },
   { id: 'R12', rule: 'Multilingual hreflang (en, zh-CN, zh-TW, es, de, ar, pt, fr, no, da, sv, hi, x-default)', evidence: 'Dynamic self-referencing canonical, 12-locale hreflang, OpenGraph, Twitter & JSON-LD' },
   { id: 'R13', rule: 'Automated Weekly Zero-Key Link Audit Pipeline', evidence: 'Sunday 02:30 UTC GitHub Actions workflow + public/link-health-report.json' },
   { id: 'R14', rule: 'Dynamic XML Sitemap & Robots.txt', evidence: 'scripts/generate-sitemap.mjs indexing countries, unis, courses, grants, guides & trust pages' },
@@ -549,8 +549,8 @@ export function DataAuditPage() {
               <a href="/ads.txt" className="px-3 py-2 border border-slate-200 rounded bg-slate-50 font-mono text-slate-800 hover:bg-slate-100">
                 /ads.txt ✓
               </a>
-              <a href="/sitemap.xml" className="px-3 py-2 border border-slate-200 rounded bg-slate-50 font-mono text-slate-800 hover:bg-slate-100">
-                /sitemap.xml ✓
+              <a href="/sitemap-index.xml" className="px-3 py-2 border border-slate-200 rounded bg-slate-50 font-mono text-slate-800 hover:bg-slate-100">
+                /sitemap-index.xml ✓
               </a>
               <a href="/robots.txt" className="px-3 py-2 border border-slate-200 rounded bg-slate-50 font-mono text-slate-800 hover:bg-slate-100">
                 /robots.txt ✓

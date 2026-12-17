@@ -378,9 +378,7 @@ export function CountryDimensionModulePage({
         </label>
       </div>
 
-      <div className="mt-6">
-        <AdSlot slotId={`mod-${moduleId}-inline`} format="inline" />
-      </div>
+      <AdSlot slotId={`mod-${moduleId}-inline`} format="inline" />
 
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
         {countries.map((c) => {

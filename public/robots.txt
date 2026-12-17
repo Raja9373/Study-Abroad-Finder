@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.studyabroadfinder.com/sitemap.xml
+Sitemap: https://www.studyabroadfinder.com/sitemap-index.xml
+
