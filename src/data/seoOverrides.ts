@@ -1236,6 +1236,558 @@ export const GSC_SEO_OVERRIDES: Record<string, GscPageSeoOverride> = {
       },
     ],
   },
+
+  /* =========================================================================
+   * BATCH 3 — SCHOLARSHIPS (4)
+   * ========================================================================= */
+  '/scholarships/nl-scholarship-netherlands': {
+    path: '/scholarships/nl-scholarship-netherlands',
+    title: 'Holland Scholarship (NL Scholarship) 2026: €5,000 Grant',
+    description:
+      'Holland Scholarship (now NL Scholarship) 2026: €5,000 first-year grant for non-EEA students at 35+ Dutch universities. Check eligibility & Feb/May deadlines.',
+    h1: 'Holland Scholarship (NL Scholarship) 2026: €5,000 Guide',
+    quickAnswerLabel: 'Quick Answer — NL / Holland Scholarship 2026',
+    quickAnswer:
+      'The NL Scholarship (formerly the Holland Scholarship, supported by OCW and Nuffic) is a one-off €5,000 grant for the first year of a full-time Bachelor’s or Master’s degree in the Netherlands. Open to non-EEA nationals at 35+ participating Dutch universities, it is non-recurring and closes either February 1 or May 1.',
+    faqs: [
+      {
+        question: 'What changed with the Netherlands government scholarship 2026 (Holland to NL)?',
+        answer:
+          'The former Holland Scholarship is officially rebranded as the NL Scholarship by the Dutch Ministry of Education (OCW) and Nuffic. It continues to provide a €5,000 first-year contribution toward tuition or living costs at 35+ participating WO research universities and HBO universities of applied sciences.',
+      },
+      {
+        question: 'What is the NL / Netherlands scholarship eligibility for 2026?',
+        answer:
+          'Applicants must be non-EEA nationals applying to a full-time Bachelor’s or Master’s programme, hold no prior degree from a Dutch education institution, meet the host university’s selection criteria (3.2+ GPA guideline), and satisfy IELTS 6.0–6.5+ or TOEFL iBT 80–90+.',
+      },
+      {
+        question: 'How do you apply to study in the Netherlands with this grant?',
+        answer:
+          'Submit your scholarship application directly to the participating Dutch university (not through Nuffic), respecting its institutional deadline of February 1 or May 1. Remember that non-EU students also need an IND MVV/VVR permit (€228 fee) and ~€1,218+/month (€14,616/year) proof of funds.',
+      },
+    ],
+  },
+  '/scholarships/rhodes-scholarship-university-of-oxford': {
+    path: '/scholarships/rhodes-scholarship-university-of-oxford',
+    title: 'Rhodes Scholarship 2026: £19,800 Stipend & Oxford Rules',
+    description:
+      'Rhodes Scholarship Oxford 2026–2027: 100% tuition & college fees, £19,800/yr stipend, flights & visa paid. Check eligibility, 3.7 GPA & Jun–Oct deadlines.',
+    h1: 'Rhodes Scholarship at Oxford 2026–2027: Full Guide',
+    quickAnswerLabel: 'Quick Answer — Rhodes Scholarship Oxford 2026',
+    quickAnswer:
+      'The Rhodes Scholarship at the University of Oxford is a fully funded postgraduate award covering 100% of Oxford course and college fees (2–3 years), a £19,800/year stipend (£1,650/month, 2026–2027 rate), £250 settling-in allowance, two economy flights, UK visa fee, and IHS surcharge. Constituency deadlines run June–October.',
+    faqs: [
+      {
+        question: 'What is the Rhodes Scholarship Oxford eligibility criteria for 2026?',
+        answer:
+          'Candidates across 25+ regional constituencies (plus Rhodes Global) need First-class honours or GPA ≥ 3.70/4.0, ages typically 18–24 (up to 27 for medical/older-track pathways), demonstrated leadership and character, and Oxford’s higher English standard (IELTS 7.5 overall / TOEFL iBT 110).',
+      },
+      {
+        question: 'What do fully funded Oxford scholarships 2026 like Rhodes cover?',
+        answer:
+          'Rhodes covers 100% Oxford course and college fees for 2–3 years, £19,800/year maintenance stipend (£1,650/month baseline for 2026–2027), £250 settling-in allowance, two economy-class flights to and from Oxford, UK Student Visa application fees, and the £776/year Immigration Health Surcharge (IHS).',
+      },
+      {
+        question: 'When is the Rhodes Scholarship deadline by country constituency?',
+        answer:
+          'Deadlines run June through October depending on constituency—for example, July/August for India and the Commonwealth Caribbean, and October for the United States (including Puerto Rico, Guam & USVI). Selected scholars apply directly to Oxford after constituency selection via rhodeshouse.ox.ac.uk.',
+      },
+    ],
+  },
+  '/scholarships/malaysian-international-scholarship-mis': {
+    path: '/scholarships/malaysian-international-scholarship-mis',
+    title: 'Malaysia International Scholarship (MIS) 2026: RM 1,500/Mo',
+    description:
+      'Malaysian International Scholarship (MIS) 2026 by MOHE: full Master’s/PhD tuition, RM 1,500/mo stipend, May–Jun portal, eligibility & EMGS visa guide.',
+    h1: 'Malaysian International Scholarship (MIS) 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — Malaysia International Scholarship',
+    quickAnswer:
+      'The Malaysian International Scholarship (MIS), funded by MOHE Malaysia, supports eligible Commonwealth, ASEAN, OIC, and partner-country postgraduates (aged ≤40 Master’s, ≤45 PhD). It covers full Master’s or PhD tuition plus an RM 1,500/month living allowance reference rate (travel excluded recently). Annual MOHE portals open May–June.',
+    faqs: [
+      {
+        question: 'How does the Malaysia study visa (EMGS Student Pass) process work?',
+        answer:
+          'International students—including Pakistani and other eligible applicants—receive a conditional/unconditional offer and apply via EMGS for a Visa Approval Letter (VAL). Expect MYR 1,000+ EMGS processing/insurance plus single-entry visa fees and proof of ~MYR 1,500–2,000/month living funds (KL averages MYR 1,650–3,000/month).',
+      },
+      {
+        question: 'What are Malaysia student visa requirements for Pakistani students?',
+        answer:
+          'Pakistani citizens applying to Malaysian universities such as Universiti Malaya (UM) or UPM must submit verified academic transcripts, passport validity, medical screening, English proof (IELTS 6.0+ / TOEFL iBT 60+ or English-medium degree), and financial capacity through EMGS before obtaining a single-entry visa.',
+      },
+      {
+        question: 'Where do I verify Universiti Malaya tuition fees and MIS eligibility?',
+        answer:
+          'MIS applicants need a minimum CGPA 3.0/4.0 (or Second Class Upper) and admission into priority STEM/policy fields at eligible institutions including Universiti Malaya, UPM, and selected private universities. Check live UM programme tuition directly on UM’s portal and MIS rules at biasiswa.mohe.gov.my.',
+      },
+    ],
+  },
+  '/scholarships/asean-undergraduate-scholarship-singapore': {
+    path: '/scholarships/asean-undergraduate-scholarship-singapore',
+    title: 'ASEAN Undergraduate Scholarship 2026: NUS, NTU & SMU Aid',
+    description:
+      'ASEAN Undergraduate Scholarship (Singapore) 2026: full subsidized tuition at NUS, NTU & SMU, annual living stipend & accommodation grant. Apply Jan–Mar.',
+    h1: 'ASEAN Undergraduate Scholarship Singapore 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — ASEAN Undergraduate Scholarship',
+    quickAnswer:
+      'The ASEAN Undergraduate Scholarship is a fully funded Bachelor’s award at Singapore’s NUS, NTU, and SMU for citizens of ASEAN member nations (excluding Singapore). It covers full subsidized tuition (after the MOE Tuition Grant), an annual living stipend, and accommodation/computer allowances. Applications run January–March with a 3-year work bond.',
+    faqs: [
+      {
+        question: 'What should Malaysian students studying in Singapore know about this award?',
+        answer:
+          'Malaysian citizens are eligible as ASEAN nationals and are automatically considered alongside NUS, NTU, and SMU undergraduate admissions (January–March window). Awardees hold the MOE Tuition Grant, carrying a statutory 3-year post-graduation employment bond with a Singapore-registered company.',
+      },
+      {
+        question: 'What does this undergraduate scholarship in Singapore cover vs exclude?',
+        answer:
+          'The scholarship covers full subsidized tuition fees (after MOE Tuition Grant), an annual living allowance, and accommodation/computer allowances (amounts vary slightly between NUS, NTU, and SMU). Travel allowances are not included. Singapore student living averages S$1,180–S$2,590/month.',
+      },
+      {
+        question: 'What visa do awardees need to study in Singapore?',
+        answer:
+          'Admitted full-time international students apply through ICA’s SOLAR system for a Singapore Student’s Pass (S$45 processing plus S$60/S$90 issuance fee). Matriculated students at approved autonomous universities may work up to 16 hours/week during term time.',
+      },
+    ],
+  },
+
+  /* =========================================================================
+   * BATCH 3 — UNIVERSITIES (15)
+   * ========================================================================= */
+  '/universities/university-of-toronto': {
+    path: '/universities/university-of-toronto',
+    title: 'UofT Tuition Fees 2026: Costs in INR, Med School & Visa',
+    description:
+      'University of Toronto (UofT) 2026–2027: est. $38,200–$75,000/yr total (₹32.3L–₹63.4L INR), Toronto CA$1,850–3,010/mo living & Canada study permit guide.',
+    h1: 'University of Toronto (UofT) 2026: Tuition & Fees Guide',
+    quickAnswerLabel: 'Quick Answer — UofT Tuition & Total Costs',
+    quickAnswer:
+      'The University of Toronto (a public research university recognized by Ontario’s Ministry of Colleges and Universities and IRCC DLI) carries an estimated annual total international cost—including tuition plus Toronto living of CA$1,850–CA$3,010/month—of US$38,200–$75,000 (₹32.3L–₹63.4L INR; 4-year est. US$152,800–$300,000). Verify exact faculty and MD fees at planningandbudget.utoronto.ca.',
+    faqs: [
+      {
+        question: 'Where do I verify University of Toronto med school tuition and exact fees?',
+        answer:
+          'UofT sets separate international tuition bands per faculty—including Engineering, Arts & Science, Rotman, and Temerty Medicine. We never estimate unverified MD tuition; check exact 2026–2027 billed fees directly on UofT’s official Tuition Fee Lookup Tool at planningandbudget.utoronto.ca/tuition-fee-lookup-tool/.',
+      },
+      {
+        question: 'What proof of funds is required as an international student in Canada at UofT?',
+        answer:
+          'Outside Quebec, IRCC requires a Canadian Study Permit (CA$150 fee + CA$85 biometrics) with CA$20,635 minimum first-year living funds plus paid or proven first-year tuition and travel. Toronto monthly student living averages CA$1,850–CA$3,010.',
+      },
+      {
+        question: 'What work rights come with a Canada education visa at UofT?',
+        answer:
+          'Eligible full-time students at UofT (designated IRCC DLI) may work up to 24 hours/week off-campus during term time under current IRCC policy and unlimited hours on-campus, plus full-time during scheduled academic breaks.',
+      },
+    ],
+  },
+  '/universities/university-of-sydney': {
+    path: '/universities/university-of-sydney',
+    title: 'USyd Tuition Fee 2026: Sydney Costs, INR & Aus Study Visa',
+    description:
+      'University of Sydney (USyd) 2026: est. $38,200–$75,000/yr total (₹32.3L–₹63.4L INR), Sydney AU$2,340–3,720/mo living, TEQSA & Subclass 500 visa rules.',
+    h1: 'University of Sydney (USyd) 2026: Tuition & Costs Guide',
+    quickAnswerLabel: 'Quick Answer — USyd Tuition Fee 2026',
+    quickAnswer:
+      'The University of Sydney (a TEQSA-accredited Australian public research university in New South Wales) has estimated annual total international costs—combining tuition and Sydney living of AU$2,340–AU$3,720/month—of US$38,200–$75,000 (₹32.3L–₹63.4L INR; 2-year Master’s est. US$76,400–$150,000) before scholarships. Confirm live faculty AUD fee schedules at sydney.edu.au/study/fees-and-loans.html.',
+    faqs: [
+      {
+        question: 'What are typical tuition fees and living costs in Sydney for students?',
+        answer:
+          'International students in Sydney budget AU$2,340–AU$3,720/month for accommodation, food, transit, and utilities on top of programme tuition. Because USyd bills distinct annual AUD fees across Medicine, Business, Engineering, and Arts, verify exact 2026 rates at sydney.edu.au/study/fees-and-loans.html.',
+      },
+      {
+        question: 'What are the Aus student visa (Subclass 500) requirements for USyd?',
+        answer:
+          'Apply for Australia’s Student Visa (Subclass 500, AU$1,600 base charge—verify live Home Affairs updates) with AU$29,710/year statutory living proof, first-year tuition, ~AU$2,000 travel, and mandatory OSHC health cover.',
+      },
+      {
+        question: 'Can international students work while studying in Australia at USyd?',
+        answer:
+          'Yes. Subclass 500 student visa holders may work up to 48 hours per fortnight while courses are in session (unlimited hours for Master’s by Research and PhD students) and full-time during scheduled breaks.',
+      },
+    ],
+  },
+  '/universities/carnegie-mellon-university': {
+    path: '/universities/carnegie-mellon-university',
+    title: 'Carnegie Mellon University Fees 2026: INR, MSIS & MSAII',
+    description:
+      'Carnegie Mellon University (CMU) 2026: est. $38,200–$75,000/yr baseline total (₹32.3L–₹63.4L INR), MSIS & MSAII portal links, MSCHE & F-1 visa guide.',
+    h1: 'Carnegie Mellon University (CMU) 2026: Fees & Programs',
+    quickAnswerLabel: 'Quick Answer — Carnegie Mellon Fees 2026',
+    quickAnswer:
+      'Carnegie Mellon University (CMU in Pittsburgh, a private non-profit university accredited by MSCHE) lists an estimated baseline annual total international cost of US$38,200–$75,000 (₹32.3L–₹63.4L INR; 2-year Master’s est. US$76,400–$150,000) before institutional aid. Specialist SCS and Heinz tuition varies significantly—verify exact MSIS and MSAII figures at cmu.edu/sfs/tuition/index.html.',
+    faqs: [
+      {
+        question: 'What are Carnegie Mellon University fees for Indian students in 2026?',
+        answer:
+          'Our baseline combined estimate is ₹32.3 lakhs–₹63.4 lakhs INR per year (₹64.6L–₹126.8L for a 2-year Master’s; ₹129.1L–₹253.5L for 4-year UG). Because US private tuition and Pittsburgh housing vary by school, confirm live I-20 figures at cmu.edu/sfs/tuition/index.html.',
+      },
+      {
+        question: 'Where can I check Carnegie Mellon MSIS and CMU MSAII tuition and admissions?',
+        answer:
+          'The Master of Science in Information Systems (Heinz/Qatar) and Master of Science in Artificial Intelligence & Innovation (MSAII, School of Computer Science) carry specialized graduate tuition schedules. We do not invent programme quotes—verify live per-semester rates on CMU’s Student Financial Services portal.',
+      },
+      {
+        question: 'What F-1 visa costs apply to study at CMU in the United States?',
+        answer:
+          'Admitted international students require a CMU Form I-20 showing full first-year Cost of Attendance, pay the $185 MRV visa fee and $350 SEVIS I-901 fee, and may work up to 20 hours/week strictly on-campus during academic terms.',
+      },
+    ],
+  },
+  '/universities/stanford-university': {
+    path: '/universities/stanford-university',
+    title: 'Stanford Tuition Fees 2026: Int’l Costs & Knight-Hennessy',
+    description:
+      'Stanford University 2026–2027: est. $38,200–$75,000/yr baseline (₹32.3L–₹63.4L INR), Bay Area living, Knight-Hennessy Scholars & WSCUC admission guide.',
+    h1: 'Stanford University 2026: Tuition & Knight-Hennessy',
+    quickAnswerLabel: 'Quick Answer — Stanford Tuition Fees 2026',
+    quickAnswer:
+      'Stanford University (a private non-profit research university accredited by WSCUC in California) shows a baseline estimated annual total international cost of US$38,200–$75,000 (₹32.3L–₹63.4L INR) before financial aid. Because Bay Area living averages $1,850–$3,100/month and actual Stanford billed budgets exceed baseline averages, verify live figures at financialaid.stanford.edu/undergrad/budget/index.html.',
+    faqs: [
+      {
+        question: 'How does the Knight-Hennessy Scholars Stanford fellowship work?',
+        answer:
+          'Knight-Hennessy Scholars at Stanford is a prestigious graduate fellowship providing funding for tuition, academic/living stipends, and leadership programming across any Stanford graduate school (Master’s, PhD, MBA, JD, MD). The annual cohort deadline falls in October alongside your Stanford degree application.',
+      },
+      {
+        question: 'What are Stanford admission requirements for international students?',
+        answer:
+          'Stanford admits undergraduates and graduates holistically with strong academic preparation, transcripts, essays, recommendations, and school-specific test/English standards. Because exact fee waivers and programme requirements differ across Engineering, GSB, and Humanities, check Stanford’s official admissions portals.',
+      },
+      {
+        question: 'What US student visa fees apply to study in the USA at Stanford?',
+        answer:
+          'International students entering on an F-1 or J-1 visa need Stanford’s Form I-20/DS-2019 demonstrating full first-year Cost of Attendance (minus aid/fellowships), pay the $185 MRV fee plus $350 SEVIS I-901 fee, and may work up to 20 hours/week on-campus during terms.',
+      },
+    ],
+  },
+  '/universities/sorbonne-universite': {
+    path: '/universities/sorbonne-universite',
+    title: 'Sorbonne University 2026: Tuition, Paris Costs & CS MSc',
+    description:
+      'Sorbonne Université Paris 2026: est. $9,200–$22,700/yr total (₹7.8L–₹19.2L INR), Paris €1,060–1,860/mo living, VLS-TS visa & Campus France fee rules.',
+    h1: 'Sorbonne University Paris 2026: Tuition & Guide',
+    quickAnswerLabel: 'Quick Answer — Sorbonne University 2026',
+    quickAnswer:
+      'Sorbonne Université (a public research university in Paris accredited by HCERES and the French Ministry of Higher Education) carries an estimated annual total international cost of US$9,200–$22,700 (₹7.8L–₹19.2L INR). Paris student living averages €1,060–€1,860/month. Verify national differentiated versus waived tuition rates at campusfrance.org/en/tuition-fees-France.',
+    faqs: [
+      {
+        question: 'What do international students in France pay to study at Sorbonne in 2026?',
+        answer:
+          'Sorbonne Université follows France’s public university tuition framework published on Campus France (differentiated non-EU fees apply unless exempted or waived by national/institutional policy). Estimated total annual living plus tuition spans US$9,200–$22,700 (₹7.8L–₹19.2L INR).',
+      },
+      {
+        question: 'Where do I verify the Sorbonne Master Computer Science programme?',
+        answer:
+          'Programme-level Master’s requirements (French vs. English tracks, ECTS prerequisites, and Mon Master / Études en France portals) are published directly by Sorbonne’s Faculty of Science & Engineering. We do not invent acceptance rates or unverified MSc tuition schedules.',
+      },
+      {
+        question: 'What visa is required to study in France 2026 at Sorbonne?',
+        answer:
+          'Non-EU students apply for France’s VLS-TS Étudiant visa (€50 via Campus France Études en France countries; €99 standard) showing €615/month (€7,380/year) proof of funds. Students can work up to 964 hours/year and Master’s graduates qualify for the APS/RECE permit.',
+      },
+    ],
+  },
+  '/universities/yonsei-university': {
+    path: '/universities/yonsei-university',
+    title: 'Yonsei University 2026: Seoul Tuition, GKS & vs Korea U',
+    description:
+      'Yonsei University Seoul 2026: est. $9,200–$22,700/yr total (₹7.8L–₹19.2L INR), Seoul ₩1.0M–1.77M/mo living, GKS scholarship & Korea U SKY comparison.',
+    h1: 'Yonsei University Seoul 2026: Tuition, GKS & Guide',
+    quickAnswerLabel: 'Quick Answer — Yonsei University 2026',
+    quickAnswer:
+      'Yonsei University (a comprehensive private university in Seoul accredited by Korea’s Ministry of Education and IEQAS) has an estimated annual total international cost of US$9,200–$22,700 (₹7.8L–₹19.2L INR; 4-year est. US$36,800–$90,800) before scholarships. Seoul living averages ₩1,005,000–₩1,765,000/month. Verify exact college fee schedules at oia.yonsei.ac.kr.',
+    faqs: [
+      {
+        question: 'What should Nordic applicants (studera i Sydkorea) know about Yonsei?',
+        answer:
+          'International students from Sweden, Europe, and worldwide apply to Yonsei’s English-taught Underwood International College or graduate schools on the D-2 Student Visa ($60–$90 fee; $20,000 Seoul proof of funds). Eligible students may work 20–30 hrs/week depending on GPA ≥ 2.0 and TOPIK/English tier.',
+      },
+      {
+        question: 'Can you use the GKS scholarship to study at Yonsei University?',
+        answer:
+          'Yes. NIIED’s Global Korea Scholarship (GKS) covers tuition, KRW 1,000,000/month (UG) or KRW 1,150,000–1,500,000/month (Master’s/PhD) plus KRW 100,000/month TOPIK 5–6 bonus and KRW 200,000 settlement grant. Graduate calls run February–March; Undergraduate calls September–October.',
+      },
+      {
+        question: 'How does Korea University vs. Yonsei compare for international students?',
+        answer:
+          'Both Yonsei University and Korea University are flagship private “SKY” institutions in Seoul holding Ministry of Education & IEQAS accreditation, English-medium tracks, and GKS eligibility. Both share Seoul’s ₩1,005,000–₩1,765,000/month living benchmark—compare specific faculty syllabi directly on oia.yonsei.ac.kr and Korea University’s portal.',
+      },
+    ],
+  },
+  '/universities/aalto-university': {
+    path: '/universities/aalto-university',
+    title: 'Aalto University 2026: Tuition, Finland Visa & EDUFI Aid',
+    description:
+      'Aalto University Espoo/Helsinki 2026: est. $23,600–$47,000/yr total (₹19.9L–₹39.7L INR), €750–1,290/mo living, €800/mo permit funds & EDUFI fellowship.',
+    h1: 'Aalto University Finland 2026: Tuition & Funding',
+    quickAnswerLabel: 'Quick Answer — Aalto University 2026',
+    quickAnswer:
+      'Aalto University (a public research university in Espoo accredited by FINEEC and EDUFI) has an estimated annual total non-EU international cost of US$23,600–$47,000 (₹19.9L–₹39.7L INR; 2-year Master’s est. US$47,200–$94,000) before waivers. Helsinki/Espoo student living averages €750–€1,290/month. Verify exact non-EU tuition and scholarships at aalto.fi/en/admission-services/scholarships-and-tuition-fees.',
+    faqs: [
+      {
+        question: 'What residence permit rules apply to study in Finland at Aalto?',
+        answer:
+          'Non-EU/EEA students apply via Enter Finland for a Continuous (A) Residence Permit for Studies (€350 electronic / €480 paper fee), demonstrating €800/month (€9,600 for 12 months) in living funds plus paid or exempt first-year tuition.',
+      },
+      {
+        question: 'How does the EDUFI Fellowship Finland work for doctoral candidates?',
+        answer:
+          'The EDUFI Fellowship (Finnish National Agency for Education) provides a monthly living grant in Finland for 3–12 months for doctoral/visiting researchers. Individual students cannot self-apply—the hosting Finnish university submits the rolling application at least 5 months before arrival.',
+      },
+      {
+        question: 'How does Aalto University compare with the University of Helsinki?',
+        answer:
+          'Both are FINEEC-accredited public research leaders in the Helsinki/Espoo metro sharing the €750–€1,290/month living benchmark. Aalto focuses on technology, design, and business, while the University of Helsinki is Finland’s comprehensive classical research university across sciences, humanities, and law.',
+      },
+    ],
+  },
+  '/universities/tohoku-university': {
+    path: '/universities/tohoku-university',
+    title: 'Tohoku University 2026: Tuition, MEXT Aid & Sendai Cost',
+    description:
+      'Tohoku University Sendai, Japan 2026: est. $9,200–$22,700/yr total (₹7.8L–₹19.2L INR), NIAD-QE & MEXT excellence status, MEXT scholarship & Ryugaku visa.',
+    h1: 'Tohoku University Japan 2026: Tuition & MEXT Guide',
+    quickAnswerLabel: 'Quick Answer — Tohoku University 2026',
+    quickAnswer:
+      'Tohoku University (a national research university in Sendai, Japan, accredited by NIAD-QE and designated under MEXT’s International Research Excellence programme) carries an estimated annual total international cost of US$9,200–$22,700 (₹7.8L–₹19.2L INR; 2-year Master’s est. US$18,400–$45,400). Confirm live tuition exemptions and MEXT options at tohoku.ac.jp/en/admissions/financial_aid.html.',
+    faqs: [
+      {
+        question: 'Can international students use the MEXT scholarship to study in Japan at Tohoku?',
+        answer:
+          'Yes. MEXT covers 100% entrance, exam, and tuition fees, a tier-based monthly living stipend, and round-trip airfare. Apply via Embassy Recommendation (April–June) or University Recommendation directly through Tohoku (November–January).',
+      },
+      {
+        question: 'What should Swedish/Nordic applicants (studera i Japan) know about Tohoku?',
+        answer:
+          'Swedish and other international students holding diplomatic ties with Japan qualify for MEXT and enter on a Ryugaku Student Visa via Certificate of Eligibility (JPY 3,000 fee, exempt for several nationalities; ~JPY 1.8M–2.4M/year proof of funds). Work up to 28 hrs/week with prior immigration permission.',
+      },
+      {
+        question: 'How affordable is Sendai compared to Tokyo or Kyoto?',
+        answer:
+          'While our verified Japan city benchmarks list ¥120,000–¥198,000/month in Tokyo and ¥90,000–¥150,000/month in Kyoto, regional national-university cities like Sendai typically offer lower housing overhead alongside Tohoku’s tuition exemption schemes—verify live dormitory fees on tohoku.ac.jp.',
+      },
+    ],
+  },
+  '/universities/national-taiwan-university': {
+    path: '/universities/national-taiwan-university',
+    title: 'National Taiwan University (NTU) 2026: Fees & MOE Grants',
+    description:
+      'National Taiwan University (NTU) Taipei 2026: est. $9,200–$22,700/yr total (₹7.8L–₹19.2L INR), NT$15,200–29,700/mo Taipei living & MOE Taiwan award.',
+    h1: 'National Taiwan University (NTU) 2026: Tuition & Guide',
+    quickAnswerLabel: 'Quick Answer — NTU Taiwan Tuition 2026',
+    quickAnswer:
+      'National Taiwan University (NTU in Taipei, a national research university accredited by MOE Taiwan and HEEACT) lists an estimated annual total international cost of US$9,200–$22,700 (₹7.8L–₹19.2L INR; 4-year est. US$36,800–$90,800) before scholarships. Taipei student living averages NT$15,200–NT$29,700/month. Verify exact college tuition bands at admissions.ntu.edu.tw/apply/fees-and-scholarships/.',
+    faqs: [
+      {
+        question: 'What are National Taiwan University tuition fees for international students?',
+        answer:
+          'Estimated total annual costs (tuition plus living) run US$9,200–$22,700 (₹7.8L–₹19.2L INR; 4-year est. US$36,800–$90,800). Because college-level credit rates vary between Engineering, Management, Medicine, and Liberal Arts, verify exact per-semester NTD bills at admissions.ntu.edu.tw/apply/fees-and-scholarships/.',
+      },
+      {
+        question: 'How does the MOE Scholarship Taiwan support NTU students?',
+        answer:
+          'The MOE Taiwan Scholarship grants NT$15,000/month (Undergraduate) or NT$20,000/month (Master’s & PhD) alongside tuition support. Annual TECO mission deadlines run February 1 to March 31. Graduate students may also check TaiwanICDF (January–March 15).',
+      },
+      {
+        question: 'What student visa is required to study at NTU Taiwan?',
+        answer:
+          'Admitted full-time students apply for Taiwan’s Resident Visa for Study (FS, US$66 single-entry; US$132 US reciprocal) and an Alien Resident Certificate (ARC, NT$1,000/year), showing typical university financial proof of US$3,000–US$6,000 (~NT$100,000–200,000+) or scholarship letters.',
+      },
+    ],
+  },
+  '/universities/lomonosov-moscow-state-university': {
+    path: '/universities/lomonosov-moscow-state-university',
+    title: 'Lomonosov Moscow State University (MSU) 2026: Fees & Aid',
+    description:
+      'Lomonosov Moscow State University (MSU) 2026: est. $11,300–$25,800/yr total (₹9.5L–₹21.8L INR), Moscow ₽26,100–82,600/mo & Russian Gov Quota awards.',
+    h1: 'Lomonosov Moscow State University (MSU) 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — MSU Moscow State University',
+    quickAnswer:
+      'Lomonosov Moscow State University (MSU, Russia’s flagship national research university accredited by Rosobrnadzor & the Ministry of Science and Higher Education) has an estimated annual total cost of US$11,300–$25,800 (₹9.5L–₹21.8L INR). Moscow student living averages ₽26,100–₽82,600/month. Check live fees at msu.ru/en/admissions/tuition/.',
+    faqs: [
+      {
+        question: 'Where do I verify Moscow State University tuition for 2026–2027?',
+        answer:
+          'MSU publishes official annual RUB tuition schedules by faculty (mechanics, physics, CS, economics, humanities, and medicine) directly at msu.ru/en/admissions/tuition/. Our combined living-plus-tuition benchmark runs US$11,300–$25,800/year (₹9.5L–₹21.8L INR).',
+      },
+      {
+        question: 'How does the Russian Government Scholarship work for MSU applicants?',
+        answer:
+          'Eligible international students can compete for the Russian Government Quota & Open Doors International Scholarship, which covers state academic stipends and subsidized state dormitory access at participating Russian universities. Deadlines run September–December (Open Doors) and October–January (Quota).',
+      },
+      {
+        question: 'What visa is required to study in Russia at MSU?',
+        answer:
+          'International degree students enter Russia on a single-entry Russian Student Visa issued via an official university/MVD invitation, then extend it locally through the Ministry of Internal Affairs (MVD) for the duration of their programme.',
+      },
+    ],
+  },
+  '/universities/king-saud-university': {
+    path: '/universities/king-saud-university',
+    title: 'King Saud University Riyadh 2026: Fees, Visa & KSU Guide',
+    description:
+      'King Saud University (KSU) Riyadh 2026: est. $9,200–$22,700/yr unfunded total (₹7.8L–₹19.2L INR), Riyadh SAR 2,100–5,550/mo, NCAAA & KAUST comparison.',
+    h1: 'King Saud University (KSU) Riyadh 2026: Fees & Guide',
+    quickAnswerLabel: 'Quick Answer — King Saud University 2026',
+    quickAnswer:
+      'King Saud University (KSU, Riyadh, national research university accredited by Saudi Arabia’s MOE & NCAAA/ETEC) has an unfunded estimated annual total cost of US$9,200–$22,700 (₹7.8L–₹19.2L INR). Riyadh living averages SAR 2,100–SAR 5,550/month. Verify funded graduate tracks and fees at dgs.ksu.edu.sa/en.',
+    faqs: [
+      {
+        question: 'What visa and funding apply to study in Saudi Arabia at KSU Riyadh?',
+        answer:
+          'International students apply electronically for the Saudi Educational Visa via Study in Saudi Arabia / MOFA (fees vary by embassy/medical center). Most scholarship tracks provide full institutional awards, while self-funded students show university tuition and living guarantees.',
+      },
+      {
+        question: 'How does King Saud University compare with the KAUST Fellowship?',
+        answer:
+          'King Saud University (Riyadh) is a comprehensive public university across medicine, engineering, sciences, and humanities. By contrast, KAUST (Thuwal) is a specialist M.S./Ph.D. science and engineering university whose KAUST Fellowship includes an annual living allowance and on-campus housing (October–January rounds).',
+      },
+      {
+        question: 'What is the cost of living in Riyadh for KSU students in 2026?',
+        answer:
+          'Monthly student living expenses in Riyadh average SAR 2,100–SAR 5,550 depending on university housing vs. private accommodation. Always confirm exact international programme fees, Arabic/English prerequisites, and scholarship deadlines on dgs.ksu.edu.sa/en.',
+      },
+    ],
+  },
+  '/universities/victoria-university-of-wellington': {
+    path: '/universities/victoria-university-of-wellington',
+    title: 'Victoria University of Wellington 2026: Fees & Key Dates',
+    description:
+      'Victoria University of Wellington (VUW) 2026: est. $23,600–$47,000/yr total (₹19.9L–₹39.7L INR), Wellington NZ$1,560–2,330/mo, PhD parity & NZ study visa.',
+    h1: 'Victoria University of Wellington (VUW) 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — Victoria University of Wellington',
+    quickAnswer:
+      'Victoria University of Wellington (Te Herenga Waka, public research university accredited by CUAP & NZQA) lists an estimated annual total cost of US$23,600–$47,000 (₹19.9L–₹39.7L INR). Wellington living averages NZ$1,560–NZ$2,330/month. International PhDs pay domestic tuition rates. Verify live fees at wgtn.ac.nz/students/money/fees.',
+    faqs: [
+      {
+        question: 'Where do I verify VUW New Zealand key dates and trimester schedules?',
+        answer:
+          'Trimester start dates, enrolment cutoffs, and international application deadlines shift slightly each year across undergraduate, postgraduate, and PhD cohorts. Always verify official VUW key dates directly on wgtn.ac.nz alongside programme fee schedules at wgtn.ac.nz/students/money/fees.',
+      },
+      {
+        question: 'What are the New Zealand study visa requirements for VUW students?',
+        answer:
+          'Applicants apply for New Zealand’s Fee Paying Student Visa (NZ$750 + NZ$100 IVL benchmark—verify live INZ calculator), showing NZ$20,000/year (NZ$1,667/month) living proof plus full first-year tuition.',
+      },
+      {
+        question: 'What work rights do New Zealand international students get at VUW?',
+        answer:
+          'Eligible tertiary students may work up to 20 hours/week during term time (PhD and research Master’s students hold unlimited work rights). Qualifying NZQF Level 7+ graduates may apply for up to a 3-year Post Study Work Visa.',
+      },
+    ],
+  },
+  '/universities/iisc-bengaluru': {
+    path: '/universities/iisc-bengaluru',
+    title: 'IISc Bangalore 2026–2027: Fees, Data Science & Calendar',
+    description:
+      'Indian Institute of Science (IISc Bengaluru) 2026: est. $5,700–$14,900/yr total (₹4.8L–₹12.6L INR), UGC/MOE accredited, calendar & international admissions.',
+    h1: 'IISc Bengaluru (Bangalore) 2026–2027: Fees & Guide',
+    quickAnswerLabel: 'Quick Answer — IISc Bangalore 2026–2027',
+    quickAnswer:
+      'The Indian Institute of Science (IISc Bengaluru, a national research university accredited by UGC and India’s Ministry of Education) carries an estimated annual total international cost of US$5,700–$14,900 (₹4.8L–₹12.6L INR; 2-year Master’s est. US$11,400–$29,800) before scholarships. Verify exact programme bills and calendars directly at iisc.ac.in/admissions/international-students/.',
+    faqs: [
+      {
+        question: 'Where can I check the IISc academic calendar 2027 and admissions dates?',
+        answer:
+          'IISc publishes official 2026–2027 term start dates, registration windows, and August/January research entry deadlines directly on iisc.ac.in/admissions/international-students/. Confirm live calendars before scheduling visa or travel bookings.',
+      },
+      {
+        question: 'Where do I verify IISc Bangalore Data Science course fees?',
+        answer:
+          'Tuition differs across M.Tech, M.Sc, PhD, and continuing-education/online Data Science tracks, and between domestic and international candidates. Because we do not invent programme fee quotes, verify exact annual INR/USD schedules on IISc’s official admissions portal.',
+      },
+      {
+        question: 'What student visa is required to study in India at IISc Bengaluru?',
+        answer:
+          'International degree students enter India on an Indian Student Visa (S-1 Regular Degree) issued upon receiving IISc’s official admission offer, followed by mandatory e-FRRO registration after arrival in Bengaluru.',
+      },
+    ],
+  },
+  '/universities/university-of-the-witwatersrand': {
+    path: '/universities/university-of-the-witwatersrand',
+    title: 'University of the Witwatersrand (Wits) 2026: Fees & Visa',
+    description:
+      'University of the Witwatersrand (Wits) Johannesburg 2026: est. $9,200–$22,700/yr total (₹7.8L–₹19.2L INR), DHET/CHE/SAQA, Section 13 visa & vs UCT.',
+    h1: 'University of the Witwatersrand (Wits) 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — Wits University Tuition 2026',
+    quickAnswer:
+      'The University of the Witwatersrand (Wits in Johannesburg, a public research university accredited by DHET, CHE, and SAQA) has an estimated annual total international cost of US$9,200–$22,700 (₹7.8L–₹19.2L INR; 4-year est. US$36,800–$90,800) before funding. Confirm live ZAR faculty tuition and residence rates at wits.ac.za/study-at-wits/fees-and-funding/.',
+    faqs: [
+      {
+        question: 'Where can I check Wits tuition fees in ZAR for 2026?',
+        answer:
+          'Wits publishes international tuition deposits, per-course ZAR fees, and residence rates directly on wits.ac.za/study-at-wits/fees-and-funding/. Our baseline combined living-plus-tuition benchmark runs US$9,200–$22,700/year (₹7.8L–₹19.2L INR).',
+      },
+      {
+        question: 'What visa is required to study in South Africa at Wits?',
+        answer:
+          'Non-South African students apply for a Section 13 Study Visa via the Department of Home Affairs (ZAR 425 statutory fee + VFS charge where applicable), showing 12 months living proof (~ZAR 3,000–5,000+/month equiv.), full tuition, and CMS-registered medical aid.',
+      },
+      {
+        question: 'How does University of Cape Town vs. Wits compare for international students?',
+        answer:
+          'Both UCT (Cape Town) and Wits (Johannesburg) are flagship DHET/CHE/SAQA-accredited South African public research universities. Cape Town living benchmarks average ZAR 10,050–ZAR 17,300/month; compare exact faculty fees and campus locations directly on each university’s official portal.',
+      },
+    ],
+  },
+  '/universities/erasmus-university-rotterdam': {
+    path: '/universities/erasmus-university-rotterdam',
+    title: 'Erasmus University Rotterdam 2026: Fees & MSc Finance Aid',
+    description:
+      'Erasmus University Rotterdam (EUR) 2026: est. $23,600–$47,000/yr non-EU total (₹19.9L–₹39.7L INR), triple-crown RSM, Master’s deadlines & IND visa.',
+    h1: 'Erasmus University Rotterdam (EUR) 2026: Fees & Guide',
+    quickAnswerLabel: 'Quick Answer — Erasmus University Rotterdam',
+    quickAnswer:
+      'Erasmus University Rotterdam (EUR, a public Dutch research university holding NVAO and triple-crown AACSB, EQUIS, and AMBA business accreditation) carries an estimated annual non-EU total cost of US$23,600–$47,000 (₹19.9L–₹39.7L INR; 2-year est. US$47,200–$94,000). Verify exact statutory versus institutional tuition rates at eur.nl/en/education/practical-matters/financial-matters/tuition-fee.',
+    faqs: [
+      {
+        question: 'Where do I verify Erasmus University Master deadlines and MSc Finance & Investments?',
+        answer:
+          'Exact application cutoffs for Rotterdam School of Management (RSM) programmes—including MSc Finance & Investments—plus GMAT/GRE and English thresholds vary by non-EEA vs. EEA citizenship. Check live rounds directly on eur.nl rather than relying on third-party calendars.',
+      },
+      {
+        question: 'What are Netherlands tuition fees for EU vs. non-EU students at EUR?',
+        answer:
+          'EU/EEA/Swiss students pay the Dutch national statutory tuition fee, while non-EU/EEA students pay institutional tuition set per faculty. Confirm exact 2026–2027 EUR figures at eur.nl/en/education/practical-matters/financial-matters/tuition-fee; nearby Delft living averages €995–€1,535/month.',
+      },
+      {
+        question: 'What visa rules apply to study in the Netherlands at Erasmus?',
+        answer:
+          'As a recognized IND sponsor, EUR files the MVV/VVR (TEV) student permit (€228 fee) with ~€1,218+/month (€14,616/year) proof of funds. Non-EU students may work 16 hrs/week year-round (full-time Jun–Aug) and qualify for a 1-year Orientation Year (Zoekjaar) permit.',
+      },
+    ],
+  },
+
+  /* =========================================================================
+   * BATCH 3 — COUNTRIES (1)
+   * ========================================================================= */
+  '/countries/portugal': {
+    path: '/countries/portugal',
+    title: 'Portugal Student Visa 2026: D4 Fee, RMMG Funds & Tuition',
+    description:
+      'Portugal student visa 2026: Type D4 consular fee (€90), 12× RMMG proof of funds, Lisbon €870–1,440/mo living, AIMA work rules & U.Porto/ULisboa links.',
+    h1: 'Portugal Student Visa 2026: D4 Rules, Costs & Universities',
+    quickAnswerLabel: 'Quick Answer — Portugal Student Visa 2026',
+    quickAnswer:
+      'Non-EU students studying in Portugal apply for the Type D4 Residence Visa (€90 consular fee plus VFS/AIMA card fees) via vistos.mne.gov.pt, then complete biometrics for an AIMA residence card. Proof of funds equals 12 × Portugal’s statutory minimum wage (RMMG) plus accommodation. Lisbon student living averages €870–€1,440/month.',
+    faqs: [
+      {
+        question: 'What are the key steps to study in Portugal for international students?',
+        answer:
+          'Secure unconditional admission and pay your enrollment deposit, gather an apostilled criminal record certificate (issued within 90 days), €30,000+ travel medical insurance, accommodation proof, and 3–6 months bank statements (or notarized Termo de Responsabilidade), then lodge the €90 D4 visa and attend AIMA biometrics.',
+      },
+      {
+        question: 'Can international students work on a Portugal student visa?',
+        answer:
+          'Yes. Holders of a Portuguese Higher Education Residence Authorization may engage in subordinate or independent employment compatible with their academic schedule without a separate work visa upon notifying AIMA, plus full-time during breaks. The Portuguese Statutory National Minimum Wage (RMMG) applies.',
+      },
+      {
+        question: 'How do University of Porto and University of Lisbon compare?',
+        answer:
+          'Portugal’s flagship public universities include University of Lisbon (ULisboa), University of Porto (U.Porto), and University of Coimbra. Lisbon shared student budgets average €870–€1,440/month (rent €520–€900, food €240–€360, Navegante pass €30–€40), while Porto and Coimbra remain slightly lower.',
+      },
+    ],
+  },
 };
 
 export function getGscSeoOverride(path: string): GscPageSeoOverride | undefined {
@@ -1247,12 +1799,34 @@ export interface TrendingLinkItem {
   to: string;
   label: string;
   meta: string;
-  batch: 1 | 2;
+  batch: 1 | 2 | 3;
   category: 'Scholarships' | 'Universities' | 'Courses' | 'Visa, Costs & Recognition';
 }
 
 export const TRENDING_2026_ITEMS: TrendingLinkItem[] = [
-  // Batch 2 (20 newly upgraded)
+  // Batch 3 (20 newly upgraded)
+  { to: '/scholarships/nl-scholarship-netherlands', label: 'Holland Scholarship (NL Scholarship)', meta: '€5,000 1st-yr grant', batch: 3, category: 'Scholarships' },
+  { to: '/scholarships/rhodes-scholarship-university-of-oxford', label: 'Rhodes Scholarship (Oxford)', meta: '£19,800/yr + full fees', batch: 3, category: 'Scholarships' },
+  { to: '/scholarships/malaysian-international-scholarship-mis', label: 'Malaysia International Scholarship', meta: 'RM 1,500/mo + tuition', batch: 3, category: 'Scholarships' },
+  { to: '/scholarships/asean-undergraduate-scholarship-singapore', label: 'ASEAN Undergraduate Scholarship', meta: 'Full SG fees + stipend', batch: 3, category: 'Scholarships' },
+  { to: '/universities/university-of-toronto', label: 'UofT Tuition Fees & Med School', meta: '$38.2k–$75k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/university-of-sydney', label: 'USyd Tuition Fee & Sydney Costs', meta: '$38.2k–$75k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/carnegie-mellon-university', label: 'Carnegie Mellon (CMU) Fees & MSIS', meta: '₹32.3L–₹63.4L/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/stanford-university', label: 'Stanford Tuition & Knight-Hennessy', meta: '$38.2k–$75k/yr base', batch: 3, category: 'Universities' },
+  { to: '/universities/sorbonne-universite', label: 'Sorbonne University Paris & Visa', meta: '$9.2k–$22.7k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/yonsei-university', label: 'Yonsei University Seoul & GKS', meta: '$9.2k–$22.7k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/aalto-university', label: 'Aalto University Finland & EDUFI', meta: '$23.6k–$47k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/tohoku-university', label: 'Tohoku University Japan & MEXT', meta: '$9.2k–$22.7k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/national-taiwan-university', label: 'National Taiwan University (NTU)', meta: '$9.2k–$22.7k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/lomonosov-moscow-state-university', label: 'Lomonosov Moscow State (MSU)', meta: '$11.3k–$25.8k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/king-saud-university', label: 'King Saud University Riyadh (KSU)', meta: '$9.2k–$22.7k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/victoria-university-of-wellington', label: 'Victoria Univ of Wellington (VUW)', meta: '$23.6k–$47k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/iisc-bengaluru', label: 'IISc Bangalore Fees & 2027 Calendar', meta: '$5.7k–$14.9k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/university-of-the-witwatersrand', label: 'Witwatersrand (Wits) South Africa', meta: '$9.2k–$22.7k/yr est.', batch: 3, category: 'Universities' },
+  { to: '/universities/erasmus-university-rotterdam', label: 'Erasmus University Rotterdam (EUR)', meta: '$23.6k–$47k/yr non-EU', batch: 3, category: 'Universities' },
+  { to: '/countries/portugal', label: 'Portugal Student Visa (D4) & Costs', meta: '€90 fee · 12× RMMG', batch: 3, category: 'Visa, Costs & Recognition' },
+
+  // Batch 2 (20 previously upgraded)
   { to: '/scholarships/commonwealth-scholarships-uk', label: 'Commonwealth Scholarships UK', meta: '£1,378–£1,690/mo + fees', batch: 2, category: 'Scholarships' },
   { to: '/scholarships/deutschlandstipendium-germany', label: 'Deutschlandstipendium (Germany)', meta: '€300/mo non-means-tested', batch: 2, category: 'Scholarships' },
   { to: '/scholarships/maeci-italian-government-scholarships', label: 'MAECI Italian Gov Scholarship', meta: '€9,000 / 9m + tuition', batch: 2, category: 'Scholarships' },
