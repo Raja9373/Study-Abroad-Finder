@@ -44,8 +44,10 @@ const OG_LOCALE_MAP: Record<SupportedLocale, string> = {
 };
 
 export function buildCanonicalUrl(path: string, _locale: SupportedLocale = 'en'): string {
-  const pathOnly = path.split('?')[0].split('#')[0] || '/';
-  const cleanPath = pathOnly.length > 1 ? pathOnly.replace(/\/+$/, '') : '/';
+  const rawPath = path.split('?')[0].split('#')[0] || '/';
+  const normalized = rawPath.replace(/\/{2,}/g, '/');
+  const withLead = normalized.startsWith('/') ? normalized : `/${normalized}`;
+  const cleanPath = withLead.length > 1 ? withLead.replace(/\/+$/, '') : '/';
   return cleanPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${cleanPath}`;
 }
 
@@ -81,9 +83,7 @@ export function usePageSeo({ title, description, canonicalPath, noindex = false,
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
 
-    const resolvedPath = (canonicalPath ?? window.location.pathname).split('?')[0].split('#')[0] || '/';
-    const cleanPath = resolvedPath.length > 1 ? resolvedPath.replace(/\/+$/, '') : '/';
-    const canonicalUrl = cleanPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${cleanPath}`;
+    const canonicalUrl = buildCanonicalUrl(canonicalPath ?? window.location.pathname, 'en');
 
     upsertMeta('property', 'og:url', canonicalUrl);
 

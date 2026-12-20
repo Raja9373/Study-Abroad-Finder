@@ -24,6 +24,7 @@ import {
   TrendingCorridorsAndGlossary,
 } from '@/src/components/TrendingCorridorsAndGlossary';
 import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
+import { TrendingIn2026Section } from '@/src/components/TrendingIn2026Section';
 import { HomeCalculatorsSection } from '@/src/components/HomeCalculatorsSection';
 import { SITE_URL } from '@/src/config/site';
 
@@ -346,6 +347,9 @@ export function HomePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
         <MostSearchedGrid className="mt-0" />
       </div>
+
+      {/* Trending in 2026 — 24 High-CTR GSC Priority Pages */}
+      <TrendingIn2026Section />
 
       {/* Priority Destinations Grid (20 Tier 1) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
