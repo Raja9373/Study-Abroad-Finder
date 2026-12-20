@@ -6,6 +6,9 @@ import { Link, useRouter } from '@/src/lib/router';
 import { buildLocalizedCitySeo, getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
+import { getGscSeoOverride } from '@/src/data/seoOverrides';
+import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { FaqSection } from '@/src/components/FaqSection';
 
 export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
   const { locale } = useRouter();
@@ -45,16 +48,56 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
     subtitle: `Inspect monthly student living benchmarks across ${CITY_LIVING_COSTS.length} major university cities in ${countriesWithCities.length} verified destinations — strictly separated from statutory visa proof-of-funds rules.`,
   });
 
+  const gscOverride = matchedCity ? getGscSeoOverride(`/costs/${matchedCity.id}`) : undefined;
+
   const citySeo = matchedCity
     ? buildLocalizedCitySeo({
         city: matchedCity.city,
         countryName: matchedCountry?.name ?? matchedCity.countryId,
         monthlyTotalRange: matchedCity.monthlyTotalRange,
         locale,
-        englishTitle: `Student Cost of Living in ${matchedCity.city}, ${matchedCountry?.name ?? matchedCity.countryId} (${matchedCity.monthlyTotalRange}/mo) — StudyAbroadFinder.com`,
-        englishDescription: `Monthly international student cost of living in ${matchedCity.city} (${matchedCountry?.name ?? matchedCity.countryId}): accommodation (${matchedCity.accommodationRange}), food (${matchedCity.foodRange}), transit (${matchedCity.transportRange}), utilities (${matchedCity.utilitiesRange}), and health insurance.`,
+        englishTitle:
+          gscOverride?.title ??
+          `Student Cost of Living in ${matchedCity.city}, ${matchedCountry?.name ?? matchedCity.countryId} (${matchedCity.monthlyTotalRange}/mo) — StudyAbroadFinder.com`,
+        englishDescription:
+          gscOverride?.description ??
+          `Monthly international student cost of living in ${matchedCity.city} (${matchedCountry?.name ?? matchedCity.countryId}): accommodation (${matchedCity.accommodationRange}), food (${matchedCity.foodRange}), transit (${matchedCity.transportRange}), utilities (${matchedCity.utilitiesRange}), and health insurance.`,
       })
     : null;
+
+  const jsonLdPayload = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+        { '@type': 'ListItem', position: 2, name: 'City Living Costs', item: 'https://www.studyabroadfinder.com/costs' },
+        ...(matchedCity
+          ? [
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: `${matchedCity.city} Student Living Costs`,
+                item: `https://www.studyabroadfinder.com/costs/${matchedCity.id}`,
+              },
+            ]
+          : []),
+      ],
+    },
+    ...(gscOverride
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: gscOverride.faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
+          },
+        ]
+      : []),
+  ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -62,24 +105,7 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
         title={citySeo ? citySeo.title : hubCostsMeta.title}
         description={citySeo ? citySeo.description : hubCostsMeta.description}
         canonicalPath={matchedCity ? `/costs/${matchedCity.id}` : '/costs'}
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
-            { '@type': 'ListItem', position: 2, name: 'City Living Costs', item: 'https://www.studyabroadfinder.com/costs' },
-            ...(matchedCity
-              ? [
-                  {
-                    '@type': 'ListItem',
-                    position: 3,
-                    name: `${matchedCity.city} Student Living Costs`,
-                    item: `https://www.studyabroadfinder.com/costs/${matchedCity.id}`,
-                  },
-                ]
-              : []),
-          ],
-        }}
+        jsonLd={jsonLdPayload}
       />
 
       <div className="border-b border-slate-200 pb-6">
@@ -90,7 +116,9 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
           {matchedCity
-            ? ui.cityCostH1(matchedCity.city, matchedCountry?.name ?? matchedCity.countryId)
+            ? locale === 'en' && gscOverride?.h1
+              ? gscOverride.h1
+              : ui.cityCostH1(matchedCity.city, matchedCountry?.name ?? matchedCity.countryId)
             : hubCostsMeta.h1}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
@@ -99,6 +127,13 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
             : hubCostsMeta.subtitle}
         </p>
       </div>
+
+      {gscOverride && (
+        <QuickAnswerBox
+          label={gscOverride.quickAnswerLabel}
+          answer={gscOverride.quickAnswer}
+        />
+      )}
 
       {/* Transparent Estimate Notice */}
       <div className="mt-6 flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-4">
@@ -273,9 +308,17 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
         </div>
       </section>
 
+      {gscOverride && matchedCity && (
+        <FaqSection
+          title={`Frequently Asked Questions — Student Living Costs in ${matchedCity.city} (2026)`}
+          subtitle={`Verified monthly expense ranges, UKVI maintenance thresholds, and student work rights.`}
+          faqs={gscOverride.faqs}
+        />
+      )}
+
       <CiteDataBox
         pageTitle={`Cost of Studying & City Living Benchmarks (${CITY_LIVING_COSTS.length} Student Cities)`}
-        canonicalPath="/costs"
+        canonicalPath={matchedCity ? `/costs/${matchedCity.id}` : '/costs'}
         verifiedDate="2026-12-06"
       />
     </div>

@@ -12,6 +12,9 @@ import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
 import { QUALIFICATION_EQUIVALENCY_ROWS } from '@/src/lib/gscStrikingDistance';
+import { getGscSeoOverride } from '@/src/data/seoOverrides';
+import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { FaqSection } from '@/src/components/FaqSection';
 import type { ExchangeProgramRecord } from '@/src/types/education';
 
 /* Module 18: /degree-recognition */
@@ -55,11 +58,18 @@ export function DegreeRecognitionPage() {
     [selectedSystem]
   );
 
+  const gscOverride = getGscSeoOverride('/degree-recognition');
+
   const hubMeta = getLocalizedHubMeta('degree-recognition', locale, {
-    title: 'International Qualifications Comparison & Foreign Degree Recognition Guide (2026)',
+    title:
+      gscOverride?.title ??
+      'International Qualifications Comparison & Foreign Degree Recognition Guide (2026)',
     description:
+      gscOverride?.description ??
       'Compare international qualifications (US 4.0 GPA, UK First/2:1/2:2 Honours, ECTS grading scale, Indian CGPA/percentage, IB & A-Levels) and check ENIC-NARIC, WES, ZAB Anabin & SAQA recognition portals.',
-    h1: 'International Qualifications Comparison & Foreign Degree Recognition Guide (2026)',
+    h1:
+      gscOverride?.h1 ??
+      'International Qualifications Comparison & Foreign Degree Recognition Guide (2026)',
     subtitle:
       'Compare US 4.0 GPA, UK Honours classifications, European ECTS credits & grades, Indian CGPA/divisions, and IB/A-Levels alongside official national recognition authorities (ENIC-NARIC, ZAB anabin, WES & NZQA).',
   });
@@ -70,6 +80,29 @@ export function DegreeRecognitionPage() {
         title={hubMeta.title}
         description={hubMeta.description}
         canonicalPath="/degree-recognition"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Degree Recognition', item: 'https://www.studyabroadfinder.com/degree-recognition' },
+            ],
+          },
+          ...(gscOverride
+            ? [
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  mainEntity: gscOverride.faqs.map((f) => ({
+                    '@type': 'Question',
+                    name: f.question,
+                    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+                  })),
+                },
+              ]
+            : []),
+        ]}
       />
 
       <div className="border-b border-slate-200 pb-6">
@@ -83,6 +116,13 @@ export function DegreeRecognitionPage() {
           {hubMeta.subtitle}
         </p>
       </div>
+
+      {gscOverride && (
+        <QuickAnswerBox
+          label={gscOverride.quickAnswerLabel}
+          answer={gscOverride.quickAnswer}
+        />
+      )}
 
       {/* International Qualifications Comparison Table */}
       <section
@@ -278,6 +318,14 @@ export function DegreeRecognitionPage() {
           );
         })}
       </div>
+
+      {gscOverride && (
+        <FaqSection
+          title="Frequently Asked Questions — Recognition of Foreign Degrees (2026)"
+          subtitle="Verified answers on ENIC-NARIC checks, ECTS-to-GPA conversion, and internationally recognised qualifications."
+          faqs={gscOverride.faqs}
+        />
+      )}
 
       <MostSearchedGrid className="mt-10" />
     </div>

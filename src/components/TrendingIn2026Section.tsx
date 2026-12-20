@@ -1,8 +1,41 @@
+import { useState } from 'react';
 import { ArrowRight, TrendingUp } from 'lucide-react';
 import { Link } from '@/src/lib/router';
-import { TRENDING_2026_GROUPS } from '@/src/data/seoOverrides';
+import { TRENDING_2026_ITEMS, type TrendingLinkItem } from '@/src/data/seoOverrides';
+
+type TabKey = 'ALL' | TrendingLinkItem['category'];
+
+const TABS: Array<{ key: TabKey; label: string }> = [
+  { key: 'ALL', label: `All Guides (${TRENDING_2026_ITEMS.length})` },
+  {
+    key: 'Scholarships',
+    label: `Scholarships (${TRENDING_2026_ITEMS.filter((i) => i.category === 'Scholarships').length})`,
+  },
+  {
+    key: 'Universities',
+    label: `Universities (${TRENDING_2026_ITEMS.filter((i) => i.category === 'Universities').length})`,
+  },
+  {
+    key: 'Courses',
+    label: `Courses (${TRENDING_2026_ITEMS.filter((i) => i.category === 'Courses').length})`,
+  },
+  {
+    key: 'Visa, Costs & Recognition',
+    label: `Visa, Costs & Recognition (${TRENDING_2026_ITEMS.filter((i) => i.category === 'Visa, Costs & Recognition').length})`,
+  },
+];
 
 export function TrendingIn2026Section() {
+  const [activeTab, setActiveTab] = useState<TabKey>('ALL');
+
+  const visibleItems =
+    activeTab === 'ALL'
+      ? TRENDING_2026_ITEMS
+      : TRENDING_2026_ITEMS.filter((item) => item.category === activeTab);
+
+  const batch2Items = visibleItems.filter((item) => item.batch === 2);
+  const batch1Items = visibleItems.filter((item) => item.batch === 1);
+
   return (
     <section
       aria-label="Trending in 2026"
@@ -19,7 +52,7 @@ export function TrendingIn2026Section() {
               Trending in 2026
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-slate-600">
-              Direct quick-answer guides for our most-searched scholarships, universities, degree programmes, and student visa destinations.
+              Quick-answer guides across {TRENDING_2026_ITEMS.length} high-demand scholarships, universities, degree programmes, student visas, living costs, and degree recognition hubs.
             </p>
           </div>
           <Link
@@ -31,23 +64,50 @@ export function TrendingIn2026Section() {
           </Link>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {TRENDING_2026_GROUPS.map((group) => (
-            <div key={group.heading} className="space-y-2.5">
-              <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-slate-700 pb-2 border-b border-slate-200">
-                {group.heading} ({group.items.length})
+        {/* Clean underline category tabs */}
+        <div
+          role="tablist"
+          aria-label="Filter Trending in 2026 guides"
+          className="mt-4 flex items-center gap-4 overflow-x-auto border-b border-slate-200 pb-0"
+        >
+          {TABS.map((tab) => {
+            const active = activeTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(tab.key)}
+                className={`whitespace-nowrap shrink-0 pb-2.5 text-xs sm:text-sm font-medium border-b-2 transition-colors focus-visible:outline-2 focus-visible:outline-blue-700 ${
+                  active
+                    ? 'border-blue-700 text-slate-950 font-semibold'
+                    : 'border-transparent text-slate-600 hover:text-slate-950 hover:border-slate-300'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-5 space-y-6">
+          {batch2Items.length > 0 && (
+            <div>
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-blue-900 mb-3">
+                New 2026 Fee, Scholarship &amp; Visa Guides ({batch2Items.length})
               </h3>
-              <ul className="space-y-2">
-                {group.items.map((item) => (
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-2.5">
+                {batch2Items.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="group block py-1.5 px-2.5 -mx-2.5 rounded-md hover:bg-slate-50 transition-colors"
+                      className="group block border border-slate-200 rounded-md px-3 py-2.5 bg-slate-50/60 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
                     >
-                      <span className="block text-sm font-semibold text-slate-900 group-hover:text-blue-700 leading-snug">
+                      <span className="block text-xs sm:text-sm font-semibold text-slate-900 group-hover:text-blue-700 leading-snug">
                         {item.label}
                       </span>
-                      <span className="block mt-0.5 text-xs font-mono text-slate-500">
+                      <span className="block mt-0.5 text-[11px] font-mono tabular-nums text-slate-500">
                         {item.meta}
                       </span>
                     </Link>
@@ -55,7 +115,32 @@ export function TrendingIn2026Section() {
                 ))}
               </ul>
             </div>
-          ))}
+          )}
+
+          {batch1Items.length > 0 && (
+            <div className={batch2Items.length > 0 ? 'pt-4 border-t border-slate-100' : ''}>
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-slate-600 mb-3">
+                Core Scholarship, University &amp; Visa Destinations ({batch1Items.length})
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-2.5">
+                {batch1Items.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="group block border border-slate-200 rounded-md px-3 py-2.5 bg-white hover:border-blue-300 hover:bg-blue-50/30 transition-colors"
+                    >
+                      <span className="block text-xs sm:text-sm font-semibold text-slate-900 group-hover:text-blue-700 leading-snug">
+                        {item.label}
+                      </span>
+                      <span className="block mt-0.5 text-[11px] font-mono tabular-nums text-slate-500">
+                        {item.meta}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </section>

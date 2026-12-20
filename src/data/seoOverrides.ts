@@ -677,6 +677,565 @@ export const GSC_SEO_OVERRIDES: Record<string, GscPageSeoOverride> = {
       },
     ],
   },
+  /* =========================================================================
+   * BATCH 2 — UNIVERSITIES (9)
+   * ========================================================================= */
+  '/universities/mit': {
+    path: '/universities/mit',
+    title: 'MIT USA Total Fees for 4 Years in Rupees (2026–2027 Guide)',
+    description:
+      'MIT USA 2026–2027 estimated total cost for 4 years: ₹155.5L–₹294.1L INR ($184k–$348k USD) incl. Cambridge living. Check Course 6-3 CS & official SFS portal.',
+    h1: 'MIT USA Total Fees for 4 Years in Rupees (2026–2027)',
+    quickAnswerLabel: 'Quick Answer — MIT 4-Year Total Cost in Rupees',
+    quickAnswer:
+      'For 2026–2027, MIT’s estimated annual total cost (tuition plus Cambridge, MA living) is US$46,000–$87,000 (₹38.9L–₹73.5L INR). Over 4 years, estimated total cost spans US$184,000–$348,000 (₹155.5L–₹294.1L INR) before MIT need-based financial aid. Always verify exact billed tuition and application fees directly at sfs.mit.edu.',
+    faqs: [
+      {
+        question: 'What is MIT’s computer science degree (Course 6-3) structure?',
+        answer:
+          'MIT’s flagship Bachelor of Science in Computer Science and Engineering is known as Course 6-3 within EECS, combining algorithms, systems, AI, and hardware/software engineering. Accredited by NECHE, MIT admits undergraduates holistically into the institute first rather than locking majors at application time.',
+      },
+      {
+        question: 'Where do I verify the MIT application fee and need-based aid?',
+        answer:
+          'MIT publishes current undergraduate and graduate application fee amounts, fee-waiver criteria, and annual Cost of Attendance (tuition, housing, meals, books, and insurance) directly on sfs.mit.edu/undergraduate-students/the-cost-of-attendance/. MIT offers need-based financial aid to eligible international undergraduates.',
+      },
+      {
+        question: 'When is the MIT Fall 2026–2027 international application window?',
+        answer:
+          'MIT’s primary Fall 2026/2027 international priority window runs November–March (with early action and graduate department deadlines varying earlier by School). Check mitadmissions.org for exact undergraduate Early Action and Regular Action dates.',
+      },
+    ],
+  },
+  '/universities/american-university-of-iraq-sulaimani': {
+    path: '/universities/american-university-of-iraq-sulaimani',
+    title: 'AUIS Software Engineering & Tuition Fees 2026–2027 Guide',
+    description:
+      'American University of Iraq, Sulaimani (AUIS) 2026–2027: est. $7,160–$20,400/yr total cost, Software Engineering, MOHESR/KRG accreditation & fee schedule.',
+    h1: 'AUIS Sulaimani 2026–2027: Software Engineering & Tuition',
+    quickAnswerLabel: 'Quick Answer — AUIS Tuition & Engineering',
+    quickAnswer:
+      'The American University of Iraq, Sulaimani (AUIS, est. 2007) is a private non-profit English-medium university accredited by MOHESR Iraq and the KRG Ministry of Higher Education. Estimated total annual cost (tuition plus Sulaymaniyah living) is US$7,160–$20,400 (₹6.1L–₹17.2L INR). Verify exact AUIS Software Engineering credit rates at auis.edu.krd/tuition-and-fees.',
+    faqs: [
+      {
+        question: 'What are AUIS tuition fees for 2026–2027 international and local students?',
+        answer:
+          'Combined estimated annual AUIS tuition and Sulaymaniyah living costs range US$7,160–$20,400/year (4-year estimate US$28,640–$81,600). Because tuition varies by degree track, credit load, and foundation/APP placement, confirm exact per-semester rates at auis.edu.krd/tuition-and-fees.',
+      },
+      {
+        question: 'When is the AUIS academic calendar 2026–2027 and intake deadline?',
+        answer:
+          'Priority Fall 2026/2027 admission applications generally run November–March, with Spring intake windows between August and October. Check AUIS Registrar’s official 2026–2027 academic calendar for exact add/drop, midterm, and final exam dates.',
+      },
+      {
+        question: 'How do students track AUIS degree progress in Software Engineering?',
+        answer:
+          'AUIS follows an American liberal-arts credit model combining core general education with major coursework in fields like Software Engineering. Enrolled students monitor AUIS degree progress, GPA standing, and graduation audits via the official AUIS student portal and academic advising office.',
+      },
+    ],
+  },
+  '/universities/tu-delft': {
+    path: '/universities/tu-delft',
+    title: 'TU Delft Tuition Fees 2026: Non-EU Costs, MSc CS & Grants',
+    description:
+      'TU Delft Netherlands 2026: NVAO-accredited public university, est. $23,900–$45,896/yr non-EU total cost, English MSc tracks, van Effen awards & IND visa info.',
+    h1: 'TU Delft 2026: Tuition Fees, MSc Programs & Admissions',
+    quickAnswerLabel: 'Quick Answer — TU Delft Tuition Fees 2026',
+    quickAnswer:
+      'Delft University of Technology (TU Delft, est. 1842) is a public NVAO-accredited engineering university in the Netherlands. EU/EEA/Swiss students pay Dutch statutory tuition, while non-EU/EEA students pay institutional tuition—with estimated total annual costs (tuition plus Delft living of €995–€1,535/month) of US$23,900–$45,896. Verify programme rates at tudelft.nl.',
+    faqs: [
+      {
+        question: 'What are TU Delft MSc Computer Science requirements and scholarships?',
+        answer:
+          'TU Delft’s English-taught MSc degrees (including Computer Science and Engineering tracks) require a relevant Bachelor’s degree with strong math/programming prerequisites and English proficiency. Non-EU applicants can compete for Justus & Louise van Effen Excellence Scholarships and the NL Scholarship (formerly Holland Scholarship).',
+      },
+      {
+        question: 'Does TU Delft publish an official acceptance rate?',
+        answer:
+          'TU Delft evaluates international applicants holistically against published academic prerequisites, GPA/curriculum alignment, and motivation statements (with numerus fixus quotas on selected Bachelor’s tracks). Because acceptance ratios shift annually per faculty, we do not invent a single institution-wide rate—check tudelft.nl.',
+      },
+      {
+        question: 'What student visa rules apply to study in the Netherlands at TU Delft?',
+        answer:
+          'As a recognized IND sponsor, TU Delft files the combined MVV/VVR (TEV) student residence permit (€228 fee). Non-EU students must verify ~€1,218+/month (€14,616/year) proof of funds, may work 16 hrs/week year-round (full-time Jun–Aug), and qualify for a 1-year Orientation Year (Zoekjaar) permit after graduating.',
+      },
+    ],
+  },
+  '/universities/ie-university': {
+    path: '/universities/ie-university',
+    title: 'IE University Tuition Fees 2026: Madrid MBA & Admissions',
+    description:
+      'IE University Madrid 2026 guide: ANECA-accredited private non-profit, est. $14,048–$29,072/yr baseline total, MBA fee links & Spain Type D student visa.',
+    h1: 'IE University Madrid 2026: Tuition, MBA & Admissions',
+    quickAnswerLabel: 'Quick Answer — IE University Tuition 2026',
+    quickAnswer:
+      'IE University (est. 1973, Madrid, Spain) is a private non-profit university accredited by ANECA and Spain’s Ministry of Universities. Baseline estimated annual total costs range US$14,048–$29,072 (₹11.9L–₹24.6L INR), while flagship MBA and specialized Master’s programmes carry separate institutional tuition schedules published at ie.edu/university/admission/tuition-fees/.',
+    faqs: [
+      {
+        question: 'Where can I check the exact IE University MBA cost for 2026–2027?',
+        answer:
+          'Because MBA, Global MBA, and executive cohort tuition differs substantially from undergraduate rates, always verify live 2026–2027 MBA fee schedules, scholarships, and instalment plans directly on ie.edu/university/admission/tuition-fees/ alongside IE Business School’s admissions portal.',
+      },
+      {
+        question: 'How does IE Madrid admission work for international applicants?',
+        answer:
+          'IE University accepts rolling applications year-round with a priority Fall 2026/2027 international window spanning November–March. Admissions review academic transcripts, English proficiency, personal essays, and entrance assessments (SAT/ACT/IEGAT or GMAT/GRE for graduate business programmes).',
+      },
+      {
+        question: 'What visa is required to study in Spain at IE University?',
+        answer:
+          'Non-EU/EEA students staying over 90 days apply for Spain’s Long-Term Study Visa (Estancia por Estudios Type D, €80 standard fee) and obtain a TIE residence card on arrival. Proof of funds is 100% IPREM (~€600/month = €7,200/year), and higher-education students may work up to 30 hours/week.',
+      },
+    ],
+  },
+  '/universities/university-of-amsterdam': {
+    path: '/universities/university-of-amsterdam',
+    title: 'UvA Tuition Fees 2026: Int’l Students, AI & Finance MSc',
+    description:
+      'University of Amsterdam (UvA) 2026: est. $26,684–$51,008/yr non-EU total cost, English AI & Finance Master’s, NVAO quality & NL/Holland Scholarship info.',
+    h1: 'University of Amsterdam (UvA) 2026: Tuition & Master’s',
+    quickAnswerLabel: 'Quick Answer — UvA Tuition Fees 2026',
+    quickAnswer:
+      'The University of Amsterdam (UvA, est. 1632) is a public NVAO-accredited research university in Amsterdam. EU/EEA/Swiss students pay Dutch statutory tuition; non-EU/EEA students pay institutional tuition, with estimated annual total costs (including Amsterdam living of €1,210–€1,930/month) of US$26,684–$51,008 (₹22.5L–₹43.1L INR). Confirm programme fees at uva.nl.',
+    faqs: [
+      {
+        question: 'Are UvA Master’s in Finance and AI taught in English?',
+        answer:
+          'UvA offers a wide portfolio of English-taught quantitative Master’s degrees through the Amsterdam Business School and Faculty of Science, including specialized tracks in Finance and Artificial Intelligence. Verify exact 2026–2027 course prerequisites, GMAT/math requirements, and faculty fee brackets on uva.nl.',
+      },
+      {
+        question: 'Can international students use the Holland Scholarship (NL Scholarship) at UvA?',
+        answer:
+          'Yes. The former Holland Scholarship—now officially branded the NL Scholarship (with Nuffic)—is available at participating Dutch research universities alongside UvA Merit and Amsterdam Science Talent awards for eligible non-EU/EEA candidates.',
+      },
+      {
+        question: 'When are UvA 2026–2027 deadlines and student visa requirements?',
+        answer:
+          'Priority non-EU applications for Fall 2026/2027 typically run November–March (selective tracks close earlier). Once admitted, UvA sponsors the IND MVV/VVR residence permit (€228 fee) with proof of funds of ~€1,218+/month (€14,616/year).',
+      },
+    ],
+  },
+  '/universities/london-school-of-economics-lse': {
+    path: '/universities/london-school-of-economics-lse',
+    title: 'LSE Tuition Fees 2026: Pricing, Data Science & London Cost',
+    description:
+      'LSE London 2026–2027 guide: est. $43,792–$83,736/yr total cost (₹37L–₹70.8L), Public Policy & MSc Data Science links, plus London £1,430–£2,345/mo living.',
+    h1: 'LSE London 2026–2027: Tuition, Pricing & Living Costs',
+    quickAnswerLabel: 'Quick Answer — LSE Tuition & Pricing 2026',
+    quickAnswer:
+      'The London School of Economics and Political Science (LSE, est. 1895) is a public OfS- and QAA-regulated specialist social-science university in central London. Estimated annual total international costs (tuition plus London living of £1,430–£2,345/month) run US$43,792–$83,736 (₹37.0L–₹70.8L INR). Verify programme-exact fees at lse.ac.uk.',
+    faqs: [
+      {
+        question: 'Where do I check LSE Public Policy and MSc Data Science tuition fees?',
+        answer:
+          'LSE sets distinct annual tuition pricing across specialist Master’s programmes including Public Policy & Administration (MPA/MPP) and MSc Data Science. Confirm exact 2026–2027 UK vs. overseas fee schedules, deposits, and Graduate Support Scheme deadlines directly on lse.ac.uk/study-at-lse/Graduate/fees-and-funding.',
+      },
+      {
+        question: 'What is the cost of living in London for an LSE student in 2026?',
+        answer:
+          'London student budgets average £1,430–£2,345/month (rent £950–£1,600, food £260–£400, Student Oyster transit £110–£165, utilities £110–£180). For UK Student Visa applications, UKVI mandates £1,483/month (up to 9 months) plus unpaid first-year tuition and the £776/year IHS surcharge.',
+      },
+      {
+        question: 'What scholarships and work rights apply to international LSE students?',
+        answer:
+          'Eligible postgraduate applicants can apply for Chevening Scholarships, Commonwealth Master’s & PhD Scholarships, and LSE Graduate Support Scheme awards. UK degree-level Student Visa holders may work up to 20 hours/week during term time at HEP sponsors.',
+      },
+    ],
+  },
+  '/universities/peking-university': {
+    path: '/universities/peking-university',
+    title: 'Peking University MBA 2026: Calendar, Tuition & CSC Aid',
+    description:
+      'Peking University (PKU) Beijing 2026–2027: est. $9,200–$22,700/yr total cost, MBA & degree portal, academic calendar dates & CSC China scholarship info.',
+    h1: 'Peking University (PKU) 2026: MBA, Fees & CSC Aid',
+    quickAnswerLabel: 'Quick Answer — Peking University 2026–2027',
+    quickAnswer:
+      'Peking University (PKU, est. 1898, Beijing) is a flagship public research university accredited by China’s Ministry of Education (MOE). Baseline estimated annual total international costs range US$9,200–$22,700 (₹7.8L–₹19.2L INR), while Guanghua MBA and executive programmes publish separate cohort schedules. Eligible candidates can apply for the CSC Chinese Government Scholarship.',
+    faqs: [
+      {
+        question: 'How can international students apply for the Peking University MBA?',
+        answer:
+          'PKU offers full-time and international MBA options through its business schools (confirm current cohort tuition, GMAT/GRE criteria, and interview rounds on isd.pku.edu.cn and Guanghua’s official portal). Because MBA pricing differs from baseline degree rates, always check the active admissions brochure.',
+      },
+      {
+        question: 'When is the Peking University academic calendar 2026–2027 and intake window?',
+        answer:
+          'The priority international admission window for Fall 2026/2027 entry runs November–March (with Spring intakes between August and October for eligible tracks). PKU publishes official semester start, holiday, and exam dates on its International Students Division calendar.',
+      },
+      {
+        question: 'Can I use the CSC Scholarship China to study at Peking University?',
+        answer:
+          'Yes. The Chinese Government Scholarship (CSC — Type A Bilateral Embassy Track and Type B University Track) covers tuition and support at participating MOE institutions including Peking University. Check annual CSC quotas, HSK/English language rules, and PKU’s institution code before applying.',
+      },
+    ],
+  },
+  '/universities/kaist-korea-advanced-institute-of-science-and-technology': {
+    path: '/universities/kaist-korea-advanced-institute-of-science-and-technology',
+    title: 'KAIST Korea 2026: AI Master’s, Tuition & GKS Scholarships',
+    description:
+      'KAIST Daejeon, South Korea 2026: est. $9,200–$22,700/yr unfunded total, MS AI & STEM tracks, KAIST International & GKS awards, plus admissions portal.',
+    h1: 'KAIST Korea 2026: MS AI, Tuition & Scholarship Guide',
+    quickAnswerLabel: 'Quick Answer — KAIST Korea 2026',
+    quickAnswer:
+      'KAIST (est. 1971, Daejeon) is South Korea’s premier public science and engineering research university, accredited by MSIT and the Ministry of Education. Baseline estimated annual total costs run US$9,200–$22,700 (₹7.8L–₹19.2L INR) before institutional tuition waivers. Many admitted international students compete for the KAIST International Student Scholarship or Global Korea Scholarship (GKS).',
+    faqs: [
+      {
+        question: 'Does KAIST offer an MS in Artificial Intelligence in English?',
+        answer:
+          'KAIST runs globally recognized English-accessible graduate research tracks across Computing, Robotics, Electrical Engineering, and Artificial Intelligence. Verify exact faculty advisor matching, GRE/English score rules, and lab funding at admission.kaist.ac.kr/intl-graduate/tuition-and-scholarships.',
+      },
+      {
+        question: 'Can international students combine KAIST funding with GKS scholarship?',
+        answer:
+          'Candidates may apply for either KAIST’s own International Student Scholarship or NIIED’s Global Korea Scholarship (GKS — 100% tuition, KRW 1M–1.5M/month stipend, 1-yr Korean language, and round-trip flights) via Embassy or University Track. Scholars typically cannot hold two overlapping full government stipends simultaneously.',
+      },
+      {
+        question: 'What are the intake deadlines to study in South Korea at KAIST?',
+        answer:
+          'Priority Fall 2026/2027 international admissions run November–March, and Spring windows generally open August–October. Check KAIST’s official Admissions timeline for exact early and regular graduate submission dates and D-2 student visa procedures.',
+      },
+    ],
+  },
+  '/universities/university-of-melbourne': {
+    path: '/universities/university-of-melbourne',
+    title: 'University of Melbourne Fees 2026: INR Cost & Uni Housing',
+    description:
+      'University of Melbourne 2026: est. $38,200–$75,000/yr total (₹32.3L–₹63.4L INR), AU$2,090–$3,350/mo living, CRICOS 00116K, deadlines & Subclass 500 visa.',
+    h1: 'University of Melbourne 2026: Tuition, INR & Housing',
+    quickAnswerLabel: 'Quick Answer — University of Melbourne Fees',
+    quickAnswer:
+      'The University of Melbourne (est. 1853, CRICOS 00116K, TEQSA-accredited) is Australia’s flagship public research university in Victoria. Estimated annual total international costs—including tuition plus Melbourne living of AU$2,090–AU$3,350/month—span US$38,200–$75,000 (₹32.3L–₹63.4L INR) before scholarships. Confirm exact faculty tuition bands and deadlines at study.unimelb.edu.au/how-to-apply/fees.',
+    faqs: [
+      {
+        question: 'What are University of Melbourne fees for Indian students in 2026?',
+        answer:
+          'Including tuition and Melbourne living, estimated annual total costs range ₹32.3 lakhs to ₹63.4 lakhs INR (US$38,200–$75,000/year; 4-year estimate ₹129.1L–₹253.5L INR). Exact per-course AUD fees vary by faculty—for example, the MBS MBA lists AUD $120,384 indicative total tuition.',
+      },
+      {
+        question: 'How much are Melbourne uni accommodation and monthly living fees?',
+        answer:
+          'Student living in Melbourne averages AU$2,090–AU$3,350/month covering accommodation, groceries, transit, and utilities. For Australia’s Subclass 500 Student Visa, Home Affairs requires AU$29,710/year statutory living capacity plus first-year tuition, ~AU$2,000 travel, and mandatory OSHC health cover.',
+      },
+      {
+        question: 'When are University of Melbourne intakes and scholarships to study in Australia?',
+        answer:
+          'Semester 1 typically closes October–November of the prior year, and Semester 2 closes March–April (MBS MBA starts August/September). Verified scholarships include Australia Awards, RTP International Stipends, and Melbourne Graduate Research Scholarships.',
+      },
+    ],
+  },
+
+  /* =========================================================================
+   * BATCH 2 — COURSES (2)
+   * ========================================================================= */
+  '/courses/aub-beirut-be-computer-communications-engineering': {
+    path: '/courses/aub-beirut-be-computer-communications-engineering',
+    title: 'AUB Computer & Communications Engineering: 2026 Fee Guide',
+    description:
+      'AUB Beirut B.E. Computer & Communications Engineering (ABET, 4 yrs, English): September/January intakes, SAT & TOEFL/IELTS rules, USD fees & Beirut living.',
+    h1: 'AUB Computer & Communications Engineering (B.E.) 2026',
+    quickAnswerLabel: 'Quick Answer — AUB CCE Engineering',
+    quickAnswer:
+      'The American University of Beirut (AUB) offers a 4-year, English-taught, ABET-accredited Bachelor of Engineering (B.E.) in Computer and Communications Engineering at its Ras Beirut Campus (MSCHE & Lebanese DGHE Level 6). Intakes open in September and January. Tuition is billed in USD per AUB’s official fee schedule; Beirut living averages $570–$1,080/month.',
+    faqs: [
+      {
+        question: 'Where can I check AUB Beirut tuition fees for engineering in 2026–2027?',
+        answer:
+          'AUB sets tuition per credit hour in US Dollars (USD) on its official Registrar/Admissions fee schedule (aub.edu.lb/admissions/). Budget an additional $570–$1,080/month for student accommodation, food, and transit in Beirut.',
+      },
+      {
+        question: 'What are AUB admission requirements for Computer & Communications Engineering?',
+        answer:
+          'Applicants need the Lebanese Baccalaureate or an equivalent recognized international secondary diploma, SAT scores, and English readiness (TOEFL, IELTS, or approved equivalent). Verify current programme-specific score cutoffs and early-decision dates directly on AUB’s admissions portal.',
+      },
+      {
+        question: 'Why study engineering in Lebanon at AUB’s Ras Beirut Campus?',
+        answer:
+          'AUB’s 4-year B.E. in Computer and Communications Engineering holds dual U.S. MSCHE institutional accreditation and ABET engineering accreditation alongside Lebanese DGHE Level 6 recognition, supporting international credit transfer and postgraduate engineering applications worldwide.',
+      },
+    ],
+  },
+  '/courses/hku-master-of-public-health': {
+    path: '/courses/hku-master-of-public-health',
+    title: 'HKU Master of Public Health (MPH) 2026: Fees & Visa Guide',
+    description:
+      'University of Hong Kong (HKU) 1-yr full-time English MPH: September intake, eligibility, tuition portal, HK$6,100–15,900/mo living & Hong Kong study visa.',
+    h1: 'HKU Master of Public Health (MPH) 2026: Fees & Visa',
+    quickAnswerLabel: 'Quick Answer — HKU Master of Public Health',
+    quickAnswer:
+      'The University of Hong Kong (HKU) Master of Public Health (MPH) is a 1-year full-time, English-taught postgraduate degree with a September intake. Admission requires a recognized Bachelor’s degree; health sciences or quantitative experience is valued. Confirm live tuition at mph.sph.hku.hk. Hong Kong student living averages HK$6,100–HK$15,900/month.',
+    faqs: [
+      {
+        question: 'How do you apply for the HKU MPH 2026–2027 intake?',
+        answer:
+          'Submit an online application directly via HKU School of Public Health (mph.sph.hku.hk) ahead of the September intake with academic transcripts, recognized Bachelor’s credentials, English test scores (IELTS/TOEFL or equivalent), and relevant health or quantitative experience.',
+      },
+      {
+        question: 'Where do I verify HKU MPH tuition fees and living expenses?',
+        answer:
+          'Exact annual programme tuition for non-local and local students is published on HKU’s official MPH fee schedule (mph.sph.hku.hk). Budget HK$6,100–HK$15,900/month for Hong Kong accommodation, food, and transit.',
+      },
+      {
+        question: 'What proof of funds is required for a Hong Kong study visa?',
+        answer:
+          'Admitted non-local students obtain a Hong Kong Student Visa sponsored through HKU’s China/International Affairs Office and Immigration Department, demonstrating sufficient funds to cover full first-year tuition plus an estimated HK$50,000–HK$80,000+ in annual living expenses.',
+      },
+    ],
+  },
+
+  /* =========================================================================
+   * BATCH 2 — SCHOLARSHIPS (4)
+   * ========================================================================= */
+  '/scholarships/commonwealth-scholarships-uk': {
+    path: '/scholarships/commonwealth-scholarships-uk',
+    title: 'Commonwealth Scholarship 2026: UK Stipend & Eligibility',
+    description:
+      'Commonwealth Master’s & PhD Scholarships (UK FCDO) 2026: 100% UK tuition, £1,378–£1,690/mo stipend, return flights & eligibility. Apply Sep–Oct / Dec.',
+    h1: 'Commonwealth Scholarships UK 2026: Funding & Rules',
+    quickAnswerLabel: 'Quick Answer — Commonwealth Scholarship 2026',
+    quickAnswer:
+      'Commonwealth Master’s & PhD Scholarships (funded by the UK FCDO’s Commonwealth Scholarship Commission) fully fund students from eligible low- and middle-income Commonwealth nations. Benefits include 100% tuition, £1,378/month stipend (£1,690/month in London, 2026–2027 rate), return flights, warm clothing, and thesis/study travel grants. Portals open September–October.',
+    faqs: [
+      {
+        question: 'How does the Commonwealth Master’s Scholarship work for India?',
+        answer:
+          'Eligible Indian citizens (permanently resident in India) must hold an upper second-class (2:1) honours degree and apply simultaneously via the CSC central portal (September–October) and India’s designated National Nominating Agency (Ministry of Education portal, typically closing through December). Verify live theme criteria at cscuk.fcdo.gov.uk.',
+      },
+      {
+        question: 'What makes Commonwealth one of the top fully funded UK scholarships in 2026?',
+        answer:
+          'For 2026–2027, CSC covers 100% approved UK tuition and exam fees, £1,378/month living stipend (£1,690/month in London), approved return economy flights, warm clothing allowance, study travel and thesis grants, and eligible child allowances.',
+      },
+      {
+        question: 'What are the academic and residency rules for Commonwealth eligibility?',
+        answer:
+          'Applicants must be citizens or British Protected Persons permanently resident in an eligible low- or middle-income Commonwealth country, hold a 2:1 honours degree (Master’s) or 2:1 plus relevant Master’s (PhD), be unable to afford UK study without funding, and commit to returning home after graduating.',
+      },
+    ],
+  },
+  '/scholarships/deutschlandstipendium-germany': {
+    path: '/scholarships/deutschlandstipendium-germany',
+    title: 'Deutschlandstipendium 2026: €300/Mo Stipend & How to Apply',
+    description:
+      'Deutschlandstipendium 2026 Germany: €300/month (€3,600/yr) non-means-tested scholarship for international & German students. Apply via host universities.',
+    h1: 'Deutschlandstipendium 2026: €300/Month Stipend Guide',
+    quickAnswerLabel: 'Quick Answer — Deutschlandstipendium 2026',
+    quickAnswer:
+      'The Deutschlandstipendium is Germany’s national public-private scholarship paying €300 per month (€3,600/year)—€150 from private sponsors matched by €150 from the German Federal Government (BMBF). Non-means-tested and open to international Bachelor’s and Master’s students, it pairs with tuition-free public universities. Applications go directly through participating universities.',
+    faqs: [
+      {
+        question: 'What is the Deutschlandstipendium scholarship amount and duration?',
+        answer:
+          'Awardees receive €300/month (€3,600/year) regardless of nationality or parental income, typically granted for at least two semesters and renewable up to the standard study period alongside corporate mentoring, networking, and internship opportunities.',
+      },
+      {
+        question: 'Can you apply for Deutschlandstipendium alongside DAAD EPOS?',
+        answer:
+          'Deutschlandstipendium is administered directly by participating German universities (Winter deadlines May–July; Summer November–January), NOT by BMBF. Check your university’s stipend office rules before combining awards with DAAD EPOS or other German federal funding.',
+      },
+      {
+        question: 'How does Deutschlandstipendium help lower the cost to study in Germany?',
+        answer:
+          'While most public German universities charge €0 tuition (semester fee ~€85–€350), non-EU students still need €11,904/year (€992/month) for the Sperrkonto blocked account. Earning €300/month via Deutschlandstipendium offsets roughly 30% of that statutory monthly living budget.',
+      },
+    ],
+  },
+  '/scholarships/maeci-italian-government-scholarships': {
+    path: '/scholarships/maeci-italian-government-scholarships',
+    title: 'MAECI Italy Scholarship 2026: €9,000 Grant & Concorso Call',
+    description:
+      'MAECI Italian Government Scholarship (Study in Italy) 2026: 100% tuition waiver, €9,000 (9-mo) stipend & medical cover. Check age limits & May–June call.',
+    h1: 'MAECI Italian Government Scholarship 2026–2027 Guide',
+    quickAnswerLabel: 'Quick Answer — MAECI Scholarship 2026',
+    quickAnswer:
+      'The MAECI Italian Government Scholarship (Study in Italy) funds Master’s, PhD, and research tracks for citizens of 100+ partner nations. It provides 100% tuition exemption (regional DSU tax may apply), €9,000 for 9 months (€1,000/month quarterly; €6,000 for 6 months), and medical/accident insurance. Annual call: May–mid-June at studyinitaly.esteri.it.',
+    faqs: [
+      {
+        question: 'When is the MAECI concorso 2026 call and deadline?',
+        answer:
+          'Italy’s Ministry of Foreign Affairs publishes the annual MAECI concorso call on studyinitaly.esteri.it between May and mid-June. Confirm your country’s exact participating track (Master’s Laurea Magistrale, PhD, Research, or AFAM arts) before submitting.',
+      },
+      {
+        question: 'What are the MAECI scholarship eligibility and age limits?',
+        answer:
+          'Applicants must be foreign citizens (or Italian citizens living abroad/IRE) from eligible partner countries holding qualifying prior degrees. Statutory age caps are 28 or under for Master’s (Laurea Magistrale), 30 or under for PhD, and 40 or under for supervised research.',
+      },
+      {
+        question: 'Are other study in Italy scholarships available alongside MAECI?',
+        answer:
+          'Yes. Beyond MAECI’s €1,000/month grant, international students can apply for university-level awards such as Politecnico di Milano Merit-Based Scholarships (M.Sc.), Bocconi Merit & International Awards, and regional income-based DSU grants across Italy.',
+      },
+    ],
+  },
+  '/scholarships/mext-japanese-government-scholarship': {
+    path: '/scholarships/mext-japanese-government-scholarship',
+    title: 'MEXT Japan Scholarship 2026: Full Tuition, Stipend & Rules',
+    description:
+      'MEXT Japanese Government Scholarship 2026: 100% exam & tuition fees, monthly stipend & round-trip flights. Check Embassy (Apr–Jun) & University tracks.',
+    h1: 'MEXT Japanese Government Scholarship 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — MEXT Scholarship 2026',
+    quickAnswer:
+      'The MEXT Japanese Government Scholarship (Ministry of Education, Culture, Sports, Science and Technology) fully funds Undergraduate, Master’s, PhD, and Research students from countries with diplomatic ties to Japan. It pays 100% entrance, exam, and tuition fees, a monthly living stipend, and round-trip airfare. Embassy track runs April–June; University track November–January.',
+    faqs: [
+      {
+        question: 'How do the Embassy and University tracks work for this 2026 Japan scholarship?',
+        answer:
+          'The Embassy Recommendation track (April–June) screens applicants via local Japanese embassies through exams and interviews. The University Recommendation track (November–January) nominates admitted candidates directly through participating Japanese universities. Applicants cannot hold dual recommendations in the same cycle.',
+      },
+      {
+        question: 'What should Nordic applicants (studera i Japan) know about MEXT?',
+        answer:
+          'Students from Sweden, Norway, Denmark, and other countries maintaining diplomatic relations with Japan are eligible for MEXT across Undergraduate, Master’s, PhD, and Research tiers. Check studyinjapan.go.jp and your local Embassy of Japan for exact Swedish/Nordic submission windows.',
+      },
+      {
+        question: 'What are the core MEXT eligibility rules and covered expenses?',
+        answer:
+          'MEXT covers 100% entrance, examination, and tuition fees at national/host universities, a tier-based monthly living stipend, and round-trip airfare between your home country and Japan. Candidates must meet MEXT’s age bracket, GPA benchmark, and medical/academic screening criteria.',
+      },
+    ],
+  },
+
+  /* =========================================================================
+   * BATCH 2 — COUNTRIES (3)
+   * ========================================================================= */
+  '/countries/new-zealand': {
+    path: '/countries/new-zealand',
+    title: 'New Zealand Study Visa Cost 2026: Permit, Funds & Rules',
+    description:
+      'New Zealand student visa 2026: NZ$750 fee + NZ$100 IVL, NZ$20,000/yr proof of funds, 20 hrs/wk work, 3-yr PSW & PhD domestic tuition parity. Official guide.',
+    h1: 'Study in New Zealand 2026: Visa Cost & Requirements',
+    quickAnswerLabel: 'Quick Answer — New Zealand Study Visa Cost',
+    quickAnswer:
+      'New Zealand’s Fee Paying Student Visa lists an official benchmark of NZ$750 plus NZ$100 IVL (verify current INZ fee calculator), plus NZ$20,000/year (NZ$1,667/month) living proof of funds and paid first-year tuition. Eligible students may work 20 hours/week (PhD/research Master’s: uncapped). Graduates qualify for up to a 3-year Post Study Work Visa.',
+    faqs: [
+      {
+        question: 'What are the New Zealand student visa requirements for 2026?',
+        answer:
+          'Applicants need an Offer of Place from an approved NZ provider, proof of tuition payment, living funds of NZ$20,000/year (or NZ$1,667/month), medical and character checks, and the applicable application fee (~NZ$750 + NZ$100 IVL—verify live totals on INZ).',
+      },
+      {
+        question: 'How do New Zealand study permit work rights and PSW apply?',
+        answer:
+          'Eligible tertiary student visa holders may work up to 20 hours/week in term and full-time during scheduled breaks (PhD and research Master’s have no weekly cap). Graduates of eligible NZQF Level 7+ (or selected Green List Level 4–6) programmes qualify for up to 3 years of Post Study Work Visa.',
+      },
+      {
+        question: 'Can international PhDs pay domestic rates at Victoria University of Wellington?',
+        answer:
+          'Yes. Under New Zealand government policy, international PhD candidates at public universities—including Victoria University of Wellington, Auckland, Otago, and Canterbury—generally qualify for domestic tuition fee rates.',
+      },
+    ],
+  },
+  '/countries/spain': {
+    path: '/countries/spain',
+    title: 'Study in Spain 2026: Student Visa, €7,200 Funds & 30h Work',
+    description:
+      'Study in Spain 2026: Estancia por Estudios Type D visa (€80), €7,200/yr IPREM proof of funds, 30 hrs/wk work rights, ECTS tuition & IE Madrid guide.',
+    h1: 'Study in Spain 2026: Student Visa, Tuition & Work Rights',
+    quickAnswerLabel: 'Quick Answer — Study in Spain 2026',
+    quickAnswer:
+      'Non-EU/EEA students studying in Spain over 90 days apply for the Estancia por Estudios (Type D, €80 standard fee) plus a local TIE card. Proof of funds is 100% IPREM (~€600/month = €7,200/year) plus tuition. Public per-ECTS fees are set regionally, and higher-education students can work up to 30 hours/week without separate employer permits.',
+    faqs: [
+      {
+        question: 'What are Spain student visa requirements (Estancia por Estudios) in 2026?',
+        answer:
+          'Applicants need confirmed admission at an accredited Spanish university, €7,200/year proof of funds (100% IPREM), full private health insurance without copays, clean criminal record/Apostille, medical certificate, and €80 standard Type D visa fee (reciprocity varies for US/CA).',
+      },
+      {
+        question: 'How does estudiar en España work for tuition and post-study residency?',
+        answer:
+          'Autonomous Communities regulate public university tuition per ECTS credit across institutions such as University of Barcelona, UAM, UPF, and UC3M. After graduation, eligible non-EU students may apply for a job-search residence authorization or modify their stay directly to work residency.',
+      },
+      {
+        question: 'How does IE University Madrid compare with Spanish public universities?',
+        answer:
+          'Spanish public universities offer regionally capped per-ECTS tuition (largely Spanish- or bilingual-taught), whereas private non-profit institutions like IE University Madrid specialize in English-taught international business, law, and tech cohorts with institutional pricing published on ie.edu.',
+      },
+    ],
+  },
+  '/countries/france': {
+    path: '/countries/france',
+    title: 'Study in France 2026: VLS-TS Visa, Fees & Campus France',
+    description:
+      'Study in France 2026: VLS-TS student visa (€50–€99), €615/mo (€7,380/yr) funds, 964 hrs/yr work, APS/RECE job-search permit & Sciences Po/Sorbonne links.',
+    h1: 'Study in France 2026: Student Visa, Fees & Universities',
+    quickAnswerLabel: 'Quick Answer — Study in France 2026',
+    quickAnswer:
+      'Non-EU students staying in France over 3 months apply for a VLS-TS Étudiant visa (€50 via Campus France Études en France countries; €99 standard) with €615/month (€7,380/year) proof of funds. Students may work up to 964 hours/year. Master’s graduates qualify for the APS/RECE post-study job-search and business-creation permit.',
+    faqs: [
+      {
+        question: 'What do international students in France need for the Campus France visa?',
+        answer:
+          'Students from Études en France procedure countries must complete Campus France academic validation before lodging a VLS-TS long-stay student visa via France-Visas (€50 fee vs. €99 standard). Proof of financial resources requires at least €615/month (€7,380/year) plus tuition.',
+      },
+      {
+        question: 'How do Sciences Po Paris fees compare with Sorbonne University?',
+        answer:
+          'Public universities such as Sorbonne Université, Université PSL, and Paris-Saclay follow national differentiated tuition rules under Ministry guidelines (with partial waivers and Eiffel scholarships), while grand établissement institutions like Sciences Po Paris publish distinct sliding-scale/international tuition schedules on their official portals.',
+      },
+      {
+        question: 'Can international students work during and after studying in France?',
+        answer:
+          'Yes. A valid French student residence permit authorizes part-time work up to 964 hours/year (~60% of statutory annual hours). Non-EU Master’s and equivalent graduates can apply for the Autorisation Provisoire de Séjour (APS) / RECE permit to seek employment or launch a business.',
+      },
+    ],
+  },
+
+  /* =========================================================================
+   * BATCH 2 — CITY LIVING COST (1) & DEGREE RECOGNITION (1)
+   * ========================================================================= */
+  '/costs/city-gb-london': {
+    path: '/costs/city-gb-london',
+    title: 'London Student Cost of Living 2026: £1,430–£2,345/Month',
+    description:
+      'London student living expenses 2026: £1,430–£2,345/mo (rent £950–£1,600, food £260–£400, Oyster £110–£165), £1,483/mo UKVI funds, £776/yr IHS & work rights.',
+    h1: 'London Cost of Living for Students (2026): Monthly Budget',
+    quickAnswerLabel: 'Quick Answer — London Student Cost of Living',
+    quickAnswer:
+      'International students in London budget an estimated £1,430–£2,345/month in 2026: accommodation £950–£1,600, food £260–£400, Student Oyster transit £110–£165, and utilities £110–£180 (Ref: Imperial College London & UKCISA). UKVI requires £1,483/month (up to 9 months) for Student Visa maintenance plus £776/year Immigration Health Surcharge.',
+    faqs: [
+      {
+        question: 'What are typical monthly student living expenses in London, UK?',
+        answer:
+          'Based on our 2026-11 benchmark referencing Imperial College London and UKCISA guidance, London students spend £950–£1,600/month on accommodation, £260–£400 on food and groceries, £110–£165 on transport (18+ Student Oyster), and £110–£180 on utilities—totalling £1,430–£2,345/month before tuition.',
+      },
+      {
+        question: 'How much UK student visa maintenance funds are required for London?',
+        answer:
+          'Separate from personal budgeting estimates, UKVI mandates £1,483/month for up to 9 months (£13,347) in London—versus £1,136/month outside London—plus unpaid first-year tuition. Applicants also pay the UKVI Immigration Health Surcharge (IHS) of £776/year upfront at the visa stage.',
+      },
+      {
+        question: 'What are part-time work rights for international students in the UK?',
+        answer:
+          'Degree-level students studying at licensed UK Higher Education Provider (HEP) sponsors may work up to 20 hours per week during academic term time (10 hours/week below degree level) and full-time during official university vacations. Check visa vignette conditions before starting work.',
+      },
+    ],
+  },
+  '/degree-recognition': {
+    path: '/degree-recognition',
+    title: 'Recognition of Foreign Degrees 2026: NARIC, WES & Anabin',
+    description:
+      'Foreign degree recognition guide 2026: check ENIC-NARIC, ZAB Anabin, WES & NZQA portals, compare US 4.0 GPA, UK 2:1, ECTS & Indian CGPA equivalents cleanly.',
+    h1: 'Recognition of Foreign Degrees 2026: NARIC & GPA Guide',
+    quickAnswerLabel: 'Quick Answer — Foreign Degree Recognition',
+    quickAnswer:
+      'Recognition of foreign degrees verifies how your diploma maps to a host country’s national qualification framework. Official evaluators include ENIC-NARIC national centers (e.g., UK ENIC, Nuffic), ZAB Anabin (Germany), WES/ECE (US & Canada), and NZQA (New Zealand). Academic admission equivalency is distinct from regulated-profession licensing.',
+    faqs: [
+      {
+        question: 'How do I run an ENIC-NARIC qualification check for a foreign degree?',
+        answer:
+          'Select your destination country’s official ENIC-NARIC center—such as UK ENIC (United Kingdom), Nuffic (Netherlands), CIMEA (Italy), or ZAB Anabin (Germany)—to request a formal Statement of Comparability. Academic recognition supports university entry, while regulated fields (medicine, law, engineering) require separate licensing boards.',
+      },
+      {
+        question: 'How does ECTS to US 4.0 GPA conversion work across Europe?',
+        answer:
+          'Under the Bologna/EHEA framework, Bachelor’s degrees span 180–240 ECTS and Master’s 60–120 ECTS. Top ECTS Grade A/B typically corresponds loosely to UK First/2:1 or US 3.30–4.00 GPA, but official conversions always follow the admitting university’s formula or evaluators like WES and ZAB Anabin.',
+      },
+      {
+        question: 'What counts as internationally recognised qualifications for admissions?',
+        answer:
+          'Degrees issued by state-accredited institutions listed on national registries (e.g., OfS/QAA, NECHE, NVAO, TEQSA, MHESI, UGC/AICTE) paired with Diploma Supplements or Hague Apostille attestation are broadly recognized. Verify your institution’s exact status in our 20-country Tier-1 framework directory below.',
+      },
+    ],
+  },
 };
 
 export function getGscSeoOverride(path: string): GscPageSeoOverride | undefined {
@@ -684,52 +1243,74 @@ export function getGscSeoOverride(path: string): GscPageSeoOverride | undefined 
   return GSC_SEO_OVERRIDES[cleanPath];
 }
 
+export interface TrendingLinkItem {
+  to: string;
+  label: string;
+  meta: string;
+  batch: 1 | 2;
+  category: 'Scholarships' | 'Universities' | 'Courses' | 'Visa, Costs & Recognition';
+}
+
+export const TRENDING_2026_ITEMS: TrendingLinkItem[] = [
+  // Batch 2 (20 newly upgraded)
+  { to: '/scholarships/commonwealth-scholarships-uk', label: 'Commonwealth Scholarships UK', meta: '£1,378–£1,690/mo + fees', batch: 2, category: 'Scholarships' },
+  { to: '/scholarships/deutschlandstipendium-germany', label: 'Deutschlandstipendium (Germany)', meta: '€300/mo non-means-tested', batch: 2, category: 'Scholarships' },
+  { to: '/scholarships/maeci-italian-government-scholarships', label: 'MAECI Italian Gov Scholarship', meta: '€9,000 / 9m + tuition', batch: 2, category: 'Scholarships' },
+  { to: '/scholarships/mext-japanese-government-scholarship', label: 'MEXT Scholarship (Japan)', meta: '100% tuition + flights', batch: 2, category: 'Scholarships' },
+  { to: '/universities/mit', label: 'MIT 4-Year Total Fees in Rupees', meta: '₹155.5L–₹294.1L est.', batch: 2, category: 'Universities' },
+  { to: '/universities/american-university-of-iraq-sulaimani', label: 'AUIS Software Engineering & Fees', meta: '$7.2k–$20.4k/yr est.', batch: 2, category: 'Universities' },
+  { to: '/universities/tu-delft', label: 'TU Delft Tuition Fees & MSc CS', meta: '$23.9k–$45.9k/yr non-EU', batch: 2, category: 'Universities' },
+  { to: '/universities/ie-university', label: 'IE University Madrid Tuition & MBA', meta: '$14k–$29.1k/yr base est.', batch: 2, category: 'Universities' },
+  { to: '/universities/university-of-amsterdam', label: 'UvA Tuition Fees, AI & Finance', meta: '$26.7k–$51k/yr non-EU', batch: 2, category: 'Universities' },
+  { to: '/universities/london-school-of-economics-lse', label: 'LSE Tuition, Data Science & Cost', meta: '$43.8k–$83.7k/yr est.', batch: 2, category: 'Universities' },
+  { to: '/universities/peking-university', label: 'Peking University MBA & CSC Aid', meta: '$9.2k–$22.7k/yr est.', batch: 2, category: 'Universities' },
+  { to: '/universities/kaist-korea-advanced-institute-of-science-and-technology', label: 'KAIST Korea AI & GKS Funding', meta: '$9.2k–$22.7k/yr est.', batch: 2, category: 'Universities' },
+  { to: '/universities/university-of-melbourne', label: 'University of Melbourne Fees (INR)', meta: '₹32.3L–₹63.4L/yr est.', batch: 2, category: 'Universities' },
+  { to: '/courses/aub-beirut-be-computer-communications-engineering', label: 'AUB Computer & Comm Engineering', meta: '4 yrs · ABET · English', batch: 2, category: 'Courses' },
+  { to: '/courses/hku-master-of-public-health', label: 'HKU Master of Public Health (MPH)', meta: '1 yr · English · HK', batch: 2, category: 'Courses' },
+  { to: '/costs/city-gb-london', label: 'London Student Cost of Living', meta: '£1,430–£2,345/mo', batch: 2, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/new-zealand', label: 'New Zealand Study Visa Cost', meta: 'NZ$750+ · NZ$20k funds', batch: 2, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/spain', label: 'Study in Spain & Student Visa', meta: '€80 Type D · 30 hrs work', batch: 2, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/france', label: 'Study in France & VLS-TS Visa', meta: '€50–€99 · €615/mo funds', batch: 2, category: 'Visa, Costs & Recognition' },
+  { to: '/degree-recognition', label: 'Recognition of Foreign Degrees', meta: 'ENIC-NARIC · WES · ECTS', batch: 2, category: 'Visa, Costs & Recognition' },
+
+  // Batch 1 (24 previously upgraded)
+  { to: '/scholarships/mauritius-africa-scholarship-scheme-mass', label: 'MASS Scholarship (Mauritius-Africa)', meta: 'MUR 16,500/mo + flights', batch: 1, category: 'Scholarships' },
+  { to: '/scholarships/turkiye-burslari-turkish-government-scholarships', label: 'Türkiye Bursları (Turkish Gov)', meta: 'Full tuition + flights', batch: 1, category: 'Scholarships' },
+  { to: '/scholarships/moe-taiwan-scholarship', label: 'MOE Taiwan Scholarship 2026–2027', meta: 'NT$15k–20k/mo + tuition', batch: 1, category: 'Scholarships' },
+  { to: '/scholarships/stipendium-hungaricum-scholarship-hungary', label: 'Stipendium Hungaricum (Hungary)', meta: '100% tuition + dorm', batch: 1, category: 'Scholarships' },
+  { to: '/scholarships/gates-cambridge-scholarships', label: 'Gates Cambridge Scholarships', meta: '£21,000/yr + full fees', batch: 1, category: 'Scholarships' },
+  { to: '/scholarships/romanian-mfa-scholarships-for-foreign-citizens', label: 'Romanian MFA Scholarships', meta: '100% tuition + prep yr', batch: 1, category: 'Scholarships' },
+  { to: '/scholarships/global-korea-scholarship-gks', label: 'Global Korea Scholarship (GKS)', meta: 'KRW 1M–1.5M/mo + flights', batch: 1, category: 'Scholarships' },
+  { to: '/universities/american-university-in-cairo', label: 'American University in Cairo (AUC) Fees', meta: '$700–$735/credit', batch: 1, category: 'Universities' },
+  { to: '/universities/unam-mexico', label: 'UNAM Mexico Tuition & Admissions', meta: 'Public charter CDMX', batch: 1, category: 'Universities' },
+  { to: '/universities/mahidol-university', label: 'Mahidol University & MUIC Fees', meta: '$5.7k–$14.9k/yr est.', batch: 1, category: 'Universities' },
+  { to: '/universities/lund-university', label: 'Lund University Sweden & Visa', meta: 'Free EU · non-EU aid', batch: 1, category: 'Universities' },
+  { to: '/universities/charles-university', label: 'Charles University Prague Fees', meta: '$7k–$14.6k/yr est.', batch: 1, category: 'Universities' },
+  { to: '/universities/nazarbayev-university', label: 'Nazarbayev University Astana', meta: 'English-medium · grants', batch: 1, category: 'Universities' },
+  { to: '/universities/korea-university-seoul', label: 'Korea University Seoul (SKY)', meta: 'GKS eligible · Seoul', batch: 1, category: 'Universities' },
+  { to: '/universities/university-of-cambridge', label: 'University of Cambridge Tuition Fees', meta: '£29,052–£70,554/yr UG', batch: 1, category: 'Universities' },
+  { to: '/courses/unimelb-master-of-business-administration', label: 'Melbourne MBA (MBS) Fees & GMAT', meta: 'AUD $120,384 total', batch: 1, category: 'Courses' },
+  { to: '/courses/hse-msc-data-science', label: 'HSE University MSc Data Science', meta: '2 yrs · English · Moscow', batch: 1, category: 'Courses' },
+  { to: '/courses/unibo-msc-artificial-intelligence', label: 'University of Bologna MSc AI (120 ECTS)', meta: 'English · MAECI aid', batch: 1, category: 'Courses' },
+  { to: '/countries/germany', label: 'Study in Germany & €11,904 Blocked Account', meta: '€0 public tuition', batch: 1, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/netherlands', label: 'Netherlands Student Visa & NL Scholarship', meta: '€228 IND · Zoekjaar', batch: 1, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/singapore', label: 'Study in Singapore & Student’s Pass', meta: 'SOLAR+ · MOE Grant', batch: 1, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/sweden', label: 'Sweden Study Visa & Residence Permit', meta: 'SEK 10,584/mo funds', batch: 1, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/slovakia', label: 'Slovakia Student Visa & SAIA NSP', meta: 'EU 2016/801 · €470+/mo', batch: 1, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/gibraltar', label: 'Study in Gibraltar & Living Costs', meta: '£9,750–£13,500/yr', batch: 1, category: 'Visa, Costs & Recognition' },
+];
+
 export const TRENDING_2026_GROUPS: Array<{
   heading: string;
   items: Array<{ to: string; label: string; meta: string }>;
-}> = [
-  {
-    heading: 'Scholarships',
-    items: [
-      { to: '/scholarships/mauritius-africa-scholarship-scheme-mass', label: 'MASS Scholarship (Mauritius-Africa)', meta: 'MUR 16,500/mo + flights' },
-      { to: '/scholarships/turkiye-burslari-turkish-government-scholarships', label: 'Türkiye Bursları (Turkish Gov)', meta: 'Full tuition + flights' },
-      { to: '/scholarships/moe-taiwan-scholarship', label: 'MOE Taiwan Scholarship 2026–2027', meta: 'NT$15k–20k/mo + tuition' },
-      { to: '/scholarships/stipendium-hungaricum-scholarship-hungary', label: 'Stipendium Hungaricum (Hungary)', meta: '100% tuition + dorm' },
-      { to: '/scholarships/gates-cambridge-scholarships', label: 'Gates Cambridge Scholarships', meta: '£21,000/yr + full fees' },
-      { to: '/scholarships/romanian-mfa-scholarships-for-foreign-citizens', label: 'Romanian MFA Scholarships', meta: '100% tuition + prep yr' },
-      { to: '/scholarships/global-korea-scholarship-gks', label: 'Global Korea Scholarship (GKS)', meta: 'KRW 1M–1.5M/mo + flights' },
-    ],
-  },
-  {
-    heading: 'Universities',
-    items: [
-      { to: '/universities/american-university-in-cairo', label: 'American University in Cairo (AUC) Fees', meta: '$700–$735/credit' },
-      { to: '/universities/unam-mexico', label: 'UNAM Mexico Tuition & Admissions', meta: 'Public charter CDMX' },
-      { to: '/universities/mahidol-university', label: 'Mahidol University & MUIC Fees', meta: '$5.7k–$14.9k/yr est.' },
-      { to: '/universities/lund-university', label: 'Lund University Sweden & Visa', meta: 'Free EU · non-EU aid' },
-      { to: '/universities/charles-university', label: 'Charles University Prague Fees', meta: '$7k–$14.6k/yr est.' },
-      { to: '/universities/nazarbayev-university', label: 'Nazarbayev University Astana', meta: 'English-medium · grants' },
-      { to: '/universities/korea-university-seoul', label: 'Korea University Seoul (SKY)', meta: 'GKS eligible · Seoul' },
-      { to: '/universities/university-of-cambridge', label: 'University of Cambridge Tuition Fees', meta: '£29,052–£70,554/yr UG' },
-    ],
-  },
-  {
-    heading: 'Courses',
-    items: [
-      { to: '/courses/unimelb-master-of-business-administration', label: 'Melbourne MBA (MBS) Fees & GMAT', meta: 'AUD $120,384 total' },
-      { to: '/courses/hse-msc-data-science', label: 'HSE University MSc Data Science', meta: '2 yrs · English · Moscow' },
-      { to: '/courses/unibo-msc-artificial-intelligence', label: 'University of Bologna MSc AI (120 ECTS)', meta: 'English · MAECI aid' },
-    ],
-  },
-  {
-    heading: 'Visa Destinations',
-    items: [
-      { to: '/countries/germany', label: 'Study in Germany & €11,904 Blocked Account', meta: '€0 public tuition' },
-      { to: '/countries/netherlands', label: 'Netherlands Student Visa & NL Scholarship', meta: '€228 IND · Zoekjaar' },
-      { to: '/countries/singapore', label: 'Study in Singapore & Student’s Pass', meta: 'SOLAR+ · MOE Grant' },
-      { to: '/countries/sweden', label: 'Sweden Study Visa & Residence Permit', meta: 'SEK 10,584/mo funds' },
-      { to: '/countries/slovakia', label: 'Slovakia Student Visa & SAIA NSP', meta: 'EU 2016/801 · €470+/mo' },
-      { to: '/countries/gibraltar', label: 'Study in Gibraltar & Living Costs', meta: '£9,750–£13,500/yr' },
-    ],
-  },
-];
+}> = (
+  ['Scholarships', 'Universities', 'Courses', 'Visa, Costs & Recognition'] as const
+).map((heading) => ({
+  heading,
+  items: TRENDING_2026_ITEMS.filter((i) => i.category === heading).map(({ to, label, meta }) => ({
+    to,
+    label,
+    meta,
+  })),
+}));
