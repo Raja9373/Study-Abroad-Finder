@@ -122,8 +122,8 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/((?!api/|assets/|robots\\.txt$|sitemap\\.xml$|sitemap-index\\.xml$|sitemap-[a-z-]+\\.xml$|ads\\.txt$|cpanel(?:/|$)|whm(?:/|$)|webmail(?:/|$)|cgi-bin(?:/|$)|wp-admin(?:/|$)|wp-login\\.php(?:/|$)|wp-content(?:/|$)|wp-includes(?:/|$)|xmlrpc\\.php(?:/|$)).*)",
-      "destination": "/index.html"
+      "source": "/((?!api/|assets/|robots\\.txt$|sitemap\\.xml$|sitemap-index\\.xml$|sitemap-[a-z-]+\\.xml$|ads\\.txt$|favicon\\.svg$|site\\.webmanifest$|link-health-report\\.json$|404\\.html$|cpanel(?:/|$)|whm(?:/|$)|webmail(?:/|$)|cgi-bin(?:/|$)|wp-admin(?:/|$)|wp-login\\.php(?:/|$)|wp-content(?:/|$)|wp-includes(?:/|$)|xmlrpc\\.php(?:/|$)).+)",
+      "destination": "/api/render?__saf_path=/$1"
     }
   ],
   "headers": [

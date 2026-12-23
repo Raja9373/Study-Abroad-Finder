@@ -881,51 +881,67 @@ export function CountryDetailPage({ slug }: { slug: string }) {
           </div>
         )}
 
-        <div className="pt-4 border-t border-slate-100">
-          <h3 className="font-display font-semibold text-sm text-slate-950">
-            Bilateral Student Visa Pathways from Major Sending Countries to {country.name}
-          </h3>
-          <p className="mt-0.5 text-xs text-slate-600">
-            Country-specific credential attestation, APS/Apostille, proof-of-funds, and embassy student visa filing pathways paired with VisaApply.org immigration corridors.
-          </p>
-          <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            {MAJOR_SENDING_CORRIDOR_ORIGINS.filter((o) => o.id !== country.id).map((orig) => (
-              <div
-                key={orig.id}
-                className="border border-slate-200 rounded-md p-3 bg-slate-50/70 flex flex-col justify-between gap-2"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-slate-950">
-                      {orig.name} ({orig.id}) → {country.name} ({country.id})
-                    </span>
-                    <span className="font-mono text-[11px] text-blue-800">2026–2027 Corridor</span>
+        {isFullDepthCountry ? (
+          <div className="pt-4 border-t border-slate-100">
+            <h3 className="font-display font-semibold text-sm text-slate-950">
+              Bilateral Student Visa Pathways from Major Sending Countries to {country.name}
+            </h3>
+            <p className="mt-0.5 text-xs text-slate-600">
+              Country-specific credential attestation, APS/Apostille, proof-of-funds, and embassy student visa filing pathways paired with VisaApply.org immigration corridors.
+            </p>
+            <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              {MAJOR_SENDING_CORRIDOR_ORIGINS.filter((o) => o.id !== country.id).map((orig) => (
+                <div
+                  key={orig.id}
+                  className="border border-slate-200 rounded-md p-3 bg-slate-50/70 flex flex-col justify-between gap-2"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-950">
+                        {orig.name} ({orig.id}) → {country.name} ({country.id})
+                      </span>
+                      <span className="font-mono text-[11px] text-blue-800">2026–2027 Corridor</span>
+                    </div>
+                    <p className="mt-1 text-slate-600 leading-relaxed">
+                      {orig.complianceHighlight(country.id, country.name)}
+                    </p>
                   </div>
-                  <p className="mt-1 text-slate-600 leading-relaxed">
-                    {orig.complianceHighlight(country.id, country.name)}
-                  </p>
+                  <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 font-semibold">
+                    <Link
+                      to={`/routes/${orig.slug}-to-${country.slug}`}
+                      className="text-blue-700 hover:underline"
+                    >
+                      {orig.name} to {country.name} Route Guide →
+                    </Link>
+                    <a
+                      href={`https://www.visaapply.org/immigration/${country.id.toLowerCase()}/student`}
+                      target="_blank"
+                      rel="noopener"
+                      className="inline-flex items-center gap-1 text-slate-700 hover:text-blue-700 hover:underline"
+                    >
+                      <span>VisaApply.org ({orig.id}→{country.id})</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
-                <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 font-semibold">
-                  <Link
-                    to={`/routes/${orig.slug}-to-${country.slug}`}
-                    className="text-blue-700 hover:underline"
-                  >
-                    {orig.name} to {country.name} Route Guide →
-                  </Link>
-                  <a
-                    href={`https://www.visaapply.org/immigration/${country.id.toLowerCase()}/student`}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex items-center gap-1 text-slate-700 hover:text-blue-700 hover:underline"
-                  >
-                    <span>VisaApply.org ({orig.id}→{country.id})</span>
-                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <p className="text-slate-600">
+              Explore full-depth student visa corridors and statutory proof-of-funds rules across our 50 verified core study destinations.
+            </p>
+            <div className="flex flex-wrap gap-3 font-semibold">
+              <Link to="/visa" className="text-blue-700 hover:underline">
+                Verified Visa &amp; Route Finder →
+              </Link>
+              <Link to="/countries" className="text-slate-700 hover:underline">
+                All Verified Destinations →
+              </Link>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* People Also Ask (PAA) Accordion + FAQPage Schema */}

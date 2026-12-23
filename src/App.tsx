@@ -1,45 +1,138 @@
+import { Suspense, lazy } from 'react';
 import { Layout } from '@/src/components/Layout';
 import { SeoHead } from '@/src/components/SeoHead';
 import { RouterProvider, useRouter, Link } from '@/src/lib/router';
-import { HomePage } from '@/src/pages/HomePage';
-import { CountriesPage } from '@/src/pages/CountriesPage';
-import { CountryDetailPage } from '@/src/pages/CountryDetailPage';
-import { RoutePage } from '@/src/pages/RoutePage';
-import { ComparePage } from '@/src/pages/ComparePage';
-import { ToolsPage } from '@/src/pages/ToolsPage';
-import { DataAuditPage } from '@/src/pages/DataAuditPage';
-import { UniversitiesPage } from '@/src/pages/UniversitiesPage';
-import { UniversityDetailPage } from '@/src/pages/UniversityDetailPage';
-import { CoursesPage } from '@/src/pages/CoursesPage';
-import { CourseDetailPage } from '@/src/pages/CourseDetailPage';
-import { ScholarshipsPage } from '@/src/pages/ScholarshipsPage';
-import { ScholarshipDetailPage } from '@/src/pages/ScholarshipDetailPage';
-import { ScholarshipEligibilityPage } from '@/src/pages/ScholarshipEligibilityPage';
-import { DeadlinesPage } from '@/src/pages/DeadlinesPage';
-import { AdmissionsEligibilityPage } from '@/src/pages/AdmissionsEligibilityPage';
-import { ProofOfFundsPage } from '@/src/pages/ProofOfFundsPage';
-import { LanguageRequirementsPage } from '@/src/pages/LanguageRequirementsPage';
-import { LivingCostsPage } from '@/src/pages/LivingCostsPage';
-import { StudentWorkRightsPage } from '@/src/pages/StudentWorkRightsPage';
-import { VisaModulePage } from '@/src/pages/ModuleHubPages';
-import { FinderPage } from '@/src/pages/FinderPage';
-import { PostStudyWorkPage } from '@/src/pages/PostStudyWorkPage';
-import { JobsSalariesPage } from '@/src/pages/JobsSalariesPage';
-import { CitizenshipFamilyPage, PrPathwaysPage } from '@/src/pages/PrCitizenshipFamilyPage';
-import {
-  DegreeRecognitionPage,
-  ExchangeResearchPage,
-} from '@/src/pages/DegreeRecognitionExchangePage';
-import { KnowledgeCentrePage } from '@/src/pages/KnowledgeCentrePage';
-import { EvergreenGuidesPage } from '@/src/pages/EvergreenGuidesPage';
-import {
-  AboutPage,
-  AffiliateDisclosurePage,
-  ContactPage,
-  MethodologyPage,
-  PrivacyPolicyPage,
-  TermsOfUsePage,
-} from '@/src/pages/TrustLegalPages';
+
+const HomePage = lazy(() =>
+  import('@/src/pages/HomePage').then((m) => ({ default: m.HomePage }))
+);
+const CountriesPage = lazy(() =>
+  import('@/src/pages/CountriesPage').then((m) => ({ default: m.CountriesPage }))
+);
+const CountryDetailPage = lazy(() =>
+  import('@/src/pages/CountryDetailPage').then((m) => ({ default: m.CountryDetailPage }))
+);
+const RoutePage = lazy(() =>
+  import('@/src/pages/RoutePage').then((m) => ({ default: m.RoutePage }))
+);
+const ComparePage = lazy(() =>
+  import('@/src/pages/ComparePage').then((m) => ({ default: m.ComparePage }))
+);
+const ToolsPage = lazy(() =>
+  import('@/src/pages/ToolsPage').then((m) => ({ default: m.ToolsPage }))
+);
+const DataAuditPage = lazy(() =>
+  import('@/src/pages/DataAuditPage').then((m) => ({ default: m.DataAuditPage }))
+);
+const UniversitiesPage = lazy(() =>
+  import('@/src/pages/UniversitiesPage').then((m) => ({ default: m.UniversitiesPage }))
+);
+const UniversityDetailPage = lazy(() =>
+  import('@/src/pages/UniversityDetailPage').then((m) => ({ default: m.UniversityDetailPage }))
+);
+const CoursesPage = lazy(() =>
+  import('@/src/pages/CoursesPage').then((m) => ({ default: m.CoursesPage }))
+);
+const CourseDetailPage = lazy(() =>
+  import('@/src/pages/CourseDetailPage').then((m) => ({ default: m.CourseDetailPage }))
+);
+const ScholarshipsPage = lazy(() =>
+  import('@/src/pages/ScholarshipsPage').then((m) => ({ default: m.ScholarshipsPage }))
+);
+const ScholarshipDetailPage = lazy(() =>
+  import('@/src/pages/ScholarshipDetailPage').then((m) => ({ default: m.ScholarshipDetailPage }))
+);
+const ScholarshipEligibilityPage = lazy(() =>
+  import('@/src/pages/ScholarshipEligibilityPage').then((m) => ({
+    default: m.ScholarshipEligibilityPage,
+  }))
+);
+const DeadlinesPage = lazy(() =>
+  import('@/src/pages/DeadlinesPage').then((m) => ({ default: m.DeadlinesPage }))
+);
+const AdmissionsEligibilityPage = lazy(() =>
+  import('@/src/pages/AdmissionsEligibilityPage').then((m) => ({
+    default: m.AdmissionsEligibilityPage,
+  }))
+);
+const ProofOfFundsPage = lazy(() =>
+  import('@/src/pages/ProofOfFundsPage').then((m) => ({ default: m.ProofOfFundsPage }))
+);
+const LanguageRequirementsPage = lazy(() =>
+  import('@/src/pages/LanguageRequirementsPage').then((m) => ({
+    default: m.LanguageRequirementsPage,
+  }))
+);
+const LivingCostsPage = lazy(() =>
+  import('@/src/pages/LivingCostsPage').then((m) => ({ default: m.LivingCostsPage }))
+);
+const StudentWorkRightsPage = lazy(() =>
+  import('@/src/pages/StudentWorkRightsPage').then((m) => ({ default: m.StudentWorkRightsPage }))
+);
+const VisaModulePage = lazy(() =>
+  import('@/src/pages/ModuleHubPages').then((m) => ({ default: m.VisaModulePage }))
+);
+const FinderPage = lazy(() =>
+  import('@/src/pages/FinderPage').then((m) => ({ default: m.FinderPage }))
+);
+const PostStudyWorkPage = lazy(() =>
+  import('@/src/pages/PostStudyWorkPage').then((m) => ({ default: m.PostStudyWorkPage }))
+);
+const JobsSalariesPage = lazy(() =>
+  import('@/src/pages/JobsSalariesPage').then((m) => ({ default: m.JobsSalariesPage }))
+);
+const CitizenshipFamilyPage = lazy(() =>
+  import('@/src/pages/PrCitizenshipFamilyPage').then((m) => ({
+    default: m.CitizenshipFamilyPage,
+  }))
+);
+const PrPathwaysPage = lazy(() =>
+  import('@/src/pages/PrCitizenshipFamilyPage').then((m) => ({ default: m.PrPathwaysPage }))
+);
+const DegreeRecognitionPage = lazy(() =>
+  import('@/src/pages/DegreeRecognitionExchangePage').then((m) => ({
+    default: m.DegreeRecognitionPage,
+  }))
+);
+const ExchangeResearchPage = lazy(() =>
+  import('@/src/pages/DegreeRecognitionExchangePage').then((m) => ({
+    default: m.ExchangeResearchPage,
+  }))
+);
+const KnowledgeCentrePage = lazy(() =>
+  import('@/src/pages/KnowledgeCentrePage').then((m) => ({ default: m.KnowledgeCentrePage }))
+);
+const EvergreenGuidesPage = lazy(() =>
+  import('@/src/pages/EvergreenGuidesPage').then((m) => ({ default: m.EvergreenGuidesPage }))
+);
+const AboutPage = lazy(() =>
+  import('@/src/pages/TrustLegalPages').then((m) => ({ default: m.AboutPage }))
+);
+const AffiliateDisclosurePage = lazy(() =>
+  import('@/src/pages/TrustLegalPages').then((m) => ({ default: m.AffiliateDisclosurePage }))
+);
+const ContactPage = lazy(() =>
+  import('@/src/pages/TrustLegalPages').then((m) => ({ default: m.ContactPage }))
+);
+const MethodologyPage = lazy(() =>
+  import('@/src/pages/TrustLegalPages').then((m) => ({ default: m.MethodologyPage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('@/src/pages/TrustLegalPages').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsOfUsePage = lazy(() =>
+  import('@/src/pages/TrustLegalPages').then((m) => ({ default: m.TermsOfUsePage }))
+);
+
+function RouteLoadingFallback() {
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12" aria-busy="true">
+      <div className="h-7 w-72 bg-slate-100 rounded animate-pulse" />
+      <div className="mt-4 h-4 w-full max-w-2xl bg-slate-100 rounded animate-pulse" />
+      <div className="mt-2 h-4 w-2/3 bg-slate-100 rounded animate-pulse" />
+    </div>
+  );
+}
 
 function AppRoutes() {
   const { pathname } = useRouter();
@@ -153,7 +246,9 @@ export default function App() {
   return (
     <RouterProvider>
       <Layout>
-        <AppRoutes />
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <AppRoutes />
+        </Suspense>
       </Layout>
     </RouterProvider>
   );
