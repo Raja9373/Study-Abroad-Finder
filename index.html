@@ -83,8 +83,24 @@
           }
           document.documentElement.lang = resolved;
           document.documentElement.dir = resolved === 'ar' ? 'rtl' : 'ltr';
+          if (params.get('lang') || params.get('hl')) {
+            try { window.localStorage.setItem('saf_locale', resolved); } catch (_) {}
+          }
           var p = window.location.pathname || '/';
           if (p.length > 1) p = p.replace(/\/+$/, '');
+          if (
+            (params.has('lang') || params.has('hl') || params.has('sort') || params.has('filter')) &&
+            window.history &&
+            typeof window.history.replaceState === 'function'
+          ) {
+            params.delete('lang');
+            params.delete('hl');
+            params.delete('sort');
+            params.delete('filter');
+            var cleanQs = params.toString();
+            var nextBrowserUrl = (p === '/' ? '/' : p) + (cleanQs ? '?' + cleanQs : '') + (window.location.hash || '');
+            window.history.replaceState({}, '', nextBrowserUrl);
+          }
           var cleanUrl = 'https://www.studyabroadfinder.com' + (p === '/' ? '/' : p);
           var canon = document.querySelector('link[rel="canonical"]');
           if (canon) canon.setAttribute('href', cleanUrl);

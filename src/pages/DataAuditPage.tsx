@@ -84,7 +84,7 @@ const LAUNCH_CERTIFICATION_RULES: Array<{ id: string; rule: string; evidence: st
   { id: 'R09', rule: '15 Public Student Calculators, Knowledge Centre & 16 Evergreen Guides', evidence: '15 client-side calculators + 15 handbook guides + 16 evergreen official-source study guides' },
   { id: 'R10', rule: 'Google AdSense ads.txt & 6 Legal / Trust Pages', evidence: 'public/ads.txt + /about, /methodology, /privacy-policy, /terms-of-use, /affiliate-disclosure, /contact' },
   { id: 'R11', rule: 'Collapsible AdSlot Governance', evidence: 'Ad containers collapse to 0px when unfilled; excluded from legal & empty states' },
-  { id: 'R12', rule: 'Multilingual hreflang (en, zh-CN, zh-TW, es, de, ar, pt, fr, no, da, sv, hi, x-default)', evidence: 'Dynamic self-referencing canonical, 12-locale hreflang, OpenGraph, Twitter & JSON-LD' },
+  { id: 'R12', rule: '12-Locale UI Switching & Parameter-Free Canonical / hreflang (en, x-default)', evidence: 'Dynamic self-referencing www canonical, parameter-free en/x-default hreflang, 12-locale client UI switcher without ?lang= URLs, OpenGraph, Twitter & JSON-LD' },
   { id: 'R13', rule: 'Automated Weekly Zero-Key Link Audit Pipeline', evidence: 'Sunday 02:30 UTC GitHub Actions workflow + public/link-health-report.json' },
   { id: 'R14', rule: 'Dynamic XML Sitemap & Robots.txt', evidence: 'scripts/generate-sitemap.mjs indexing countries, unis, courses, grants, guides & trust pages' },
   { id: 'R15', rule: 'Vercel SPA Deep-Link Routing Integrity', evidence: 'vercel.json rewrite rule preventing 404s on direct dynamic deep links' },

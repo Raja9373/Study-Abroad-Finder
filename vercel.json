@@ -30,6 +30,46 @@
   ],
   "rewrites": [
     {
+      "source": "/((?!api/|assets/).*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang"
+        }
+      ],
+      "destination": "/api/strip-lang?__saf_path=/$1"
+    },
+    {
+      "source": "/((?!api/|assets/).*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "hl"
+        }
+      ],
+      "destination": "/api/strip-lang?__saf_path=/$1"
+    },
+    {
+      "source": "/((?!api/|assets/).*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "sort"
+        }
+      ],
+      "destination": "/api/strip-lang?__saf_path=/$1"
+    },
+    {
+      "source": "/((?!api/|assets/).*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "filter"
+        }
+      ],
+      "destination": "/api/strip-lang?__saf_path=/$1"
+    },
+    {
       "source": "/cpanel",
       "destination": "/api/gone"
     },
