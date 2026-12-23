@@ -4,7 +4,7 @@ import { ALL_COUNTRIES } from '@/src/data/countries/registry';
 import { resolveRouteIntelligence } from '@/src/data/visaRules';
 import { Link, useRouter } from '@/src/lib/router';
 import { buildLocalizedRouteSeo, getEntityUiStrings } from '@/src/lib/i18n';
-import { usePageSeo } from '@/src/lib/seo';
+import { isFullDepthVerifiedCountry, usePageSeo } from '@/src/lib/seo';
 import { buildRoutePaaFaqs } from '@/src/lib/seoContent';
 import { COUNTRY_SNAPSHOTS, ROUTE_SEO_OVERRIDES } from '@/src/lib/gscStrikingDistance';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
@@ -58,10 +58,14 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
         description: 'Explore all 61,752 origin-to-destination study abroad routes across 249 ISO-3166 countries.',
       };
 
+  const isFullDepthDest = resolved ? isFullDepthVerifiedCountry(resolved.destination) : false;
+
   usePageSeo({
     title: localizedRouteSeo.title,
     description: localizedRouteSeo.description,
     canonicalPath: `/routes/${routeSlug}`,
+    noindex: !resolved || !isFullDepthDest,
+    robots: !resolved ? 'noindex, nofollow' : isFullDepthDest ? 'index, follow' : 'noindex, follow',
     jsonLd: resolved
       ? [
           {
@@ -346,7 +350,9 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
         </section>
       )}
 
-      <AdSlot slotId="route-detail-inline" format="inline" />
+      {isFullDepthDest && Boolean(tier1Profile) && Boolean(rule.officialVisaPortalUrl) && (
+        <AdSlot slotId="route-detail-inline" format="inline" />
+      )}
 
       {/* Proof of Funds */}
       <section className="mt-6 border border-slate-200 rounded-lg p-5 bg-white">

@@ -5,14 +5,14 @@
  * typed TypeScript registries via tsx:
  *  - Core static & legal trust routes (15, including /guides)
  *  - All 20 platform module hub routes (18 unique)
- *  - 249 Officially Verified country hubs (/countries/:slug) — 100% ISO-3166 coverage
- *  - 280 verified university profiles (/universities/:slug)
- *  - 560 verified degree courses (/courses/:slug)
+ *  - 50 Full-Depth Officially Verified country hubs (/countries/:slug) with visa & PoF rules
+ *  - 350 verified university profiles (/universities/:slug)
+ *  - 700 verified degree courses (/courses/:slug)
  *  - 150 verified scholarships (/scholarships/:slug)
- *  - 269 student city cost-of-living profiles (/costs/:cityId) covering all 249 countries
+ *  - 70 student city cost-of-living profiles (/costs/:cityId) covering the 50 full-depth hubs
  *  - 15 student knowledge centre guides (/knowledge-centre/:slug)
- *  - 10 evergreen official-source study guides (/guides/:slug)
- *  - 992 verified origin-to-destination visa route guides (/routes/:origin-to-:dest)
+ *  - 16 evergreen official-source study guides (/guides/:slug)
+ *  - Verified origin-to-destination visa route guides strictly to the 50 full-depth hubs
  */
 
 import fs from 'node:fs';
@@ -33,19 +33,30 @@ import { ALL_COUNTRIES } from './src/data/countries/registry.ts';
 import { VERIFIED_INSTITUTIONS, VERIFIED_COURSES } from './src/data/institutions.ts';
 import { VERIFIED_SCHOLARSHIPS } from './src/data/scholarships.ts';
 import { CITY_LIVING_COSTS } from './src/data/visaRules.ts';
+import { TIER_1_VISA_BY_COUNTRY_ID } from './src/data/immigration/visaRules.ts';
+import { PROOF_OF_FUNDS_BY_COUNTRY_ID } from './src/data/immigration/proofOfFunds.ts';
 import { KNOWLEDGE_GUIDES } from './src/data/postStudy/knowledgeCentre.ts';
 import { EVERGREEN_GUIDES } from './src/data/postStudy/evergreenGuides.ts';
 import { CORE_MODULES } from './src/data/modules.ts';
 
-const verifiedCountries = ALL_COUNTRIES.filter((c) => c.verificationStatus === 'OFFICIALLY_VERIFIED');
+const verifiedCountries = ALL_COUNTRIES.filter(
+  (c) =>
+    c.verificationStatus === 'OFFICIALLY_VERIFIED' &&
+    Boolean(TIER_1_VISA_BY_COUNTRY_ID[c.id]) &&
+    Boolean(PROOF_OF_FUNDS_BY_COUNTRY_ID[c.id])
+);
+const verifiedCountryIds = new Set(verifiedCountries.map((c) => c.id));
+const filteredCityCosts = CITY_LIVING_COSTS.filter((c) => verifiedCountryIds.has(c.countryId));
 
 console.log(JSON.stringify({
   modulePaths: CORE_MODULES.map((m) => m.path),
   verifiedCountrySlugs: verifiedCountries.map((c) => c.slug),
+  excludedCountryCount: ALL_COUNTRIES.length - verifiedCountries.length,
+  excludedCityCount: CITY_LIVING_COSTS.length - filteredCityCosts.length,
   uniSlugs: VERIFIED_INSTITUTIONS.map((u) => u.slug),
   courseSlugs: VERIFIED_COURSES.map((c) => c.slug),
   scholarshipSlugs: VERIFIED_SCHOLARSHIPS.map((s) => s.slug),
-  cityCostIds: CITY_LIVING_COSTS.map((c) => c.id),
+  cityCostIds: filteredCityCosts.map((c) => c.id),
   guideSlugs: KNOWLEDGE_GUIDES.map((g) => g.slug),
   evergreenGuideSlugs: EVERGREEN_GUIDES.map((g) => g.slug),
 }));
@@ -62,6 +73,8 @@ function buildSitemap() {
   const {
     modulePaths,
     verifiedCountrySlugs,
+    excludedCountryCount,
+    excludedCityCount,
     uniSlugs,
     courseSlugs,
     scholarshipSlugs,
@@ -69,6 +82,7 @@ function buildSitemap() {
     guideSlugs,
     evergreenGuideSlugs,
   } = extractRegistryRoutes();
+  const verifiedCountrySlugSet = new Set(verifiedCountrySlugs);
 
   const staticRoutes = [
     { path: '/', priority: '1.0', changefreq: 'weekly' },
@@ -108,7 +122,7 @@ function buildSitemap() {
   ];
   for (const orig of additionalSendingOrigins) {
     for (const dest of top30DestSlugs) {
-      if (orig !== dest) {
+      if (orig !== dest && verifiedCountrySlugSet.has(dest)) {
         const corridor = `/routes/${orig}-to-${dest}`;
         if (!routePaths.includes(corridor)) {
           routePaths.push(corridor);
@@ -132,7 +146,8 @@ function buildSitemap() {
     '/routes/pakistan-to-india',
   ];
   for (const corridorPath of featuredGscCorridors) {
-    if (!routePaths.includes(corridorPath)) {
+    const destSlug = corridorPath.replace('/routes/', '').split('-to-').slice(1).join('-to-');
+    if (verifiedCountrySlugSet.has(destSlug) && !routePaths.includes(corridorPath)) {
       routePaths.push(corridorPath);
     }
   }
@@ -217,7 +232,8 @@ function buildSitemap() {
   console.log(
     `[generate-sitemap] Wrote ${allEntries.length} canonical URLs across 6 chunked sitemaps + sitemap-index.xml ` +
       `(core=${chunks.core.length}, countries=${chunks.countries.length}, universities=${chunks.universities.length}, ` +
-      `courses=${chunks.courses.length}, scholarships=${chunks.scholarships.length}, routes=${chunks.routes.length})`
+      `courses=${chunks.courses.length}, scholarships=${chunks.scholarships.length}, routes=${chunks.routes.length}, ` +
+      `excludedCountries=${excludedCountryCount}, excludedCities=${excludedCityCount})`
   );
 }
 

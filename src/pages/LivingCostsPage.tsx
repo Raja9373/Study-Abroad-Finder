@@ -5,6 +5,7 @@ import { CITY_LIVING_COSTS } from '@/src/data/studentLife/livingCostsAndWork';
 import { Link, useRouter } from '@/src/lib/router';
 import { buildLocalizedCitySeo, getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
+import { isFullDepthVerifiedCountry } from '@/src/lib/seo';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
 import { getGscSeoOverride } from '@/src/data/seoOverrides';
 import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
@@ -18,6 +19,7 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
     [citySlug]
   );
   const matchedCountry = matchedCity ? COUNTRIES_BY_ID[matchedCity.countryId] : undefined;
+  const isFullDepthCityCountry = matchedCountry ? isFullDepthVerifiedCountry(matchedCountry) : true;
 
   const [countryFilter, setCountryFilter] = useState(matchedCity?.countryId ?? 'ALL');
   const [cityA, setCityA] = useState(matchedCity?.id ?? 'city-de-munich');
@@ -105,6 +107,8 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
         title={citySeo ? citySeo.title : hubCostsMeta.title}
         description={citySeo ? citySeo.description : hubCostsMeta.description}
         canonicalPath={matchedCity ? `/costs/${matchedCity.id}` : '/costs'}
+        noindex={Boolean(matchedCity) && !isFullDepthCityCountry}
+        robots={matchedCity && !isFullDepthCityCountry ? 'noindex, follow' : 'index, follow'}
         jsonLd={jsonLdPayload}
       />
 

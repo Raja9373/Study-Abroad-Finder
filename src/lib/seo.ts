@@ -3,6 +3,8 @@ import { ALL_COUNTRIES } from '@/src/data/countries/registry';
 import { VERIFIED_COURSES, VERIFIED_INSTITUTIONS } from '@/src/data/institutions';
 import { VERIFIED_SCHOLARSHIPS } from '@/src/data/scholarships';
 import { CITY_LIVING_COSTS } from '@/src/data/studentLife/livingCostsAndWork';
+import { TIER_1_VISA_BY_COUNTRY_ID } from '@/src/data/immigration/visaRules';
+import { PROOF_OF_FUNDS_BY_COUNTRY_ID } from '@/src/data/immigration/proofOfFunds';
 import { CORE_MODULES } from '@/src/data/modules';
 import { KNOWLEDGE_GUIDES } from '@/src/data/postStudy/knowledgeCentre';
 import { EVERGREEN_GUIDES } from '@/src/data/postStudy/evergreenGuides';
@@ -16,7 +18,24 @@ export interface SeoConfig {
   description: string;
   canonicalPath?: string;
   noindex?: boolean;
+  robots?: 'index, follow' | 'noindex, follow' | 'noindex, nofollow';
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+/**
+ * Returns true only for destinations that carry full, officially verified
+ * visa rules AND statutory proof-of-funds thresholds (50 high-value core hubs).
+ * Remaining thin country/route records remain browsable for users but are marked
+ * `noindex, follow` with ads disabled to protect AdSense & search quality.
+ */
+export function isFullDepthVerifiedCountry(
+  country?: { id: string; verificationStatus?: string } | null
+): boolean {
+  if (!country || country.verificationStatus !== 'OFFICIALLY_VERIFIED') return false;
+  return Boolean(
+    TIER_1_VISA_BY_COUNTRY_ID[country.id] &&
+      PROOF_OF_FUNDS_BY_COUNTRY_ID[country.id]
+  );
 }
 
 export const TRUST_LEGAL_PATHS = [
@@ -61,7 +80,7 @@ function upsertMeta(attr: 'name' | 'property', key: string, value: string) {
   el.setAttribute('content', value);
 }
 
-export function usePageSeo({ title, description, canonicalPath, noindex = false, jsonLd }: SeoConfig) {
+export function usePageSeo({ title, description, canonicalPath, noindex = false, robots, jsonLd }: SeoConfig) {
   const { locale } = useRouter();
 
   useEffect(() => {
@@ -72,8 +91,11 @@ export function usePageSeo({ title, description, canonicalPath, noindex = false,
     document.documentElement.dir = localeCfg.dir;
     document.title = title;
 
+    const effectiveRobots = robots ?? (noindex ? 'noindex, nofollow' : 'index, follow');
+    const isNoindex = noindex || effectiveRobots.startsWith('noindex');
+
     upsertMeta('name', 'description', description);
-    upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
+    upsertMeta('name', 'robots', effectiveRobots);
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:site_name', SITE_NAME);
     upsertMeta('property', 'og:locale', OG_LOCALE_MAP[locale] ?? 'en_US');
@@ -106,7 +128,7 @@ export function usePageSeo({ title, description, canonicalPath, noindex = false,
       .forEach((el) => {
         el.remove();
       });
-    if (!noindex) {
+    if (!isNoindex) {
       for (const hreflangCode of ['en', 'x-default'] as const) {
         const alt = document.createElement('link');
         alt.setAttribute('rel', 'alternate');
@@ -149,7 +171,7 @@ export function usePageSeo({ title, description, canonicalPath, noindex = false,
       script.text = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-  }, [title, description, canonicalPath, noindex, jsonLd, locale]);
+  }, [title, description, canonicalPath, noindex, robots, jsonLd, locale]);
 }
 
 const TOP_ORIGIN_SLUGS = [
@@ -181,14 +203,16 @@ export function buildSitemapXml(baseUrl = SITE_URL): string {
     ...CORE_MODULES.map((m) => m.path),
   ];
 
-  const verifiedCountries = ALL_COUNTRIES.filter(
-    (c) => c.verificationStatus === 'OFFICIALLY_VERIFIED'
-  );
+  const verifiedCountries = ALL_COUNTRIES.filter((c) => isFullDepthVerifiedCountry(c));
+  const verifiedCountryIds = new Set(verifiedCountries.map((c) => c.id));
+  const verifiedCountrySlugs = new Set(verifiedCountries.map((c) => c.slug));
   const countryPaths = verifiedCountries.map((c) => `/countries/${c.slug}`);
   const universityPaths = VERIFIED_INSTITUTIONS.map((i) => `/universities/${i.slug}`);
   const coursePaths = VERIFIED_COURSES.map((c) => `/courses/${c.slug}`);
   const scholarshipPaths = VERIFIED_SCHOLARSHIPS.map((s) => `/scholarships/${s.slug}`);
-  const cityCostPaths = CITY_LIVING_COSTS.map((c) => `/costs/${c.id}`);
+  const cityCostPaths = CITY_LIVING_COSTS.filter((c) => verifiedCountryIds.has(c.countryId)).map(
+    (c) => `/costs/${c.id}`
+  );
   const guidePaths = KNOWLEDGE_GUIDES.map((g) => `/knowledge-centre/${g.slug}`);
   const evergreenGuidePaths = EVERGREEN_GUIDES.map((g) => `/guides/${g.slug}`);
 
@@ -212,7 +236,7 @@ export function buildSitemapXml(baseUrl = SITE_URL): string {
   ];
   for (const orig of additionalSendingOrigins) {
     for (const dest of top30DestSlugs) {
-      if (orig !== dest) {
+      if (orig !== dest && verifiedCountrySlugs.has(dest)) {
         const corridor = `/routes/${orig}-to-${dest}`;
         if (!topRoutePaths.includes(corridor)) {
           topRoutePaths.push(corridor);
@@ -236,7 +260,8 @@ export function buildSitemapXml(baseUrl = SITE_URL): string {
     '/routes/pakistan-to-india',
   ];
   for (const corridorPath of featuredGscCorridors) {
-    if (!topRoutePaths.includes(corridorPath)) {
+    const destSlug = corridorPath.replace('/routes/', '').split('-to-').slice(1).join('-to-');
+    if (verifiedCountrySlugs.has(destSlug) && !topRoutePaths.includes(corridorPath)) {
       topRoutePaths.push(corridorPath);
     }
   }

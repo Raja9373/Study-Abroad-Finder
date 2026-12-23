@@ -11,7 +11,7 @@ import { OFFICIAL_SOURCES } from '@/src/data/sources';
 import { CITY_LIVING_COSTS } from '@/src/data/visaRules';
 import { Link, useRouter } from '@/src/lib/router';
 import { buildLocalizedEntitySeo, getCountryDetailStrings } from '@/src/lib/i18n';
-import { usePageSeo } from '@/src/lib/seo';
+import { isFullDepthVerifiedCountry, usePageSeo } from '@/src/lib/seo';
 import { buildCountryPaaFaqs } from '@/src/lib/seoContent';
 import { getCountryRelevantGuides } from '@/src/lib/topicalCluster';
 import { COUNTRY_SEO_OVERRIDES, COUNTRY_SNAPSHOTS } from '@/src/lib/gscStrikingDistance';
@@ -33,6 +33,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
   const country = getCountryBySlug(slug);
   const [originSlug, setOriginSlug] = useState('india');
   const isVerifiedCountry = country?.verificationStatus === 'OFFICIALLY_VERIFIED';
+  const isFullDepthCountry = country ? isFullDepthVerifiedCountry(country) : false;
 
   const institutions = useMemo(
     () => (country ? VERIFIED_INSTITUTIONS.filter((i) => i.countryId === country.id) : []),
@@ -137,7 +138,8 @@ export function CountryDetailPage({ slug }: { slug: string }) {
     title: localizedSeo.title,
     description: localizedSeo.description,
     canonicalPath: country ? `/countries/${country.slug}` : '/countries',
-    noindex: !country,
+    noindex: !country || !isFullDepthCountry,
+    robots: !country ? 'noindex, nofollow' : isFullDepthCountry ? 'index, follow' : 'noindex, follow',
     jsonLd: country
       ? [
           {
@@ -601,7 +603,9 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <AdSlot slotId={`country-${country.id}-inline`} format="inline" />
+      {isFullDepthCountry && sources.length > 0 && (
+        <AdSlot slotId={`country-${country.id}-inline`} format="inline" />
+      )}
 
       {/* Verified Universities & Scholarships in this country */}
       {(institutions.length > 0 || scholarships.length > 0) && (

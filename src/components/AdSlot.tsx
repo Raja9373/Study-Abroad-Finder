@@ -28,9 +28,19 @@ export function AdSlot({ slotId, format = 'leaderboard', className = '' }: AdSlo
   const [isFilled, setIsFilled] = useState(false);
 
   const isExcluded = EXCLUDED_AD_PATHS.has(cleanPath);
+  const [isNoindexPage, setIsNoindexPage] = useState(false);
 
   useEffect(() => {
     if (isExcluded || typeof window === 'undefined') return;
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    const content = robotsMeta?.getAttribute('content') || '';
+    if (content.toLowerCase().includes('noindex')) {
+      setIsNoindexPage(true);
+      setIsFilled(false);
+      return;
+    }
+    setIsNoindexPage(false);
+
     const insEl = insRef.current;
     if (!insEl) return;
 
@@ -85,9 +95,9 @@ export function AdSlot({ slotId, format = 'leaderboard', className = '' }: AdSlo
       mutationObserver.disconnect();
       resizeObserver?.disconnect();
     };
-  }, [isExcluded, slotId]);
+  }, [isExcluded, cleanPath, slotId]);
 
-  if (isExcluded) return null;
+  if (isExcluded || isNoindexPage) return null;
 
   const heightClass =
     format === 'rectangle'
