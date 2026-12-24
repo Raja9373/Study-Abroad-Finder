@@ -6,6 +6,9 @@ import { Link, useRouter } from '@/src/lib/router';
 import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
+import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { FaqSection } from '@/src/components/FaqSection';
+import { getGscSeoOverride } from '@/src/data/seoOverrides';
 import type { ScholarshipFundingType, ScholarshipRecord } from '@/src/types/education';
 
 const HOST_CITIZEN_EXCLUSIONS: Record<string, string> = {
@@ -232,12 +235,42 @@ export function ScholarshipEligibilityPage() {
     subtitle: `Compare verified awards across Bachelor, Master, PhD, and Research fellowships and screen all ${VERIFIED_SCHOLARSHIPS.length} scholarships against your nationality and GPA profile.`,
   });
 
+  const gscOverride = getGscSeoOverride('/scholarships/eligibility');
+  const effectiveTitle = gscOverride?.title ?? hubMeta.title;
+  const effectiveDescription = gscOverride?.description ?? hubMeta.description;
+  const effectiveH1 = gscOverride?.h1 ?? hubMeta.h1;
+  const jsonLd: Array<Record<string, unknown>> = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Scholarships', item: 'https://www.studyabroadfinder.com/scholarships' },
+        { '@type': 'ListItem', position: 3, name: 'Eligibility Checker', item: 'https://www.studyabroadfinder.com/scholarships/eligibility' },
+      ],
+    },
+    ...(gscOverride
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: gscOverride.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+        ]
+      : []),
+  ];
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <SeoHead
-        title={hubMeta.title}
-        description={hubMeta.description}
+        title={effectiveTitle}
+        description={effectiveDescription}
         canonicalPath="/scholarships/eligibility"
+        jsonLd={jsonLd}
       />
 
       <div className="border-b border-slate-200 pb-6">
@@ -246,8 +279,14 @@ export function ScholarshipEligibilityPage() {
           <Link to="/scholarships" className="hover:underline">{ui.scholarships}</Link>
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
-          {hubMeta.h1}
+          {effectiveH1}
         </h1>
+        {gscOverride && (
+          <QuickAnswerBox
+            label={gscOverride.quickAnswerLabel}
+            answer={gscOverride.quickAnswer}
+          />
+        )}
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
           {hubMeta.subtitle}
         </p>
@@ -467,6 +506,13 @@ export function ScholarshipEligibilityPage() {
           );
         })}
       </div>
+
+      {gscOverride && (
+        <FaqSection
+          title="Frequently Asked Questions — Scholarship Eligibility"
+          faqs={gscOverride.faqs}
+        />
+      )}
 
       <MostSearchedGrid className="mt-10" />
     </div>

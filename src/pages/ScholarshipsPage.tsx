@@ -9,6 +9,9 @@ import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
+import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { FaqSection } from '@/src/components/FaqSection';
+import { getGscSeoOverride } from '@/src/data/seoOverrides';
 import type {
   ScholarshipEligibilityGroup,
   ScholarshipFundingType,
@@ -105,21 +108,48 @@ export function ScholarshipsPage({ fullyFundedOnly = false }: { fullyFundedOnly?
     intakeQuarter !== 'ALL';
 
   const fullyFundedCount = VERIFIED_SCHOLARSHIPS.filter((s) => s.fundingType === 'FULLY_FUNDED').length;
+  const gscOverride = fullyFundedOnly ? undefined : getGscSeoOverride('/scholarships');
   const hubMeta = getLocalizedHubMeta(
     fullyFundedOnly ? 'scholarships-fully-funded' : 'scholarships',
     locale,
     {
       title: fullyFundedOnly
         ? `Fully Funded Scholarships for International Students 2026–2027 (${fullyFundedCount} Awards) | StudyAbroadFinder.com`
-        : `Fully Funded & Government Scholarships 2026–2027 (${VERIFIED_SCHOLARSHIPS.length} Programs) | StudyAbroadFinder.com`,
-      description: `Explore ${VERIFIED_SCHOLARSHIPS.length} fully funded scholarships for international students 2026–2027, government scholarships without IELTS options, stipends, and official portals.`,
+        : (gscOverride?.title ?? `Fully Funded & Government Scholarships 2026–2027 (${VERIFIED_SCHOLARSHIPS.length} Programs) | StudyAbroadFinder.com`),
+      description:
+        gscOverride?.description ??
+        `Explore ${VERIFIED_SCHOLARSHIPS.length} fully funded scholarships for international students 2026–2027, government scholarships without IELTS options, stipends, and official portals.`,
       h1: fullyFundedOnly
         ? `Fully Funded Scholarships for International Students 2026–2027 (${fullyFundedCount} Awards)`
-        : `Global Scholarships & Government Fellowships 2026–2027 (${VERIFIED_SCHOLARSHIPS.length} Verified Awards)`,
+        : (gscOverride?.h1 ?? `Global Scholarships & Government Fellowships 2026–2027 (${VERIFIED_SCHOLARSHIPS.length} Verified Awards)`),
       subtitle:
         'Verified government, bilateral, and university scholarships—including programmes without separate IELTS where university MOI rules apply. Fully funded scholarships (tuition + living stipend) are explicitly separated from partial stipends and tuition discounts.',
     }
   );
+
+  const jsonLd: Array<Record<string, unknown>> = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Scholarships', item: `https://www.studyabroadfinder.com${fullyFundedOnly ? '/scholarships/fully-funded' : '/scholarships'}` },
+      ],
+    },
+    ...(gscOverride
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: gscOverride.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+        ]
+      : []),
+  ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -127,6 +157,7 @@ export function ScholarshipsPage({ fullyFundedOnly = false }: { fullyFundedOnly?
         title={hubMeta.title}
         description={hubMeta.description}
         canonicalPath={fullyFundedOnly ? '/scholarships/fully-funded' : '/scholarships'}
+        jsonLd={jsonLd}
       />
 
       <div className="border-b border-slate-200 pb-6">
@@ -136,6 +167,12 @@ export function ScholarshipsPage({ fullyFundedOnly = false }: { fullyFundedOnly?
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
           {hubMeta.h1}
         </h1>
+        {gscOverride && (
+          <QuickAnswerBox
+            label={gscOverride.quickAnswerLabel}
+            answer={gscOverride.quickAnswer}
+          />
+        )}
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
           {hubMeta.subtitle}
         </p>
@@ -400,6 +437,13 @@ export function ScholarshipsPage({ fullyFundedOnly = false }: { fullyFundedOnly?
           );
         })}
       </div>
+
+      {gscOverride && (
+        <FaqSection
+          title="Frequently Asked Questions — Global Scholarships 2026–2027"
+          faqs={gscOverride.faqs}
+        />
+      )}
 
       <MostSearchedGrid className="mt-10" />
     </div>

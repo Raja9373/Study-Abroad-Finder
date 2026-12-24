@@ -17,6 +17,8 @@ import { Link, useRouter } from '@/src/lib/router';
 import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
+import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { getGscSeoOverride } from '@/src/data/seoOverrides';
 import {
   GSC_EVERGREEN_GLOSSARY_FAQS,
   TrendingCorridorsAndGlossary,
@@ -98,12 +100,18 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
       scholarships: relatedScholarships,
     } = getGuideRelatedUniversitiesAndScholarships(guide.slug);
 
+    const gscOverride = getGscSeoOverride(`/guides/${guide.slug}`);
+    const effectiveTitle = gscOverride?.title ?? `${guide.title} | ${ui.guides} — StudyAbroadFinder.com`;
+    const effectiveDescription = gscOverride?.description ?? guide.summary;
+    const effectiveH1 = gscOverride?.h1 ?? guide.title;
+    const visibleFaqs = gscOverride?.faqs ?? guide.faqs;
+
     const jsonLd = [
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: guide.title,
-        description: guide.summary,
+        headline: effectiveH1,
+        description: effectiveDescription,
         datePublished: '2026-11-20',
         dateModified: guide.lastVerifiedDate,
         author: {
@@ -121,13 +129,16 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
       {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: [
-          ...guide.faqs,
-          ...GSC_EVERGREEN_GLOSSARY_FAQS.map((g) => ({
-            question: g.question,
-            answer: g.answer,
-          })),
-        ].map((faq) => ({
+        mainEntity: (gscOverride
+          ? visibleFaqs
+          : [
+              ...guide.faqs,
+              ...GSC_EVERGREEN_GLOSSARY_FAQS.map((g) => ({
+                question: g.question,
+                answer: g.answer,
+              })),
+            ]
+        ).map((faq) => ({
           '@type': 'Question',
           name: faq.question,
           acceptedAnswer: {
@@ -165,8 +176,8 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
     return (
       <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         <SeoHead
-          title={`${guide.title} | ${ui.guides} — StudyAbroadFinder.com`}
-          description={guide.summary}
+          title={effectiveTitle}
+          description={effectiveDescription}
           canonicalPath={`/guides/${guide.slug}`}
           jsonLd={jsonLd}
         />
@@ -195,8 +206,14 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
             </span>
           </div>
           <h1 className="mt-2 font-display font-bold text-2xl sm:text-3xl text-slate-950 leading-tight">
-            {guide.title}
+            {effectiveH1}
           </h1>
+          {gscOverride && (
+            <QuickAnswerBox
+              label={gscOverride.quickAnswerLabel}
+              answer={gscOverride.quickAnswer}
+            />
+          )}
           <p className="mt-3 text-base text-slate-700 leading-relaxed">
             {guide.summary}
           </p>
@@ -315,7 +332,7 @@ export function EvergreenGuidesPage({ slug }: { slug?: string }) {
             Frequently Asked Questions
           </h2>
           <div className="mt-4 space-y-4">
-            {guide.faqs.map((faq) => (
+            {visibleFaqs.map((faq) => (
               <div
                 key={faq.question}
                 className="border-b border-slate-100 pb-4 last:border-b-0 last:pb-0"

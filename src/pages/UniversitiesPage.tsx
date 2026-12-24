@@ -8,6 +8,9 @@ import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
+import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { FaqSection } from '@/src/components/FaqSection';
+import { getGscSeoOverride } from '@/src/data/seoOverrides';
 
 export function UniversitiesPage() {
   const { search, locale } = useRouter();
@@ -51,12 +54,37 @@ export function UniversitiesPage() {
     });
   }, [q, countryId, ownership, subject]);
 
+  const gscOverride = getGscSeoOverride('/universities');
   const hubMeta = getLocalizedHubMeta('universities', locale, {
-    title: `Global University Directory (${VERIFIED_INSTITUTIONS.length} Verified Institutions) — StudyAbroadFinder.com`,
-    description: `Explore government-recognized universities across ${institutionCountries.length} priority countries with official accreditation authorities, campuses, prospectus links, and verified degree catalogs.`,
-    h1: `Global University Directory (${VERIFIED_INSTITUTIONS.length} Verified Institutions)`,
+    title: gscOverride?.title ?? `Global University Directory (${VERIFIED_INSTITUTIONS.length} Verified Institutions) — StudyAbroadFinder.com`,
+    description: gscOverride?.description ?? `Explore government-recognized universities across ${institutionCountries.length} priority countries with official accreditation authorities, campuses, prospectus links, and verified degree catalogs.`,
+    h1: gscOverride?.h1 ?? `Global University Directory (${VERIFIED_INSTITUTIONS.length} Verified Institutions)`,
     subtitle: 'Every institution below is mapped to its statutory national regulator, campus directory, official external document links, and verified course catalog.',
   });
+
+  const jsonLd: Array<Record<string, unknown>> = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Universities', item: 'https://www.studyabroadfinder.com/universities' },
+      ],
+    },
+    ...(gscOverride
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: gscOverride.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+        ]
+      : []),
+  ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -64,14 +92,7 @@ export function UniversitiesPage() {
         title={hubMeta.title}
         description={hubMeta.description}
         canonicalPath="/universities"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
-            { '@type': 'ListItem', position: 2, name: 'Universities', item: 'https://www.studyabroadfinder.com/universities' },
-          ],
-        }}
+        jsonLd={jsonLd}
       />
 
       <div className="border-b border-slate-200 pb-6">
@@ -81,6 +102,12 @@ export function UniversitiesPage() {
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
           {hubMeta.h1}
         </h1>
+        {gscOverride && (
+          <QuickAnswerBox
+            label={gscOverride.quickAnswerLabel}
+            answer={gscOverride.quickAnswer}
+          />
+        )}
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
           {hubMeta.subtitle}
         </p>
@@ -236,6 +263,13 @@ export function UniversitiesPage() {
           ))}
         </div>
       </section>
+
+      {gscOverride && (
+        <FaqSection
+          title="Frequently Asked Questions — Global Universities Directory"
+          faqs={gscOverride.faqs}
+        />
+      )}
 
       <MostSearchedGrid className="mt-8" />
     </div>

@@ -13,6 +13,9 @@ import { getEntityUiStrings, getLocalizedHubMeta } from '@/src/lib/i18n';
 import { SeoHead } from '@/src/components/SeoHead';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
+import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { FaqSection } from '@/src/components/FaqSection';
+import { getGscSeoOverride } from '@/src/data/seoOverrides';
 import type { CourseRecord, LanguageRuleRecord, VerificationStatus } from '@/src/types/education';
 
 type EntityTab = 'ALL' | 'COURSES' | 'UNIVERSITIES' | 'SCHOLARSHIPS' | 'COUNTRIES';
@@ -213,12 +216,37 @@ export function FinderPage() {
     matchedScholarships.length +
     matchedCountries.length;
 
+  const gscOverride = getGscSeoOverride('/finder');
   const hubMeta = getLocalizedHubMeta('finder', locale, {
-    title: 'Unified Global Study Abroad Search & Filter (Module 01) — StudyAbroadFinder.com',
-    description: `Search across ${ALL_COUNTRIES.length} countries, ${VERIFIED_INSTITUTIONS.length} verified universities, ${VERIFIED_COURSES.length} official degree courses, and ${VERIFIED_SCHOLARSHIPS.length} scholarships by subject, degree level, tuition model, duration, MOI waiver, and verification status.`,
-    h1: 'Unified Study Abroad Search & Discovery Engine',
+    title: gscOverride?.title ?? 'Unified Global Study Abroad Search & Filter (Module 01) — StudyAbroadFinder.com',
+    description: gscOverride?.description ?? `Search across ${ALL_COUNTRIES.length} countries, ${VERIFIED_INSTITUTIONS.length} verified universities, ${VERIFIED_COURSES.length} official degree courses, and ${VERIFIED_SCHOLARSHIPS.length} scholarships by subject, degree level, tuition model, duration, MOI waiver, and verification status.`,
+    h1: gscOverride?.h1 ?? 'Unified Study Abroad Search & Discovery Engine',
     subtitle: `Filter all ${ALL_COUNTRIES.length} countries, ${VERIFIED_INSTITUTIONS.length} accredited universities, ${VERIFIED_COURSES.length} degree courses, and ${VERIFIED_SCHOLARSHIPS.length} scholarships in one verified search interface.`,
   });
+
+  const jsonLd: Array<Record<string, unknown>> = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Study Finder', item: 'https://www.studyabroadfinder.com/finder' },
+      ],
+    },
+    ...(gscOverride
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: gscOverride.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+        ]
+      : []),
+  ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -226,6 +254,7 @@ export function FinderPage() {
         title={hubMeta.title}
         description={hubMeta.description}
         canonicalPath="/finder"
+        jsonLd={jsonLd}
       />
 
       <div className="border-b border-slate-200 pb-6">
@@ -235,6 +264,12 @@ export function FinderPage() {
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
           {hubMeta.h1}
         </h1>
+        {gscOverride && (
+          <QuickAnswerBox
+            label={gscOverride.quickAnswerLabel}
+            answer={gscOverride.quickAnswer}
+          />
+        )}
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
           {hubMeta.subtitle}
         </p>
@@ -586,6 +621,13 @@ export function FinderPage() {
           </div>
         )}
       </div>
+
+      {gscOverride && (
+        <FaqSection
+          title="Frequently Asked Questions — Study Abroad Finder"
+          faqs={gscOverride.faqs}
+        />
+      )}
     </div>
   );
 }

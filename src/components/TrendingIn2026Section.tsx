@@ -23,6 +23,10 @@ const TABS: Array<{ key: TabKey; label: string }> = [
     key: 'Visa, Costs & Recognition',
     label: `Visa, Costs & Recognition (${TRENDING_2026_ITEMS.filter((i) => i.category === 'Visa, Costs & Recognition').length})`,
   },
+  {
+    key: 'Hubs & Guides',
+    label: `Hubs & Guides (${TRENDING_2026_ITEMS.filter((i) => i.category === 'Hubs & Guides').length})`,
+  },
 ];
 
 export function TrendingIn2026Section() {
@@ -33,6 +37,7 @@ export function TrendingIn2026Section() {
       ? TRENDING_2026_ITEMS
       : TRENDING_2026_ITEMS.filter((item) => item.category === activeTab);
 
+  const batch4Items = visibleItems.filter((item) => item.batch === 4);
   const batch3Items = visibleItems.filter((item) => item.batch === 3);
   const batch2Items = visibleItems.filter((item) => item.batch === 2);
   const batch1Items = visibleItems.filter((item) => item.batch === 1);
@@ -93,9 +98,34 @@ export function TrendingIn2026Section() {
         </div>
 
         <div className="mt-5 space-y-5">
-          {batch3Items.length > 0 && (
+          {batch4Items.length > 0 && (
             <div>
               <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-blue-900 mb-2.5">
+                Top Search Priority Hubs, Guides, Countries &amp; Courses ({batch4Items.length})
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-2">
+                {batch4Items.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="group block border border-blue-200 rounded-md px-3 py-2 bg-blue-50/40 hover:border-blue-400 hover:bg-blue-50 transition-colors"
+                    >
+                      <span className="block text-xs sm:text-[13px] font-semibold text-slate-900 group-hover:text-blue-700 leading-snug">
+                        {item.label}
+                      </span>
+                      <span className="block mt-0.5 text-[11px] font-mono tabular-nums text-slate-600">
+                        {item.meta}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {batch3Items.length > 0 && (
+            <div className={batch4Items.length > 0 ? 'pt-4 border-t border-slate-100' : ''}>
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-slate-800 mb-2.5">
                 New 2026 Global University, Scholarship &amp; Visa Guides ({batch3Items.length})
               </h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-2">
@@ -119,7 +149,7 @@ export function TrendingIn2026Section() {
           )}
 
           {batch2Items.length > 0 && (
-            <div className={batch3Items.length > 0 ? 'pt-4 border-t border-slate-100' : ''}>
+            <div className={batch4Items.length > 0 || batch3Items.length > 0 ? 'pt-4 border-t border-slate-100' : ''}>
               <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-slate-700 mb-2.5">
                 2026 Fee, Scholarship &amp; Visa Guides ({batch2Items.length})
               </h3>
@@ -144,7 +174,7 @@ export function TrendingIn2026Section() {
           )}
 
           {batch1Items.length > 0 && (
-            <div className={batch3Items.length > 0 || batch2Items.length > 0 ? 'pt-4 border-t border-slate-100' : ''}>
+            <div className={batch4Items.length > 0 || batch3Items.length > 0 || batch2Items.length > 0 ? 'pt-4 border-t border-slate-100' : ''}>
               <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-slate-600 mb-2.5">
                 Core Scholarship, University &amp; Visa Destinations ({batch1Items.length})
               </h3>

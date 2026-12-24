@@ -284,14 +284,18 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
   ];
 
   for (const page of corePages) {
+    const gscOverride = getGscSeoOverride(page.path);
+    const effectiveH1 = gscOverride?.h1 ?? page.h1;
     register(page.path, {
       canonicalPath: page.path,
-      title: page.title,
-      description: page.description,
+      title: gscOverride?.title ?? page.title,
+      description: gscOverride?.description ?? page.description,
       robots: 'index, follow',
-      h1: page.h1,
+      h1: effectiveH1,
       lead: page.lead,
+      quickAnswer: gscOverride?.quickAnswer,
       facts: page.facts,
+      faqs: gscOverride?.faqs ?? [],
       links: page.links,
       jsonLd: [
         {
@@ -299,26 +303,45 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-            { '@type': 'ListItem', position: 2, name: page.h1, item: `${SITE_URL}${page.path}` },
+            { '@type': 'ListItem', position: 2, name: effectiveH1, item: `${SITE_URL}${page.path}` },
           ],
         },
+        ...(gscOverride
+          ? [
+              {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: gscOverride.faqs.map((faq) => ({
+                  '@type': 'Question',
+                  name: faq.question,
+                  acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+                })),
+              },
+            ]
+          : []),
       ],
     });
   }
 
   for (const mod of CORE_MODULES) {
     if (routes[mod.path]) continue;
+    const gscOverride = getGscSeoOverride(mod.path);
+    const effectiveH1 = gscOverride?.h1 ?? mod.title;
     register(mod.path, {
       canonicalPath: mod.path,
-      title: `${mod.title} (2026) — StudyAbroadFinder.com`,
-      description: `${mod.shortDescription} Official citation-backed directory covering 50 full-depth verified destinations and global education benchmarks.`,
+      title: gscOverride?.title ?? `${mod.title} (2026) — StudyAbroadFinder.com`,
+      description:
+        gscOverride?.description ??
+        `${mod.shortDescription} Official citation-backed directory covering 50 full-depth verified destinations and global education benchmarks.`,
       robots: 'index, follow',
-      h1: mod.title,
+      h1: effectiveH1,
       lead: mod.shortDescription,
+      quickAnswer: gscOverride?.quickAnswer,
       facts: [
         { label: 'Module Category', value: mod.category },
         { label: 'Verified Core Destinations', value: `${COUNTRIES_SEO_PATHS.size} countries` },
       ],
+      faqs: gscOverride?.faqs ?? [],
       links: [
         { label: 'Countries Directory', href: '/countries' },
         { label: 'Free Calculators', href: '/tools' },
@@ -329,9 +352,22 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-            { '@type': 'ListItem', position: 2, name: mod.title, item: `${SITE_URL}${mod.path}` },
+            { '@type': 'ListItem', position: 2, name: effectiveH1, item: `${SITE_URL}${mod.path}` },
           ],
         },
+        ...(gscOverride
+          ? [
+              {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: gscOverride.faqs.map((faq) => ({
+                  '@type': 'Question',
+                  name: faq.question,
+                  acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+                })),
+              },
+            ]
+          : []),
       ],
     });
   }

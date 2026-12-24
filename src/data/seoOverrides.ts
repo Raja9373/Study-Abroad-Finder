@@ -1788,6 +1788,674 @@ export const GSC_SEO_OVERRIDES: Record<string, GscPageSeoOverride> = {
       },
     ],
   },
+
+  /* =========================================================================
+   * BATCH 4 — HUBS & EVERGREEN GUIDES (7)
+   * ========================================================================= */
+  '/universities': {
+    path: '/universities',
+    title: '350 Verified Universities by Country (2026 Fees & Deadlines)',
+    description:
+      'Browse 350 accredited universities across 130 countries in 2026. Check official regulators, tuition estimates, intake dates & 700 verified degree courses.',
+    h1: '350 Verified Universities by Country (2026 Global Directory)',
+    quickAnswerLabel: 'Quick Answer — Global Universities 2026',
+    quickAnswer:
+      'Browse 350 officially accredited universities across 130 countries, each linked directly to its national education regulator, official tuition schedule, and verified degree catalogue. Filter by country, public or private ownership, and subject area to compare 2026–2027 intake windows, cost estimates, and scholarship pathways across 700 mapped programmes worldwide.',
+    faqs: [
+      {
+        question: 'How do you verify whether an international university is accredited?',
+        answer:
+          'Every university listed in this directory maps directly to its statutory national accreditation authority or education ministry register—such as ANECA in Spain, SCU in Egypt, MOE in Taiwan, or DHERST in Papua New Guinea. Always cross-check the official regulator link on the university profile before paying fees.',
+      },
+      {
+        question: 'Can I filter universities by country, ownership type, and subject?',
+        answer:
+          'Yes. Use the directory filters above to narrow all 350 institutions by host country (130 jurisdictions), ownership model (Public, Private Non-Profit, or Private), and subject discipline spanning Computer Science, AI, Finance, MBA, Engineering, Public Health, Law, and Architecture.',
+      },
+      {
+        question: 'Are tuition fees verified directly on university portals?',
+        answer:
+          'Where tuition varies by faculty or residency tier, profiles clearly separate indicative annual planning estimates (tuition plus city living costs) from official fee schedules and link straight to the university’s published admissions and fee pages so zero outdated numbers are disguised as fixed quotes.',
+      },
+    ],
+  },
+  '/scholarships': {
+    path: '/scholarships',
+    title: '150 Government & Full Scholarships 2026–2027 (Verified List)',
+    description:
+      'Search 150 verified 2026–2027 scholarships, including 90 fully funded government awards, monthly stipends, degree levels & official application portals.',
+    h1: '150 Government & Full Scholarships (2026–2027 Directory)',
+    quickAnswerLabel: 'Quick Answer — Global Scholarships 2026–2027',
+    quickAnswer:
+      'Compare 150 verified international scholarships for 2026–2027, including 90 fully funded awards, 51 partially funded grants, and 9 tuition discounts. Filter by host country, region, degree level, nationality group, and deadline quarter to reach official government and university portals like Türkiye Bursları, MEXT, Stipendium Hungaricum, Chevening, and Gates Cambridge.',
+    faqs: [
+      {
+        question: 'Which government scholarships for international students are fully funded?',
+        answer:
+          'Major fully funded government programmes include Türkiye Bursları, MEXT (Japan), Global Korea Scholarship (GKS), Stipendium Hungaricum (Hungary), Commonwealth Scholarships (UK), Romanian MFA, MAECI (Italy), CSC (China), and MASS (Mauritius). Each listing distinguishes full tuition plus living stipend awards from partial grants.',
+      },
+      {
+        question: 'How do you get a scholarship for study abroad in 2026–2027?',
+        answer:
+          'Start 9–12 months before intake by matching your degree level and citizenship with the Scholarship Eligibility Checker, checking whether embassy nomination or direct university admission is required, preparing verified transcripts and English/MOI proof, and submitting directly through the official portal before the deadline quarter.',
+      },
+      {
+        question: 'Are scholarships grouped by Bachelor’s, Master’s, and PhD level?',
+        answer:
+          'Yes. Use the Study Level filter above to view Bachelor’s, Master’s, Doctorate, or Research fellowships independently. You can also filter strictly for Fully Funded Only awards or open the monthly Deadlines Calendar to track exact typical closing months across all 150 verified programmes.',
+      },
+    ],
+  },
+  '/countries': {
+    path: '/countries',
+    title: 'All 249 Study Abroad Countries List (2026 Visa & Cost Guide)',
+    description:
+      'Explore all 249 ISO-3166 countries and territories in 2026. Compare Tier 1 verified destinations, regulators, currencies, visa portals & coverage levels.',
+    h1: 'All 249 Study Abroad Countries & Territories (2026 Index)',
+    quickAnswerLabel: 'Quick Answer — 249 Countries Directory',
+    quickAnswer:
+      'This complete ISO-3166 index covers all 249 countries and territories worldwide, transparently grouped into Tier 1 (20 priority study hubs), Tier 2 (110 regional destinations), and Tier 3 (119 jurisdictions). Verified full-depth guides include official education regulators, immigration authorities, student visa fees, statutory proof of funds, work caps, and post-study work rules.',
+    faqs: [
+      {
+        question: 'How are the 249 countries grouped into Tier 1, Tier 2, and Tier 3?',
+        answer:
+          'Tier 1 (20 destinations) covers major global study hubs such as Germany, Canada, Australia, UK, US, Japan, and Netherlands with full visa, living-cost, and work-right benchmarks. Tier 2 (110) covers regional destinations with baseline regulators, while Tier 3 (119) tracks remaining territories awaiting full audit.',
+      },
+      {
+        question: 'Which countries have full-depth student visa and proof-of-funds guides?',
+        answer:
+          'Every Tier 1 destination and selected full-depth Tier 2 countries carry complete statutory visa fee records, official proof-of-funds amounts, part-time work limits, post-study work durations, and direct links to government immigration portals. Unaudited jurisdictions remain clearly labeled so readers avoid incomplete assumptions.',
+      },
+      {
+        question: 'Can I search overseas countries by world region or ISO code?',
+        answer:
+          'Yes. Filter all 249 entries by country name, ISO-2 or Alpha-3 code, subregion, world region, coverage tier, or verification status. Each row links to the country guide along with its currency symbol, statutory education regulator website, and current data coverage percentage.',
+      },
+    ],
+  },
+  '/finder': {
+    path: '/finder',
+    title: 'Abroad Course & University Finder 2026 (9 Precision Filters)',
+    description:
+      'Search 249 countries, 350 universities, 700 courses & 150 scholarships with 9 free filters for subject, MOI waiver, tuition model & intake window.',
+    h1: 'Global Study Abroad Course, University & Scholarship Finder',
+    quickAnswerLabel: 'Quick Answer — Unified Study Finder',
+    quickAnswer:
+      'Search 249 countries, 350 accredited universities, 700 degree courses, and 150 scholarships together using nine zero-sponsor filters. Narrow options by keyword, destination country, subject, Bachelor’s/Master’s/PhD level, tuition model, degree duration, Medium of Instruction (MOI) waiver acceptance, intake month, and official verification status—all linking straight to primary portals.',
+    faqs: [
+      {
+        question: 'Does this study finder use paid or sponsored university rankings?',
+        answer:
+          'No. Results are strictly unsponsored and ordered transparently from verified official datasets covering 249 countries, 350 accredited institutions, 700 official degree courses, and 150 scholarships. Every matched record links directly to its statutory regulator, official university catalogue, or government application portal.',
+      },
+      {
+        question: 'Can I filter courses without IELTS using MOI waivers?',
+        answer:
+          'Yes. Use the MOI Waiver filter to match countries whose language rules accept Medium of Instruction certificates where individual universities approve them. Always confirm programme-specific English requirements on the linked university admissions page because scholarship boards may apply stricter rules than degree faculties.',
+      },
+      {
+        question: 'What filters are included to find low-tuition or short degrees?',
+        answer:
+          'Select the Public / Low or Free tuition filter to highlight low-cost destinations such as Germany, France, Italy, Spain, Malaysia, China, and Russia, and use the Duration filter to separate 1-year programmes (up to 12 months), 13–24 month Master’s degrees, and longer undergraduate or doctoral tracks.',
+      },
+    ],
+  },
+  '/scholarships/eligibility': {
+    path: '/scholarships/eligibility',
+    title: 'Scholarship Eligibility Checker 2026–2027: Match 150 Awards',
+    description:
+      'Screen 150 verified scholarships by degree level (UG, Masters, PhD), citizenship, 4.0 GPA & English/MOI status. Filter 90 fully funded awards free.',
+    h1: 'Scholarship Eligibility Checker 2026–2027 (UG, Masters & PhD)',
+    quickAnswerLabel: 'Quick Answer — Scholarship Eligibility 2026',
+    quickAnswer:
+      'Screen all 150 verified scholarships—including 90 fully funded awards—by citizenship, target host country, funding tier, degree level (Bachelor’s, Master’s, Doctorate, or Research), 4.0-scale GPA, and English or MOI status. Each card clearly marks Eligible, More Information Required, or Not Eligible with rule explanations and official portal links.',
+    faqs: [
+      {
+        question: 'How does the nationality and degree-level scholarship screening work?',
+        answer:
+          'Select your passport country and target level (Bachelor’s, Master’s, PhD, or Research). The checker automatically enforces host-country citizen exclusions and checks membership rules for Commonwealth, ASEAN, Non-EEA, and bilateral partner awards, flagging country-quota scholarships that need annual verification on the official portal.',
+      },
+      {
+        question: 'What GPA do I need for fully funded international scholarships?',
+        answer:
+          'Indicative GPA thresholds vary by award. Entering your GPA on a 4.0 scale flags programmes where you meet the typical benchmark, fall slightly below holistic review ranges, or sit noticeably below standard cutoffs. Use the ECTS & GPA Conversion Guide to translate percentages or 10-point CGPAs first.',
+      },
+      {
+        question: 'Can I check scholarships without IELTS if my degree was in English?',
+        answer:
+          'Choosing MOI (Medium of Instruction) marks awards as More Information Required because waiver policies vary sharply by university and scholarship committee. Always verify whether your target scholarship board requires an official IELTS or TOEFL report before submitting your final application.',
+      },
+    ],
+  },
+  '/guides/credit-transfer-ects-grading-scale-and-gpa-conversion-guide': {
+    path: '/guides/credit-transfer-ects-grading-scale-and-gpa-conversion-guide',
+    title: 'ECTS to GPA Conversion Guide 2026: Bavarian Formula & Scales',
+    description:
+      'Convert ECTS grades, US 4.0 GPA, UK honours, Dutch scales & Indian 10-point CGPA using the official KMK Modified Bavarian Formula (2026 guide).',
+    h1: 'ECTS Grading Scale, Credit Transfer & GPA Conversion Guide',
+    quickAnswerLabel: 'Quick Answer — ECTS & GPA Conversion',
+    quickAnswer:
+      'Use the official KMK Modified Bavarian Formula to convert international grades onto the German 1.0–4.0 scale (truncated after one decimal, never rounded up). Under Bologna rules, a Master’s requires 300 cumulative ECTS—meaning 3-year (180 ECTS) Bachelor’s holders typically take 2-year (120 ECTS) Master’s programmes, while 4-year (240 ECTS) degrees unlock 1-year tracks.',
+    faqs: [
+      {
+        question: 'In the Modified Bavarian Formula, is the German grade rounded or truncated?',
+        answer:
+          'Under the official Standing Conference of the Ministers of Education and Cultural Affairs (KMK) resolution, the converted German grade is truncated after the first decimal place and never rounded up. For example, a calculated result of 1.98 becomes 1.9, while 2.59 becomes 2.5.',
+      },
+      {
+        question: 'How do U.S. GPA, UK Honours, and Indian CGPA map to German grades?',
+        answer:
+          'Indicatively, German 1.0–1.5 (Sehr Gut) corresponds to U.S. 3.70–4.00, UK First-Class Honours (70%+), and Indian CGPA 8.8–10.0. German 1.6–2.5 (Gut) corresponds roughly to U.S. 3.00–3.69, UK Upper Second-Class 2:1 (60%–69%), and Indian CGPA 7.0–8.7, depending on your home university’s minimum passing grade.',
+      },
+      {
+        question: 'What if my transcript does not list a minimum passing grade (N_min)?',
+        answer:
+          'Request an official Grading System or Credit System Certificate from your registrar or download the official Academic Regulations PDF published by your university showing the minimum passing and maximum grades. Upload that document alongside your transcript when applying via uni-assist or university portals.',
+      },
+    ],
+  },
+  '/guides/stem-ai-masters-degrees-under-5000-eur-in-europe': {
+    path: '/guides/stem-ai-masters-degrees-under-5000-eur-in-europe',
+    title: 'AI & STEM Master’s Under €5,000/yr in Europe (2026 Tuition)',
+    description:
+      'Compare English-taught AI, CS & Data Science Master’s under €5,000/yr in Germany (€0), Austria (€1,453), Luxembourg (€800), Italy & France (2026).',
+    h1: 'STEM & AI Master’s Under €5,000/Year in Europe (2026 Guide)',
+    quickAnswerLabel: 'Quick Answer — Affordable EU AI Master’s',
+    quickAnswer:
+      'English-taught public AI and Computer Science Master’s degrees under €5,000/year include Germany at €0 tuition (~€300–€700/yr semester fees), Luxembourg at €800/year, Austria at €1,453.44/year (€726.72/semester), Italy at €156–€3,900/year (ISEE income-indexed), and France at €243/year (waived) or €3,879/year under national differentiated tariffs.',
+    faqs: [
+      {
+        question: 'Are low-tuition €800–€3,879 European AI Master’s recognized worldwide?',
+        answer:
+          'Yes. Accredited public universities in Germany, Austria, Luxembourg, Italy, and France award Bologna-compliant 120-ECTS Master’s degrees at EQF Level 7. These qualifications are widely recognized across the European Union, UK ENIC, and U.S. or Canadian WES credential evaluations.',
+      },
+      {
+        question: 'Why are public STEM and Data Science Master’s fees so low in Europe?',
+        answer:
+          'Continental European states fund higher education directly from national and regional tax budgets rather than student tuition revenue, subsidizing roughly 80% to 100% of instructional costs—including for non-EU international applicants at many state universities like LMU Munich, TU Berlin, and TU Wien.',
+      },
+      {
+        question: 'What undergraduate background is required for European AI Master’s?',
+        answer:
+          'Consecutive European M.Sc. programmes generally require a related Bachelor’s degree (180–240 ECTS) with verified coursework credits in Mathematics (Linear Algebra, Calculus, Probability and Statistics) plus Computer Science foundations (Algorithms, Programming, and Software Engineering), unlike UK conversion Master’s tracks.',
+      },
+    ],
+  },
+
+  /* =========================================================================
+   * BATCH 4 — TIER-1 VERIFIED COUNTRIES (5)
+   * ========================================================================= */
+  '/countries/japan': {
+    path: '/countries/japan',
+    title: 'Study in Japan 2026: Student Visa (COE), Costs & Work Rules',
+    description:
+      'Japan student visa (Ryugaku) 2026: JPY 3,000 fee, COE proof of funds (~JPY 1.8M–2.4M/yr), 28 hr/wk work permit, MEXT scholarship & university links.',
+    h1: 'Study in Japan 2026: Ryugaku Visa, Costs & Scholarships',
+    quickAnswerLabel: 'Quick Answer — Study in Japan 2026',
+    quickAnswer:
+      'International students in Japan require a Ryugaku Student Visa issued after obtaining a Certificate of Eligibility (COE). The single-entry consular fee is JPY 3,000 (exempt for several nationalities). Financial capacity typically equals JPY 1.8M–2.4M/year covering first-year tuition plus living costs. Part-time work is capped at 28 hours/week only with a separate permit.',
+    faqs: [
+      {
+        question: 'How much proof of funds is required for a Japan student visa (COE)?',
+        answer:
+          'Japan’s Immigration Services Agency evaluates COE financial capacity by university and city. National universities typically request a bank balance letter covering first-year tuition plus roughly JPY 1.2M–1.5M in annual living costs—commonly totaling JPY 1.8M–2.4M equivalent per year.',
+      },
+      {
+        question: 'Can international students work part-time in Japan?',
+        answer:
+          'Yes, up to 28 hours per week during academic terms (and up to 8 hours per day during official long vacations), strictly after obtaining Permission to Engage in Activity Other Than That Permitted under the Status of Residence from immigration.',
+      },
+      {
+        question: 'What post-study work options and scholarships exist in Japan?',
+        answer:
+          'Graduates may apply for a 6-month job-hunting visa (renewable once to 12 months) or designated pathways up to 2 years, then convert to a work status upon hiring. Major funding includes the fully funded MEXT Japanese Government Scholarship covering tuition, stipend, and round-trip flights.',
+      },
+    ],
+  },
+  '/countries/australia': {
+    path: '/countries/australia',
+    title: 'Australia Student Visa 2026: AU$1,600 Fee & AU$29,710 Funds',
+    description:
+      'Australia Subclass 500 student visa 2026: AU$1,600 base fee, AU$29,710/yr living proof, 48 hrs/fortnight work cap, 2–3 yr PSW & university costs.',
+    h1: 'Study in Australia 2026: Subclass 500 Visa, Funds & Fees',
+    quickAnswerLabel: 'Quick Answer — Australia Student Visa 2026',
+    quickAnswer:
+      'Australia’s Student Visa (Subclass 500) carries a base application charge of AU$1,600 (verify Home Affairs updates before lodging). Single applicants must show AU$29,710/year in living funds plus unpaid first-year tuition and roughly AU$2,000 travel. Work rights allow 48 hours per fortnight during term, with 2–3 year post-study work pathways for eligible graduates.',
+    faqs: [
+      {
+        question: 'What is the Australia Subclass 500 student visa fee and proof of funds?',
+        answer:
+          'The statutory base application charge is AU$1,600 (check Home Affairs for current updates or dependent fees). Primary single applicants must demonstrate 12-month living capacity of AU$29,710 plus first-year tuition (minus prepaid deposits) and approximately AU$2,000 for travel expenses.',
+      },
+      {
+        question: 'How many hours can international students work in Australia?',
+        answer:
+          'Subclass 500 student visa holders may work up to 48 hours per fortnight while their course is in session, and unlimited hours during scheduled course breaks. Always confirm current conditions on your official Visa Grant Notice before starting employment.',
+      },
+      {
+        question: 'How long is post-study work in Australia after Bachelor’s or Master’s?',
+        answer:
+          'Eligible graduates typically qualify for 2 years after a Bachelor’s degree or 2–3 years after a Master’s degree on post-study work streams, subject to Australian study requirements and Home Affairs policy. Major national funding includes Australia Awards and the Research Training Program (RTP).',
+      },
+    ],
+  },
+  '/countries/canada': {
+    path: '/countries/canada',
+    title: 'Canada Study Permit 2026: CA$20,635 Funds, Fee & PGWP Guide',
+    description:
+      'Canada study permit 2026 (IRCC): CA$150 fee + CA$85 biometrics, CA$20,635 living proof outside Quebec, 24 hr/wk work cap & up to 3-yr PGWP rules.',
+    h1: 'Study in Canada 2026: IRCC Study Permit, Funds & PGWP',
+    quickAnswerLabel: 'Quick Answer — Canada Study Permit 2026',
+    quickAnswer:
+      'Canada’s IRCC Study Permit costs CA$150 plus CA$85 for biometrics (plus eTA or TRV where applicable). Outside Quebec, single applicants must prove CA$20,635 in first-year living expenses (indexed to 75% of LICO) plus full first-year tuition and return travel. Eligible students may work 24 hours/week off-campus and apply for up to a 3-year PGWP.',
+    faqs: [
+      {
+        question: 'How much money is required for a Canada study permit outside Quebec?',
+        answer:
+          'Immigration, Refugees and Citizenship Canada (IRCC) requires CA$20,635 for a single student outside Quebec for first-year living expenses (indexed annually to 75% of LICO), plus full first-year tuition fees and return transportation costs.',
+      },
+      {
+        question: 'How much does the Canada student visa (Study Permit) cost?',
+        answer:
+          'The official IRCC Study Permit application fee is CA$150, plus CA$85 for biometrics collection per individual applicant. Separate fees apply if you require restoration or study-permit extensions later; always verify live fees on canada.ca.',
+      },
+      {
+        question: 'What are off-campus work rights and PGWP duration in Canada?',
+        answer:
+          'Eligible full-time students at Designated Learning Institutions may work up to 24 hours per week off-campus during regular academic sessions under IRCC policy. Graduates from eligible programmes can qualify for a Post-Graduation Work Permit (PGWP) of up to 3 years.',
+      },
+    ],
+  },
+  '/countries/belgium': {
+    path: '/countries/belgium',
+    title: 'Belgium Student Visa 2026: €180 Type D Fee, Funds & Work',
+    description:
+      'Belgium Type D student visa 2026: €180 consular fee + IBZ administrative fee, ~€800+/mo solvency norm, 20 hr/wk work cap & 12-mo search year.',
+    h1: 'Study in Belgium 2026: Type D Visa, Funds & Tuition Rules',
+    quickAnswerLabel: 'Quick Answer — Belgium Student Visa 2026',
+    quickAnswer:
+      'Non-EU students in Belgium apply for a Long-Stay Type D Student Visa (€180 consular fee plus IBZ administrative redevance fee) followed by a municipal Type A residence card. Proof of solvency follows IBZ’s annually indexed norm (approx. €800+/month × 12) plus unpaid tuition. Students can work 20 hours/week during term and receive a 12-month non-renewable search year.',
+    faqs: [
+      {
+        question: 'What proof of funds does Belgium IBZ require for a student visa?',
+        answer:
+          'Belgium’s Immigration Office (IBZ) indexes the monthly minimum means of subsistence annually—approximately €800+ per month multiplied by 12 months, plus any unpaid tuition fees. Students may prove solvency via personal bank accounts, blocked university accounts, or an official Annex 32 sponsor commitment.',
+      },
+      {
+        question: 'What are the tuition regulators and visa fees in Belgium?',
+        answer:
+          'Higher education is regulated by the Flemish Ministry of Education and the Wallonia-Brussels Federation. The Type D consular visa costs €180 plus the IBZ administrative immigration fee (redevance), which varies depending on whether your institution is public or private.',
+      },
+      {
+        question: 'Can international students work and stay after graduating in Belgium?',
+        answer:
+          'Yes. Non-EU student residents may work up to 20 hours per week during academic terms (and longer during official breaks) subject to statutory registration rules. Upon graduating, eligible students can apply for a 12-month non-renewable orientation/search year residence permit.',
+      },
+    ],
+  },
+  '/countries/italy': {
+    path: '/countries/italy',
+    title: 'Study in Italy 2026: €50 Visa D Fee, ISEE Tuition & Funds',
+    description:
+      'Italy Type D student visa 2026: €50 consular fee (+ ~€110–130 permesso), €6,079/yr INPS proof of funds, 20 hr/wk work cap, MAECI aid & ISEE fees.',
+    h1: 'Study in Italy 2026: Type D Visa, Tuition & Scholarships',
+    quickAnswerLabel: 'Quick Answer — Study in Italy 2026',
+    quickAnswer:
+      'Italy’s National Study Visa (Type D) costs €50 at consulates plus roughly €110–€130 post-arrival for the Permesso di Soggiorno per Studio. Embassies apply the INPS social allowance benchmark (~€467.65/month × 13, or ~€6,079/year) plus tuition and return travel. Students may work 20 hours/week (1,040 hours/year max) and claim a 9–12 month post-study stay.',
+    faqs: [
+      {
+        question: 'How much bank balance is needed for an Italy student visa in 2026?',
+        answer:
+          'Italian embassies apply the statutory annual INPS minimum social allowance benchmark of roughly €467.65/month × 13 (~€6,079–€7,000/year depending on consular rounding), plus confirmed accommodation, tuition obligations, and return ticket coverage.',
+      },
+      {
+        question: 'How does ISEE tuition pricing work at Italian public universities?',
+        answer:
+          'Under Italy’s Ministry of University and Research (MUR), public university tuition is frequently calculated using household income brackets (ISEE / ISEE parificato). This allows eligible domestic and international students to pay sharply reduced annual fees, alongside MAECI and regional DSU awards.',
+      },
+      {
+        question: 'Can international students work in Italy on a study permit?',
+        answer:
+          'Yes. Holders of a valid Permesso di Soggiorno per Studio may work part-time up to 20 hours per week, capped at 1,040 hours per year. After graduation, eligible Master’s and PhD students can request a 9 to 12 month residence permit to seek employment.',
+      },
+    ],
+  },
+
+  /* =========================================================================
+   * BATCH 4 — HIGH-IMPRESSION UNIVERSITIES (6)
+   * ========================================================================= */
+  '/universities/cairo-university': {
+    path: '/universities/cairo-university',
+    title: 'Cairo University 2026: Fees, Deadlines, Courses & SCU Status',
+    description:
+      'Cairo University (Giza, est. 1908): est. $9,200–$22,700/yr total, SCU & NAQAAE accredited. Check Computer Eng, MSc Biotechnology & Fall deadlines.',
+    h1: 'Cairo University (Giza) 2026: Fees, Admissions & Courses',
+    quickAnswerLabel: 'Quick Answer — Cairo University 2026',
+    quickAnswer:
+      'Cairo University is Egypt’s flagship public research university in Giza (est. 1908), accredited by the Supreme Council of Universities (SCU) and NAQAAE. Planning estimates combine tuition and local living at US$9,200–$22,700/year. Priority international Fall 2026–2027 windows typically run November–March, spanning English credit-hour tracks in Computer Engineering and Biotechnology.',
+    faqs: [
+      {
+        question: 'Which verified degree programmes are featured at Cairo University?',
+        answer:
+          'This directory indexes Cairo University’s 5-year B.Sc. in Computer & Communication Engineering (Credit Hour System) and 2-year M.Sc. in Biotechnology & Molecular Biology, both starting in September. Verify programme-specific international tuition directly on Cairo University’s official fee schedule.',
+      },
+      {
+        question: 'When do international applications open at Cairo University?',
+        answer:
+          'The Fall 2026–2027 priority international window typically runs November through March for visa-requiring applicants, with Spring intake cycles opening August through October. Always confirm exact annual faculty cutoff dates and document legalization steps with Cairo University admissions.',
+      },
+      {
+        question: 'Who accredits Cairo University degrees internationally?',
+        answer:
+          'Cairo University is a public state institution regulated by Egypt’s Supreme Council of Universities (SCU) and quality-assured by NAQAAE (National Authority for Quality Assurance and Accreditation of Education). Confirm credit or licensure equivalency with your home regulator before applying.',
+      },
+    ],
+  },
+  '/universities/university-of-barcelona': {
+    path: '/universities/university-of-barcelona',
+    title: 'University of Barcelona (UB) 2026: Fees, Data Science & Visa',
+    description:
+      'University of Barcelona (est. 1450): est. $14,444–$29,720/yr total, ANECA/AQU accredited. Check MSc Data Science, Biomedical Sciences & Spain visa.',
+    h1: 'University of Barcelona (UB) 2026: Fees, Courses & Deadlines',
+    quickAnswerLabel: 'Quick Answer — University of Barcelona 2026',
+    quickAnswer:
+      'University of Barcelona (UB, est. 1450) is a public research university accredited by ANECA and AQU Catalunya. Total annual planning budgets (tuition plus Barcelona living costs) average US$14,444–$29,720/year. Priority non-EU Fall 2026–2027 windows run November–March, including its 1-year (60 ECTS) M.Sc. in Fundamentals of Data Science.',
+    faqs: [
+      {
+        question: 'Does University of Barcelona offer a Data Science Master’s?',
+        answer:
+          'Yes. UB offers the 1-year (60 ECTS) Master’s Degree in Fundamentals of Data Science starting each September, alongside its 4-year (240 ECTS) Bachelor’s in Biomedical Sciences. Check UB’s official fee schedule for credit-based EU vs. non-EU tuition rates.',
+      },
+      {
+        question: 'How much does it cost to live and study at UB Barcelona?',
+        answer:
+          'Combined annual planning estimates for international students at UB range from US$14,444 to US$29,720/year including Barcelona accommodation and living expenses. Non-EU applicants must also meet Spain’s Type D student visa (€80 fee) financial requirements.',
+      },
+      {
+        question: 'What are UB’s accreditation bodies and application windows?',
+        answer:
+          'UB degrees are accredited by ANECA (Spain) and AQU Catalunya (Catalonia). Non-EU applicants requiring a Spanish student visa should target the priority Fall window (November–March) so admission letters arrive in time for consular processing.',
+      },
+    ],
+  },
+  '/universities/american-university-of-sharjah': {
+    path: '/universities/american-university-of-sharjah',
+    title: 'AUS Sharjah 2026: Fees, Requirements, B.Arch & MSc Finance',
+    description:
+      'American University of Sharjah (AUS): est. $23,600–$47,000/yr total, UAE CAA & Middle States accredited. Check Aug/Jan intakes & degree tracks.',
+    h1: 'American University of Sharjah (AUS) 2026: Fees & Admissions',
+    quickAnswerLabel: 'Quick Answer — AUS Sharjah 2026',
+    quickAnswer:
+      'American University of Sharjah (AUS, est. 1997) is a private non-profit university holding dual UAE CAA and U.S. Middle States accreditation. Indicative annual totals (tuition plus Sharjah living) stand at US$23,600–$47,000/year. Fall priority runs November–April (regular May–July), and Spring runs October–December, with August and January intakes.',
+    faqs: [
+      {
+        question: 'Is American University of Sharjah accredited in the US and UAE?',
+        answer:
+          'Yes. AUS is licensed by the UAE Ministry of Education’s Commission for Academic Accreditation (CAA) and holds institutional accreditation from the Middle States Commission on Higher Education (MSCHE) in the United States. Its 5-year B.Arch. is also NAAB-accredited.',
+      },
+      {
+        question: 'What degree programmes are indexed for AUS Sharjah?',
+        answer:
+          'Key indexed programmes include the 5-year NAAB-accredited Bachelor of Architecture (B.Arch.) and the 1.5–2 year Master of Science in Finance (MSF). Both programmes offer August and January intake starts; verify exact credit-hour tuition on AUS’s official fee schedule.',
+      },
+      {
+        question: 'When are AUS application deadlines for 2026–2027?',
+        answer:
+          'AUS follows U.S.-style rolling cycles: Fall Priority/Early runs November–April, Fall Regular runs May–July, and Spring runs October–December. International students needing a UAE student residence visa should apply in the priority window for visa sponsorship clearance.',
+      },
+    ],
+  },
+  '/universities/national-yang-ming-chiao-tung-university': {
+    path: '/universities/national-yang-ming-chiao-tung-university',
+    title: 'NYCU Taiwan 2026: Tuition Estimate, EECS AI & MOE Funding',
+    description:
+      'NYCU (Hsinchu / Taipei): est. $9,200–$22,700/yr total, MOE Taiwan accredited. Explore EECS AI & Semiconductors MSc, Feb/Sep intakes & scholarships.',
+    h1: 'National Yang Ming Chiao Tung University (NYCU) 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — NYCU Taiwan 2026',
+    quickAnswer:
+      'National Yang Ming Chiao Tung University (NYCU, Hsinchu/Taipei) is a flagship public research university accredited by Taiwan’s Ministry of Education (MOE). Combined annual budgets average US$9,200–$22,700/year. Priority international Fall windows run November–March (Spring August–October), featuring its 2-year English EECS AI & Semiconductors Master’s and MOE Scholarship eligibility.',
+    faqs: [
+      {
+        question: 'Does NYCU offer English-taught AI and semiconductor degrees?',
+        answer:
+          'Yes. NYCU offers the 2-year M.Sc. in Electrical Engineering and Computer Science (EECS International Graduate Program) focused on AI and Semiconductors, with both September and February intakes. Confirm official per-semester tuition directly on NYCU’s admissions website.',
+      },
+      {
+        question: 'Can international students use the MOE Taiwan Scholarship at NYCU?',
+        answer:
+          'Yes. As an accredited public Taiwanese university, NYCU admits MOE Taiwan Scholarship recipients. The award covers up to NT$40,000 per semester in tuition plus NT$15,000–NT$20,000/month stipends via TECO missions (standard window February 1–March 31).',
+      },
+      {
+        question: 'What is the annual estimated cost of studying at NYCU?',
+        answer:
+          'Total indicative annual planning estimates combining tuition and student living expenses across Hsinchu or Taipei range from US$9,200 to US$22,700/year. Actual expenses depend on dormitory vs. private housing, laboratory fees, and departmental tuition waivers.',
+      },
+    ],
+  },
+  '/universities/university-of-helsinki': {
+    path: '/universities/university-of-helsinki',
+    title: 'University of Helsinki 2026: Fees, Data Science & PhD Guide',
+    description:
+      'University of Helsinki (est. 1640): est. $20,720–$42,716/yr total, FINEEC/EDUFI accredited. Check MSc Data Science (120 ECTS) & PhD intakes.',
+    h1: 'University of Helsinki 2026: Tuition, Courses & Admissions',
+    quickAnswerLabel: 'Quick Answer — University of Helsinki 2026',
+    quickAnswer:
+      'University of Helsinki (est. 1640) is Finland’s oldest public research university, evaluated by FINEEC and EDUFI. Combined annual estimates (tuition plus Helsinki living costs) range from US$20,720 to US$42,716/year for non-EU students. Priority international Fall windows run November–March, spanning its 2-year M.Sc. in Data Science and 4-year doctoral tracks.',
+    faqs: [
+      {
+        question: 'What English postgraduate programmes are listed at Helsinki?',
+        answer:
+          'Key indexed programmes include the 2-year (120 ECTS) Master’s Programme in Data Science starting in September and the 4-year full-time Doctoral Programme in Biomedicine / Integrative Life Science (September and January intakes). Check official tuition schedules on helsinki.fi.',
+      },
+      {
+        question: 'Are EU/EEA students exempt from tuition at University of Helsinki?',
+        answer:
+          'Yes, in Finland EU/EEA and Swiss citizens pay no degree tuition, while non-EU/EEA students in English-taught Bachelor’s and Master’s programmes pay statutory tuition unless awarded a tuition waiver or fellowship such as university grants or EDUFI doctoral fellowships.',
+      },
+      {
+        question: 'How long are the study intakes and application windows?',
+        answer:
+          'Most international Master’s applications follow the priority Fall window (November–March) ahead of the September intake. Always verify exact annual Studyinfo.fi application dates and Finnish residence-permit financial thresholds before submitting.',
+      },
+    ],
+  },
+  '/universities/university-of-papua-new-guinea': {
+    path: '/universities/university-of-papua-new-guinea',
+    title: 'UPNG Port Moresby 2026: Fees, MPH & LLB Admissions Guide',
+    description:
+      'University of Papua New Guinea (UPNG, est. 1965): est. $8,840–$22,200/yr total, DHERST accredited. Check MPH, LL.B. & February intake details.',
+    h1: 'University of Papua New Guinea (UPNG) 2026: Fees & Courses',
+    quickAnswerLabel: 'Quick Answer — UPNG Port Moresby 2026',
+    quickAnswer:
+      'University of Papua New Guinea (UPNG, Port Moresby, est. 1965) is PNG’s flagship public university accredited by DHERST. Combined annual estimates (tuition plus living costs) range from US$8,840 to US$22,200/year. Indexed English-medium programmes include its 2-year Master of Public Health (MPH) and 4-year LL.B., both operating on a February intake.',
+    faqs: [
+      {
+        question: 'Which degrees are featured at UPNG Port Moresby?',
+        answer:
+          'Verified programmes indexed here include the 2-year Master of Public Health (MPH) within the School of Medicine and Health Sciences and the 4-year Bachelor of Laws (LL.B.). Both degrees begin in the February academic semester.',
+      },
+      {
+        question: 'Who accredits University of Papua New Guinea?',
+        answer:
+          'UPNG is regulated and accredited by Papua New Guinea’s Department of Higher Education, Research, Science and Technology (DHERST). Verify official tuition fee structures and Pacific regional scholarship eligibility directly on UPNG’s official admissions pages.',
+      },
+      {
+        question: 'What is the estimated total annual budget at UPNG?',
+        answer:
+          'Indicative planning budgets combining estimated international tuition and Port Moresby living expenses sit between US$8,840 and US$22,200 per year. Always confirm exact published non-citizen fee schedules and housing charges prior to enrolling.',
+      },
+    ],
+  },
+
+  /* =========================================================================
+   * BATCH 4 — HIGH-IMPRESSION COURSES (5)
+   * ========================================================================= */
+  '/courses/ku-mph-public-health': {
+    path: '/courses/ku-mph-public-health',
+    title: 'Kenyatta University MPH 2026: Intakes, Duration & Fee Link',
+    description:
+      'Master of Public Health (MPH) at Kenyatta University (KU), Kenya: 2 yrs full-time, English-taught, Sep & Jan intakes. Check official KU fee schedule.',
+    h1: 'Kenyatta University (KU) Master of Public Health (MPH) 2026',
+    quickAnswerLabel: 'Quick Answer — Kenyatta University MPH',
+    quickAnswer:
+      'Kenyatta University’s Master of Public Health (MPH) in Kenya is a 2-year full-time postgraduate degree taught in English with two annual intakes in September and January. Exact semester tuition varies by nationality and track—verify current East African and international fees directly on KU’s official fee schedule before submitting your application.',
+    faqs: [
+      {
+        question: 'How long is the Master of Public Health at Kenyatta University?',
+        answer:
+          'The MPH at Kenyatta University is structured as a 2-year full-time Master’s programme delivered in English on campus. Candidates should check course specialization tracks, fieldwork components, and thesis requirements on ku.ac.ke.',
+      },
+      {
+        question: 'When are the intakes for KU’s MPH programme?',
+        answer:
+          'Kenyatta University offers two verified intake starts for the Master of Public Health: September and January. International applicants should submit transcripts and academic credential verifications early to allow for clearance and Kenyan student pass processing.',
+      },
+      {
+        question: 'Where can I check official MPH tuition fees at Kenyatta University?',
+        answer:
+          'Because university fees differentiate between East African Community citizens and other international applicants, always confirm exact per-semester rates on Kenyatta University’s official fee schedule at ku.ac.ke rather than relying on third-party fee tables.',
+      },
+    ],
+  },
+  '/courses/uva-msc-finance': {
+    path: '/courses/uva-msc-finance',
+    title: 'UvA MSc Finance 2026: 1-Year (60 ECTS) Amsterdam Guide & Fees',
+    description:
+      'M.Sc. Finance at University of Amsterdam (UvA): 1 yr (60 ECTS), full-time English, September intake. Check Dutch visa, NL Scholarship & official fees.',
+    h1: 'University of Amsterdam (UvA) M.Sc. Finance 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — UvA M.Sc. Finance 2026',
+    quickAnswer:
+      'The University of Amsterdam (UvA) M.Sc. Finance is a 1-year (60 ECTS) full-time English-taught Master’s degree starting every September in Amsterdam, Netherlands. Non-EU students pay institutional tuition set on uva.nl, may apply for the NL Scholarship (€5,000 first-year grant), and qualify for the Dutch Zoekjaar post-study work year after graduating.',
+    faqs: [
+      {
+        question: 'How long is the UvA Master in Finance and when does it start?',
+        answer:
+          'The M.Sc. Finance at University of Amsterdam runs for 1 year (60 ECTS credits) full-time in English, with a single annual intake in September. Check the official UvA admissions portal for non-EU versus EU/EEA application cutoff dates.',
+      },
+      {
+        question: 'How do UvA tuition fees differ for EU and non-EU students?',
+        answer:
+          'In the Netherlands, statutory tuition applies to EU/EEA nationals while non-EU students pay higher institutional fees set annually by each university. Verify exact 2026–2027 UvA M.Sc. Finance tuition on uva.nl and compare Amsterdam monthly living budgets.',
+      },
+      {
+        question: 'Are scholarships and post-study work available for UvA Finance graduates?',
+        answer:
+          'Non-EU Master’s admits can check eligibility for the NL Scholarship (€5,000 first-year grant) and university merit awards. Graduates from accredited Dutch Master’s degrees qualify for the 1-year Orientation Year (Zoekjaar) job-search permit.',
+      },
+    ],
+  },
+  '/courses/cambridge-master-of-finance': {
+    path: '/courses/cambridge-master-of-finance',
+    title: 'Cambridge MFin 2026: 12-Month Judge Business School Guide',
+    description:
+      'Master of Finance (MFin) at Cambridge Judge Business School: 12 mos full-time, English, Sep intake. Check fees schedule, Gates Cambridge & UK visa.',
+    h1: 'University of Cambridge Master of Finance (MFin) 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — Cambridge MFin 2026',
+    quickAnswer:
+      'The Master of Finance (MFin) at University of Cambridge Judge Business School is a 12-month full-time degree taught in English with a single September intake. Verify exact annual tuition and college charges directly on jbs.cam.ac.uk. Eligible international admits may explore Gates Cambridge Scholarships (£21,000/yr plus full fees) and UK Student Route rules.',
+    faqs: [
+      {
+        question: 'How long is the Cambridge Master of Finance (MFin) programme?',
+        answer:
+          'Cambridge Judge Business School’s MFin is a 12-month full-time postgraduate programme delivered entirely in English, starting once a year in September. Because it is a post-experience finance degree, confirm minimum work-experience rules on jbs.cam.ac.uk.',
+      },
+      {
+        question: 'Where do I check exact 2026–2027 Cambridge MFin tuition fees?',
+        answer:
+          'Because business-school tuition, college fees, and living costs update each academic cycle, verify exact current figures directly on the official Cambridge Judge Business School MFin programme page and review our University of Cambridge tuition hub.',
+      },
+      {
+        question: 'Can MFin applicants apply for Gates Cambridge or external UK aid?',
+        answer:
+          'Non-UK citizens admitted to eligible postgraduate courses at Cambridge may review Gates Cambridge Scholarship criteria (note specific course exclusions each year directly on gatescambridge.org) alongside Commonwealth and home-country employer sponsorships.',
+      },
+    ],
+  },
+  '/courses/ucl-msc-machine-learning-and-artificial-intelligence': {
+    path: '/courses/ucl-msc-machine-learning-and-artificial-intelligence',
+    title: 'UCL MSc Machine Learning 2026: 12-Month CS Dept & Fee Guide',
+    description:
+      'MSc Machine Learning at UCL (Dept of Computer Science): 12 mos full-time, English, Sep intake. Verify official tuition, London costs & UK visa rules.',
+    h1: 'UCL MSc Machine Learning (Computer Science) 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — UCL MSc Machine Learning',
+    quickAnswer:
+      'UCL’s MSc Machine Learning in the Department of Computer Science is a 12-month full-time English-taught postgraduate degree starting in September in London, UK. Confirm exact overseas tuition on ucl.ac.uk and budget London living expenses of £1,430–£2,345/month. International applicants should check UK Student Visa requirements and Commonwealth funding early.',
+    faqs: [
+      {
+        question: 'How long is UCL’s MSc Machine Learning programme?',
+        answer:
+          'Offered by UCL’s Department of Computer Science in London, the MSc Machine Learning runs 12 months full-time in English, with one annual intake in September covering core machine learning theory, applied modules, and a research project.',
+      },
+      {
+        question: 'How much should I budget for living in London at UCL?',
+        answer:
+          'Current London international student living estimates average £1,430–£2,345 per month covering rent, food, transit, and utilities—separate from tuition. Check official overseas fees directly on UCL’s graduate prospectus page before applying.',
+      },
+      {
+        question: 'Are international scholarships available for UCL postgraduate AI degrees?',
+        answer:
+          'Eligible Master’s applicants from Commonwealth countries can check Commonwealth Scholarships UK (£1,378–£1,690/month living stipend—London tier—plus tuition), alongside departmental awards listed on UCL’s official funding pages.',
+      },
+    ],
+  },
+  '/courses/mit-bsc-computer-science-and-engineering': {
+    path: '/courses/mit-bsc-computer-science-and-engineering',
+    title: 'MIT Course 6-3 (CS & Eng) 2026: 4-Year Degree & INR Estimate',
+    description:
+      'MIT B.Sc. Computer Science & Engineering (Course 6-3): 4 yrs full-time, Sep intake. Check ₹155.5L–₹294.1L est. 4-yr total & official EECS page.',
+    h1: 'MIT Course 6-3: B.Sc. Computer Science & Engineering (2026)',
+    quickAnswerLabel: 'Quick Answer — MIT Course 6-3 2026',
+    quickAnswer:
+      'MIT Course 6-3 (Computer Science and Engineering) is a 4-year full-time Bachelor of Science degree starting each September at MIT’s EECS department in Cambridge, Massachusetts. Indicative 4-year total cost estimates (tuition plus living) reach ₹155.5L–₹294.1L for international planning—verify current annual tuition and MIT need-based financial aid on eecs.mit.edu.',
+    faqs: [
+      {
+        question: 'What is MIT Course 6-3 in Computer Science?',
+        answer:
+          'Course 6-3 is MIT’s flagship 4-year full-time Bachelor of Science in Computer Science and Engineering (EECS), taught in English with a September intake. It combines core computer science theory, algorithms, software engineering, and computer systems.',
+      },
+      {
+        question: 'How much are MIT total fees for 4 years in Indian rupees?',
+        answer:
+          'Indicative 4-year international planning estimates (combining tuition plus living expenses) span approximately ₹155.5 lakh to ₹294.1 lakh prior to financial aid. MIT meets 100% of demonstrated financial need for admitted undergraduates—verify exact annual figures on MIT Student Financial Services.',
+      },
+      {
+        question: 'Where can I confirm official Course 6-3 curriculum and deadlines?',
+        answer:
+          'Verify degree requirements, subject lists, and current undergraduate admission deadlines directly on MIT’s Department of Electrical Engineering and Computer Science page (eecs.mit.edu) and the MIT Admissions portal before starting your application.',
+      },
+    ],
+  },
+
+  /* =========================================================================
+   * BATCH 4 — HIGH-IMPRESSION CITY LIVING COST (1)
+   * ========================================================================= */
+  '/costs/city-dk-copenhagen': {
+    path: '/costs/city-dk-copenhagen',
+    title: 'Copenhagen Student Cost of Living 2026: DKK 7,620–11,750/mo',
+    description:
+      'Copenhagen student budget 2026: DKK 7,620–11,750/mo total. Rent DKK 4,500–7,200, food DKK 2,000–2,800, transit DKK 420–650 & free Sygesikring.',
+    h1: 'Copenhagen Student Cost of Living 2026 (Monthly Budget)',
+    quickAnswerLabel: 'Quick Answer — Copenhagen Living Costs 2026',
+    quickAnswer:
+      'International students in Copenhagen spend an estimated DKK 7,620–11,750 per month total: DKK 4,500–7,200 for accommodation, DKK 2,000–2,800 for food, DKK 420–650 for transit (Rejsekort or bike), and DKK 700–1,100 for utilities. Danish national Sygesikring healthcare is free upon CPR registration. Figures reference University of Copenhagen’s 2026-12 guide.',
+    faqs: [
+      {
+        question: 'How much is student rent and groceries per month in Copenhagen?',
+        answer:
+          'University of Copenhagen’s living-cost reference puts student accommodation at DKK 4,500–7,200/month and groceries/food at DKK 2,000–2,800/month. Utilities typically add DKK 700–1,100/month depending on whether heating and electricity are bundled into dorm rent.',
+      },
+      {
+        question: 'How much do students pay for transport in Copenhagen?',
+        answer:
+          'Student public transport via Rejsekort or bicycle maintenance averages DKK 420–650 per month. Cycling is the most affordable daily option across Copenhagen’s dedicated bike network, reducing recurring transit costs substantially.',
+      },
+      {
+        question: 'Is health insurance free for international students in Denmark?',
+        answer:
+          'Yes. Once you register for your Danish CPR (Civil Registration System) number after arrival, international students enrolled for qualifying durations become covered under Danish national Sygesikring healthcare at no separate monthly premium.',
+      },
+    ],
+  },
 };
 
 export function getGscSeoOverride(path: string): GscPageSeoOverride | undefined {
@@ -1799,11 +2467,42 @@ export interface TrendingLinkItem {
   to: string;
   label: string;
   meta: string;
-  batch: 1 | 2 | 3;
-  category: 'Scholarships' | 'Universities' | 'Courses' | 'Visa, Costs & Recognition';
+  batch: 1 | 2 | 3 | 4;
+  category:
+    | 'Scholarships'
+    | 'Universities'
+    | 'Courses'
+    | 'Visa, Costs & Recognition'
+    | 'Hubs & Guides';
 }
 
 export const TRENDING_2026_ITEMS: TrendingLinkItem[] = [
+  // Batch 4 (24 newly upgraded — top unupgraded GSC pages & queries)
+  { to: '/universities', label: '350 Verified Universities by Country', meta: '130 countries · 700 courses', batch: 4, category: 'Hubs & Guides' },
+  { to: '/scholarships', label: '150 Government & Full Scholarships', meta: '90 fully funded · 2026–27', batch: 4, category: 'Hubs & Guides' },
+  { to: '/countries', label: 'All 249 Study Abroad Countries', meta: '20 Tier 1 · 110 Tier 2', batch: 4, category: 'Hubs & Guides' },
+  { to: '/finder', label: 'Abroad Course & University Finder', meta: '9 free zero-sponsor filters', batch: 4, category: 'Hubs & Guides' },
+  { to: '/scholarships/eligibility', label: 'Scholarship Eligibility Checker', meta: 'UG / Masters / PhD match', batch: 4, category: 'Hubs & Guides' },
+  { to: '/guides/credit-transfer-ects-grading-scale-and-gpa-conversion-guide', label: 'ECTS to GPA Conversion Guide', meta: 'KMK Bavarian · 300 ECTS', batch: 4, category: 'Hubs & Guides' },
+  { to: '/guides/stem-ai-masters-degrees-under-5000-eur-in-europe', label: 'AI Master’s Under €5,000/yr Europe', meta: 'DE €0 · AT €1,453 · LU €800', batch: 4, category: 'Hubs & Guides' },
+  { to: '/countries/japan', label: 'Study in Japan & Ryugaku Visa', meta: 'JPY 3,000 · 28 hr/wk work', batch: 4, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/australia', label: 'Australia Subclass 500 Visa', meta: 'AU$1,600 · AU$29,710 funds', batch: 4, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/canada', label: 'Canada Study Permit & PGWP', meta: 'CA$150+$85 · CA$20,635', batch: 4, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/belgium', label: 'Belgium Type D Student Visa', meta: '€180 fee · €800+/mo IBZ', batch: 4, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/italy', label: 'Study in Italy & ISEE Tuition', meta: '€50 Visa D · €6,079/yr', batch: 4, category: 'Visa, Costs & Recognition' },
+  { to: '/costs/city-dk-copenhagen', label: 'Copenhagen Student Living Cost', meta: 'DKK 7,620–11,750/mo', batch: 4, category: 'Visa, Costs & Recognition' },
+  { to: '/universities/cairo-university', label: 'Cairo University (Giza) Fees', meta: '$9.2k–$22.7k/yr est.', batch: 4, category: 'Universities' },
+  { to: '/universities/university-of-barcelona', label: 'University of Barcelona (UB)', meta: '$14.4k–$29.7k/yr est.', batch: 4, category: 'Universities' },
+  { to: '/universities/american-university-of-sharjah', label: 'AUS Sharjah B.Arch & Finance', meta: '$23.6k–$47k/yr est.', batch: 4, category: 'Universities' },
+  { to: '/universities/national-yang-ming-chiao-tung-university', label: 'NYCU Taiwan AI & Semiconductors', meta: '$9.2k–$22.7k/yr · MOE aid', batch: 4, category: 'Universities' },
+  { to: '/universities/university-of-helsinki', label: 'University of Helsinki Data Sci', meta: '$20.7k–$42.7k/yr est.', batch: 4, category: 'Universities' },
+  { to: '/universities/university-of-papua-new-guinea', label: 'UPNG Port Moresby MPH & LL.B.', meta: '$8.8k–$22.2k/yr est.', batch: 4, category: 'Universities' },
+  { to: '/courses/ku-mph-public-health', label: 'Kenyatta University MPH', meta: '2 yrs · Sep & Jan · KE', batch: 4, category: 'Courses' },
+  { to: '/courses/uva-msc-finance', label: 'UvA M.Sc. Finance Amsterdam', meta: '1 yr · 60 ECTS · English', batch: 4, category: 'Courses' },
+  { to: '/courses/cambridge-master-of-finance', label: 'Cambridge Master of Finance', meta: '12 mos · Judge BS · Sep', batch: 4, category: 'Courses' },
+  { to: '/courses/ucl-msc-machine-learning-and-artificial-intelligence', label: 'UCL MSc Machine Learning', meta: '12 mos · CS Dept · London', batch: 4, category: 'Courses' },
+  { to: '/courses/mit-bsc-computer-science-and-engineering', label: 'MIT Course 6-3 CS & Engineering', meta: '4 yrs · ₹155.5L–₹294.1L', batch: 4, category: 'Courses' },
+
   // Batch 3 (20 newly upgraded)
   { to: '/scholarships/nl-scholarship-netherlands', label: 'Holland Scholarship (NL Scholarship)', meta: '€5,000 1st-yr grant', batch: 3, category: 'Scholarships' },
   { to: '/scholarships/rhodes-scholarship-university-of-oxford', label: 'Rhodes Scholarship (Oxford)', meta: '£19,800/yr + full fees', batch: 3, category: 'Scholarships' },
@@ -1879,7 +2578,7 @@ export const TRENDING_2026_GROUPS: Array<{
   heading: string;
   items: Array<{ to: string; label: string; meta: string }>;
 }> = (
-  ['Scholarships', 'Universities', 'Courses', 'Visa, Costs & Recognition'] as const
+  ['Hubs & Guides', 'Scholarships', 'Universities', 'Courses', 'Visa, Costs & Recognition'] as const
 ).map((heading) => ({
   heading,
   items: TRENDING_2026_ITEMS.filter((i) => i.category === heading).map(({ to, label, meta }) => ({

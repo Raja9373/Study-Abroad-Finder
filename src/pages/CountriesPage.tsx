@@ -7,6 +7,9 @@ import { usePageSeo } from '@/src/lib/seo';
 import { VerificationBadge } from '@/src/components/VerificationBadge';
 import { AdSlot } from '@/src/components/AdSlot';
 import { MostSearchedGrid } from '@/src/components/MostSearchedGrid';
+import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { FaqSection } from '@/src/components/FaqSection';
+import { getGscSeoOverride } from '@/src/data/seoOverrides';
 import type { CountryTier, VerificationStatus, WorldRegion } from '@/src/types/education';
 
 export function CountriesPage() {
@@ -18,30 +21,47 @@ export function CountriesPage() {
   const [statusFilter, setStatusFilter] = useState<'ALL' | VerificationStatus>('ALL');
 
   const stats = useMemo(() => getVerificationAuditStats(), []);
+  const gscOverride = getGscSeoOverride('/countries');
   const hubMeta = useMemo(
     () =>
       getLocalizedHubMeta('countries', locale, {
-        title: 'All 249 Countries & Territories — StudyAbroadFinder.com',
+        title: gscOverride?.title ?? 'All 249 Countries & Territories — StudyAbroadFinder.com',
         description:
+          gscOverride?.description ??
           'Search and filter all 249 ISO-3166 countries and territories by region, priority tier, currency, and official verification status.',
-        h1: `Global Countries & Territories Directory (${stats.total})`,
+        h1: gscOverride?.h1 ?? `Global Countries & Territories Directory (${stats.total})`,
         subtitle: `Every ISO-3166 country and territory indexed transparently. Tier 1 (${stats.tier1Count}) and Tier 2 (${stats.tier2Count}) include verified baseline regulators; Tier 3 (${stats.tier3Count}) are explicitly labeled Awaiting Official Verification until primary audit.`,
       }),
-    [locale, stats.tier1Count, stats.tier2Count, stats.tier3Count, stats.total]
+    [locale, stats.tier1Count, stats.tier2Count, stats.tier3Count, stats.total, gscOverride]
   );
 
   usePageSeo({
     title: hubMeta.title,
     description: hubMeta.description,
     canonicalPath: '/countries',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
-        { '@type': 'ListItem', position: 2, name: 'Countries', item: 'https://www.studyabroadfinder.com/countries' },
-      ],
-    },
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.studyabroadfinder.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Countries', item: 'https://www.studyabroadfinder.com/countries' },
+        ],
+      },
+      ...(gscOverride
+        ? [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: gscOverride.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+              })),
+            },
+          ]
+        : []),
+    ],
   });
 
   const filtered = useMemo(() => {
@@ -72,6 +92,12 @@ export function CountriesPage() {
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
           {hubMeta.h1}
         </h1>
+        {gscOverride && (
+          <QuickAnswerBox
+            label={gscOverride.quickAnswerLabel}
+            answer={gscOverride.quickAnswer}
+          />
+        )}
         <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
           {hubMeta.subtitle}
         </p>
@@ -254,6 +280,13 @@ export function CountriesPage() {
           </table>
         </div>
       </div>
+
+      {gscOverride && (
+        <FaqSection
+          title="Frequently Asked Questions — Study Abroad Countries Directory"
+          faqs={gscOverride.faqs}
+        />
+      )}
 
       <MostSearchedGrid className="mt-8" />
     </div>
