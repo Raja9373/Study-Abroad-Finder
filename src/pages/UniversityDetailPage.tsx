@@ -27,6 +27,7 @@ import { QuickFactsCard } from '@/src/components/QuickFactsCard';
 import { FaqSection } from '@/src/components/FaqSection';
 import { buildUniversityQuickFacts } from '@/src/lib/quickFactsBuilder';
 import { getGscSeoOverride } from '@/src/data/seoOverrides';
+import { buildUniversityProgrammaticSeo } from '@/src/utils/programmaticSeo';
 import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
 
 export function UniversityDetailPage({ slug }: { slug: string }) {
@@ -120,6 +121,18 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
   }
 
   const gscOverride = getGscSeoOverride(`/universities/${institution.slug}`);
+  const allInstCourses = VERIFIED_COURSES.filter((c) => c.institutionId === institution.id);
+  const englishCourseCount = allInstCourses.filter((c) =>
+    c.instructionLanguage.toLowerCase().includes('english')
+  ).length;
+  const effectiveSeo =
+    gscOverride ??
+    buildUniversityProgrammaticSeo(
+      institution,
+      country,
+      allInstCourses.length,
+      englishCourseCount
+    );
   const seoOverride = UNIVERSITY_SEO_OVERRIDES[institution.slug];
   const snapshot = UNIVERSITY_SNAPSHOTS[institution.slug];
   const quickFacts = buildUniversityQuickFacts(
@@ -130,43 +143,14 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
       : undefined
   );
 
-  const uniFaqs = gscOverride
-    ? gscOverride.faqs
-    : [
-        {
-          question: `What are the tuition fees and 4-year total study costs at ${institution.name} for international and Indian students in 2026–2027?`,
-          answer: costBreakdown
-            ? `Estimated 1-year total cost (tuition + living in ${institution.city}): US$${costBreakdown.annualTotalUsdLow.toLocaleString()}–$${costBreakdown.annualTotalUsdHigh.toLocaleString()} (₹${costBreakdown.annualTotalInrLakhsLow}L–₹${costBreakdown.annualTotalInrLakhsHigh}L INR). Estimated 2-year Master’s total: US$${costBreakdown.twoYearMastersUsdLow.toLocaleString()}–$${costBreakdown.twoYearMastersUsdHigh.toLocaleString()} (₹${costBreakdown.twoYearMastersInrLakhsLow}L–₹${costBreakdown.twoYearMastersInrLakhsHigh}L). Estimated 4-year Bachelor’s total: US$${costBreakdown.fourYearTotalUsdLow.toLocaleString()}–$${costBreakdown.fourYearTotalUsdHigh.toLocaleString()} (₹${costBreakdown.fourYearTotalInrLakhsLow}L–₹${costBreakdown.fourYearTotalInrLakhsHigh}L). Verify exact programme fees on ${costBreakdown.officialTuitionSourceUrl}.`
-            : `Verify official tuition fee schedules directly on ${institution.officialWebsite}.`,
-        },
-        {
-          question: `What is the 2026–2027 academic calendar and application deadline for ${institution.name}?`,
-          answer: calendarSummary
-            ? `${calendarSummary.semesterStructure}. ${calendarSummary.term1Window}. ${calendarSummary.term2Window}. International application window: ${calendarSummary.internationalApplicationWindow}.`
-            : `Check official intake windows on ${institution.admissionsPortalUrl ?? institution.officialWebsite}.`,
-        },
-        {
-          question: `What are the admission requirements, English proficiency scores, and scholarships at ${institution.name}?`,
-          answer: `${institution.name} evaluates recognized secondary diplomas (Bachelor's) or accredited undergraduate degrees (Master's/PhD) plus IELTS/TOEFL proficiency per programme. ${scholarships.length > 0 ? `Eligible international applicants can also apply for ${scholarships.slice(0, 3).map((s) => s.name).join(', ')}.` : `Check merit scholarships and financial aid on ${institution.admissionsPortalUrl ?? institution.officialWebsite}.`}`,
-        },
-        {
-          question: `Is ${institution.name} officially accredited in ${country?.name ?? institution.countryId}, and what visa pathway applies?`,
-          answer: `Yes. ${institution.name} (${institution.city}, established ${institution.establishmentYear}) is a ${institution.publicOrPrivate.toLowerCase()} ${institution.institutionType.toLowerCase()} accredited under ${institution.accreditationAuthority} (${institution.qualificationFrameworkLevel}). Admitted international students apply via ${country?.immigrationAuthority.name ?? 'the host national immigration authority'}.`,
-        },
-      ];
+  const uniFaqs = effectiveSeo.faqs;
 
   const localizedSeo = buildLocalizedEntitySeo({
     kind: 'university',
     name: institution.name,
     locale,
-    englishTitle:
-      gscOverride?.title ??
-      seoOverride?.title ??
-      `${institution.name} Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)`,
-    englishDescription:
-      gscOverride?.description ??
-      seoOverride?.description ??
-      `${institution.name} (${institution.city}, ${country?.name ?? ''}) 2026: ${costBreakdown ? `est. US$${costBreakdown.annualTotalUsdLow.toLocaleString()}–$${costBreakdown.annualTotalUsdHigh.toLocaleString()}/yr total (₹${costBreakdown.annualTotalInrLakhsLow}L–₹${costBreakdown.annualTotalInrLakhsHigh}L), ` : ''}${calendarSummary ? `${calendarSummary.internationalApplicationWindow}, ` : ''}holistic admission selectivity, scholarships & ${courses.length} verified courses.`,
+    englishTitle: effectiveSeo.title,
+    englishDescription: effectiveSeo.description,
   });
 
   return (
@@ -228,9 +212,9 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
               {locale === 'en'
-                ? (gscOverride?.h1 ??
+                ? (effectiveSeo.h1 ??
                   seoOverride?.h1 ??
-                  `${institution.name} Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)`)
+                  `${institution.name} (2026): Tuition, Courses & Admissions`)
                 : institution.name}
             </h1>
             <VerificationBadge status={institution.verificationStatus} />
@@ -280,12 +264,10 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
         </div>
       </div>
 
-      {gscOverride && (
-        <QuickAnswerBox
-          label={gscOverride.quickAnswerLabel}
-          answer={gscOverride.quickAnswer}
-        />
-      )}
+      <QuickAnswerBox
+        label={effectiveSeo.quickAnswerLabel}
+        answer={effectiveSeo.quickAnswer}
+      />
 
       <QuickFactsCard
         title={`${institution.name} — 2026 Cost & Visa Snapshot`}

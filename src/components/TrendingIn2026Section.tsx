@@ -37,6 +37,7 @@ export function TrendingIn2026Section() {
       ? TRENDING_2026_ITEMS
       : TRENDING_2026_ITEMS.filter((item) => item.category === activeTab);
 
+  const batch5Items = visibleItems.filter((item) => item.batch === 5);
   const batch4Items = visibleItems.filter((item) => item.batch === 4);
   const batch3Items = visibleItems.filter((item) => item.batch === 3);
   const batch2Items = visibleItems.filter((item) => item.batch === 2);
@@ -98,9 +99,34 @@ export function TrendingIn2026Section() {
         </div>
 
         <div className="mt-5 space-y-5">
-          {batch4Items.length > 0 && (
+          {batch5Items.length > 0 && (
             <div>
               <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-blue-900 mb-2.5">
+                Global Flagship Universities &amp; Chevening 2026 ({batch5Items.length})
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-2">
+                {batch5Items.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="group block border border-blue-200 rounded-md px-3 py-2 bg-blue-50/40 hover:border-blue-400 hover:bg-blue-50 transition-colors"
+                    >
+                      <span className="block text-xs sm:text-[13px] font-semibold text-slate-900 group-hover:text-blue-700 leading-snug">
+                        {item.label}
+                      </span>
+                      <span className="block mt-0.5 text-[11px] font-mono tabular-nums text-slate-600">
+                        {item.meta}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {batch4Items.length > 0 && (
+            <div className={batch5Items.length > 0 ? 'pt-4 border-t border-slate-100' : ''}>
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-slate-800 mb-2.5">
                 Top Search Priority Hubs, Guides, Countries &amp; Courses ({batch4Items.length})
               </h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-2">
@@ -124,7 +150,7 @@ export function TrendingIn2026Section() {
           )}
 
           {batch3Items.length > 0 && (
-            <div className={batch4Items.length > 0 ? 'pt-4 border-t border-slate-100' : ''}>
+            <div className={batch5Items.length > 0 || batch4Items.length > 0 ? 'pt-4 border-t border-slate-100' : ''}>
               <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-slate-800 mb-2.5">
                 New 2026 Global University, Scholarship &amp; Visa Guides ({batch3Items.length})
               </h3>

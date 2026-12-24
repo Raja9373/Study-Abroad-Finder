@@ -14,6 +14,9 @@ import { SisterVisaNotice } from '@/src/components/SisterVisaNotice';
 import { SnapshotCard } from '@/src/components/SnapshotCard';
 import { QuickFactsCard } from '@/src/components/QuickFactsCard';
 import { FaqSection } from '@/src/components/FaqSection';
+import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { getGscSeoOverride } from '@/src/data/seoOverrides';
+import { buildRouteProgrammaticSeo } from '@/src/utils/programmaticSeo';
 import { buildCountrySeoSnippetFacts, buildRouteQuickFacts } from '@/src/lib/quickFactsBuilder';
 
 type StudyLevelOption = 'Bachelor' | 'Master' | 'Doctorate' | 'Language / Foundation';
@@ -33,9 +36,23 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
     [originSlug, destinationSlug, residenceSlug]
   );
 
+  const isFullDepthDest = resolved ? isFullDepthVerifiedCountry(resolved.destination) : false;
+  const gscOverride = getGscSeoOverride(`/routes/${routeSlug.toLowerCase()}`);
+  const effectiveSeo = useMemo(() => {
+    if (!resolved || !isFullDepthDest) return null;
+    return gscOverride ?? buildRouteProgrammaticSeo(resolved);
+  }, [resolved, isFullDepthDest, gscOverride]);
+
   const routeFaqs = useMemo(
-    () => (resolved ? buildRoutePaaFaqs(resolved) : []),
-    [resolved]
+    () =>
+      !isFullDepthDest
+        ? []
+        : effectiveSeo
+          ? effectiveSeo.faqs
+          : resolved
+            ? buildRoutePaaFaqs(resolved).slice(0, 3)
+            : [],
+    [resolved, isFullDepthDest, effectiveSeo]
   );
 
   const routeOverride = ROUTE_SEO_OVERRIDES[routeSlug.toLowerCase()];
@@ -47,9 +64,11 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
         destinationName: resolved.destination.name,
         locale,
         englishTitle:
+          effectiveSeo?.title ??
           routeOverride?.title ??
           `Study in ${resolved.destination.name} from ${resolved.origin.name} (2026): Total Cost, Visa Checklist & Post-Study Work Visa`,
         englishDescription:
+          effectiveSeo?.description ??
           routeOverride?.description ??
           `Study in ${resolved.destination.name} from ${resolved.origin.name} (2026): ${destFacts?.pofShort ?? 'verified proof of funds'}, visa cost (${destFacts?.visaShort ?? 'official fee'}), ${destFacts?.workShort ?? 'work rights'} & ${destFacts?.pswShort ?? 'post-study work'}.`,
       })
@@ -57,8 +76,6 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
         title: 'Route Lookup — StudyAbroadFinder.com',
         description: 'Explore all 61,752 origin-to-destination study abroad routes across 249 ISO-3166 countries.',
       };
-
-  const isFullDepthDest = resolved ? isFullDepthVerifiedCountry(resolved.destination) : false;
 
   usePageSeo({
     title: localizedRouteSeo.title,
@@ -142,7 +159,8 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
             {locale === 'en'
-              ? (routeOverride?.h1 ??
+              ? (effectiveSeo?.h1 ??
+                routeOverride?.h1 ??
                 `Study in ${destination.name} from ${origin.name} (2026): Total Cost, Visa Checklist & Post-Study Work Visa`)
               : ui.routeH1(origin.name, destination.name)}
           </h1>
@@ -152,6 +170,13 @@ export function RoutePage({ routeSlug }: { routeSlug: string }) {
           {ui.routeSubtitle}
         </p>
       </div>
+
+      {effectiveSeo && isFullDepthDest && (
+        <QuickAnswerBox
+          label={effectiveSeo.quickAnswerLabel}
+          answer={effectiveSeo.quickAnswer}
+        />
+      )}
 
       <QuickFactsCard
         title={`${origin.name} → ${destination.name}: 2026 Cost & Visa Snapshot`}

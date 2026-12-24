@@ -24,6 +24,7 @@ import { QuickFactsCard } from '@/src/components/QuickFactsCard';
 import { FaqSection } from '@/src/components/FaqSection';
 import { buildCountryQuickFacts, buildCountrySeoSnippetFacts } from '@/src/lib/quickFactsBuilder';
 import { getGscSeoOverride } from '@/src/data/seoOverrides';
+import { buildCountryProgrammaticSeo } from '@/src/utils/programmaticSeo';
 import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
 import type { CountrySectionSummary } from '@/src/types/education';
 
@@ -75,9 +76,21 @@ export function CountryDetailPage({ slug }: { slug: string }) {
     [country]
   );
 
+  const effectiveSeo = useMemo(() => {
+    if (!country || !isFullDepthCountry) return gscOverride ?? null;
+    return gscOverride ?? buildCountryProgrammaticSeo(country);
+  }, [country, isFullDepthCountry, gscOverride]);
+
   const paaFaqs = useMemo(
-    () => (gscOverride ? gscOverride.faqs : country ? buildCountryPaaFaqs(country) : []),
-    [country, gscOverride]
+    () =>
+      !isFullDepthCountry
+        ? []
+        : effectiveSeo
+          ? effectiveSeo.faqs
+          : country
+            ? buildCountryPaaFaqs(country).slice(0, 3)
+            : [],
+    [country, effectiveSeo, isFullDepthCountry]
   );
 
   const depthProfile = useMemo(
@@ -122,17 +135,17 @@ export function CountryDetailPage({ slug }: { slug: string }) {
       name: country.name,
       locale,
       englishTitle:
-        gscOverride?.title ??
+        effectiveSeo?.title ??
         seoOverride?.title ??
         `Study in ${country.name} (2026): Tuition Fees, Student Visa Cost, Work Rights & Scholarships`,
       englishDescription:
-        gscOverride?.description ??
+        effectiveSeo?.description ??
         seoOverride?.description ??
-        (country.verificationStatus === 'OFFICIALLY_VERIFIED' && seoFactSnippets
+        (isFullDepthCountry && seoFactSnippets
           ? `Study in ${country.name} (2026): ${seoFactSnippets.tuitionShort}. Proof of funds: ${seoFactSnippets.pofShort}; Visa fee: ${seoFactSnippets.visaShort}; Work: ${seoFactSnippets.workShort}; PSW: ${seoFactSnippets.pswShort}.`
           : `Study in ${country.name} (${country.id}) for 2026: verified national education regulator, student visa portal, and official study resources.`),
     });
-  }, [country, locale, gscOverride, seoOverride, seoFactSnippets]);
+  }, [country, locale, effectiveSeo, seoOverride, seoFactSnippets, isFullDepthCountry]);
 
   usePageSeo({
     title: localizedSeo.title,
@@ -232,7 +245,7 @@ export function CountryDetailPage({ slug }: { slug: string }) {
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-3xl sm:text-4xl text-slate-950">
               {locale === 'en'
-                ? (gscOverride?.h1 ??
+                ? (effectiveSeo?.h1 ??
                   seoOverride?.h1 ??
                   `Study in ${country.name} (2026): Tuition Fees, Student Visa Cost, Work Rights & Scholarships`)
                 : cStrings.h1(country.name)}
@@ -269,10 +282,10 @@ export function CountryDetailPage({ slug }: { slug: string }) {
         </div>
       </div>
 
-      {gscOverride && (
+      {effectiveSeo && isFullDepthCountry && (
         <QuickAnswerBox
-          label={gscOverride.quickAnswerLabel}
-          answer={gscOverride.quickAnswer}
+          label={effectiveSeo.quickAnswerLabel}
+          answer={effectiveSeo.quickAnswer}
         />
       )}
 

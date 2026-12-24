@@ -8,6 +8,7 @@ import { SeoHead } from '@/src/components/SeoHead';
 import { isFullDepthVerifiedCountry } from '@/src/lib/seo';
 import { CiteDataBox } from '@/src/components/CiteDataBox';
 import { getGscSeoOverride } from '@/src/data/seoOverrides';
+import { buildCityCostProgrammaticSeo } from '@/src/utils/programmaticSeo';
 import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
 import { FaqSection } from '@/src/components/FaqSection';
 
@@ -51,6 +52,10 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
   });
 
   const gscOverride = matchedCity ? getGscSeoOverride(`/costs/${matchedCity.id}`) : undefined;
+  const effectiveSeo =
+    matchedCity && isFullDepthCityCountry
+      ? (gscOverride ?? buildCityCostProgrammaticSeo(matchedCity, matchedCountry))
+      : null;
 
   const citySeo = matchedCity
     ? buildLocalizedCitySeo({
@@ -59,10 +64,10 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
         monthlyTotalRange: matchedCity.monthlyTotalRange,
         locale,
         englishTitle:
-          gscOverride?.title ??
+          effectiveSeo?.title ??
           `Student Cost of Living in ${matchedCity.city}, ${matchedCountry?.name ?? matchedCity.countryId} (${matchedCity.monthlyTotalRange}/mo) — StudyAbroadFinder.com`,
         englishDescription:
-          gscOverride?.description ??
+          effectiveSeo?.description ??
           `Monthly international student cost of living in ${matchedCity.city} (${matchedCountry?.name ?? matchedCity.countryId}): accommodation (${matchedCity.accommodationRange}), food (${matchedCity.foodRange}), transit (${matchedCity.transportRange}), utilities (${matchedCity.utilitiesRange}), and health insurance.`,
       })
     : null;
@@ -86,12 +91,12 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
           : []),
       ],
     },
-    ...(gscOverride
+    ...(effectiveSeo
       ? [
           {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
-            mainEntity: gscOverride.faqs.map((f) => ({
+            mainEntity: effectiveSeo.faqs.map((f) => ({
               '@type': 'Question',
               name: f.question,
               acceptedAnswer: { '@type': 'Answer', text: f.answer },
@@ -120,8 +125,8 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
         </p>
         <h1 className="mt-2 font-display font-bold text-3xl text-slate-950">
           {matchedCity
-            ? locale === 'en' && gscOverride?.h1
-              ? gscOverride.h1
+            ? locale === 'en' && effectiveSeo?.h1
+              ? effectiveSeo.h1
               : ui.cityCostH1(matchedCity.city, matchedCountry?.name ?? matchedCity.countryId)
             : hubCostsMeta.h1}
         </h1>
@@ -132,10 +137,10 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
         </p>
       </div>
 
-      {gscOverride && (
+      {effectiveSeo && matchedCity && (
         <QuickAnswerBox
-          label={gscOverride.quickAnswerLabel}
-          answer={gscOverride.quickAnswer}
+          label={effectiveSeo.quickAnswerLabel}
+          answer={effectiveSeo.quickAnswer}
         />
       )}
 
@@ -312,11 +317,11 @@ export function LivingCostsPage({ citySlug }: { citySlug?: string }) {
         </div>
       </section>
 
-      {gscOverride && matchedCity && (
+      {effectiveSeo && matchedCity && (
         <FaqSection
           title={`Frequently Asked Questions — Student Living Costs in ${matchedCity.city} (2026)`}
-          subtitle={`Verified monthly expense ranges, UKVI maintenance thresholds, and student work rights.`}
-          faqs={gscOverride.faqs}
+          subtitle={`Verified monthly expense ranges, official proof-of-funds thresholds, and student health insurance notes.`}
+          faqs={effectiveSeo.faqs}
         />
       )}
 

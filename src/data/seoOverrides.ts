@@ -2167,14 +2167,14 @@ export const GSC_SEO_OVERRIDES: Record<string, GscPageSeoOverride> = {
           'Yes. UB offers the 1-year (60 ECTS) Master’s Degree in Fundamentals of Data Science starting each September, alongside its 4-year (240 ECTS) Bachelor’s in Biomedical Sciences. Check UB’s official fee schedule for credit-based EU vs. non-EU tuition rates.',
       },
       {
-        question: 'How much does it cost to live and study at UB Barcelona?',
+        question: 'How much is the student cost of living in Barcelona at UB?',
         answer:
-          'Combined annual planning estimates for international students at UB range from US$14,444 to US$29,720/year including Barcelona accommodation and living expenses. Non-EU applicants must also meet Spain’s Type D student visa (€80 fee) financial requirements.',
+          'Barcelona student living costs average €960–€1,560 per month (rent €600–€1,020, food €250–€370). Combined with tuition, total annual planning budgets range from US$14,444 to US$29,720/year. Non-EU applicants must also meet Spain’s Type D student visa (€80 fee) requirements.',
       },
       {
-        question: 'What are UB’s accreditation bodies and application windows?',
+        question: 'What are UB’s accreditation bodies and Spain study rules?',
         answer:
-          'UB degrees are accredited by ANECA (Spain) and AQU Catalunya (Catalonia). Non-EU applicants requiring a Spanish student visa should target the priority Fall window (November–March) so admission letters arrive in time for consular processing.',
+          'UB degrees are accredited by ANECA (Spain) and AQU Catalunya (Catalonia). Non-EU students studying in Spain should target the Fall priority window (November–March) so admission letters arrive in time for consular Type D visa processing.',
       },
     ],
   },
@@ -2199,9 +2199,9 @@ export const GSC_SEO_OVERRIDES: Record<string, GscPageSeoOverride> = {
           'Key indexed programmes include the 5-year NAAB-accredited Bachelor of Architecture (B.Arch.) and the 1.5–2 year Master of Science in Finance (MSF). Both programmes offer August and January intake starts; verify exact credit-hour tuition on AUS’s official fee schedule.',
       },
       {
-        question: 'When are AUS application deadlines for 2026–2027?',
+        question: 'What are AUS requirements and UAE student visa costs?',
         answer:
-          'AUS follows U.S.-style rolling cycles: Fall Priority/Early runs November–April, Fall Regular runs May–July, and Spring runs October–December. International students needing a UAE student residence visa should apply in the priority window for visa sponsorship clearance.',
+          'AUS follows U.S.-style rolling cycles: Fall Priority/Early runs November–April, Fall Regular May–July, and Spring October–December. International students in the UAE should budget roughly AED 2,000–3,500+ for university-sponsored student residence visas, Emirates ID, and medical screening.',
       },
     ],
   },
@@ -2253,9 +2253,9 @@ export const GSC_SEO_OVERRIDES: Record<string, GscPageSeoOverride> = {
           'Yes, in Finland EU/EEA and Swiss citizens pay no degree tuition, while non-EU/EEA students in English-taught Bachelor’s and Master’s programmes pay statutory tuition unless awarded a tuition waiver or fellowship such as university grants or EDUFI doctoral fellowships.',
       },
       {
-        question: 'How long are the study intakes and application windows?',
+        question: 'How does the EDUFI Fellowship work for studying in Finland?',
         answer:
-          'Most international Master’s applications follow the priority Fall window (November–March) ahead of the September intake. Always verify exact annual Studyinfo.fi application dates and Finnish residence-permit financial thresholds before submitting.',
+          'Finnish doctoral degrees charge zero tuition fees for all nationalities. The EDUFI Fellowship provides a monthly living grant for 3–12 months for doctoral researchers studying in Finland, applied through the host university at least 5 months before the intended start date.',
       },
     ],
   },
@@ -2456,6 +2456,550 @@ export const GSC_SEO_OVERRIDES: Record<string, GscPageSeoOverride> = {
       },
     ],
   },
+
+  /* =========================================================================
+   * BATCH 5 — GLOBAL FLAGSHIP UNIVERSITIES & CHEVENING (20 NEW)
+   * ========================================================================= */
+  '/universities/seoul-national-university': {
+    path: '/universities/seoul-national-university',
+    title: 'Seoul National University 2026: Tuition, GSFS & GKS Guide',
+    description:
+      'Seoul National University (SNU, est. 1946): est. $9,200–$22,700/yr total, IEQAS accredited. Check GSFS tuition waiver, GKS funding & Korea visa fees.',
+    h1: 'Seoul National University (SNU) 2026: Fees & Scholarships',
+    quickAnswerLabel: 'Quick Answer — Seoul National University 2026',
+    quickAnswer:
+      'Seoul National University (SNU, est. 1946) is South Korea’s flagship public research university accredited by MOE Korea and IEQAS. Combined annual planning estimates (tuition plus living) stand at US$9,200–$22,700/year. Eligible international Master’s and PhD admits can apply for the GSFS Scholarship (full tuition up to 4 semesters plus KRW 500,000+/month) or GKS.',
+    faqs: [
+      {
+        question: 'What does the SNU GSFS Scholarship cover in 2026–2027?',
+        answer:
+          'The Seoul National University Graduate Scholarship for Excellent Foreign Students (GSFS) covers full tuition fee exemption for up to 4 semesters (Master’s/PhD) plus a minimum KRW 500,000/month living allowance (varies by college). Deadlines typically fall in March (Fall) and September (Spring).',
+      },
+      {
+        question: 'Can international students use the GKS Scholarship at SNU?',
+        answer:
+          'Yes. As an IEQAS-certified university, SNU participates in the Global Korea Scholarship (GKS) covering tuition, monthly living allowances, round-trip airfare, and Korean language training. Check SNU’s official admissions portal for both embassy-track and university-track schedules.',
+      },
+      {
+        question: 'What are the indexed degrees and South Korea study visa fees?',
+        answer:
+          'Indexed SNU degrees include the 2-year Master of International Studies (International Commerce) and the 4+ year Ph.D. in Data Science. South Korea’s student visa consular fee typically runs US$60–$90 equivalent depending on bilateral reciprocity rules.',
+      },
+    ],
+  },
+  '/universities/university-of-cape-town': {
+    path: '/universities/university-of-cape-town',
+    title: 'University of Cape Town (UCT) 2026: Fees, MPH & Data Sci',
+    description:
+      'University of Cape Town (UCT, est. 1829): est. $9,200–$22,700/yr total, DHET & CHE accredited. Check MPH, MSc Data Science & ZAR 425 SA visa fee.',
+    h1: 'University of Cape Town (UCT) 2026: Fees, MPH & Admissions',
+    quickAnswerLabel: 'Quick Answer — University of Cape Town 2026',
+    quickAnswer:
+      'University of Cape Town (UCT, est. 1829) is South Africa’s oldest public research university accredited by DHET and CHE/SAQA. Indicative annual budgets (tuition plus living) average US$9,200–$22,700/year. Main February intake deadlines run April to July 31 / September 30 of the prior year, spanning UCT’s MPH and M.Sc. in Data Science.',
+    faqs: [
+      {
+        question: 'How long are the UCT MPH and M.Sc. in Data Science programmes?',
+        answer:
+          'This directory indexes UCT’s 2-year Master of Public Health (MPH) and 1.5–2 year M.Sc. in Data Science. Verify programme-specific international tuition, faculty prerequisites, and research track options directly on UCT’s official handbook and fee schedule.',
+      },
+      {
+        question: 'When should international students apply to UCT for February intake?',
+        answer:
+          'UCT’s main February academic intake accepts undergraduate and postgraduate applications roughly from April through July 31 or September 30 of the preceding year depending on faculty. Submit SAQA evaluation requests and study-visa paperwork early.',
+      },
+      {
+        question: 'How much is the South Africa student visa fee for studying at UCT?',
+        answer:
+          'South Africa’s Department of Home Affairs (DHA) statutory student visa fee is ZAR 425 (plus VFS Global service charges where applicable). Check official medical-aid requirements and financial proof guidelines before lodging your study visa application.',
+      },
+    ],
+  },
+  '/universities/university-of-porto': {
+    path: '/universities/university-of-porto',
+    title: 'University of Porto 2026–2027: Fees, Calendar & D4 Visa',
+    description:
+      'University of Porto (U.Porto, est. 1911): est. $13,280–$28,160/yr total, A3ES/DGES accredited. Check 2026–27 calls, FEUP/MPH & €90 Portugal visa.',
+    h1: 'University of Porto (U.Porto) 2026–2027: Fees & Calendar',
+    quickAnswerLabel: 'Quick Answer — University of Porto 2026–2027',
+    quickAnswer:
+      'University of Porto (U.Porto, est. 1911) is a leading Portuguese public university accredited by A3ES and DGES. Annual planning estimates (tuition plus Porto living) run US$13,280–$28,160/year. Under Portugal’s International Student Statute, 1st Call typically runs January–March 2026 and 2nd Call April–May 2026, paired with Portugal’s €90 D4 student visa.',
+    faqs: [
+      {
+        question: 'When are the U.Porto 2026–2027 international application calls?',
+        answer:
+          'For non-EU applicants under the International Student Statute, U.Porto’s 1st Call typically runs January–March 2026 and the 2nd Call runs April–May 2026. Always confirm exact faculty-level academic calendar dates and registration deadlines on up.pt.',
+      },
+      {
+        question: 'What visa is required to study at University of Porto in Portugal?',
+        answer:
+          'Non-EU students apply for Portugal’s Type D4 Residence Visa (€90 consular fee plus VFS handling and AIMA residence-card issuance fees), backed by proof of funds equal to 12 × Portugal’s minimum wage (RMMG), accommodation proof, and €30,000+ travel medical insurance.',
+      },
+      {
+        question: 'Which Master’s degrees are indexed at University of Porto?',
+        answer:
+          'Featured programmes include the 2-year (120 ECTS) Master in Electrical and Computer Engineering at FEUP and the 2-year (120 ECTS) Master in Public Health (ISPUP / FMUP). Verify current statutory tuition tiers directly on U.Porto’s official fee pages.',
+      },
+    ],
+  },
+  '/universities/university-of-hong-kong': {
+    path: '/universities/university-of-hong-kong',
+    title: 'Hong Kong University (HKU) 2026: Fees, HKPFS & MPH Guide',
+    description:
+      'The University of Hong Kong (HKU, est. 1911): est. $23,600–$47,000/yr total, UGC accredited. Check HKPFS PhD grant, 1-yr MPH & HK$230 student visa.',
+    h1: 'The University of Hong Kong (HKU) 2026: Fees & HKPFS',
+    quickAnswerLabel: 'Quick Answer — HKU Hong Kong 2026',
+    quickAnswer:
+      'The University of Hong Kong (HKU, est. 1911) is a public research university funded under UGC Hong Kong and EDB. Annual planning estimates run US$23,600–$47,000/year, with Hong Kong student living at HK$6,100–HK$15,900/month. Priority Fall windows run November–March, spanning HKU’s 1-year MPH, 4-year BBA, and HKPFS doctoral fellowships.',
+    faqs: [
+      {
+        question: 'How does the Hong Kong PhD Fellowship Scheme (HKPFS) work at HKU?',
+        answer:
+          'Administered by the Research Grants Council (RGC), HKPFS pairs an annual stipend and conference/research travel allowance for up to 3 years with university tuition waivers typically packaged by UGC universities like HKU. Initial RGC registration runs September–December 1.',
+      },
+      {
+        question: 'What courses and monthly living costs should I plan at HKU?',
+        answer:
+          'Indexed degrees include the 1-year full-time Master of Public Health (MPH) and 4-year BBA (Accounting and Finance). Student living costs in Hong Kong range HK$6,100–HK$15,900/month (hall rent HK$2,200 vs. shared private HK$9,500; food HK$3,000–HK$4,800).',
+      },
+      {
+        question: 'How much is the Hong Kong student visa fee?',
+        answer:
+          'Hong Kong’s Immigration Department (ImmD) charges HK$230 for student visa issuance (plus optional university courier/handling fees). Admitted non-local students apply via HKU’s visa sponsorship portal prior to arrival.',
+      },
+    ],
+  },
+  '/universities/mcgill-university': {
+    path: '/universities/mcgill-university',
+    title: 'McGill University 2026: Tuition Costs, Visas & Programs',
+    description:
+      'McGill University (Montreal, est. 1821): est. $38,200–$75,000/yr total, IRCC DLI. Check Quebec tuition rules, BCom Finance, MScPH & Canada visa.',
+    h1: 'McGill University (Montreal) 2026: Tuition & Admissions',
+    quickAnswerLabel: 'Quick Answer — McGill University 2026',
+    quickAnswer:
+      'McGill University (Montreal, est. 1821) is a public research university regulated by Quebec’s Ministère de l’Enseignement supérieur and listed as an IRCC Designated Learning Institution. Combined annual estimates (tuition plus living) range US$38,200–$75,000/year. International applicants must factor in Quebec CAQ clearance plus Canada’s CA$150 Study Permit and CA$85 biometrics.',
+    faqs: [
+      {
+        question: 'What are McGill’s tuition cost benchmarks for international students?',
+        answer:
+          'Total annual planning estimates for international students at McGill combining tuition and Montreal living expenses stand around US$38,200–$75,000/year. Because tuition varies sharply by faculty and Quebec fee policy, always verify exact per-credit rates on mcgill.ca.',
+      },
+      {
+        question: 'What visa rules apply to international students studying in Montreal?',
+        answer:
+          'Students admitted to McGill in Quebec must obtain provincial CAQ approval before applying for Canada’s IRCC Study Permit (CA$150 fee plus CA$85 biometrics). Eligible full-time students may work up to 24 hours/week off-campus and apply for PGWP up to 3 years.',
+      },
+      {
+        question: 'Which verified McGill degrees are featured in this directory?',
+        answer:
+          'Indexed programmes include the 3–4 year Bachelor of Commerce (BCom) Finance Concentration and the 2-year M.Sc. in Public Health (MScPH). Fall 2026–2027 priority international windows run November through March.',
+      },
+    ],
+  },
+  '/universities/university-of-british-columbia': {
+    path: '/universities/university-of-british-columbia',
+    title: 'UBC Vancouver 2026: Tuition, Master of Data Science & BASc',
+    description:
+      'University of British Columbia (UBC, est. 1908): est. $38,200–$75,000/yr total, BC EQA accredited. Check 10-mo MDS, BASc Eng & CA$20,635 visa proof.',
+    h1: 'University of British Columbia (UBC) 2026: Fees & Degrees',
+    quickAnswerLabel: 'Quick Answer — UBC Vancouver 2026',
+    quickAnswer:
+      'University of British Columbia (UBC, Vancouver, est. 1908) is a public research university holding British Columbia EQA accreditation. Combined annual planning totals stand at US$38,200–$75,000/year. Featured tracks include UBC’s 10-month Master of Data Science (MDS) and 4-year BASc in Engineering. Non-Quebec IRCC permits require CA$20,635 living proof plus tuition.',
+    faqs: [
+      {
+        question: 'How long are UBC’s Master of Data Science and Applied Science degrees?',
+        answer:
+          'Indexed UBC programmes include the intensive 10-month Master of Data Science (MDS) and the 4-year Bachelor of Applied Science (BASc) in Engineering. Always verify domestic out-of-province versus international tuition directly on UBC’s official academic calendar.',
+      },
+      {
+        question: 'What is the total annual budget estimate for UBC international students?',
+        answer:
+          'Indicative annual totals combining tuition and Vancouver living expenses range from US$38,200 to US$75,000/year. Exact costs depend on programme fee tiers, campus residence allocation, and whether you enroll in engineering or data-science cohorts.',
+      },
+      {
+        question: 'What proof of funds is required for a Canada study permit to attend UBC?',
+        answer:
+          'Because UBC is outside Quebec, IRCC requires single applicants to show CA$20,635 for first-year living expenses (indexed annually to 75% of LICO) plus full first-year tuition and return travel, alongside the CA$150 study permit fee and CA$85 biometrics.',
+      },
+    ],
+  },
+  '/universities/unsw-sydney': {
+    path: '/universities/unsw-sydney',
+    title: 'UNSW Sydney 2026: Tuition, CRICOS Degrees & Student Visa',
+    description:
+      'UNSW Sydney (est. 1949, CRICOS 00098G): est. $38,200–$75,000/yr total. Check Sydney living AU$2,340–3,720/mo, Solar Eng, LLM & AU$1,600 visa fee.',
+    h1: 'UNSW Sydney 2026: Fees, Sydney Costs & Admissions',
+    quickAnswerLabel: 'Quick Answer — UNSW Sydney 2026',
+    quickAnswer:
+      'UNSW Sydney (est. 1949, CRICOS 00098G) is a public Australian university accredited by TEQSA. Combined annual estimates (tuition plus Sydney living) average US$38,200–$75,000/year, with Sydney student living at AU$2,340–AU$3,720/month. Subclass 500 visas cost AU$1,600 base and require AU$29,710/year living proof plus first-year tuition.',
+    faqs: [
+      {
+        question: 'How much are tuition and living costs in Sydney for UNSW students?',
+        answer:
+          'Combined annual planning estimates at UNSW Sydney span US$38,200–$75,000/year. Sydney monthly student living expenses average AU$2,340–AU$3,720/month (rent AU$1,500–AU$2,500, food AU$480–AU$720). Check exact CRICOS fee schedules per degree on unsw.edu.au.',
+      },
+      {
+        question: 'Which verified degrees are listed for UNSW Sydney?',
+        answer:
+          'Featured indexed programmes include the 4-year Bachelor of Engineering (Hons) in Photovoltaics & Solar Energy and the 1-year Master of Laws (LLM). Semester 1 applications typically close September–November of the preceding year.',
+      },
+      {
+        question: 'What Australia student visa rules apply to UNSW international students?',
+        answer:
+          'International students require Australia’s Subclass 500 Student Visa (AU$1,600 base charge; AU$29,710/year living capacity plus first-year tuition and ~AU$2,000 travel). Work rights permit 48 hours per fortnight during term, plus 2–3 year post-study work pathways.',
+      },
+    ],
+  },
+  '/universities/australian-national-university': {
+    path: '/universities/australian-national-university',
+    title: 'ANU Canberra 2026: Fees, Living Costs & RTP Scholarship',
+    description:
+      'Australian National University (ANU, est. 1946): est. $38,200–$75,000/yr total, CRICOS 00120C. Check Canberra AU$1,830–2,850/mo & RTP PhD grant.',
+    h1: 'Australian National University (ANU) 2026: Fees & RTP Aid',
+    quickAnswerLabel: 'Quick Answer — ANU Canberra 2026',
+    quickAnswer:
+      'Australian National University (ANU, Canberra, est. 1946, CRICOS 00120C) is a public research university accredited by TEQSA. Combined annual estimates range US$38,200–$75,000/year; Canberra student living averages AU$1,830–AU$2,850/month. Research candidates can pursue the fully funded Australian Government RTP covering full tuition offset and tax-free living stipends.',
+    faqs: [
+      {
+        question: 'How much are living expenses in Canberra for ANU students?',
+        answer:
+          'Canberra international student budgets average AU$1,830–AU$2,850 per month (rent AU$1,150–AU$1,850, food AU$420–AU$620)—notably lower than Sydney’s AU$2,340–AU$3,720/month range. Pair this with Australia’s AU$29,710/year Subclass 500 proof-of-funds benchmark.',
+      },
+      {
+        question: 'How does the Australian Government RTP Scholarship work at ANU?',
+        answer:
+          'The Research Training Program (RTP) International award provides a full tuition fee offset for up to 3–4 years (PhD) or 2 years (MPhil) plus a tax-free annual living stipend. Rounds typically close August–October (Round 1) and March–May (Round 2).',
+      },
+      {
+        question: 'Which verified ANU postgraduate tracks are featured?',
+        answer:
+          'This directory indexes ANU’s 2-year Master of Machine Learning and Computer Vision and its 3–4 year Doctor of Philosophy (PhD) in Engineering & Computing. Confirm exact annual CRICOS fees and supervisors directly on anu.edu.au.',
+      },
+    ],
+  },
+  '/universities/university-of-manchester': {
+    path: '/universities/university-of-manchester',
+    title: 'University of Manchester 2026: Tuition Fees & Chevening',
+    description:
+      'University of Manchester (est. 1824): est. $43,792–$83,736/yr total, OfS & QAA accredited. Check AI MSc, Clean Energy, £490 UK visa & Chevening.',
+    h1: 'University of Manchester 2026: Tuition Fees & UK Visa',
+    quickAnswerLabel: 'Quick Answer — University of Manchester 2026',
+    quickAnswer:
+      'The University of Manchester (est. 1824) is a UK public research university regulated by the Office for Students (OfS) and QAA. Total annual planning budgets (tuition plus living) average US$43,792–$83,736/year. International applicants should check the £490 UK Student Visa fee, Chevening Scholarship eligibility (Aug–Nov window), and 12-month MSc programmes.',
+    faqs: [
+      {
+        question: 'How much are University of Manchester fees for Indian and overseas students?',
+        answer:
+          'Combined annual planning estimates for international (including Indian) students stand at US$43,792–$83,736/year prior to scholarships. Because exact overseas tuition varies by lab versus classroom programme, confirm 2026–2027 GBP fee bands directly on manchester.ac.uk.',
+      },
+      {
+        question: 'Can Manchester Master’s applicants use Chevening Scholarships?',
+        answer:
+          'Yes. One-year full-time Master’s degrees at Manchester are eligible for Chevening Scholarships (UK FCDO), which cover 100% tuition (MBA cap applies), a monthly living allowance, return economy flights, and UK visa fees. Applications run August–November.',
+      },
+      {
+        question: 'What UK student visa fees and courses are listed for Manchester?',
+        answer:
+          'Applying for a UK Student Visa from outside the UK costs £490 (plus IHS health surcharge). Indexed 12-month courses include MSc Advanced Computer Science (AI & Data Analytics) and MSc Renewable Energy and Clean Technology.',
+      },
+    ],
+  },
+  '/universities/eth-zurich': {
+    path: '/universities/eth-zurich',
+    title: 'ETH Zurich 2026: Tuition, ESOP Grant & Architecture MSc',
+    description:
+      'ETH Zurich (est. 1855): est. $23,600–$47,000/yr total, AAQ accredited. Check CHF 12,000/sem ESOP scholarship, MSc Architecture & Zurich costs.',
+    h1: 'ETH Zurich 2026: Fees, ESOP Scholarship & M.Sc. Tracks',
+    quickAnswerLabel: 'Quick Answer — ETH Zurich 2026',
+    quickAnswer:
+      'ETH Zurich (Swiss Federal Institute of Technology, est. 1855) is accredited by the Swiss Accreditation Council (AAQ) and ETH Board. Total annual budgets average US$23,600–$47,000/year, with Zurich living at CHF 1,525–CHF 2,605/month. Outstanding Master’s applicants can apply for ESOP (full tuition waiver plus CHF 12,000/semester grant).',
+    faqs: [
+      {
+        question: 'What does the ETH Zurich Excellence Scholarship (ESOP) cover?',
+        answer:
+          'ESOP provides a full tuition fee waiver for the duration of the Master’s programme plus a living and study grant (currently CHF 12,000 per semester; verify current figure on ethz.ch). Applications run during the November–December MSc first window.',
+      },
+      {
+        question: 'Does ETH Zurich offer Master’s degrees in Architecture and Electrical Eng?',
+        answer:
+          'Yes. Indexed 4-semester (120 ECTS) programmes include the M.Sc. Architecture and M.Sc. Electrical Engineering and Information Technology. Verify exact German vs. English language requirements and studio portfolio rules directly on ethz.ch.',
+      },
+      {
+        question: 'How much are Zurich living costs and Swiss student visa fees?',
+        answer:
+          'Zurich student budgets average CHF 1,525–CHF 2,605/month (rent CHF 750–1,300, food CHF 450–650). Non-EU students apply for a Swiss national visa (CHF 88 / €88 consular fee plus cantonal B-permit issuance fee on arrival).',
+      },
+    ],
+  },
+  '/universities/sciences-po-paris': {
+    path: '/universities/sciences-po-paris',
+    title: 'Sciences Po Paris 2026: Tuition, Public Policy & Visa Guide',
+    description:
+      'Sciences Po Paris (est. 1872): est. $15,740–$33,608/yr total, MESR Grand Établissement. Check School of Public Affairs, Finance & €50 France visa.',
+    h1: 'Sciences Po Paris 2026: Tuition, Public Affairs & Visa',
+    quickAnswerLabel: 'Quick Answer — Sciences Po Paris 2026',
+    quickAnswer:
+      'Sciences Po (est. 1872) is a French Grand Établissement accredited by the Ministry of Higher Education and Research. Total annual planning budgets (tuition plus Paris living) run US$15,740–$33,608/year. Priority Fall windows run November–March, spanning 2-year (120 ECTS) Master’s tracks in Public Policy and Finance & Strategy.',
+    faqs: [
+      {
+        question: 'How much is Sciences Po tuition (prix Sciences Po) for 2026?',
+        answer:
+          'Combined annual planning estimates (tuition plus Paris student living) stand at US$15,740–$33,608/year. Because Sciences Po adjusts fees by EU tax residency and household income brackets, confirm exact annual rates on sciencespo.fr.',
+      },
+      {
+        question: 'What Master’s tracks are in the Sciences Po School of Public Affairs?',
+        answer:
+          'Indexed 2-year (120 ECTS) programmes include the Master in Public Policy (Digital, New Technology & Public Policy stream in the School of Public Affairs) and the Master in Finance and Strategy (School of Management and Impact).',
+      },
+      {
+        question: 'What French student visa fee applies to Sciences Po admits?',
+        answer:
+          'Non-EU students apply for France’s VLS-TS long-stay student visa: €50 via Campus France Études en France countries or €99 standard consular fee, alongside proof of €615/month minimum living resources.',
+      },
+    ],
+  },
+  '/universities/kth-royal-institute-of-technology': {
+    path: '/universities/kth-royal-institute-of-technology',
+    title: 'KTH Stockholm 2026: Tuition, Machine Learning & Visa Guide',
+    description:
+      'KTH Royal Institute of Technology (est. 1827): est. $23,600–$47,000/yr total, UKÄ accredited. Check MSc ML/CS, Stockholm costs & Sweden visa fee.',
+    h1: 'KTH Royal Institute of Technology 2026: Fees & ML Tracks',
+    quickAnswerLabel: 'Quick Answer — KTH Stockholm 2026',
+    quickAnswer:
+      'KTH Royal Institute of Technology (Stockholm, est. 1827) is a public university accredited by UKÄ Sweden. Combined annual planning totals stand at US$23,600–$47,000/year, with Stockholm student living at SEK 8,950–12,750/month. Non-EU applicants pay SEK 1,500 Migrationsverket visa fees and target 2-year (120 ECTS) Computer Science and Machine Learning degrees.',
+    faqs: [
+      {
+        question: 'Does KTH offer a Machine Learning and Computer Science Master’s?',
+        answer:
+          'Yes. Indexed 2-year (120 ECTS) degrees include M.Sc. Computer Science, M.Sc. Computer Science (Data Science & Machine Learning Track), and M.Sc. Sustainable Energy Engineering. EU/EEA citizens study tuition-free while non-EU applicants pay published tuition.',
+      },
+      {
+        question: 'How much is student living in Stockholm for KTH students?',
+        answer:
+          'Stockholm monthly student budgets average SEK 8,950–12,750/month (rent SEK 5,200–7,800, food SEK 2,600–3,800). Verify current living requirements for Sweden’s residence permit directly on migrationsverket.se.',
+      },
+      {
+        question: 'What Sweden student visa fee and deadline apply for KTH?',
+        answer:
+          'Sweden’s residence-permit application fee for studies is SEK 1,500. Non-EU applicants typically target the priority Fall window (November–March) via universityadmissions.se so decisions finish before September arrival.',
+      },
+    ],
+  },
+  '/universities/national-tsing-hua-university': {
+    path: '/universities/national-tsing-hua-university',
+    title: 'NTHU Taiwan 2026–2027: Calendar, Tuition & MOE Scholarship',
+    description:
+      'National Tsing Hua University (NTHU, Hsinchu): est. $9,200–$22,700/yr total, HEEACT accredited. Check 2026–27 intakes, Semiconductor MSc & MOE aid.',
+    h1: 'National Tsing Hua University (NTHU) 2026–2027 Guide',
+    quickAnswerLabel: 'Quick Answer — NTHU Taiwan 2026–2027',
+    quickAnswer:
+      'National Tsing Hua University (NTHU, Hsinchu, est. 1956) is a public research university accredited by Taiwan’s Ministry of Education and HEEACT. Annual estimates average US$9,200–$22,700/year. Fall 2026 applications run December 2025–March 2026 (Spring 2027 opens August), featuring Semiconductor Engineering and MOE Taiwan Scholarship eligibility.',
+    faqs: [
+      {
+        question: 'When are NTHU’s 2026–2027 international application windows?',
+        answer:
+          'NTHU’s Fall 2026 Early/Regular window runs December 2025–March 2026, while the Spring 2027 intake opens in August. Always verify exact departmental submission cutoffs and academic calendar dates directly on nthu.edu.tw.',
+      },
+      {
+        question: 'Can I apply for the MOE Taiwan Scholarship to study at NTHU?',
+        answer:
+          'Yes. NTHU is eligible under the MOE Taiwan Scholarship (NT$15,000–NT$20,000/month stipend plus up to NT$40,000/semester tuition). Taiwan resident visas cost US$66 single-entry (US$132 U.S. reciprocal) plus NT$1,000/year ARC fees.',
+      },
+      {
+        question: 'How does NTHU compare with NTU Taiwan for STEM programmes?',
+        answer:
+          'Both NTHU (Hsinchu) and NTU (Taipei) are flagship MOE-accredited public universities in the same indicative US$9,200–$22,700/year planning bracket. NTHU is anchored near Hsinchu Science Park with indexed Semiconductor/EE Master’s and CS PhD tracks.',
+      },
+    ],
+  },
+  '/universities/hamad-bin-khalifa-university': {
+    path: '/universities/hamad-bin-khalifa-university',
+    title: 'HBKU Qatar 2026: Tuition, Scholarships & Doha Living Costs',
+    description:
+      'Hamad Bin Khalifa University (HBKU, Doha, est. 2010): est. $23,600–$47,000/yr total. Check Qatar Foundation status, MSc Data Sci, J.D. & Doha rent.',
+    h1: 'Hamad Bin Khalifa University (HBKU) 2026: Fees & Doha Guide',
+    quickAnswerLabel: 'Quick Answer — HBKU Doha Qatar 2026',
+    quickAnswer:
+      'Hamad Bin Khalifa University (HBKU, Doha, est. 2010) is a public research university under Qatar Foundation and the Ministry of Education and Higher Education. Indicative annual budgets stand at US$23,600–$47,000/year; Doha living averages QAR 3,150–7,100/month. Priority Fall windows run November–March for Data Science and Comparative Law degrees.',
+    faqs: [
+      {
+        question: 'What degrees are indexed at Hamad Bin Khalifa University?',
+        answer:
+          'Featured HBKU programmes include the 2-year M.Sc. in Data Science and Engineering and the 3-year Juris Doctor (J.D.) in Comparative & International Law. Confirm exact scholarships, stipends, and tuition waivers directly on hbku.edu.qa.',
+      },
+      {
+        question: 'How much are student living costs and visa fees in Doha, Qatar?',
+        answer:
+          'Doha student budgets average QAR 3,150–7,100/month (campus rent QAR 1,500 vs. shared flat QAR 4,200; food QAR 1,200–2,000). Qatar’s student entry visa is QAR 200 plus QAR 500/year residence permit, often handled by host universities.',
+      },
+      {
+        question: 'How do HBKU and Qatar University compare for international applicants?',
+        answer:
+          'Both Doha institutions are regulated by Qatar’s Ministry of Education and Higher Education. HBKU specializes in interdisciplinary graduate research within Education City (Qatar Foundation); verify current international fee schedules on each university’s official portal.',
+      },
+    ],
+  },
+  '/universities/masaryk-university-brno': {
+    path: '/universities/masaryk-university-brno',
+    title: 'Masaryk University Brno 2026: Fees, Cybersecurity & Visa',
+    description:
+      'Masaryk University (MUNI, Brno, est. 1919): est. $7,000–$14,600/yr total, NAÚ accredited. Check MSc Cybersecurity, Public Policy & Czech visa.',
+    h1: 'Masaryk University (MUNI Brno) 2026: Fees & Admissions',
+    quickAnswerLabel: 'Quick Answer — Masaryk University 2026',
+    quickAnswer:
+      'Masaryk University (MUNI, Brno, est. 1919) is Czechia’s major public university accredited by NAÚ Czech Republic. Indicative annual budgets (tuition plus living) run US$7,000–$14,600/year—well below Western Europe. Priority Fall windows run November–March for English 2-year (120 ECTS) Master’s in Cybersecurity and Public Policy.',
+    faqs: [
+      {
+        question: 'How does Masaryk University compare to Charles University and CTU Prague?',
+        answer:
+          'All three are NAÚ-accredited Czech public universities sharing the indicative US$7,000–$14,600/year planning bracket. MUNI is headquartered in Brno (lower living costs than Prague’s CZK 14,930–27,530/month), while Charles and CTU sit in Prague.',
+      },
+      {
+        question: 'Which English Master’s programmes are listed at MUNI Brno?',
+        answer:
+          'Indexed 2-year (120 ECTS) programmes include M.Sc. in Computer Systems, Communication and Security (Cybersecurity) and M.A. in Public Policy and Human Resources. Check muni.cz for official per-semester tuition in English versus Czech-taught tracks.',
+      },
+      {
+        question: 'How much is the Czechia student visa fee?',
+        answer:
+          'Czechia’s statutory long-term residence/student visa application fee is CZK 2,500 (confirm current exemptions with your local Czech embassy). Apply in the November–March priority window ahead of September enrollment.',
+      },
+    ],
+  },
+  '/universities/tu-wien': {
+    path: '/universities/tu-wien',
+    title: 'TU Wien Vienna 2026: Tuition, Costs & Austria Visa Guide',
+    description:
+      'TU Wien (Vienna University of Technology, est. 1815): est. $11,680–$21,476/yr total, BMBWF/AQ accredited. Check Vienna €870–1,410/mo & €160 visa.',
+    h1: 'TU Wien (Vienna University of Technology) 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — TU Wien Vienna 2026',
+    quickAnswer:
+      'TU Wien (Vienna University of Technology, est. 1815) is a public university accredited by BMBWF and AQ Austria. Annual planning estimates run US$11,680–$21,476/year, with non-EU public tuition at €1,453.44/year (€726.72/semester) and Vienna student living at €870–€1,410/month. Austria’s residence permit fee is €160.',
+    faqs: [
+      {
+        question: 'How much is TU Wien tuition and student living in Vienna?',
+        answer:
+          'Standard non-EU public university tuition in Austria is €726.72/semester (€1,453.44/year) plus student union dues. Vienna student living budgets average €870–€1,410/month (rent €420–€780, food €260–€380), keeping total annual budgets around US$11,680–$21,476.',
+      },
+      {
+        question: 'What visa fee applies to international students at TU Wien?',
+        answer:
+          'Non-EU/EEA students applying for Austria’s student residence permit pay a €160 residence permit fee (plus a Type D entry visa fee where required). Confirm legalization and financial proof rules directly with the Austrian embassy or OeAD.',
+      },
+      {
+        question: 'Which verified Master’s programmes are listed at TU Wien?',
+        answer:
+          'Indexed 4-semester (120 ECTS) programmes include M.Sc. Logic and Computation / Visual Computing and the Master Programme in Architecture (Building Science & Environment). Priority international windows run November–March.',
+      },
+    ],
+  },
+  '/universities/shanghai-jiao-tong-university': {
+    path: '/universities/shanghai-jiao-tong-university',
+    title: 'SJTU Shanghai 2026: Tuition, AI MSc & CSC Scholarship Guide',
+    description:
+      'Shanghai Jiao Tong University (SJTU, est. 1896): est. $9,200–$22,700/yr total, C9 League public university. Check English AI MSc & China visa.',
+    h1: 'Shanghai Jiao Tong University (SJTU) 2026: Fees & AI MSc',
+    quickAnswerLabel: 'Quick Answer — SJTU Shanghai 2026',
+    quickAnswer:
+      'Shanghai Jiao Tong University (SJTU, est. 1896) is a public C9 League and Double First-Class university accredited by China’s Ministry of Education. Combined annual estimates (tuition plus living) average US$9,200–$22,700/year. Priority Fall windows run November–March, spanning SJTU’s English M.Sc. in Computer Science & AI and CSC Scholarship pathways.',
+    faqs: [
+      {
+        question: 'Does SJTU offer an English-taught AI Master’s degree?',
+        answer:
+          'Yes. This directory indexes SJTU’s 2–2.5 year English-track M.Sc. in Computer Science and Technology (Artificial Intelligence). Verify current annual RMB tuition charges and lab prerequisites directly on SJTU’s international admissions site.',
+      },
+      {
+        question: 'Can international students apply for CSC Scholarships at SJTU?',
+        answer:
+          'Yes. As a Double First-Class public Chinese university, SJTU hosts Chinese Government Scholarship (CSC) recipients alongside municipal Shanghai and university scholarships. Apply early through both CSC portals and SJTU’s international student office.',
+      },
+      {
+        question: 'What student visa fee applies for studying in China at SJTU?',
+        answer:
+          'China X1/X2 student visa fees vary by bilateral reciprocity (typically US$30–$140 equivalent). Admitted full-degree students enter on an X1 visa and register for a residence permit within 30 days of arrival.',
+      },
+    ],
+  },
+  '/universities/tribhuvan-university': {
+    path: '/universities/tribhuvan-university',
+    title: 'Tribhuvan University Nepal 2026: Fees, IOE Eng & MPH Guide',
+    description:
+      'Tribhuvan University (TU, Kathmandu, est. 1959): est. $4,020–$12,140/yr total, UGC Nepal accredited. Check IOE Computer Eng, MPH & Fall window.',
+    h1: 'Tribhuvan University (TU Nepal) 2026: Fees & Courses',
+    quickAnswerLabel: 'Quick Answer — Tribhuvan University 2026',
+    quickAnswer:
+      'Tribhuvan University (TU, Kirtipur/Kathmandu, est. 1959) is Nepal’s flagship public university accredited by the University Grants Commission (UGC Nepal). Combined annual planning estimates (tuition plus living) run US$4,020–$12,140/year. Indexed programmes include the 4-year IOE Pulchowk B.E. in Computer Engineering and 2-year Institute of Medicine MPH.',
+    faqs: [
+      {
+        question: 'Which verified degrees are listed at Tribhuvan University?',
+        answer:
+          'Indexed programmes include the 4-year B.E. in Computer Engineering at IOE Pulchowk Campus and the 2-year Master of Public Health (MPH) at the Institute of Medicine. Check tu.edu.np for exact entrance exam and fee schedules.',
+      },
+      {
+        question: 'How affordable is studying at Tribhuvan University in Kathmandu?',
+        answer:
+          'Total annual planning estimates combining tuition and local living expenses sit at US$4,020–$12,140/year—among the lowest cost ranges in our global index. Exact international fee categories differ by institute and faculty.',
+      },
+      {
+        question: 'Who accredits degrees awarded by Tribhuvan University?',
+        answer:
+          'Tribhuvan University is a public statutory institution accredited by Nepal’s University Grants Commission (UGC Nepal). International applicants should verify credit recognition and professional licensure equivalence with their home regulator.',
+      },
+    ],
+  },
+  '/universities/universiti-malaya': {
+    path: '/universities/universiti-malaya',
+    title: 'Universiti Malaya (UM) 2026: Tuition, AI CS, MBA & EMGS',
+    description:
+      'Universiti Malaya (UM, Kuala Lumpur, est. 1905): est. $9,200–$22,700/yr total, MQA/MOHE accredited. Check CS AI, MBA, MIS grant & EMGS visa.',
+    h1: 'Universiti Malaya (UM) 2026: Tuition Fees & Admissions',
+    quickAnswerLabel: 'Quick Answer — Universiti Malaya 2026',
+    quickAnswer:
+      'Universiti Malaya (UM, Kuala Lumpur, est. 1905) is Malaysia’s oldest public research university accredited by MQA and MOHE. Combined annual estimates (tuition plus living) average US$9,200–$22,700/year. International applicants process student passes through EMGS (MYR 1,000+ package) and can check Malaysian International Scholarship (MIS) funding.',
+    faqs: [
+      {
+        question: 'Which verified degrees are indexed at Universiti Malaya?',
+        answer:
+          'Featured UM programmes include the 3.5-year Bachelor of Computer Science (Artificial Intelligence) and the 1.5-year Master of Business Administration (MBA). Verify exact per-semester international tuition directly on um.edu.my.',
+      },
+      {
+        question: 'How much is the Malaysia student visa (EMGS) fee for UM?',
+        answer:
+          'International students apply through Education Malaysia Global Services (EMGS), with processing and insurance packages starting around MYR 1,000+ plus single-entry visa fees where applicable. Always confirm current EMGS charges on visa.educationmalaysia.gov.my.',
+      },
+      {
+        question: 'Can postgraduate applicants use the MIS Scholarship at UM?',
+        answer:
+          'Yes. The Malaysian International Scholarship (MIS) covers tuition and a monthly RM 1,500 stipend for eligible Master’s and PhD students admitted to accredited Malaysian institutions like Universiti Malaya.',
+      },
+    ],
+  },
+  '/scholarships/chevening-scholarships-uk': {
+    path: '/scholarships/chevening-scholarships-uk',
+    title: 'Chevening Scholarship 2026: Stipend, Flights & Eligibility',
+    description:
+      'Chevening Scholarships UK (FCDO) 2026–27: 100% tuition (MBA cap), monthly stipend, return flights & visa fee. Check 2-yr work rule & Aug–Nov window.',
+    h1: 'Chevening Scholarships UK 2026–2027: Full Funding Guide',
+    quickAnswerLabel: 'Quick Answer — Chevening Scholarship 2026',
+    quickAnswer:
+      'Chevening Scholarships, funded by the UK Foreign, Commonwealth & Development Office (FCDO), are fully funded 1-year Master’s awards for citizens of 160+ eligible countries. Benefits cover 100% university tuition (MBA cap applies), a monthly living stipend, return economy flights, and UK visa fees. Applications run August–November annually.',
+    faqs: [
+      {
+        question: 'What does the Chevening stipend and full funding package cover?',
+        answer:
+          'Chevening covers 100% of eligible Master’s tuition fees (a cap applies to MBA programmes), a monthly living allowance calibrated annually by FCDO (London vs. outside London), return economy flights to the UK, and the UK Student Visa fee. Confirm exact current stipend amounts on chevening.org.',
+      },
+      {
+        question: 'Who is eligible for fully funded Chevening UK scholarships in 2026?',
+        answer:
+          'Applicants must be citizens of 160+ Chevening-eligible countries outside the UK/EU, hold an undergraduate degree, have at least 2 years (2,800 hours) of work experience, secure an unconditional UK university offer, and commit to returning home for at least 2 years post-graduation.',
+      },
+      {
+        question: 'When is the Chevening Scholarship application window?',
+        answer:
+          'The official application window on chevening.org opens annually between August and November for study beginning the following September in the UK. Prepare three UK Master’s course choices, leadership essays, and two references well ahead of the November deadline.',
+      },
+    ],
+  },
 };
 
 export function getGscSeoOverride(path: string): GscPageSeoOverride | undefined {
@@ -2467,7 +3011,7 @@ export interface TrendingLinkItem {
   to: string;
   label: string;
   meta: string;
-  batch: 1 | 2 | 3 | 4;
+  batch: 1 | 2 | 3 | 4 | 5;
   category:
     | 'Scholarships'
     | 'Universities'
@@ -2477,6 +3021,28 @@ export interface TrendingLinkItem {
 }
 
 export const TRENDING_2026_ITEMS: TrendingLinkItem[] = [
+  // Batch 5 (20 newly upgraded — global flagship universities & Chevening)
+  { to: '/scholarships/chevening-scholarships-uk', label: 'Chevening Scholarships UK', meta: '100% fees + flights + stipend', batch: 5, category: 'Scholarships' },
+  { to: '/universities/seoul-national-university', label: 'Seoul National University (SNU)', meta: 'GSFS waiver + GKS · Korea', batch: 5, category: 'Universities' },
+  { to: '/universities/university-of-cape-town', label: 'University of Cape Town (UCT)', meta: '$9.2k–$22.7k/yr · MPH & DS', batch: 5, category: 'Universities' },
+  { to: '/universities/university-of-porto', label: 'University of Porto (U.Porto)', meta: '$13.3k–$28.2k/yr · €90 D4', batch: 5, category: 'Universities' },
+  { to: '/universities/university-of-hong-kong', label: 'University of Hong Kong (HKU)', meta: '$23.6k–$47k/yr · HKPFS', batch: 5, category: 'Universities' },
+  { to: '/universities/mcgill-university', label: 'McGill University Montreal', meta: '$38.2k–$75k/yr · IRCC DLI', batch: 5, category: 'Universities' },
+  { to: '/universities/university-of-british-columbia', label: 'UBC Vancouver MDS & BASc', meta: '$38.2k–$75k/yr · 10-mo MDS', batch: 5, category: 'Universities' },
+  { to: '/universities/unsw-sydney', label: 'UNSW Sydney Tuition & Visa', meta: '$38.2k–$75k/yr · AU$1,600', batch: 5, category: 'Universities' },
+  { to: '/universities/australian-national-university', label: 'ANU Canberra & RTP Grant', meta: 'AU$1.8k–2.8k/mo living', batch: 5, category: 'Universities' },
+  { to: '/universities/university-of-manchester', label: 'University of Manchester Fees', meta: '$43.8k–$83.7k/yr · £490 visa', batch: 5, category: 'Universities' },
+  { to: '/universities/eth-zurich', label: 'ETH Zurich & ESOP Grant', meta: 'CHF 12k/sem · Arch MSc', batch: 5, category: 'Universities' },
+  { to: '/universities/sciences-po-paris', label: 'Sciences Po Paris Tuition', meta: '$15.7k–$33.6k/yr · Public Policy', batch: 5, category: 'Universities' },
+  { to: '/universities/kth-royal-institute-of-technology', label: 'KTH Stockholm ML & CS', meta: '$23.6k–$47k/yr · SEK 1.5k', batch: 5, category: 'Universities' },
+  { to: '/universities/national-tsing-hua-university', label: 'NTHU Taiwan 2026–27 Calendar', meta: '$9.2k–$22.7k/yr · MOE aid', batch: 5, category: 'Universities' },
+  { to: '/universities/hamad-bin-khalifa-university', label: 'HBKU Doha Qatar Data Science', meta: '$23.6k–$47k/yr · QAR 3.1k+', batch: 5, category: 'Universities' },
+  { to: '/universities/masaryk-university-brno', label: 'Masaryk University (MUNI Brno)', meta: '$7k–$14.6k/yr · CZK 2.5k', batch: 5, category: 'Universities' },
+  { to: '/universities/tu-wien', label: 'TU Wien Vienna Tech & Fees', meta: '€1,453/yr · €870–1,410/mo', batch: 5, category: 'Universities' },
+  { to: '/universities/shanghai-jiao-tong-university', label: 'SJTU Shanghai AI MSc & CSC', meta: '$9.2k–$22.7k/yr · C9 League', batch: 5, category: 'Universities' },
+  { to: '/universities/tribhuvan-university', label: 'Tribhuvan University (TU Nepal)', meta: '$4k–$12.1k/yr · IOE & MPH', batch: 5, category: 'Universities' },
+  { to: '/universities/universiti-malaya', label: 'Universiti Malaya (UM) & MIS', meta: '$9.2k–$22.7k/yr · EMGS', batch: 5, category: 'Universities' },
+
   // Batch 4 (24 newly upgraded — top unupgraded GSC pages & queries)
   { to: '/universities', label: '350 Verified Universities by Country', meta: '130 countries · 700 courses', batch: 4, category: 'Hubs & Guides' },
   { to: '/scholarships', label: '150 Government & Full Scholarships', meta: '90 fully funded · 2026–27', batch: 4, category: 'Hubs & Guides' },

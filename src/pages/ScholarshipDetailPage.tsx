@@ -13,6 +13,7 @@ import { FaqSection } from '@/src/components/FaqSection';
 import { SCHOLARSHIP_SEO_OVERRIDES, SCHOLARSHIP_SNAPSHOTS } from '@/src/lib/gscStrikingDistance';
 import { buildScholarshipQuickFacts } from '@/src/lib/quickFactsBuilder';
 import { getGscSeoOverride } from '@/src/data/seoOverrides';
+import { buildScholarshipProgrammaticSeo } from '@/src/utils/programmaticSeo';
 import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
 
 export function ScholarshipDetailPage({ slug }: { slug: string }) {
@@ -41,43 +42,19 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
   );
 
   const gscOverride = getGscSeoOverride(`/scholarships/${scholarship.slug}`);
+  const effectiveSeo = gscOverride ?? buildScholarshipProgrammaticSeo(scholarship, country);
   const seoOverride = SCHOLARSHIP_SEO_OVERRIDES[scholarship.slug];
   const snapshot = SCHOLARSHIP_SNAPSHOTS[scholarship.slug];
   const quickFacts = buildScholarshipQuickFacts(scholarship, country);
 
-  const scholarshipFaqs = gscOverride
-    ? gscOverride.faqs
-    : [
-        {
-          question: `What does ${scholarship.name} cover for international students in ${scholarship.hostCountry}?`,
-          answer: `${scholarship.name} (${scholarship.fundingType.replace('_', ' ')}) provided by ${scholarship.provider} covers: Tuition (${scholarship.tuitionCoverage}), Living Stipend (${scholarship.livingStipend}), and Travel/Insurance (${scholarship.travelAllowance}).`,
-        },
-        {
-          question: `Who is eligible for ${scholarship.name} and which degree levels are supported?`,
-          answer: `Eligible nationalities: ${scholarship.eligibleNationalitySummary} Supported study levels: ${scholarship.studyLevels.join(', ')}. ${scholarship.eligibleInstitutionsSummary ?? `Applicable across eligible accredited institutions in ${scholarship.hostCountry}.`}`,
-        },
-        {
-          question: `What GPA, English test scores, and conditions apply to ${scholarship.name}?`,
-          answer: `Academic criteria: ${scholarship.academicRequirements} English/language requirement: ${scholarship.englishRequirements} Key terms & renewal conditions: ${scholarship.conditions}`,
-        },
-        {
-          question: `When is the ${scholarship.name} application deadline and how do recipients apply?`,
-          answer: `Typical deadline window: ${scholarship.typicalDeadlineWindow}. Submit applications directly through the official portal (${scholarship.officialApplicationUrl})${linkedInstitutions.length > 0 ? ` alongside admission to participating institutions such as ${linkedInstitutions.slice(0, 3).map((i) => i.name).join(', ')}` : ''}.`,
-        },
-      ];
+  const scholarshipFaqs = effectiveSeo.faqs;
 
   const localizedSeo = buildLocalizedEntitySeo({
     kind: 'scholarship',
     name: scholarship.name,
     locale,
-    englishTitle:
-      gscOverride?.title ??
-      seoOverride?.title ??
-      `${scholarship.name} (2026): Full Coverage, Stipend Amount, Eligibility & How to Apply`,
-    englishDescription:
-      gscOverride?.description ??
-      seoOverride?.description ??
-      `${scholarship.name} (2026) in ${scholarship.hostCountry}: ${scholarship.tuitionCoverage}, stipend (${scholarship.livingStipend}), eligibility (${scholarship.studyLevels.join(', ')}), deadline (${scholarship.typicalDeadlineWindow}) & official portal.`,
+    englishTitle: effectiveSeo.title,
+    englishDescription: effectiveSeo.description,
   });
 
   return (
@@ -144,9 +121,9 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
               {locale === 'en'
-                ? (gscOverride?.h1 ??
+                ? (effectiveSeo.h1 ??
                   seoOverride?.h1 ??
-                  `${scholarship.name} (2026): Full Coverage, Stipend Amount, Eligibility & How to Apply`)
+                  `${scholarship.name} (2026): Eligibility & Application Guide`)
                 : scholarship.name}
             </h1>
             <VerificationBadge status={scholarship.verificationStatus} />
@@ -181,12 +158,10 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
         </a>
       </div>
 
-      {gscOverride && (
-        <QuickAnswerBox
-          label={gscOverride.quickAnswerLabel}
-          answer={gscOverride.quickAnswer}
-        />
-      )}
+      <QuickAnswerBox
+        label={effectiveSeo.quickAnswerLabel}
+        answer={effectiveSeo.quickAnswer}
+      />
 
       <QuickFactsCard
         title={`${scholarship.name} — 2026 Cost & Visa Snapshot`}

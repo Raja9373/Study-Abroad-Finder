@@ -19,6 +19,7 @@ import { QuickFactsCard } from '@/src/components/QuickFactsCard';
 import { FaqSection } from '@/src/components/FaqSection';
 import { buildCourseQuickFacts } from '@/src/lib/quickFactsBuilder';
 import { getGscSeoOverride } from '@/src/data/seoOverrides';
+import { buildCourseProgrammaticSeo } from '@/src/utils/programmaticSeo';
 import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
 
 export function CourseDetailPage({ slug }: { slug: string }) {
@@ -73,46 +74,20 @@ export function CourseDetailPage({ slug }: { slug: string }) {
   );
 
   const gscOverride = getGscSeoOverride(`/courses/${course.slug}`);
+  const effectiveSeo = gscOverride ?? buildCourseProgrammaticSeo(course, institution, country);
   const seoOverride = COURSE_SEO_OVERRIDES[course.slug];
   const snapshot = COURSE_SNAPSHOTS[course.slug];
   const quickFacts = buildCourseQuickFacts(course, institution, country);
 
-  const courseFaqs = gscOverride
-    ? gscOverride.faqs
-    : [
-        {
-          question: `What are the tuition fees and intake windows for ${course.title} at ${institution?.name ?? 'this university'}?`,
-          answer: `${course.title} (${course.degreeLevel} · ${course.awardType}, ${course.durationLabel}) lists international tuition as "${course.internationalFee}" with standard intakes in ${course.intakes.join(', ')}.`,
-        },
-        {
-          question: `What are the English and academic requirements for ${course.title}?`,
-          answer: `Academic eligibility: ${course.academicEligibility} English proficiency requirement: ${course.englishRequirements}`,
-        },
-        {
-          question: `What student visa and part-time work rights apply while studying ${course.title} in ${country?.name ?? course.countryId}?`,
-          answer: country
-            ? `${country.visaSummary.summary} Work rights: ${country.workRights.summary}`
-            : `Verify national student visa and work-hour regulations with the host country immigration authority before enrollment.`,
-        },
-        {
-          question: `Are scholarships and post-study work pathways available for ${course.title} graduates?`,
-          answer: `${countryScholarships.length > 0 ? `Eligible awards in ${country?.name ?? course.countryId} include ${countryScholarships.slice(0, 3).map((s) => s.name).join(', ')}. ` : ''}${country ? `Post-study work policy: ${country.postStudyWork.summary}` : 'Check institutional financial aid and host post-study work rules prior to application.'}`,
-        },
-      ];
+  const courseFaqs = effectiveSeo.faqs;
 
   const localizedCourseSeo = buildLocalizedCourseSeo({
     title: course.title,
     institutionName: institution?.name ?? '',
     countryName: country?.name ?? course.countryId,
     locale,
-    englishTitle:
-      gscOverride?.title ??
-      seoOverride?.title ??
-      `${course.title} at ${institution?.name ?? country?.name ?? ''} (2026): Fees, Eligibility, Salary ROI & Admission`,
-    englishDescription:
-      gscOverride?.description ??
-      seoOverride?.description ??
-      `${course.title} (${course.awardType}, ${course.durationLabel}) at ${institution?.name ?? ''}, ${country?.name ?? ''}: tuition (${course.internationalFee}), English (${course.englishRequirements}), ${course.intakes.join('/')} intakes & post-study work ROI.`,
+    englishTitle: effectiveSeo.title,
+    englishDescription: effectiveSeo.description,
   });
 
   return (
@@ -170,9 +145,9 @@ export function CourseDetailPage({ slug }: { slug: string }) {
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-950">
               {locale === 'en'
-                ? (gscOverride?.h1 ??
+                ? (effectiveSeo.h1 ??
                   seoOverride?.h1 ??
-                  `${course.title} at ${institution?.name ?? country?.name ?? ''} (2026): Fees, Eligibility & Admission`)
+                  `${course.title} at ${institution?.name ?? country?.name ?? ''} (2026)`)
                 : course.title}
             </h1>
             <VerificationBadge status={course.verificationStatus} />
@@ -223,12 +198,10 @@ export function CourseDetailPage({ slug }: { slug: string }) {
         </div>
       </div>
 
-      {gscOverride && (
-        <QuickAnswerBox
-          label={gscOverride.quickAnswerLabel}
-          answer={gscOverride.quickAnswer}
-        />
-      )}
+      <QuickAnswerBox
+        label={effectiveSeo.quickAnswerLabel}
+        answer={effectiveSeo.quickAnswer}
+      />
 
       <QuickFactsCard
         title={`${course.title} — 2026 Cost & Visa Snapshot`}

@@ -21,6 +21,14 @@ import {
 import { buildCountrySeoSnippetFacts } from '@/src/lib/quickFactsBuilder';
 import { buildCountryPaaFaqs } from '@/src/lib/seoContent';
 import { getGscSeoOverride } from '@/src/data/seoOverrides';
+import {
+  buildCityCostProgrammaticSeo,
+  buildCountryProgrammaticSeo,
+  buildCourseProgrammaticSeo,
+  buildRouteProgrammaticSeo,
+  buildScholarshipProgrammaticSeo,
+  buildUniversityProgrammaticSeo,
+} from '@/src/utils/programmaticSeo';
 import { CORE_MODULES } from '@/src/data/modules';
 import { SITE_URL } from '@/src/config/site';
 
@@ -377,23 +385,25 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
     const fullDepth = COUNTRIES_SEO_PATHS.has(country.id);
     const pathUrl = `/countries/${country.slug}`;
     const gscOverride = getGscSeoOverride(pathUrl);
+    const progSeo = gscOverride || !fullDepth ? null : buildCountryProgrammaticSeo(country);
+    const effectiveSeo = gscOverride ?? progSeo;
     const seoOverride = COUNTRY_SEO_OVERRIDES[country.slug];
     const snippets = buildCountrySeoSnippetFacts(country);
     const title =
-      gscOverride?.title ??
+      effectiveSeo?.title ??
       seoOverride?.title ??
       `Study in ${country.name} (2026): Tuition Fees, Student Visa Cost, Work Rights & Scholarships`;
     const description =
-      gscOverride?.description ??
+      effectiveSeo?.description ??
       seoOverride?.description ??
-      (country.verificationStatus === 'OFFICIALLY_VERIFIED' && snippets
+      (fullDepth && snippets
         ? `Study in ${country.name} (2026): ${snippets.tuitionShort}. Proof of funds: ${snippets.pofShort}; Visa fee: ${snippets.visaShort}; Work: ${snippets.workShort}; PSW: ${snippets.pswShort}.`
         : `Study in ${country.name} (${country.id}) for 2026: verified national education regulator, student visa portal, and official study resources.`);
     const h1 =
-      gscOverride?.h1 ??
+      effectiveSeo?.h1 ??
       seoOverride?.h1 ??
       `Study in ${country.name} for International Students (2026–2027)`;
-    const faqs = fullDepth ? (gscOverride?.faqs ?? buildCountryPaaFaqs(country).slice(0, 3)) : [];
+    const faqs = fullDepth ? (effectiveSeo?.faqs ?? buildCountryPaaFaqs(country).slice(0, 3)) : [];
 
     const entry: PrerenderRouteEntry = {
       canonicalPath: pathUrl,
@@ -402,7 +412,7 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       robots: fullDepth ? 'index, follow' : 'noindex, follow',
       h1,
       lead: `${country.name} (${country.id}) — Official education regulator: ${country.educationRegulator.name}. Immigration authority: ${country.immigrationAuthority.name}.`,
-      quickAnswer: gscOverride?.quickAnswer,
+      quickAnswer: fullDepth ? effectiveSeo?.quickAnswer : undefined,
       facts: fullDepth && snippets
         ? [
             { label: 'Tuition Benchmark', value: snippets.tuitionShort },
@@ -435,21 +445,19 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
     const seoOverride = UNIVERSITY_SEO_OVERRIDES[inst.slug];
     const cal = getInstitutionAcademicCalendar2026(inst, country);
     const cost = getInstitutionTuitionAndCostBreakdown(inst, country, CITY_LIVING_COSTS);
-    const courseCount = VERIFIED_COURSES.filter((c) => c.institutionId === inst.id).length;
+    const instCourses = VERIFIED_COURSES.filter((c) => c.institutionId === inst.id);
+    const courseCount = instCourses.length;
+    const englishCourseCount = instCourses.filter((c) =>
+      c.instructionLanguage.toLowerCase().includes('english')
+    ).length;
+    const effectiveSeo =
+      gscOverride ??
+      buildUniversityProgrammaticSeo(inst, country, courseCount, englishCourseCount);
 
-    const title =
-      gscOverride?.title ??
-      seoOverride?.title ??
-      `${inst.name} Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)`;
-    const description =
-      gscOverride?.description ??
-      seoOverride?.description ??
-      `${inst.name} (${inst.city}, ${country?.name ?? inst.countryId}) 2026: ${cost ? `est. US$${cost.annualTotalUsdLow.toLocaleString()}–$${cost.annualTotalUsdHigh.toLocaleString()}/yr total, ` : ''}${cal ? `${cal.internationalApplicationWindow}, ` : ''}accreditation under ${inst.accreditationAuthority} & ${courseCount} verified courses.`;
-    const h1 =
-      gscOverride?.h1 ??
-      seoOverride?.h1 ??
-      `${inst.name} Tuition Fees, Acceptance Rate, Deadlines & Scholarships (2026)`;
-    const faqs = gscOverride?.faqs ?? [];
+    const title = effectiveSeo.title;
+    const description = effectiveSeo.description;
+    const h1 = effectiveSeo.h1 ?? seoOverride?.h1 ?? `${inst.name} (2026): Tuition, Courses & Admissions`;
+    const faqs = effectiveSeo.faqs;
 
     const entry: PrerenderRouteEntry = {
       canonicalPath: pathUrl,
@@ -458,7 +466,7 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       robots: 'index, follow',
       h1,
       lead: `${inst.name} is an accredited ${inst.publicOrPrivate.toLowerCase()} ${inst.institutionType.toLowerCase()} in ${inst.city}, ${country?.name ?? inst.countryId} (est. ${inst.establishmentYear}).`,
-      quickAnswer: gscOverride?.quickAnswer,
+      quickAnswer: effectiveSeo.quickAnswer,
       facts: [
         { label: 'Location', value: `${inst.city}, ${country?.name ?? inst.countryId}` },
         { label: 'Accreditation', value: inst.accreditationAuthority },
@@ -489,15 +497,10 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
     const gscOverride = getGscSeoOverride(pathUrl);
     const seoOverride = COURSE_SEO_OVERRIDES[crs.slug];
 
-    const title =
-      gscOverride?.title ??
-      seoOverride?.title ??
-      `${crs.title} at ${inst?.name ?? crs.institutionId} (2026): Tuition Fees, Eligibility & Intake`;
-    const description =
-      gscOverride?.description ??
-      seoOverride?.description ??
-      `${crs.title} (${crs.degreeLevel}, ${crs.durationLabel}) at ${inst?.name ?? crs.institutionId} in ${country?.name ?? crs.countryId}. International tuition: ${crs.internationalFee}. Intakes: ${crs.intakes.join(', ')}.`;
-    const h1 = gscOverride?.h1 ?? seoOverride?.h1 ?? `${crs.title} — ${inst?.name ?? ''}`;
+    const effectiveSeo = gscOverride ?? buildCourseProgrammaticSeo(crs, inst, country);
+    const title = effectiveSeo.title;
+    const description = effectiveSeo.description;
+    const h1 = effectiveSeo.h1 ?? seoOverride?.h1 ?? `${crs.title} — ${inst?.name ?? ''}`;
 
     const entry: PrerenderRouteEntry = {
       canonicalPath: pathUrl,
@@ -506,14 +509,14 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       robots: 'index, follow',
       h1,
       lead: `${crs.degreeLevel} (${crs.awardType}) in ${crs.fieldOfStudy} at ${inst?.name ?? crs.institutionId}, ${country?.name ?? crs.countryId}.`,
-      quickAnswer: gscOverride?.quickAnswer,
+      quickAnswer: effectiveSeo.quickAnswer,
       facts: [
         { label: 'Duration & Mode', value: `${crs.durationLabel} (${crs.studyMode})` },
         { label: 'International Tuition', value: crs.internationalFee },
         { label: 'Instruction Language', value: crs.instructionLanguage },
         { label: 'Intakes', value: crs.intakes.join(', ') },
       ],
-      faqs: gscOverride?.faqs ?? [],
+      faqs: effectiveSeo.faqs,
       links: [
         ...(inst ? [{ label: inst.name, href: `/universities/${inst.slug}` }] : []),
         ...(country ? [{ label: `Study in ${country.name}`, href: `/countries/${country.slug}` }] : []),
@@ -529,21 +532,16 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
     const gscOverride = getGscSeoOverride(pathUrl);
     const seoOverride = SCHOLARSHIP_SEO_OVERRIDES[sch.slug];
 
-    const title =
-      gscOverride?.title ??
-      seoOverride?.title ??
-      `${sch.name} (2026–2027): Eligibility, Coverage & Official Application Deadline`;
+    const effectiveSeo = gscOverride ?? buildScholarshipProgrammaticSeo(sch, country);
+    const title = effectiveSeo.title;
     const fundingLabel =
       sch.fundingType === 'FULLY_FUNDED'
         ? 'Fully funded'
         : sch.fundingType === 'PARTIALLY_FUNDED'
           ? 'Partially funded'
           : 'Tuition discount';
-    const description =
-      gscOverride?.description ??
-      seoOverride?.description ??
-      `${sch.name} (${country?.name ?? sch.countryId}): ${fundingLabel} award funded by ${sch.provider}. Tuition: ${sch.tuitionCoverage}. Stipend: ${sch.livingStipend}. Deadline: ${sch.typicalDeadlineWindow}.`;
-    const h1 = gscOverride?.h1 ?? seoOverride?.h1 ?? sch.name;
+    const description = effectiveSeo.description;
+    const h1 = effectiveSeo.h1 ?? seoOverride?.h1 ?? sch.name;
 
     const entry: PrerenderRouteEntry = {
       canonicalPath: pathUrl,
@@ -552,14 +550,14 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       robots: 'index, follow',
       h1,
       lead: `${sch.name} (${fundingLabel}) administered by ${sch.provider} for ${sch.studyLevels.join(', ')} study in ${country?.name ?? sch.countryId}.`,
-      quickAnswer: gscOverride?.quickAnswer,
+      quickAnswer: effectiveSeo.quickAnswer,
       facts: [
         { label: 'Tuition Coverage', value: sch.tuitionCoverage },
         { label: 'Living Stipend', value: sch.livingStipend },
         { label: 'Typical Deadline', value: sch.typicalDeadlineWindow },
         { label: 'Eligible Nationalities', value: sch.eligibleNationalitySummary },
       ],
-      faqs: gscOverride?.faqs ?? [],
+      faqs: effectiveSeo.faqs,
       links: [
         ...(country ? [{ label: `Study in ${country.name}`, href: `/countries/${country.slug}` }] : []),
         { label: 'All Scholarships', href: '/scholarships' },
@@ -575,11 +573,13 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
     const fullDepth = COUNTRIES_SEO_PATHS.has(city.countryId);
     const gscOverride = getGscSeoOverride(pathUrl);
 
+    const effectiveSeo =
+      gscOverride ?? (fullDepth ? buildCityCostProgrammaticSeo(city, country) : null);
     const title =
-      gscOverride?.title ??
+      effectiveSeo?.title ??
       `Student Cost of Living in ${city.city}, ${country?.name ?? city.countryId} (${city.monthlyTotalRange}/mo) — StudyAbroadFinder.com`;
     const description =
-      gscOverride?.description ??
+      effectiveSeo?.description ??
       `Monthly international student cost of living in ${city.city} (${country?.name ?? city.countryId}): accommodation (${city.accommodationRange}), food (${city.foodRange}), transit (${city.transportRange}), and utilities (${city.utilitiesRange}).`;
 
     register(pathUrl, {
@@ -587,16 +587,16 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       title,
       description,
       robots: fullDepth ? 'index, follow' : 'noindex, follow',
-      h1: gscOverride?.h1 ?? `${city.city} International Student Cost of Living (2026)`,
+      h1: effectiveSeo?.h1 ?? `${city.city} International Student Cost of Living (2026)`,
       lead: `Monthly student living cost breakdown in ${city.city}, ${country?.name ?? city.countryId}: ${city.monthlyTotalRange}.`,
-      quickAnswer: gscOverride?.quickAnswer,
+      quickAnswer: fullDepth ? effectiveSeo?.quickAnswer : undefined,
       facts: [
         { label: 'Estimated Monthly Total', value: city.monthlyTotalRange },
         { label: 'Accommodation', value: city.accommodationRange },
         { label: 'Food & Groceries', value: city.foodRange },
         { label: 'Public Transit', value: city.transportRange },
       ],
-      faqs: gscOverride?.faqs ?? [],
+      faqs: fullDepth ? (effectiveSeo?.faqs ?? []) : [],
       links: [
         ...(country ? [{ label: `Study in ${country.name}`, href: `/countries/${country.slug}` }] : []),
         { label: 'City Living Cost Comparator', href: '/costs' },
@@ -684,20 +684,27 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
     const pathUrl = `/routes/${routeSlug}`;
     const fullDepth = COUNTRIES_SEO_PATHS.has(resolved.destination.id);
     const destFacts = buildCountrySeoSnippetFacts(resolved.destination);
+    const gscOverride = getGscSeoOverride(pathUrl);
+    const effectiveSeo =
+      gscOverride ?? (fullDepth ? buildRouteProgrammaticSeo(resolved) : null);
     const routeOverride = ROUTE_SEO_OVERRIDES[routeSlug];
     register(pathUrl, {
       canonicalPath: pathUrl,
       title:
+        effectiveSeo?.title ??
         routeOverride?.title ??
         `Study in ${resolved.destination.name} from ${resolved.origin.name} (2026): Total Cost, Visa Checklist & Post-Study Work Visa`,
       description:
+        effectiveSeo?.description ??
         routeOverride?.description ??
         `Study in ${resolved.destination.name} from ${resolved.origin.name} (2026): ${destFacts?.pofShort ?? 'verified proof of funds'}, visa cost (${destFacts?.visaShort ?? 'official fee'}), ${destFacts?.workShort ?? 'work rights'} & ${destFacts?.pswShort ?? 'post-study work'}.`,
       robots: fullDepth ? 'index, follow' : 'noindex, follow',
       h1:
+        effectiveSeo?.h1 ??
         routeOverride?.h1 ??
         `Study in ${resolved.destination.name} from ${resolved.origin.name} (2026): Total Cost, Visa Checklist & Post-Study Work Visa`,
       lead: resolved.rule.processingNote,
+      quickAnswer: fullDepth ? effectiveSeo?.quickAnswer : undefined,
       facts: [
         { label: 'Visa Category', value: resolved.rule.visaCategoryName },
         ...(destFacts
@@ -708,6 +715,7 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
             ]
           : []),
       ],
+      faqs: fullDepth ? (effectiveSeo?.faqs ?? []) : [],
       links: [
         { label: `${resolved.destination.name} Country Guide`, href: `/countries/${resolved.destination.slug}` },
         { label: 'Student Visa Finder', href: '/visa' },
