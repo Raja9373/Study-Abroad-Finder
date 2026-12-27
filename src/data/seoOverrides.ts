@@ -3000,6 +3000,667 @@ export const GSC_SEO_OVERRIDES: Record<string, GscPageSeoOverride> = {
       },
     ],
   },
+
+  /* =========================================================================
+   * BATCH 6 — DEC 27, 2026 GSC PERFORMANCE REPORT PRIORITIES (24)
+   * ========================================================================= */
+  // Scholarships (6)
+  '/scholarships/daad-epos-postgraduate-scholarships': {
+    path: '/scholarships/daad-epos-postgraduate-scholarships',
+    title: 'DAAD EPOS 2026: Fully Funded Master’s, Stipend & Deadlines',
+    description:
+      'DAAD EPOS 2026–2027 covers tuition on designated courses, monthly stipend, travel & insurance in Germany. Check DAC eligibility & Aug–Nov deadlines.',
+    h1: 'DAAD EPOS Postgraduate Scholarships 2026: Stipend & Deadlines',
+    quickAnswerLabel: 'Quick Answer — DAAD EPOS 2026',
+    quickAnswer:
+      'DAAD Development-Related Postgraduate Courses (EPOS) is a fully funded German Academic Exchange Service scholarship for Master’s and Doctoral candidates from DAC-listed developing and newly industrialized countries. It covers tuition on designated EPOS courses, a monthly DAAD stipend, travel allowances, and health, accident, and liability insurance. Deadlines fall between August and November depending on the course.',
+    faqs: [
+      {
+        question: 'Who is eligible for DAAD EPOS postgraduate scholarships in 2026?',
+        answer:
+          'EPOS targets graduates from DAC-listed developing and newly industrialized countries applying to designated development-related Master’s or Doctoral programmes in Germany. Always verify your nationality and course-specific work experience rules on the official DAAD EPOS brochure before applying.',
+      },
+      {
+        question: 'What expenses does the DAAD EPOS scholarship cover?',
+        answer:
+          'Selected scholars receive tuition coverage or tuition-free enrollment on designated EPOS courses, a monthly stipend at the published DAAD Master’s or Doctoral rate, travel allowances, and comprehensive health, accident, and personal liability insurance throughout the funded study period in Germany.',
+      },
+      {
+        question: 'When are DAAD EPOS 2026–2027 application deadlines?',
+        answer:
+          'Deadlines vary by university and programme, generally falling between August and November for the following academic year. Because applications go directly to each designated course rather than a single portal, confirm the exact cutoff date on the chosen German university’s programme page.',
+      },
+    ],
+  },
+  '/scholarships/erasmus-mundus-joint-masters-scholarships': {
+    path: '/scholarships/erasmus-mundus-joint-masters-scholarships',
+    title: 'Erasmus Mundus 2026: €1,400/mo Stipend, Fees & Deadlines',
+    description:
+      'Erasmus Mundus Joint Masters (EMJM) 2026 covers full tuition, €1,400/mo stipend, travel & visa costs across Europe. Check Oct–Feb consortium deadlines.',
+    h1: 'Erasmus Mundus Joint Masters (EMJM) Scholarships 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — Erasmus Mundus 2026',
+    quickAnswer:
+      'Erasmus Mundus Joint Masters (EMJM), funded by the European Commission (EACEA), offers fully funded Master’s scholarships open worldwide to EU and non-EU applicants. Each award covers full participation and tuition fees, a €1,400 monthly living reference rate, and travel, visa, and installation contributions across participating European universities. Consortium deadlines run October to February.',
+    faqs: [
+      {
+        question: 'How much is the Erasmus Mundus monthly stipend in 2026?',
+        answer:
+          'The published European Commission reference rate for Erasmus Mundus Joint Masters scholarships is €1,400 per month, alongside full coverage of consortium participation and tuition fees plus travel, visa, and installation costs. Check your specific consortium website for exact payout schedules and mobility rules.',
+      },
+      {
+        question: 'Who can apply for Erasmus Mundus Joint Masters scholarships?',
+        answer:
+          'EMJM scholarships are open worldwide to both EU and non-EU graduates holding a relevant Bachelor’s degree or equivalent. Applicants apply directly to individual joint Master’s consortia listed in the official Erasmus Mundus catalogue rather than through a central European Commission form.',
+      },
+      {
+        question: 'When do Erasmus Mundus 2026–2027 applications close?',
+        answer:
+          'Consortium application windows generally run between October and February each year for autumn intakes across multiple European countries. Because each joint Master’s sets its own deadline and document checklist, verify dates directly on every target programme’s official website.',
+      },
+    ],
+  },
+  '/scholarships/hong-kong-phd-fellowship-scheme-hkpfs': {
+    path: '/scholarships/hong-kong-phd-fellowship-scheme-hkpfs',
+    title: 'HKPFS 2026: Hong Kong PhD Fellowship Stipend & Deadline',
+    description:
+      'Hong Kong PhD Fellowship Scheme (HKPFS) 2026–2027 offers annual stipend, travel allowance & UGC tuition waivers for 3 yrs. Initial deadline: December 1.',
+    h1: 'Hong Kong PhD Fellowship Scheme (HKPFS) 2026: Stipend & Dates',
+    quickAnswerLabel: 'Quick Answer — HKPFS 2026',
+    quickAnswer:
+      'The Hong Kong PhD Fellowship Scheme (HKPFS), administered by the Research Grants Council (RGC), is a fully funded doctoral fellowship open worldwide at Hong Kong’s UGC-funded universities. It provides an annual stipend and conference/research travel allowance for up to three years, typically paired with university tuition waivers. Initial RGC registration runs September to December 1.',
+    faqs: [
+      {
+        question: 'What does the Hong Kong PhD Fellowship Scheme (HKPFS) cover?',
+        answer:
+          'HKPFS awards an annual living stipend plus a conference and research travel allowance for up to three years of full-time doctoral study. Participating UGC-funded universities in Hong Kong typically package tuition fee waivers alongside the RGC award; confirm the latest yearly HKD amount on the official RGC portal.',
+      },
+      {
+        question: 'Who is eligible for the HKPFS doctoral fellowship?',
+        answer:
+          'The scheme is open worldwide regardless of nationality, prior work experience, or ethnic background. Candidates must be applying as new full-time PhD students at one of Hong Kong’s eligible UGC-funded universities and demonstrate academic excellence, research potential, and leadership ability.',
+      },
+      {
+        question: 'How does the HKPFS application timeline work?',
+        answer:
+          'Applicants complete a two-step process: submit an initial registration to the Research Grants Council (RGC) between September and December 1 to obtain a reference number, then submit full PhD applications to chosen Hong Kong universities before each institution’s own deadline.',
+      },
+    ],
+  },
+  '/scholarships/chinese-government-scholarship-csc': {
+    path: '/scholarships/chinese-government-scholarship-csc',
+    title: 'CSC Scholarship 2026: China Tuition, Stipend & Deadlines',
+    description:
+      'Chinese Government Scholarship (CSC) 2026–2027 covers 100% tuition, RMB 2,500–3,500/mo stipend, dorm & medical cover. Check Type A & B deadlines.',
+    h1: 'Chinese Government Scholarship (CSC) 2026: Type A & B Guide',
+    quickAnswerLabel: 'Quick Answer — CSC Scholarship 2026',
+    quickAnswer:
+      'The Chinese Government Scholarship (CSC), managed by the China Scholarship Council, is a fully funded award for non-Chinese citizens across Bachelor’s, Master’s, PhD, and research tracks. It provides a 100% tuition waiver, free dormitory or RMB 700–1,000/month housing subsidy, RMB 2,500–3,500/month stipend, and RMB 800/year medical insurance. Type A closes Nov–Feb; Type B closes Dec–Mar.',
+    faqs: [
+      {
+        question: 'How much is the CSC Scholarship monthly stipend in China?',
+        answer:
+          'CSC provides RMB 2,500/month for Bachelor’s students, RMB 3,000/month for Master’s students, and RMB 3,500/month for Doctoral candidates. Awardees also receive free campus dormitory accommodation or an RMB 700–1,000/month off-campus housing subsidy, full tuition waiver, and Comprehensive Medical Insurance (RMB 800/year).',
+      },
+      {
+        question: 'What is the difference between CSC Type A and Type B?',
+        answer:
+          'Type A covers bilateral agreements handled through Chinese embassies or home-country dispatching authorities and typically runs November to February. Type B is the University Program where non-Chinese applicants apply directly to designated Chinese universities, with institutional deadlines usually falling between December and March.',
+      },
+      {
+        question: 'Does the Chinese Government Scholarship cover airfare or language prep?',
+        answer:
+          'CSC covers a one-year Chinese language preparatory course when required by the admitted programme, alongside full tuition and insurance. International airfare is not universally included and applies only under specific Type A bilateral agreements—check your embassy or dispatching authority notice for exact inclusions.',
+      },
+    ],
+  },
+  '/scholarships/australian-government-rtp-international': {
+    path: '/scholarships/australian-government-rtp-international',
+    title: 'Australia RTP 2026: Full PhD Fee Offset, Stipend & Dates',
+    description:
+      'Australian Government RTP International 2026 provides full PhD/MPhil tuition offset & tax-free living stipend. Check Aug–Oct & Mar–May rounds.',
+    h1: 'Australian Government RTP International Scholarship 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — Australia RTP 2026',
+    quickAnswer:
+      'The Research Training Program (RTP) International scholarship, funded by the Australian Government through participating universities, supports Master’s by Research (MPhil), PhD, and research candidates worldwide. It covers a full tuition fee offset (2 years MPhil, 3–4 years PhD) and a tax-free annual living stipend published by the Department of Education. Main rounds run Aug–Oct and Mar–May.',
+    faqs: [
+      {
+        question: 'What does the Australian Government RTP International scholarship cover?',
+        answer:
+          'RTP awards provide a full tuition fee offset for up to 2 years (MPhil) or 3–4 years (PhD) plus a tax-free annual living stipend at rates published yearly by Australia’s Department of Education. Some universities also add relocation allowances or Overseas Student Health Cover (OSHC) support.',
+      },
+      {
+        question: 'Who is eligible to apply for RTP International scholarships?',
+        answer:
+          'RTP is open to both domestic and international Higher Degree by Research (HDR) applicants admitted to participating Australian universities. Selection is merit-based and handled individually by each institution, typically weighing academic transcripts, research proposals, publications, and supervisor endorsement.',
+      },
+      {
+        question: 'When are the RTP scholarship application rounds in 2026?',
+        answer:
+          'Participating Australian universities generally run Round 1 between August and October and Round 2 between March and May. Because each university sets its own submission portal and cutoff date, confirm the exact research scholarship deadline directly with your target institution.',
+      },
+    ],
+  },
+  '/scholarships/swiss-government-excellence-scholarships': {
+    path: '/scholarships/swiss-government-excellence-scholarships',
+    title: 'Swiss Excellence Scholarships 2026: CHF Stipend & Dates',
+    description:
+      'Swiss Government Excellence Scholarships (ESKAS) 2026 pay CHF 1,920/mo (PhD) or CHF 3,500/mo (Postdoc), tuition waivers & health insurance. Aug–Dec.',
+    h1: 'Swiss Government Excellence Scholarships (ESKAS / FCS) 2026',
+    quickAnswerLabel: 'Quick Answer — Swiss ESKAS 2026',
+    quickAnswer:
+      'Swiss Government Excellence Scholarships (ESKAS/FCS), granted by Switzerland’s Federal Commission for Scholarships for Foreign Students (FCS/SERI), fund Doctorate and Research scholars from 180+ countries. Awards cover tuition waivers at cantonal universities, ETH Zurich, and EPFL, CHF 1,920/month (PhD/Research) or CHF 3,500/month (Postdoc), CHF 300 housing allowance, health insurance, return airfare, and a transport card. Deadlines run Aug–Dec.',
+    faqs: [
+      {
+        question: 'How much do Swiss Government Excellence Scholarships pay per month?',
+        answer:
+          'PhD and Research fellows receive CHF 1,920 per month, while Postdoctoral fellows receive CHF 3,500 per month. Scholars also receive a CHF 300 one-time housing allowance, mandatory Swiss basic health insurance (for non-EU/EFTA recipients), a return flight lump sum, and a one-year half-fare public transport card.',
+      },
+      {
+        question: 'Which universities accept Swiss Government Excellence Scholarships?',
+        answer:
+          'Tuition and semester fee waivers apply at participating Swiss cantonal universities as well as federal institutes ETH Zurich and EPFL (and designated universities of applied sciences depending on the track). Applicants must normally secure an academic supervisor confirmation letter before submitting their dossier.',
+      },
+      {
+        question: 'When are ESKAS / FCS scholarship deadlines for 2026–2027?',
+        answer:
+          'Country-specific deadlines are set by the local Swiss Embassy or diplomatic representation and generally fall between August and December each year. Check the official SERI / FCS country sheet for exact eligibility tracks (PhD, Research, Postdoc, or Arts) and submission instructions.',
+      },
+    ],
+  },
+
+  // Universities (6)
+  '/universities/ucla-university-of-california-los-angeles': {
+    path: '/universities/ucla-university-of-california-los-angeles',
+    title: 'UCLA Fees 2026: Tuition ($48.7k–$91.9k), Courses & Visa',
+    description:
+      'UCLA (est. 1919, Los Angeles) 2026 guide: est. US$48,760–$91,920/yr total cost, M.Eng. AI & Data Science, MSN Nursing, Nov–Mar window & US visa fees.',
+    h1: 'UCLA Tuition Fees, Courses & International Visa Guide (2026)',
+    quickAnswerLabel: 'Quick Answer — UCLA 2026',
+    quickAnswer:
+      'University of California, Los Angeles (UCLA), founded in 1919, is a WSCUC-accredited public research university in Los Angeles, USA. Estimated international annual costs range from US$48,760 to $91,920 (₹41.2L–₹77.7L). Highlighted programmes include M.Eng. AI & Data Science (1 year) and MSN Nursing (2 years). Fall applications run Nov–Mar; US visa fees are $185 MRV plus $350 SEVIS.',
+    faqs: [
+      {
+        question: 'What is the estimated annual cost to study at UCLA in 2026?',
+        answer:
+          'For international students, the estimated total annual cost band at UCLA is US$48,760–$91,920 per year (approximately ₹41.2L–₹77.7L), varying by degree level, programme, and housing choices. Always verify exact non-resident supplemental tuition and UC fees on ucla.edu before budgeting.',
+      },
+      {
+        question: 'Which graduate programmes are highlighted at UCLA?',
+        answer:
+          'Flagship verified entries include the 1-year M.Eng. in AI & Data Science (36 quarter units) and the 2-year Master of Science in Nursing (MSN). Both benefit from UCLA’s WSCUC accreditation and Los Angeles public research campus; confirm cohort prerequisites on the official graduate admissions site.',
+      },
+      {
+        question: 'What are the US student visa fees for admitted UCLA students?',
+        answer:
+          'International F-1 applicants pay the standard US$185 MRV visa application fee plus the US$350 SEVIS I-901 fee, alongside showing liquid proof of funds covering the I-20 amount. Typical Fall admission windows span November to March—check your specific UCLA department’s exact cutoff.',
+      },
+    ],
+  },
+  '/universities/hse-university': {
+    path: '/universities/hse-university',
+    title: 'HSE University Moscow 2026: Fees, Data Sci & Visa Guide',
+    description:
+      'HSE University Moscow (est. 1992) 2026 guide: est. US$11,300–$25,800/yr total cost, M.Sc. Data Science & Financial Economics, Nov–Mar window & visa.',
+    h1: 'HSE University Moscow: Tuition, Courses & Visa Guide (2026)',
+    quickAnswerLabel: 'Quick Answer — HSE University 2026',
+    quickAnswer:
+      'HSE University (Higher School of Economics), founded in 1992, is a public national research university in Moscow accredited by Russia’s Ministry of Science and Higher Education. Estimated international annual costs range from US$11,300 to $25,800 (₹9.5L–₹21.8L). Featured degrees include M.Sc. Data Science and M.Sc. Financial Economics (ICEF). Fall applications run Nov–Mar; visa fees are US$80–$160 equivalent.',
+    faqs: [
+      {
+        question: 'How much does it cost to study at HSE University Moscow in 2026?',
+        answer:
+          'Estimated annual total costs for international students at HSE University range from US$11,300 to $25,800 per year (approximately ₹9.5L–₹21.8L), depending on programme, campus versus online track, and living setup. Confirm exact ruble tuition schedules directly on the official HSE admissions website.',
+      },
+      {
+        question: 'Which Master’s programmes are featured at HSE University?',
+        answer:
+          'Highlighted 2-year programmes include the M.Sc. in Data Science (offered in online and campus formats) and the M.Sc. in Financial Economics at ICEF. Both sit under HSE’s Ministry of Science and Higher Education accreditation as a public national research university.',
+      },
+      {
+        question: 'What are the visa costs and admission window for HSE University?',
+        answer:
+          'International students applying for the Fall intake typically target the November–March application window. Russian student visa consular fees range roughly US$80–$160 equivalent depending on nationality and processing tier; always verify exact document requirements with the local Russian consulate and HSE international office.',
+      },
+    ],
+  },
+  '/universities/national-university-of-singapore': {
+    path: '/universities/national-university-of-singapore',
+    title: 'NUS Singapore 2026: Fees ($38.2k–$75k), CS, MBA & Visa Guide',
+    description:
+      'National University of Singapore (est. 1905) 2026 guide: est. US$38,200–$75,000/yr, B.Comp CS, NUS MBA, Nov–Mar window & Student’s Pass fees.',
+    h1: 'National University of Singapore (NUS): Fees & Admissions 2026',
+    quickAnswerLabel: 'Quick Answer — NUS Singapore 2026',
+    quickAnswer:
+      'National University of Singapore (NUS), founded in 1905, is an autonomous public national research university under MOE Singapore. Estimated international annual costs range from US$38,200 to $75,000 (₹32.3L–₹63.4L). Featured programmes include the 4-year Bachelor of Computing (Hons) in CS and the 17-month NUS MBA. Fall applications run Nov–Mar; Student’s Pass fees are S$45 plus S$60/S$90 issuance.',
+    faqs: [
+      {
+        question: 'What is the estimated cost of studying at NUS Singapore in 2026?',
+        answer:
+          'Estimated total annual costs for international students at NUS fall in the US$38,200–$75,000 range (approximately ₹32.3L–₹63.4L), varying by faculty, Tuition Grant eligibility, and campus housing. Review exact SGD programme fees and optional MOE Tuition Grant bond terms on the official NUS site.',
+      },
+      {
+        question: 'Which flagship degrees are highlighted at NUS?',
+        answer:
+          'Verified flagship entries include the 4-year Bachelor of Computing (Honours) in Computer Science and the 17-month NUS MBA. As an autonomous MOE-regulated research university, NUS issues nationally recognized degrees across computing, business, engineering, and sciences.',
+      },
+      {
+        question: 'What are the Singapore Student’s Pass fees for NUS students?',
+        answer:
+          'Admitted international students complete SOLAR+ processing for a Singapore Student’s Pass at S$45 processing plus S$60 issuance (or S$90 where a multiple-journey visa is required). Fall intake windows typically span November to March, though individual faculties publish separate cutoffs.',
+      },
+    ],
+  },
+  '/universities/university-of-zurich': {
+    path: '/universities/university-of-zurich',
+    title: 'University of Zurich 2026: Fees, Quant Finance & Visa Info',
+    description:
+      'University of Zurich (UZH, est. 1833) 2026 guide: est. ₹19.9L–₹39.7L/yr, M.Sc. UZH/ETH Quantitative Finance & Biochemistry, AAQ & Swiss visa fees.',
+    h1: 'University of Zurich (UZH): Fees, Courses & Visa Guide (2026)',
+    quickAnswerLabel: 'Quick Answer — University of Zurich 2026',
+    quickAnswer:
+      'University of Zurich (UZH), established in 1833, is Switzerland’s largest cantonal public research university, accredited by the Swiss Accreditation Council (AAQ) across NQF CH-HS Levels 6–8. Estimated international annual costs span ₹19.9L–₹39.7L. Highlighted degrees include M.Sc. UZH/ETH Quantitative Finance and M.Sc. Biochemistry (3 semesters / 90 ECTS each). Fall window runs Nov–Mar; visa fee is CHF 88/€88.',
+    faqs: [
+      {
+        question: 'What is the estimated annual cost to study at the University of Zurich?',
+        answer:
+          'Estimated total annual study and living costs for international students at UZH fall between ₹19.9L and ₹39.7L per year. Because exact semester fees are published in Swiss francs for Swiss versus international students, verify the latest schedule directly at uzh.ch/en/studies/application/fees.html.',
+      },
+      {
+        question: 'Which Master’s programmes are featured at UZH?',
+        answer:
+          'Verified highlights include the joint M.Sc. UZH ETH in Quantitative Finance (3 semesters / 90 ECTS) and the M.Sc. in Biochemistry (3 semesters / 90 ECTS). UZH spans seven faculties in Zurich and holds AAQ accreditation across Swiss higher-education qualification levels 6–8.',
+      },
+      {
+        question: 'What is the Swiss student visa fee for UZH international applicants?',
+        answer:
+          'Non-EU/EFTA students apply for a national Type D student visa carrying a CHF 88 / €88 fee, followed by cantonal B-permit registration upon arrival in Zurich. Typical Fall intake windows run November to March; confirm exact dossier deadlines on uzh.ch.',
+      },
+    ],
+  },
+  '/universities/epfl-lausanne': {
+    path: '/universities/epfl-lausanne',
+    title: 'EPFL Lausanne 2026: Fees ($23.6k–$47k), Data Sci & Visa',
+    description:
+      'EPFL Lausanne (est. 1853) 2026 guide: est. US$23,600–$47,000/yr total cost, M.Sc. Data Science & Robotics (120 ECTS), Nov–Mar window & Swiss visa.',
+    h1: 'EPFL Lausanne: Tuition Fees, M.Sc. Degrees & Visa Guide (2026)',
+    quickAnswerLabel: 'Quick Answer — EPFL Lausanne 2026',
+    quickAnswer:
+      'EPFL (École Polytechnique Fédérale de Lausanne), founded in 1853, is a public national research university governed by the ETH Board and accredited by AAQ. Estimated international annual costs range from US$23,600 to $47,000 (₹19.9L–₹39.7L). Highlighted 2-year (120 ECTS) degrees include M.Sc. Data Science and M.Sc. Robotics. Fall window runs Nov–Mar; visa fee is CHF 88/€88.',
+    faqs: [
+      {
+        question: 'How much does it cost to study at EPFL Lausanne in 2026?',
+        answer:
+          'Estimated total annual costs for international students at EPFL range from US$23,600 to $47,000 (approximately ₹19.9L–₹39.7L), reflecting modest Swiss federal semester fees paired with Lausanne living costs. Confirm exact current semester tuition and CHF charges directly on epfl.ch/en/.',
+      },
+      {
+        question: 'Which English-taught Master’s degrees are highlighted at EPFL?',
+        answer:
+          'Featured verified programmes include the 2-year (120 ECTS) M.Sc. in Data Science and the 2-year (120 ECTS) M.Sc. in Robotics. Both are accredited under AAQ and the ETH Board framework; check individual laboratory tracks and GRE/GPA criteria on EPFL’s official admissions portal.',
+      },
+      {
+        question: 'What are the visa fee and application window for EPFL?',
+        answer:
+          'The standard Swiss national Type D student visa fee is CHF 88 / €88, plus local cantonal B-permit fees after arriving in Lausanne. General Fall application windows run November to March—verify exact EPFL Master’s round cutoffs on the official university website.',
+      },
+    ],
+  },
+  '/universities/university-of-the-philippines-diliman': {
+    path: '/universities/university-of-the-philippines-diliman',
+    title: 'UP Diliman 2026: Fees ($5.7k–$14.9k), MS CS, MPH & Visa',
+    description:
+      'UP Diliman Quezon City (est. 1908) 2026 guide: est. US$5,700–$14,900/yr total cost, M.S. CS/Data Science & MPH, CHED charter & student visa fees.',
+    h1: 'University of the Philippines Diliman: Fees & Guide (2026)',
+    quickAnswerLabel: 'Quick Answer — UP Diliman 2026',
+    quickAnswer:
+      'University of the Philippines Diliman (UP Diliman), established in 1908 in Quezon City, is a public national research university operating under CHED and the UP Charter. Estimated international annual costs range from US$5,700 to $14,900 (₹4.8L–₹12.6L). Featured 2-year degrees include M.S. CS/Data Science and MPH. Fall applications run Nov–Mar; visa conversion and ACR I-Card run ~PHP 9,700+.',
+    faqs: [
+      {
+        question: 'What is the estimated annual cost to study at UP Diliman?',
+        answer:
+          'Estimated total annual study and living costs for international students at UP Diliman span US$5,700–$14,900 per year (approximately ₹4.8L–₹12.6L). Because tuition units and foreign student fees differ by college, confirm exact peso schedules directly on upd.edu.ph before applying.',
+      },
+      {
+        question: 'Which graduate programmes are highlighted at UP Diliman?',
+        answer:
+          'Highlighted verified programmes include the 2-year M.S. in Computer Science / Data Science and the 2-year Master of Public Health (MPH). Degrees carry full recognition under the UP Charter and the Philippine Commission on Higher Education (CHED).',
+      },
+      {
+        question: 'What are the student visa fees for studying at UP Diliman?',
+        answer:
+          'International students in the Philippines should budget approximately PHP 9,700+ for student visa conversion and ACR I-Card fees, subject to Bureau of Immigration updates. Typical Fall intake windows run November to March—verify exact UP Diliman college deadlines on upd.edu.ph.',
+      },
+    ],
+  },
+
+  // Courses (6) — explicitly reference official fee schedules (no invented tuition!)
+  '/courses/ie-international-mba': {
+    path: '/courses/ie-international-mba',
+    title: 'IE International MBA 2026: 11-Month Madrid Guide & Fees',
+    description:
+      'IE University International MBA (Spain, 11 mos, English): Sep & Jan intakes, EUR tuition check via official fee schedule & Spain student visa overview.',
+    h1: 'IE University International MBA (11 Months, English) 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — IE International MBA 2026',
+    quickAnswer:
+      'The International MBA at IE University in Spain is an 11-month, full-time English-taught MBA billed in EUR with intakes in September and January. Tuition is listed as “Check Official Fee Schedule” so applicants verify exact current EUR fees directly on ie.edu rather than relying on stale third-party quotes. Non-EU students apply for a Spanish Type D student visa.',
+    faqs: [
+      {
+        question: 'How long is the IE University International MBA and when are intakes?',
+        answer:
+          'IE University’s flagship International MBA runs 11 months full-time in English in Spain, with two major intake cycles each year in September and January. Confirm exact academic calendar dates and elective lab formats directly on ie.edu/business-school/programs/mba/international-mba/.',
+      },
+      {
+        question: 'How much does the IE International MBA cost in 2026?',
+        answer:
+          'Because IE Business School updates tuition and programme fees directly each cohort, we direct applicants to Check Official Fee Schedule on ie.edu for exact EUR figures. Budget separately for Madrid living expenses, health insurance, and Spanish Type D visa charges.',
+      },
+      {
+        question: 'What language and visa rules apply to international IE MBA students?',
+        answer:
+          'The International MBA is taught fully in English, so Spanish fluency is not mandatory for instruction. Non-EU/EEA candidates enrolling full-time in Spain apply for a Type D student visa before departure and register their residency locally after arriving in Madrid.',
+      },
+    ],
+  },
+  '/courses/psl-dauphine-master-finance': {
+    path: '/courses/psl-dauphine-master-finance',
+    title: 'PSL Dauphine Master in Finance 2026: 2-Year Paris Guide',
+    description:
+      'Université PSL Paris Dauphine Master in Finance (2 yrs, English/French, Sep intake): check official EUR fee schedule, Campus France & visa info.',
+    h1: 'Paris Dauphine-PSL Master in Finance: 2-Year 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — PSL Dauphine Finance 2026',
+    quickAnswer:
+      'The Master in Finance at Université Paris Dauphine-PSL (France) is a 2-year degree offered in English and French with a September intake. Tuition is published in EUR; verify exact current national or differentiated fees under “Check Official Fee Schedule” on psl.eu. Non-EU students typically apply via Études en France and complete France’s VLS-TS student visa.',
+    faqs: [
+      {
+        question: 'What language is the Paris Dauphine-PSL Master in Finance taught in?',
+        answer:
+          'The 2-year Master in Finance at Université Paris Dauphine-PSL spans English and French instruction tracks depending on the chosen specialization. Check your target track’s exact language test requirements (English or French proficiency) on psl.eu before applying.',
+      },
+      {
+        question: 'What are the tuition fees for the PSL Dauphine Master in Finance?',
+        answer:
+          'Tuition is billed in EUR, and we intentionally link applicants to Check Official Fee Schedule on psl.eu rather than quoting outdated figures. Public French university fees can differ between EU/EEA and non-EU students, alongside the CVEC student contribution.',
+      },
+      {
+        question: 'When is the intake for the Dauphine-PSL Master in Finance?',
+        answer:
+          'The programme admits students for the September intake each academic year. Non-EU applicants residing in Études en France countries should begin Campus France and VLS-TS student visa planning well ahead of autumn registration.',
+      },
+    ],
+  },
+  '/courses/ubc-master-of-data-science': {
+    path: '/courses/ubc-master-of-data-science',
+    title: 'UBC Master of Data Science (MDS) 2026: 10-Mo Canada Guide',
+    description:
+      'UBC Master of Data Science (Canada, 10 mos, English, Sep intake): official CAD fee schedule check, Vancouver cost notes & IRCC study permit guide.',
+    h1: 'UBC Master of Data Science (MDS): 10-Month 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — UBC MDS 2026',
+    quickAnswer:
+      'The Master of Data Science (MDS) at the University of British Columbia (UBC, Canada) is an intensive 10-month, English-taught graduate degree with a September intake. Fees are billed in CAD—check exact current domestic and international amounts via “Check Official Fee Schedule” on masterdatascience.ubc.ca. International students budget for Vancouver living costs and an IRCC Study Permit.',
+    faqs: [
+      {
+        question: 'How long is the UBC Master of Data Science (MDS) programme?',
+        answer:
+          'UBC’s Master of Data Science is an accelerated 10-month, full-time English-taught degree beginning each September. Confirm exact cohort dates, capstone schedule, and prerequisite coursework in statistics, calculus, and programming on masterdatascience.ubc.ca.',
+      },
+      {
+        question: 'How do I check current tuition fees for UBC MDS in 2026?',
+        answer:
+          'Because UBC updates international and domestic tuition annually in CAD, we list “Check Official Fee Schedule” instead of unverified estimates. Visit masterdatascience.ubc.ca for exact cohort tuition, student fees, and deposit timelines.',
+      },
+      {
+        question: 'What else should international UBC MDS applicants budget for?',
+        answer:
+          'Beyond tuition, international students studying in Vancouver should plan for BC MSP health coverage, U-Pass BC transit, housing, and IRCC Study Permit proof-of-funds rules (CA$20,635 outside Quebec plus first-year tuition and travel costs).',
+      },
+    ],
+  },
+  '/courses/tu-delft-msc-computer-science': {
+    path: '/courses/tu-delft-msc-computer-science',
+    title: 'TU Delft M.Sc. Computer Science 2026: 120 ECTS NL Guide',
+    description:
+      'TU Delft M.Sc. Computer Science (Netherlands, 2 yrs / 120 ECTS, English, Sep intake): official EUR fee schedule check, admissions & IND visa info.',
+    h1: 'TU Delft M.Sc. Computer Science (2 Years / 120 ECTS) 2026 Guide',
+    quickAnswerLabel: 'Quick Answer — TU Delft M.Sc. CS 2026',
+    quickAnswer:
+      'The M.Sc. in Computer Science at Delft University of Technology (TU Delft, Netherlands) is a 2-year (120 ECTS), full-time English-taught Master’s degree with a September intake. Tuition is billed in EUR—verify exact statutory (EU/EEA) or institutional (non-EU) fees via “Check Official Fee Schedule” on tudelft.nl. Non-EU graduates qualify to check Netherlands Zoekjaar rules.',
+    faqs: [
+      {
+        question: 'What is the structure and intake of TU Delft M.Sc. Computer Science?',
+        answer:
+          'The programme spans 2 years (120 ECTS) taught entirely in English, with a single annual intake in September. Check track specializations, mandatory Bachelor’s CS prerequisites, and GRE/English test rules directly on tudelft.nl.',
+      },
+      {
+        question: 'What are the tuition fees for TU Delft M.Sc. CS in 2026?',
+        answer:
+          'TU Delft charges statutory EUR tuition for EU/EEA students and higher institutional EUR tuition for non-EU students. We direct applicants to “Check Official Fee Schedule” on tudelft.nl to confirm exact 2026–2027 figures before applying.',
+      },
+      {
+        question: 'What visa steps apply to non-EU students at TU Delft?',
+        answer:
+          'Admitted non-EU/EEA students complete the Dutch MVV/residence permit process initiated by TU Delft through the IND (standard student visa/permit fee €228) along with statutory proof of funds. Graduates can later inspect eligibility for the Dutch Orientation Year (Zoekjaar) permit.',
+      },
+    ],
+  },
+  '/courses/lse-master-of-public-policy-mpp': {
+    path: '/courses/lse-master-of-public-policy-mpp',
+    title: 'LSE Master of Public Policy (MPP) 2026: 9-Mo London Guide',
+    description:
+      'LSE Master of Public Policy (MPP, UK, 9 mos full-time, English, Sep intake): official GBP fee schedule check, London living costs & Student visa.',
+    h1: 'LSE Master of Public Policy (MPP): 9-Month London Guide (2026)',
+    quickAnswerLabel: 'Quick Answer — LSE MPP 2026',
+    quickAnswer:
+      'The Master of Public Policy (MPP) at the LSE School of Public Policy (London, UK) is a 9-month, full-time English-taught degree with a September intake. Tuition is billed in GBP—verify exact current fees via “Check Official Fee Schedule” on lse.ac.uk. International students apply under the UK Student Route (£490 fee outside UK) with London maintenance funds.',
+    faqs: [
+      {
+        question: 'How long is the LSE Master of Public Policy (MPP) degree?',
+        answer:
+          'The LSE MPP is an intensive 9-month, full-time programme taught in English in central London, beginning each September. Confirm exact teaching terms, policy project milestones, and professional experience expectations directly on lse.ac.uk.',
+      },
+      {
+        question: 'How do I verify LSE MPP tuition fees for 2026–2027?',
+        answer:
+          'Because LSE updates Home and Overseas GBP tuition bands each academic year, we list “Check Official Fee Schedule” rather than publishing stale estimates. Check the official LSE Graduate Admissions programme page for exact fees and funding deadlines.',
+      },
+      {
+        question: 'What UK visa costs apply to international LSE MPP students?',
+        answer:
+          'International applicants apply via the UK Student Route (£490 outside the UK) and must demonstrate unpaid first-year tuition plus London living maintenance of £1,483/month for up to 9 months, alongside the Immigration Health Surcharge published on GOV.UK.',
+      },
+    ],
+  },
+  '/courses/smu-msc-applied-finance': {
+    path: '/courses/smu-msc-applied-finance',
+    title: 'SMU M.Sc. Applied Finance 2026: 12–18 Mo Singapore Guide',
+    description:
+      'SMU M.Sc. in Applied Finance (MAF, Singapore, 12–18 mos, English, Aug intake): official SGD fee schedule check, visa & Student’s Pass overview.',
+    h1: 'SMU M.Sc. in Applied Finance (MAF): 2026 Programme Guide',
+    quickAnswerLabel: 'Quick Answer — SMU M.Sc. Applied Finance 2026',
+    quickAnswer:
+      'The M.Sc. in Applied Finance (MAF) at Singapore Management University (SMU) is a 12–18 month English-taught postgraduate finance degree with an August intake. Tuition is billed in SGD—verify exact current fees via “Check Official Fee Schedule” on business.smu.edu.sg. Full-time international students apply for Singapore’s Student’s Pass via SOLAR+.',
+    faqs: [
+      {
+        question: 'How long is the SMU M.Sc. in Applied Finance and when does it start?',
+        answer:
+          'SMU’s M.Sc. in Applied Finance (MAF) runs 12–18 months in English, with its main intake starting in August. Check full-time versus part-time pacing, curriculum tracks, and admissions rounds directly at business.smu.edu.sg/master-applied-finance.',
+      },
+      {
+        question: 'What are the tuition fees for SMU MAF in 2026?',
+        answer:
+          'Tuition is charged in Singapore dollars (SGD). To avoid stale fee quotes, check exact current programme tuition, GST treatment, and acceptance deposit rules directly under “Check Official Fee Schedule” on SMU’s official MAF website.',
+      },
+      {
+        question: 'What visa is required for full-time international SMU MAF students?',
+        answer:
+          'International full-time students admitted to SMU apply for a Singapore Student’s Pass through ICA’s SOLAR+ system (standard S$45 processing plus S$60/S$90 issuance fee). Confirm exact entry-pass timelines with SMU’s admissions office before booking travel.',
+      },
+    ],
+  },
+
+  // Countries (3)
+  '/countries/united-kingdom': {
+    path: '/countries/united-kingdom',
+    title: 'Study in UK 2026: £490 Student Visa, PoF & Graduate Route',
+    description:
+      'Study in the UK 2026 guide: Student Route £490 visa, £1,483/mo London or £1,136/mo outside PoF, 20 hrs/wk work & 2–3 yr Graduate Route post-study.',
+    h1: 'Study in the United Kingdom 2026: Visa, Funds & Work Rights',
+    quickAnswerLabel: 'Quick Answer — Study in UK 2026',
+    quickAnswer:
+      'International students in the United Kingdom apply via the UKVI Student Route (£490 fee outside the UK) in GBP. Proof of funds requires unpaid first-year tuition plus £1,483/month in London or £1,136/month outside London (up to 9 months). Degree-level students can work 20 hrs/week in term. Post-study Graduate Route grants 2 years (Bachelor’s/Master’s) or 3 years (PhD).',
+    faqs: [
+      {
+        question: 'How much proof of funds is needed for a UK Student Visa in 2026?',
+        answer:
+          'Under UKVI rules, applicants must show unpaid first-year tuition plus living maintenance of £1,483/month for study in London or £1,136/month outside London, capped at up to 9 months. Quality and degree oversight sit with OfS and QAA.',
+      },
+      {
+        question: 'How many hours can international students work in the UK?',
+        answer:
+          'Students enrolled at degree level or above on a UK Student Route visa may work up to 20 hours per week during term time (10 hours/week for courses below degree level). Full-time work is generally permitted during official university vacations.',
+      },
+      {
+        question: 'How long is the UK Graduate Route post-study work visa?',
+        answer:
+          'Eligible graduates who complete an approved UK degree may apply for the Graduate Route visa, granting 2 years for Bachelor’s and Master’s graduates or 3 years for PhD/doctoral graduates. Always verify the latest GOV.UK rules and fees before applying.',
+      },
+    ],
+  },
+  '/countries/hungary': {
+    path: '/countries/hungary',
+    title: 'Study in Hungary 2026: €110 Visa, Work Rights & Permits',
+    description:
+      'Study in Hungary 2026 guide: €110 D-visa / residence permit (Stipendium Hungaricum exempt), 30 hrs/wk work, 9-mo job-search permit & OIF rules.',
+    h1: 'Study in Hungary 2026: Student Visa, Work & Job-Search Rules',
+    quickAnswerLabel: 'Quick Answer — Study in Hungary 2026',
+    quickAnswer:
+      'International students in Hungary (currency HUF) apply through OIF for a Residence Permit for Studies (D Visa) at €110—Stipendium Hungaricum scholars are exempt. Hungary sets no single fixed Euro living-cost statute, requiring verified tuition plus 12 months of liquid savings. Students may work 30 hrs/week during term and access a non-extendable 9-month job-search permit.',
+    faqs: [
+      {
+        question: 'How much is the Hungary student visa fee in 2026?',
+        answer:
+          'The standard Residence Permit for Studies (D Visa) fee is €110 through Hungary’s National Directorate-General for Aliens Policing (OIF). Awardees of the Stipendium Hungaricum scholarship administered with Tempus Public Foundation are exempt from the permit fee.',
+      },
+      {
+        question: 'What proof of funds is required to study in Hungary?',
+        answer:
+          'Unlike countries with a single statutory monthly figure, Hungary has no single fixed Euro statute. Applicants must demonstrate verified tuition payment or coverage plus 12 months of liquid savings sufficient for accommodation, food, and insurance during their stay.',
+      },
+      {
+        question: 'Can international students work and stay after graduating in Hungary?',
+        answer:
+          'Yes. Third-country students may work up to 30 hours per week during term time and full-time outside term within statutory limits. After graduation, eligible students can apply for a non-extendable 9-month Job-Search Permit to transition to employment.',
+      },
+    ],
+  },
+  '/countries/ireland': {
+    path: '/countries/ireland',
+    title: 'Study in Ireland 2026: €60 Visa, €10k PoF & Stamp 1G Guide',
+    description:
+      'Study in Ireland 2026 guide: €60/€100 Long-Stay D visa (+€300 IRP), €10,000/yr proof of funds, 20 hrs/wk work & 12–24 mo Stamp 1G stay-back.',
+    h1: 'Study in Ireland 2026: Student Visa, €10k PoF & Stamp 1G',
+    quickAnswerLabel: 'Quick Answer — Study in Ireland 2026',
+    quickAnswer:
+      'Non-EEA students in Ireland (EUR) apply via Irish Immigration Service Delivery for a Long-Stay D Study Visa (€60 single / €100 multi, plus €300 IRP). Proof of funds requires €10,000/year plus full tuition if over one year. Students work 20 hrs/week in term and access Stamp 1G (12 months Level 8, 24 months Level 9–10).',
+    faqs: [
+      {
+        question: 'How much proof of funds is required for an Ireland student visa?',
+        answer:
+          'Ireland requires proof of access to €10,000 per year for living expenses, alongside full tuition payment if studying a programme longer than one year. Quality assurance and institution eligibility are overseen by QQI and the Higher Education Authority (HEA).',
+      },
+      {
+        question: 'What are the Ireland student visa and IRP registration fees?',
+        answer:
+          'The Long-Stay D Study Visa costs €60 for single entry or €100 for multiple entry via the Department of Justice / Irish Immigration Service Delivery. After arrival, non-EEA students pay €300 to register for their Irish Residence Permit (IRP) card.',
+      },
+      {
+        question: 'How long is Ireland’s Stamp 1G post-study work permission?',
+        answer:
+          'Under Ireland’s Third Level Graduate Programme (Stamp 1G), eligible Level 8 Honours Bachelor’s graduates receive 12 months, while Level 9 Master’s and Level 10 Doctoral graduates can receive up to 24 months of post-study work permission.',
+      },
+    ],
+  },
+
+  // City Living Costs (3)
+  '/costs/city-ca-vancouver': {
+    path: '/costs/city-ca-vancouver',
+    title: 'Vancouver Student Living Cost 2026: CA$1,810–2,970/mo Guide',
+    description:
+      'Vancouver student cost of living 2026: CA$1,810–CA$2,970/mo total, rent CA$1,250–2,150, food CA$400–600, U-Pass CA$47 & IRCC CA$20,635 PoF guide.',
+    h1: 'Vancouver Student Cost of Living 2026: Monthly Budget Breakdown',
+    quickAnswerLabel: 'Quick Answer — Vancouver Living Costs 2026',
+    quickAnswer:
+      'International students in Vancouver spend an estimated CA$1,810–CA$2,970 per month (Ref 2026-11, UBC Student Cost Calculator reference). Monthly costs break down to rent CA$1,250–CA$2,150, food CA$400–CA$600, U-Pass BC transit CA$47, and utilities CA$110–CA$170. Plan separately for BC MSP (CA$75/mo) plus extended health, and CA$20,635 IRCC proof of funds outside Quebec.',
+    faqs: [
+      {
+        question: 'What is the monthly cost of living for students in Vancouver in 2026?',
+        answer:
+          'Total estimated student living expenses in Vancouver range from CA$1,810 to CA$2,970 per month (Ref 2026-11). Rent is the largest item at CA$1,250–CA$2,150/month, followed by food (CA$400–CA$600), utilities (CA$110–CA$170), and U-Pass BC transit (CA$47/month).',
+      },
+      {
+        question: 'How much is student health insurance in Vancouver, BC?',
+        answer:
+          'International students staying longer than six months typically pay CA$75/month for British Columbia’s Medical Services Plan (BC MSP), plus mandatory extended health and dental coverage during university enrolment. Check your institution’s fee statement for exact coverage dates.',
+      },
+      {
+        question: 'How much proof of funds does Canada require for Vancouver students?',
+        answer:
+          'Outside Quebec, IRCC study permit proof of funds requires CA$20,635 per year for living expenses on top of first-year tuition and travel costs. Always double-check the latest IRCC guideline before submitting your study permit application.',
+      },
+    ],
+  },
+  '/costs/city-in-mumbai': {
+    path: '/costs/city-in-mumbai',
+    title: 'Mumbai Student Living Cost 2026: ₹14,300–₹44,500/mo Guide',
+    description:
+      'Mumbai student cost of living 2026: INR 14,300–44,500/mo total, hostel ₹6,000 vs flat ₹28,000, food ₹6k–11k, Metro/rail ₹800–2,000 & visa PoF.',
+    h1: 'Mumbai Student Cost of Living 2026: Hostel, Food & Transit',
+    quickAnswerLabel: 'Quick Answer — Mumbai Living Costs 2026',
+    quickAnswer:
+      'Students in Mumbai spend an estimated INR 14,300–44,500 per month (Ref 2026-12, IIT Bombay IR & Study in India guidance). Rent ranges from INR 6,000 (hostel) to INR 28,000 (shared PG/flat), with food at INR 6,000–11,000, Metro/Suburban Rail transit at INR 800–2,000, utilities at INR 1,500–3,500, and annual insurance around INR 3,000–8,000.',
+    faqs: [
+      {
+        question: 'How much does a student spend per month in Mumbai in 2026?',
+        answer:
+          'Verified monthly estimates span INR 14,300–44,500/month depending heavily on housing choice (Ref 2026-12). Campus hostels start around INR 6,000/month while shared PGs or flats can reach INR 28,000/month, alongside food (INR 6,000–11,000), utilities (INR 1,500–3,500), and transit (INR 800–2,000).',
+      },
+      {
+        question: 'What are typical transit and health insurance costs in Mumbai?',
+        answer:
+          'Students using Mumbai Metro and Suburban Rail typically budget INR 800–2,000 per month. Basic student health insurance runs roughly INR 3,000–8,000 per year depending on policy tier and host university requirements.',
+      },
+      {
+        question: 'What proof of funds applies for international students in Mumbai?',
+        answer:
+          'India evaluates student visa proof of funds case-by-case rather than enforcing one universal monthly cap: applicants must show tuition coverage plus sufficient living funds. Reference your host institution’s Study in India or International Relations guidance letter.',
+      },
+    ],
+  },
+  '/costs/city-se-stockholm': {
+    path: '/costs/city-se-stockholm',
+    title: 'Stockholm Student Living Cost 2026: SEK 8,950–12,750/mo',
+    description:
+      'Stockholm student living cost 2026: SEK 8,950–12,750/mo total, rent SEK 5,200–7,800, food SEK 2,600–3,800, SL transit SEK 650 & SEK 10,584 PoF.',
+    h1: 'Stockholm Student Cost of Living 2026: Monthly Budget Guide',
+    quickAnswerLabel: 'Quick Answer — Stockholm Living Costs 2026',
+    quickAnswer:
+      'Students in Stockholm spend an estimated SEK 8,950–12,750 per month (Ref 2026-11, Study in Sweden & KTH Budget Guide). Typical items include rent SEK 5,200–7,800, food SEK 2,600–3,800, SL Student transit SEK 650, and utilities included or ~SEK 500. Non-EU permit proof of funds is SEK 10,584/month (SEK 105,840 for 10 months) plus first tuition instalment.',
+    faqs: [
+      {
+        question: 'How much does student life cost per month in Stockholm in 2026?',
+        answer:
+          'Monthly student budgets in Stockholm fall around SEK 8,950–12,750 (Ref 2026-11). That covers rent (SEK 5,200–7,800), food (SEK 2,600–3,800), SL Student public transit (SEK 650), and utilities (often included or around SEK 500/month).',
+      },
+      {
+        question: 'How much proof of funds is required for a Swedish student permit?',
+        answer:
+          'The Swedish Migration Agency (Migrationsverket) requires SEK 10,584 per month in maintenance funds—totalling SEK 105,840 for a 10-month academic year—plus proof that the first tuition instalment has been paid (for fee-paying non-EU/EEA students).',
+      },
+      {
+        question: 'How does health insurance work for students in Stockholm?',
+        answer:
+          'Students admitted to programmes lasting 1 year or longer normally register for a Swedish Personnummer to access public healthcare. Those studying for less than 1 year rely on Kammarkollegiet state coverage (where applicable) or private student health insurance.',
+      },
+    ],
+  },
 };
 
 export function getGscSeoOverride(path: string): GscPageSeoOverride | undefined {
@@ -3011,7 +3672,7 @@ export interface TrendingLinkItem {
   to: string;
   label: string;
   meta: string;
-  batch: 1 | 2 | 3 | 4 | 5;
+  batch: 1 | 2 | 3 | 4 | 5 | 6;
   category:
     | 'Scholarships'
     | 'Universities'
@@ -3021,6 +3682,32 @@ export interface TrendingLinkItem {
 }
 
 export const TRENDING_2026_ITEMS: TrendingLinkItem[] = [
+  // Batch 6 (24 newly upgraded — Dec 27, 2026 GSC Performance Report priorities)
+  { to: '/scholarships/daad-epos-postgraduate-scholarships', label: 'DAAD EPOS Scholarships Germany', meta: 'Tuition + stipend + travel', batch: 6, category: 'Scholarships' },
+  { to: '/scholarships/erasmus-mundus-joint-masters-scholarships', label: 'Erasmus Mundus Joint Masters', meta: '€1,400/mo + full tuition', batch: 6, category: 'Scholarships' },
+  { to: '/scholarships/hong-kong-phd-fellowship-scheme-hkpfs', label: 'Hong Kong PhD Fellowship (HKPFS)', meta: '3-yr stipend + travel + waiver', batch: 6, category: 'Scholarships' },
+  { to: '/scholarships/chinese-government-scholarship-csc', label: 'Chinese Government (CSC) Aid', meta: 'RMB 2.5k–3.5k/mo + dorm', batch: 6, category: 'Scholarships' },
+  { to: '/scholarships/australian-government-rtp-international', label: 'Australia RTP International', meta: 'Full PhD offset + stipend', batch: 6, category: 'Scholarships' },
+  { to: '/scholarships/swiss-government-excellence-scholarships', label: 'Swiss Excellence (ESKAS / FCS)', meta: 'CHF 1,920–3,500/mo + waiver', batch: 6, category: 'Scholarships' },
+  { to: '/universities/ucla-university-of-california-los-angeles', label: 'UCLA Fees & M.Eng. AI Guide', meta: '$48.7k–$91.9k/yr · WSCUC', batch: 6, category: 'Universities' },
+  { to: '/universities/hse-university', label: 'HSE University Moscow Fees', meta: '$11.3k–$25.8k/yr · Data Sci', batch: 6, category: 'Universities' },
+  { to: '/universities/national-university-of-singapore', label: 'NUS Singapore Fees, CS & MBA', meta: '$38.2k–$75k/yr · MOE', batch: 6, category: 'Universities' },
+  { to: '/universities/university-of-zurich', label: 'University of Zurich (UZH)', meta: '₹19.9L–₹39.7L/yr · AAQ', batch: 6, category: 'Universities' },
+  { to: '/universities/epfl-lausanne', label: 'EPFL Lausanne Data Sci & Robot', meta: '$23.6k–$47k/yr · 120 ECTS', batch: 6, category: 'Universities' },
+  { to: '/universities/university-of-the-philippines-diliman', label: 'UP Diliman MS CS & MPH Fees', meta: '$5.7k–$14.9k/yr · CHED', batch: 6, category: 'Universities' },
+  { to: '/courses/ie-international-mba', label: 'IE University International MBA', meta: '11 mos · English · Spain', batch: 6, category: 'Courses' },
+  { to: '/courses/psl-dauphine-master-finance', label: 'PSL Dauphine Master in Finance', meta: '2 yrs · EN/FR · Paris', batch: 6, category: 'Courses' },
+  { to: '/courses/ubc-master-of-data-science', label: 'UBC Master of Data Science (MDS)', meta: '10 mos · English · Canada', batch: 6, category: 'Courses' },
+  { to: '/courses/tu-delft-msc-computer-science', label: 'TU Delft M.Sc. Computer Science', meta: '2 yrs · 120 ECTS · NL', batch: 6, category: 'Courses' },
+  { to: '/courses/lse-master-of-public-policy-mpp', label: 'LSE Master of Public Policy (MPP)', meta: '9 mos · English · London', batch: 6, category: 'Courses' },
+  { to: '/courses/smu-msc-applied-finance', label: 'SMU M.Sc. Applied Finance (MAF)', meta: '12–18 mos · Aug · SG', batch: 6, category: 'Courses' },
+  { to: '/countries/united-kingdom', label: 'UK Student Visa & Graduate Route', meta: '£490 fee · £1,483/mo LDN', batch: 6, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/hungary', label: 'Hungary Student Visa & Work Rules', meta: '€110 D-visa · 30 hr/wk', batch: 6, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/ireland', label: 'Ireland Student Visa & Stamp 1G', meta: '€60–€100 · €10k/yr PoF', batch: 6, category: 'Visa, Costs & Recognition' },
+  { to: '/costs/city-ca-vancouver', label: 'Vancouver Student Living Cost', meta: 'CA$1,810–2,970/mo', batch: 6, category: 'Visa, Costs & Recognition' },
+  { to: '/costs/city-in-mumbai', label: 'Mumbai Student Living Cost', meta: 'INR 14,300–44,500/mo', batch: 6, category: 'Visa, Costs & Recognition' },
+  { to: '/costs/city-se-stockholm', label: 'Stockholm Student Living Cost', meta: 'SEK 8,950–12,750/mo', batch: 6, category: 'Visa, Costs & Recognition' },
+
   // Batch 5 (20 newly upgraded — global flagship universities & Chevening)
   { to: '/scholarships/chevening-scholarships-uk', label: 'Chevening Scholarships UK', meta: '100% fees + flights + stipend', batch: 5, category: 'Scholarships' },
   { to: '/universities/seoul-national-university', label: 'Seoul National University (SNU)', meta: 'GSFS waiver + GKS · Korea', batch: 5, category: 'Universities' },
