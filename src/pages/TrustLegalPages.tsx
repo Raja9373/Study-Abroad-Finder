@@ -93,7 +93,7 @@ export function AboutPage() {
       breadcrumb="About"
       description="An independent, public-information global higher education index built with zero agency gatekeeping and zero invented statistics."
       canonicalPath="/about"
-      lastUpdated="2026-12-06"
+      lastUpdated="2026-12-28"
     >
       <section className="space-y-3">
         <h2 className="font-display font-bold text-xl text-slate-950">Our Public Mission</h2>
@@ -144,6 +144,22 @@ export function AboutPage() {
           (<span className="font-mono text-xs">{SISTER_SITE_URL}</span>), our sister public visa information portal covering general tourist, visitor, transit, and short-stay entry requirements worldwide. Both portals operate independently as informational references and never act as paid visa brokerages or immigration agencies.
         </p>
       </section>
+      <section className="space-y-3">
+        <h2 className="font-display font-bold text-xl text-slate-950">Editorial Review &amp; Accountability</h2>
+        <p>
+          All country profiles, scholarship records, visa fee tables, and evergreen handbooks are maintained by the StudyAbroadFinder.com editorial desk using the primary-source hierarchy documented on our{' '}
+          <Link to="/methodology" className="text-blue-700 font-semibold hover:underline">Verification Methodology</Link> page. Records undergo scheduled weekly automated link-health checks published on the{' '}
+          <Link to="/data-audit" className="text-blue-700 font-semibold hover:underline">Launch Readiness &amp; Data Audit Console</Link>.
+        </p>
+        <p>
+          We do not attribute content to fictional personas or unverified guest contributors. Readers, universities, or government offices who spot an outdated fee, deadline, or broken statutory link can submit a correction directly via{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-mono font-semibold text-blue-700 hover:underline">
+            {CONTACT_EMAIL}
+          </a>{' '}
+          or our{' '}
+          <Link to="/contact" className="text-blue-700 font-semibold hover:underline">Contact &amp; Corrections</Link> page.
+        </p>
+      </section>
     </LegalShell>
   );
 }
@@ -155,7 +171,7 @@ export function MethodologyPage() {
       breadcrumb="Methodology"
       description="How StudyAbroadFinder.com classifies Tier 1, Tier 2, and Tier 3 jurisdictions, audits external official links weekly, and guards against fabricated metrics."
       canonicalPath="/methodology"
-      lastUpdated="2026-12-06"
+      lastUpdated="2026-12-28"
     >
       <section className="space-y-3">
         <h2 className="font-display font-bold text-xl text-slate-950">1. Source Hierarchy</h2>

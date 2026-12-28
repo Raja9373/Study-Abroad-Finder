@@ -99,11 +99,17 @@ export function usePageSeo({ title, description, canonicalPath, noindex = false,
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:site_name', SITE_NAME);
     upsertMeta('property', 'og:locale', OG_LOCALE_MAP[locale] ?? 'en_US');
+    const ogImageUrl = `${SITE_URL}/og-image.jpg`;
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
+    upsertMeta('property', 'og:image', ogImageUrl);
+    upsertMeta('property', 'og:image:width', '1376');
+    upsertMeta('property', 'og:image:height', '768');
+    upsertMeta('property', 'og:image:alt', `${SITE_NAME} — Independent global higher education and student visa directory`);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:image', ogImageUrl);
 
     const canonicalUrl = buildCanonicalUrl(canonicalPath ?? window.location.pathname, 'en');
 
@@ -148,10 +154,17 @@ export function usePageSeo({ title, description, canonicalPath, noindex = false,
     orgScript.text = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/favicon.svg`,
+      },
       email: CONTACT_EMAIL,
-      description: 'Independent public reference directory for global higher education.',
+      description: 'Independent public reference directory for global higher education, student visas, scholarships, and tuition benchmarks.',
+      publishingPrinciples: `${SITE_URL}/methodology`,
+      correctionsPolicy: `${SITE_URL}/contact`,
       contactPoint: {
         '@type': 'ContactPoint',
         email: CONTACT_EMAIL,
@@ -280,7 +293,7 @@ export function buildSitemapXml(baseUrl = SITE_URL): string {
     ]),
   ];
 
-  const lastModDate = '2026-12-09';
+  const lastModDate = '2026-12-28';
 
   const entries = allUrls
     .map((path) => {

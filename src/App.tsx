@@ -1,7 +1,8 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { Layout } from '@/src/components/Layout';
 import { SeoHead } from '@/src/components/SeoHead';
 import { RouterProvider, useRouter, Link } from '@/src/lib/router';
+import { trackPageView } from '@/src/lib/analytics';
 
 const HomePage = lazy(() =>
   import('@/src/pages/HomePage').then((m) => ({ default: m.HomePage }))
@@ -137,6 +138,10 @@ function RouteLoadingFallback() {
 function AppRoutes() {
   const { pathname } = useRouter();
   const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
+
+  useEffect(() => {
+    trackPageView(cleanPath);
+  }, [cleanPath]);
 
   if (cleanPath === '/') return <HomePage />;
   if (cleanPath === '/countries') return <CountriesPage />;

@@ -76,8 +76,8 @@ function resolveRouteEntry(cleanPath, seoData) {
   }
 
   // Dynamic fallback for all remaining /routes/:origin-to-:dest permutations
-  if (cleanPath.startsWith('/routes/')) {
-    const slug = cleanPath.slice('/routes/'.length);
+  if (normalizedPath.startsWith('/routes/')) {
+    const slug = normalizedPath.slice('/routes/'.length);
     const parts = slug.split('-to-');
     if (parts.length >= 2) {
       const originSlug = parts[0];
@@ -86,11 +86,12 @@ function resolveRouteEntry(cleanPath, seoData) {
       const dest = seoData.countriesBySlug && seoData.countriesBySlug[destSlug];
       if (origin && dest && origin.slug !== dest.slug) {
         const robots = dest.fullDepth ? 'index, follow' : 'noindex, follow';
+        const dynamicTitle = `${dest.name} Study Visa from ${origin.name} (2026) — Guide`;
         return {
           status: 200,
           entry: {
-            canonicalPath: cleanPath,
-            title: `Study in ${dest.name} from ${origin.name} (2026): Visa & Cost Guide — StudyAbroadFinder.com`,
+            canonicalPath: normalizedPath,
+            title: dynamicTitle.length > 62 ? `${dest.name} Visa from ${origin.name} (2026)` : dynamicTitle,
             description: `Study in ${dest.name} from ${origin.name} (2026): student visa requirements, education regulator (${dest.regulatorName}), work rights, and post-study options.`,
             robots,
             h1: `Study in ${dest.name} from ${origin.name} (2026): Visa Checklist & Cost Guide`,
@@ -233,17 +234,99 @@ export function renderPageHtml(shellHtml, seoData, rawPath) {
     `<meta name="twitter:description" content="${escapeHtml(entry.description)}" />`
   );
 
+  const buildTypedPrimarySchema = () => {
+    const orgRef = { '@id': `${SITE_URL}/#organization` };
+    if (canonicalPath.startsWith('/guides/') || canonicalPath.startsWith('/knowledge-centre/')) {
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: entry.h1 || entry.title,
+        description: entry.description,
+        image: `${SITE_URL}/og-image.jpg`,
+        dateModified: entry.dateModified || '2026-12-28',
+        author: { '@type': 'Organization', name: 'StudyAbroadFinder Editorial Desk', url: `${SITE_URL}/methodology` },
+        publisher: orgRef,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+      };
+    }
+    if (canonicalPath === '/tools') {
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: entry.h1 || '15 Free Study Abroad Calculators',
+        url: canonicalUrl,
+        description: entry.description,
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'All',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: orgRef,
+      };
+    }
+    if (canonicalPath.startsWith('/universities/')) {
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'CollegeOrUniversity',
+        name: String(entry.h1 || entry.title).replace(/\s*\(2026.*$/, ''),
+        url: canonicalUrl,
+        description: entry.description,
+      };
+    }
+    if (canonicalPath.startsWith('/courses/')) {
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        name: entry.h1 || entry.title,
+        description: entry.description,
+        url: canonicalUrl,
+        provider: orgRef,
+      };
+    }
+    if (['/countries', '/universities', '/courses', '/scholarships', '/scholarships/fully-funded', '/guides', '/knowledge-centre', '/costs', '/visa'].includes(canonicalPath)) {
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: entry.h1 || entry.title,
+        url: canonicalUrl,
+        description: entry.description,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+      };
+    }
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: entry.h1 || entry.title,
+      url: canonicalUrl,
+      description: entry.description,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+    };
+  };
+
+  const hasFaqInEntryJsonLd =
+    Array.isArray(entry.jsonLd) && entry.jsonLd.some((j) => j && j['@type'] === 'FAQPage');
+
   const dynamicJsonLd =
     Array.isArray(entry.jsonLd) && entry.jsonLd.length > 0
-      ? entry.jsonLd
+      ? [
+          ...(entry.jsonLd.some((j) => j && ['Article', 'WebApplication', 'CollegeOrUniversity', 'Course', 'CollectionPage', 'WebPage'].includes(j['@type']))
+            ? []
+            : [buildTypedPrimarySchema()]),
+          ...entry.jsonLd,
+          ...(!hasFaqInEntryJsonLd && Array.isArray(entry.faqs) && entry.faqs.length > 0
+            ? [
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  mainEntity: entry.faqs.map((f) => ({
+                    '@type': 'Question',
+                    name: f.question,
+                    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+                  })),
+                },
+              ]
+            : []),
+        ]
       : [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'WebPage',
-            name: entry.h1 || entry.title,
-            url: canonicalUrl,
-            description: entry.description,
-          },
+          buildTypedPrimarySchema(),
           {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',

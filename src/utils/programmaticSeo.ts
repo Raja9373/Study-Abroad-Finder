@@ -142,7 +142,9 @@ function cleanCourseShortTitle(title: string, degreeShort: string): string {
     ''
   );
   t = t.replace(/^(?:in|of)\s+/i, '');
-  return cleanText(t) || stripParenthetical(title);
+  const cleaned = cleanText(t);
+  if (cleaned && cleaned.toLowerCase() === degreeShort.toLowerCase()) return '';
+  return cleaned || stripParenthetical(title);
 }
 
 function formatInstitutionType(publicOrPrivate: string, institutionType: string): string {
@@ -155,6 +157,10 @@ function formatInstitutionType(publicOrPrivate: string, institutionType: string)
 }
 
 function canAppendPad(base: string, pad: string): boolean {
+  const trimmedPad = pad.trimStart();
+  if (trimmedPad.startsWith(':') && base.includes(':')) return false;
+  if (trimmedPad.startsWith('|') && base.includes('|')) return false;
+  if (trimmedPad.startsWith('—') && base.includes('—')) return false;
   const baseLower = base.toLowerCase();
   const tokens = pad
     .toLowerCase()

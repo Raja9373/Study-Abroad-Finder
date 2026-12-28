@@ -159,7 +159,7 @@
       "destination": "/api/gone"
     },
     {
-      "source": "/((?!api/|assets/|robots\\.txt$|sitemap\\.xml$|sitemap-index\\.xml$|sitemap-[a-z-]+\\.xml$|ads\\.txt$|favicon\\.svg$|site\\.webmanifest$|link-health-report\\.json$|404\\.html$|cpanel(?:/|$)|whm(?:/|$)|webmail(?:/|$)|cgi-bin(?:/|$)|wp-admin(?:/|$)|wp-login\\.php(?:/|$)|wp-content(?:/|$)|wp-includes(?:/|$)|xmlrpc\\.php(?:/|$)).+)",
+      "source": "/((?!api/|assets/|robots\\.txt$|sitemap\\.xml$|sitemap-index\\.xml$|sitemap-[a-z-]+\\.xml$|ads\\.txt$|favicon\\.svg$|og-image\\.jpg$|site\\.webmanifest$|link-health-report\\.json$|404\\.html$|cpanel(?:/|$)|whm(?:/|$)|webmail(?:/|$)|cgi-bin(?:/|$)|wp-admin(?:/|$)|wp-login\\.php(?:/|$)|wp-content(?:/|$)|wp-includes(?:/|$)|xmlrpc\\.php(?:/|$)).+)",
       "destination": "/api/render?__saf_path=/$1"
     }
   ],
@@ -213,6 +213,41 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/assets/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/og-image.jpg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
         }
       ]
     }

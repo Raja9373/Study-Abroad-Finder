@@ -43,6 +43,7 @@ export interface PrerenderRouteEntry {
   facts?: Array<{ label: string; value: string }>;
   faqs?: Array<{ question: string; answer: string }>;
   links?: Array<{ label: string; href: string }>;
+  dateModified?: string;
   jsonLd?: Array<Record<string, unknown>>;
 }
 
@@ -86,20 +87,16 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
         { label: 'Full-Depth Verified Destinations', value: `${COUNTRIES_SEO_PATHS.size} countries` },
         { label: 'ISO-3166 Registry Coverage', value: `${stats.total} countries and territories` },
       ],
-      links: [
-        { label: 'Study in Germany (2026)', href: '/countries/germany' },
-        { label: 'Study in United States (2026)', href: '/countries/usa' },
-        { label: 'Study in United Kingdom (2026)', href: '/countries/united-kingdom' },
-        { label: 'Study in Canada (2026)', href: '/countries/canada' },
-        { label: 'Study in France (2026)', href: '/countries/france' },
-        { label: 'Study in Netherlands (2026)', href: '/countries/netherlands' },
-        { label: 'Study in Sweden (2026)', href: '/countries/sweden' },
-        { label: 'Study in Ireland (2026)', href: '/countries/ireland' },
-      ],
+      links: ALL_COUNTRIES.filter((c) => COUNTRIES_SEO_PATHS.has(c.id))
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((c) => ({
+          label: `Study in ${c.name} (2026)`,
+          href: `/countries/${c.slug}`,
+        })),
     },
     {
       path: '/universities',
-      title: `${VERIFIED_INSTITUTIONS.length} Verified Universities Worldwide — StudyAbroadFinder.com`,
+      title: `${VERIFIED_INSTITUTIONS.length} Verified Universities Worldwide (2026) | Fees & Links`,
       description: `Browse ${VERIFIED_INSTITUTIONS.length} officially accredited universities across global destinations with verified tuition, intake calendars, and accreditation links.`,
       h1: `Global Directory of ${VERIFIED_INSTITUTIONS.length} Verified Universities`,
       lead: `Inspect statutory accreditation authorities, official 2026–2027 international tuition fee schedules, and verified degree programmes across ${VERIFIED_INSTITUTIONS.length} universities.`,
@@ -108,14 +105,11 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
         { label: 'Verified Courses', value: String(VERIFIED_COURSES.length) },
       ],
       links: [
-        { label: 'MIT Fees & Admissions', href: '/universities/mit' },
-        { label: 'University of Cambridge', href: '/universities/university-of-cambridge' },
-        { label: 'National Taiwan University', href: '/universities/national-taiwan-university' },
-        { label: 'UNAM Mexico Tuition & Guide', href: '/universities/unam-mexico' },
-        { label: 'Victoria Univ. of Wellington', href: '/universities/victoria-university-of-wellington' },
-        { label: 'American University in Cairo', href: '/universities/american-university-in-cairo' },
-        { label: 'National University of Singapore', href: '/universities/national-university-of-singapore' },
-        { label: 'ETH Zurich & ESOP Grant', href: '/universities/eth-zurich' },
+        { label: 'Exchange & Research Fellowships', href: '/exchange-research' },
+        ...VERIFIED_INSTITUTIONS.map((u) => ({
+          label: u.name,
+          href: `/universities/${u.slug}`,
+        })),
       ],
     },
     {
@@ -155,7 +149,7 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
     },
     {
       path: '/scholarships',
-      title: `${VERIFIED_SCHOLARSHIPS.length} Global Study Abroad Scholarships (2026–2027) — StudyAbroadFinder.com`,
+      title: `${VERIFIED_SCHOLARSHIPS.length} Global Study Abroad Scholarships 2026–2027: Full List`,
       description: `Explore ${VERIFIED_SCHOLARSHIPS.length} verified government, bilateral, and university fellowships with monthly stipend rates, eligibility, and official application links.`,
       h1: `Global Scholarship Finder (${VERIFIED_SCHOLARSHIPS.length} Verified Programmes)`,
       lead: `Verified government and institutional fellowships worldwide with official funding coverage, stipend values, and application deadlines.`,
@@ -163,12 +157,10 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       links: [
         { label: 'Fully Funded Scholarships', href: '/scholarships/fully-funded' },
         { label: 'Scholarship Eligibility Checker', href: '/scholarships/eligibility' },
-        { label: 'Chevening Scholarships UK', href: '/scholarships/chevening-scholarships-uk' },
-        { label: 'DAAD EPOS Scholarships', href: '/scholarships/daad-epos-postgraduate-scholarships' },
-        { label: 'Erasmus Mundus Joint Masters', href: '/scholarships/erasmus-mundus-joint-masters-scholarships' },
-        { label: 'Chinese Government (CSC)', href: '/scholarships/chinese-government-scholarship-csc' },
-        { label: 'Global Korea Scholarship (GKS)', href: '/scholarships/global-korea-scholarship-gks' },
-        { label: 'Türkiye Bursları 2026', href: '/scholarships/turkiye-burslari-turkish-government-scholarships' },
+        ...VERIFIED_SCHOLARSHIPS.filter((s) => s.fundingType !== 'FULLY_FUNDED').map((s) => ({
+          label: s.name,
+          href: `/scholarships/${s.slug}`,
+        })),
       ],
     },
     {
@@ -198,12 +190,10 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       links: [
         { label: 'All 150 Scholarships', href: '/scholarships' },
         { label: 'Scholarship Eligibility Checker', href: '/scholarships/eligibility' },
-        { label: 'Chevening Scholarships UK', href: '/scholarships/chevening-scholarships-uk' },
-        { label: 'DAAD EPOS Scholarships', href: '/scholarships/daad-epos-postgraduate-scholarships' },
-        { label: 'Erasmus Mundus Joint Masters', href: '/scholarships/erasmus-mundus-joint-masters-scholarships' },
-        { label: 'Australia RTP International', href: '/scholarships/australian-government-rtp-international' },
-        { label: 'Swiss Excellence (ESKAS)', href: '/scholarships/swiss-government-excellence-scholarships' },
-        { label: 'Gates Cambridge Scholarships', href: '/scholarships/gates-cambridge-scholarships' },
+        ...VERIFIED_SCHOLARSHIPS.filter((s) => s.fundingType === 'FULLY_FUNDED').map((s) => ({
+          label: s.name,
+          href: `/scholarships/${s.slug}`,
+        })),
       ],
     },
     {
@@ -348,12 +338,10 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       facts: [{ label: 'Evergreen Guides', value: String(EVERGREEN_GUIDES.length) }],
       links: [
         { label: 'Knowledge Centre Handbooks', href: '/knowledge-centre' },
-        { label: 'Germany Free Tuition & APS Guide', href: '/guides/study-in-germany-for-free-tuition-aps-blocked-account' },
-        { label: 'UK vs Canada vs Australia PSW', href: '/guides/uk-graduate-route-vs-canada-pgwp-vs-australia-subclass-485' },
-        { label: 'Fully Funded Scholarships Guide', href: '/guides/fully-funded-government-scholarships-chevening-fulbright-daad-erasmus-mext' },
-        { label: 'IELTS vs TOEFL vs PTE vs Duolingo', href: '/guides/ielts-vs-toefl-vs-pte-vs-duolingo-official-score-benchmarks' },
-        { label: 'AI Master’s Under €5k/yr Europe', href: '/guides/stem-ai-masters-degrees-under-5000-eur-in-europe' },
-        { label: 'Part-Time Work Rights 30 Countries', href: '/guides/part-time-work-rights-minimum-wage-international-students-30-countries' },
+        ...EVERGREEN_GUIDES.map((g) => ({
+          label: g.title,
+          href: `/guides/${g.slug}`,
+        })),
       ],
     },
     {
@@ -382,12 +370,10 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       facts: [{ label: 'Handbook Guides', value: String(KNOWLEDGE_GUIDES.length) }],
       links: [
         { label: 'Evergreen Official Guides', href: '/guides' },
-        { label: 'How to Choose a Country', href: '/knowledge-centre/how-to-choose-a-country' },
-        { label: 'How to Choose a University', href: '/knowledge-centre/how-to-choose-a-university' },
-        { label: 'How to Compare Courses', href: '/knowledge-centre/how-to-compare-courses' },
-        { label: 'SOP Writing Guidance', href: '/knowledge-centre/sop-guidance' },
-        { label: 'LOR Writing Guidance', href: '/knowledge-centre/lor-guidance' },
-        { label: 'Academic & Visa CV Guide', href: '/knowledge-centre/cv-guidance' },
+        ...KNOWLEDGE_GUIDES.map((g) => ({
+          label: g.title,
+          href: `/knowledge-centre/${g.slug}`,
+        })),
       ],
     },
     {
@@ -427,11 +413,27 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
     },
     {
       path: '/about',
-      title: 'About StudyAbroadFinder.com — Independent Higher Education Reference',
+      title: 'About StudyAbroadFinder.com — Mission & Editorial Policy',
       description:
-        'An independent, public-information global higher education index built with zero agency gatekeeping and zero invented statistics.',
+        'Learn how StudyAbroadFinder.com operates as an independent, non-agency global higher education reference citing official ministries and universities.',
       h1: 'About StudyAbroadFinder.com',
       lead: 'Independent non-commercial public directory linking international students directly to official education regulators, accredited universities, scholarships, and student visa rules.',
+      quickAnswer:
+        'StudyAbroadFinder.com is an independent, read-only public information index covering 50 full-depth verified study destinations inside a 249-country ISO-3166 registry. We operate with zero agency commissions, zero user logins, and zero fabricated rankings—linking every tuition, visa, proof-of-funds, and scholarship benchmark straight to its official ministry or university source.',
+      faqs: [
+        {
+          question: 'Is StudyAbroadFinder.com a recruitment or visa agency?',
+          answer: 'No. We never charge students, submit applications, collect personal documents, or act as a visa brokerage or immigration law firm.',
+        },
+        {
+          question: 'How does the site stay independent without paid university rankings?',
+          answer: 'Verified facts are separated strictly from display advertising, and we never accept payment to alter tuition schedules, scholarship eligibility, or immigration benchmarks.',
+        },
+        {
+          question: 'How can institutions submit official corrections or URL updates?',
+          answer: 'Ministries, regulators, accredited universities, and readers may email official updates directly to info@studyabroadfinder.com.',
+        },
+      ],
       facts: [
         { label: 'Scope', value: 'Public reference only (non-agency, zero logins)' },
         { label: 'Contact', value: 'info@studyabroadfinder.com' },
@@ -439,6 +441,8 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       links: [
         { label: 'Verification Methodology', href: '/methodology' },
         { label: 'Live Data Audit', href: '/data-audit' },
+        { label: 'Advertising & Affiliate Disclosure', href: '/affiliate-disclosure' },
+        { label: 'Contact & Corrections', href: '/contact' },
       ],
     },
     {
@@ -471,49 +475,130 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       links: [
         { label: 'Live Data Audit', href: '/data-audit' },
         { label: 'About Us', href: '/about' },
-        { label: 'All Verified Countries', href: '/countries' },
+        { label: 'Advertising & Affiliate Disclosure', href: '/affiliate-disclosure' },
         { label: 'Contact & Corrections', href: '/contact' },
       ],
     },
     {
       path: '/privacy-policy',
-      title: 'Privacy Policy — StudyAbroadFinder.com',
+      title: 'Privacy Policy — StudyAbroadFinder.com (Zero Login Data)',
       description:
-        'How StudyAbroadFinder.com protects visitor privacy with zero user accounts, minimal browser storage, and transparent Google AdSense disclosures.',
+        'Read how StudyAbroadFinder.com protects visitor privacy with zero user accounts, client-side tools, minimal storage & transparent cookie disclosures.',
       h1: 'Privacy Policy',
       lead: 'Zero user accounts, zero document uploads, and client-side calculator execution with transparent cookie and advertising disclosures.',
+      quickAnswer:
+        'StudyAbroadFinder.com requires zero user accounts, logins, emails, or document uploads. All 15 study abroad calculators execute locally in your browser without sending personal financial inputs to our servers. Optional locale preferences remain in localStorage, and display advertising disclosures follow Google AdSense transparency policies.',
+      faqs: [
+        {
+          question: 'Does StudyAbroadFinder collect student documents or account passwords?',
+          answer: 'No. The platform is 100% public and read-only, with no user registration, document storage, or account tracking database.',
+        },
+        {
+          question: 'Where do my calculator inputs go when I use /tools?',
+          answer: 'All budget, proof-of-funds, and GPA calculations execute locally inside your browser and are never transmitted to any server.',
+        },
+        {
+          question: 'How are cookies and third-party advertising disclosed?',
+          answer: 'Third-party ad serving (such as Google AdSense on verified indexed pages) follows standard browser consent and opt-out controls documented on this page.',
+        },
+      ],
       facts: [{ label: 'Account Requirement', value: 'None — 100% public read-only access' }],
-      links: [{ label: 'Terms of Use', href: '/terms-of-use' }],
+      links: [
+        { label: 'Terms of Use', href: '/terms-of-use' },
+        { label: 'Advertising & Affiliate Disclosure', href: '/affiliate-disclosure' },
+        { label: 'Contact & Corrections', href: '/contact' },
+      ],
     },
     {
       path: '/terms-of-use',
-      title: 'Terms of Use — StudyAbroadFinder.com',
+      title: 'Terms of Use & Reference Disclaimer — StudyAbroadFinder',
       description:
-        'Terms of use and public informational disclaimers governing StudyAbroadFinder.com.',
+        'Read the terms of use, official government portal attribution rules, and non-legal informational disclaimers covering StudyAbroadFinder.com.',
       h1: 'Terms of Use',
       lead: 'Informational scope, third-party official government and university portal attribution, and non-legal disclaimer.',
+      quickAnswer:
+        'Content on StudyAbroadFinder.com is provided strictly for public educational reference and does not constitute legal, immigration, tax, or financial advice. Official tuition invoices, scholarship eligibility, and student visa decisions are issued exclusively by accredited universities and sovereign government authorities—always confirm final rules on linked official portals.',
+      faqs: [
+        {
+          question: 'Is StudyAbroadFinder a substitute for legal or immigration advice?',
+          answer: 'No. Statutory immigration criteria change by nationality and intake; always verify binding rules directly with the relevant embassy, ministry, or licensed legal advisor.',
+        },
+        {
+          question: 'Are external government and university links controlled by us?',
+          answer: 'No. External links point to official public authorities and institutions for verification; we monitor link health weekly but do not control third-party sites.',
+        },
+        {
+          question: 'How should users report inaccurate or outdated information?',
+          answer: 'Email the affected URL together with the official ministry or university reference link to info@studyabroadfinder.com for editorial review.',
+        },
+      ],
       facts: [{ label: 'Advisory Scope', value: 'Public reference only — not legal or immigration advice' }],
-      links: [{ label: 'Privacy Policy', href: '/privacy-policy' }],
+      links: [
+        { label: 'Privacy Policy', href: '/privacy-policy' },
+        { label: 'Verification Methodology', href: '/methodology' },
+        { label: 'Contact & Corrections', href: '/contact' },
+      ],
     },
     {
       path: '/affiliate-disclosure',
-      title: 'Advertising & Affiliate Disclosure — StudyAbroadFinder.com',
+      title: 'Advertising & Affiliate Disclosure — StudyAbroadFinder',
       description:
-        'Editorial independence, Google AdSense placement governance, and non-commercial ranking policy on StudyAbroadFinder.com.',
+        'Editorial independence policy, Google AdSense placement rules, and non-commercial verification standards published by StudyAbroadFinder.com.',
       h1: 'Advertising & Affiliate Disclosure',
       lead: 'StudyAbroadFinder.com never accepts payment to alter university facts, scholarship eligibility, or statutory immigration benchmarks.',
+      quickAnswer:
+        'StudyAbroadFinder.com sustains free, public access primarily through clearly separated display advertising (Google AdSense) restricted strictly to full-depth verified indexed pages—never thin or noindex records. We never accept agency kickbacks, sponsored university rankings, or payments to alter tuition, scholarship, or visa facts.',
+      faqs: [
+        {
+          question: 'Do advertisers influence university or scholarship listings?',
+          answer: 'No. Inclusion, tuition benchmarks, accreditation status, and scholarship facts are governed exclusively by official public sources under our published methodology.',
+        },
+        {
+          question: 'Are ads shown on unverified or thin territory pages?',
+          answer: 'No. Pages outside the 50 full-depth officially verified destinations carry noindex, follow tags and have display advertising scripts stripped at render time.',
+        },
+        {
+          question: 'Where can I inspect verification standards in full?',
+          answer: 'Visit our Verification Methodology (/methodology) and Live Data Audit (/data-audit) pages to inspect source tiers and weekly link-health checks.',
+        },
+      ],
       facts: [{ label: 'Editorial Policy', value: 'Strict separation between advertising and verified data' }],
-      links: [{ label: 'Methodology', href: '/methodology' }],
+      links: [
+        { label: 'Methodology', href: '/methodology' },
+        { label: 'About Us', href: '/about' },
+        { label: 'Live Data Audit', href: '/data-audit' },
+      ],
     },
     {
       path: '/contact',
-      title: 'Contact & Corrections — StudyAbroadFinder.com',
+      title: 'Contact & Corrections Desk — StudyAbroadFinder.com (2026)',
       description:
-        'Contact StudyAbroadFinder.com for official regulator updates, university tuition corrections, or privacy inquiries.',
+        'Contact StudyAbroadFinder.com to submit official university tuition updates, ministry URL changes, link corrections, or privacy inquiries.',
       h1: 'Contact & Official Corrections Desk',
       lead: 'Accredited institutions, ministries, and users can submit official link updates or data corrections to info@studyabroadfinder.com.',
+      quickAnswer:
+        'Reach the StudyAbroadFinder editorial and corrections desk directly at info@studyabroadfinder.com. Accredited universities, government ministries, scholarship foundations, and students can report broken links, updated tuition schedules, or statutory visa policy changes by including the affected page URL and an official primary source link for verification.',
+      faqs: [
+        {
+          question: 'What details speed up a data or link correction?',
+          answer: 'Include the StudyAbroadFinder page URL, the specific fact or link to review, and the direct official government, regulator, or university URL confirming the update.',
+        },
+        {
+          question: 'Does StudyAbroadFinder provide individual visa consulting over email?',
+          answer: 'No. We do not offer personalized admission coaching, visa assessments, or legal representation—we review factual updates to our public reference database.',
+        },
+        {
+          question: 'How can institutions monitor external link health?',
+          answer: 'Our public Live Data Audit (/data-audit) dashboard records automated weekly checks across verified ministry, regulator, and university links.',
+        },
+      ],
       facts: [{ label: 'Official Email', value: 'info@studyabroadfinder.com' }],
-      links: [{ label: 'Live Data Audit', href: '/data-audit' }],
+      links: [
+        { label: 'Live Data Audit', href: '/data-audit' },
+        { label: 'About Us', href: '/about' },
+        { label: 'Verification Methodology', href: '/methodology' },
+        { label: 'Privacy Policy', href: '/privacy-policy' },
+      ],
     },
   ];
 
@@ -678,6 +763,262 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
         { label: '15 Free Calculators', href: '/tools' },
       ],
     },
+    '/admissions/eligibility': {
+      title: 'Admission Eligibility Checker 2026: GPA, ECTS & Credits',
+      description:
+        'Check international university admission eligibility for 2026–2027: GPA & ECTS conversion, prerequisite rules, accredited degrees & intake windows.',
+      quickAnswer: `Evaluate international admission eligibility across ${COUNTRIES_SEO_PATHS.size} full-depth verified destinations and ${VERIFIED_INSTITUTIONS.length} accredited universities. Compare Bachelor’s and Master’s prerequisite rules, GPA and ECTS grading conversions, academic credential verification standards (such as WES and ENIC-NARIC), and direct institutional portals before submitting your application.`,
+      faqs: [
+        {
+          question: 'What factors determine international university admission eligibility?',
+          answer: 'Universities assess accredited prior degrees, GPA or national grade equivalents, subject-specific ECTS/credit prerequisites, English or local language proficiency, and verified transcripts.',
+        },
+        {
+          question: 'How do European universities evaluate foreign GPAs?',
+          answer: 'Most European public universities apply national conversion scales (such as ECTS or the modified Bavarian formula in Germany) and check specific course credits in mathematics, science, or core majors.',
+        },
+        {
+          question: 'Should I verify degree recognition before paying application fees?',
+          answer: 'Yes. Use our Degree Recognition hub (/degree-recognition) and ECTS/GPA guide to confirm your institution and qualification level are recognized in your target country.',
+        },
+      ],
+      facts: [
+        { label: 'Verified Institutions', value: `${VERIFIED_INSTITUTIONS.length} universities` },
+        { label: 'Core Destinations', value: `${COUNTRIES_SEO_PATHS.size} countries` },
+      ],
+      links: [
+        { label: 'Degree Recognition Hub', href: '/degree-recognition' },
+        { label: 'ECTS & GPA Conversion Guide', href: '/guides/credit-transfer-ects-grading-scale-and-gpa-conversion-guide' },
+        { label: 'Verified Universities', href: '/universities' },
+        { label: '700 Official Courses', href: '/courses' },
+        { label: 'Language & IELTS Hub', href: '/language-requirements' },
+        { label: 'Free Calculators', href: '/tools' },
+      ],
+    },
+    '/visa': {
+      title: 'Global Student Visa Finder 2026: 50 Countries & Fees',
+      description:
+        'Compare official 2026 student visa fees, document checklists, biometrics & proof-of-funds rules across 50 verified destinations and corridor guides.',
+      quickAnswer: `Browse verified student visa requirements across ${COUNTRIES_SEO_PATHS.size} full-depth destinations inside our 249-country ISO-3166 registry. Compare national visa categories, statutory fee schedules, health insurance mandates, biometrics steps, proof-of-funds minimums, and nationality-specific origin-to-destination corridor checklists linked straight to government immigration portals.`,
+      faqs: [
+        {
+          question: 'How many destinations have full student visa and funds rules?',
+          answer: `All ${COUNTRIES_SEO_PATHS.size} full-depth officially verified destinations include verified student visa rules, fee schedules, step-by-step checklists, and proof-of-funds thresholds.`,
+        },
+        {
+          question: 'Do student visa rules differ by applicant nationality?',
+          answer: 'Yes. Reciprocity fees, APS verification (such as Germany for India, China, and Vietnam), biometrics locations, and financial proof rules vary by country of citizenship and residence.',
+        },
+        {
+          question: 'Where should I verify final visa requirements before applying?',
+          answer: 'Always confirm current fee tariffs, processing windows, and document lists directly on the national immigration authority portal linked on each country and corridor page.',
+        },
+      ],
+      facts: [
+        { label: 'Verified Visa Hubs', value: `${COUNTRIES_SEO_PATHS.size} countries` },
+        { label: 'Proof of Funds Rules', value: `${COUNTRIES_SEO_PATHS.size} statutory floors` },
+      ],
+      links: [
+        { label: 'Proof of Funds Hub', href: '/visa/proof-of-funds' },
+        { label: 'Germany Type D Visa', href: '/countries/germany' },
+        { label: 'UK Student Visa', href: '/countries/united-kingdom' },
+        { label: 'Canada Study Permit', href: '/countries/canada' },
+        { label: 'Australia Subclass 500', href: '/countries/australia' },
+        { label: 'Visa Filing Checklist', href: '/knowledge-centre/visa-checklist' },
+      ],
+    },
+    '/language-requirements': {
+      title: 'Language & IELTS Alternatives 2026: TOEFL, PTE & MOI',
+      description:
+        'Compare official 2026 IELTS, TOEFL, PTE, Duolingo & Medium-of-Instruction (MOI) waiver policies across Europe, North America, UK & Australia.',
+      quickAnswer: `Compare accepted English proficiency exams and official waiver rules for 2026–2027 study abroad admissions. Review IELTS, TOEFL iBT, PTE Academic, and Duolingo English Test score benchmarks alongside Medium-of-Instruction (MOI) policies across major national portals—including Sweden, Norway, Germany, the UK, and Canada—directly from verified guidance.`,
+      faqs: [
+        {
+          question: 'Which English tests are most widely accepted worldwide?',
+          answer: 'IELTS Academic and TOEFL iBT enjoy the broadest institutional and visa acceptance, while PTE Academic and Duolingo English Test are increasingly accepted depending on destination and embassy rules.',
+        },
+        {
+          question: 'Can I study in Europe without IELTS using an MOI letter?',
+          answer: 'Only in specific cases. Acceptance depends strictly on nationality, prior English-medium degree origin, and national admissions portal policies (for example, Sweden and Norway publish strict lists).',
+        },
+        {
+          question: 'Are university language waivers always accepted for visas?',
+          answer: 'Not always. Some embassies maintain separate statutory English-language requirements for student visa issuance even if a university grants an admissions waiver.',
+        },
+      ],
+      facts: [
+        { label: 'Exams Compared', value: 'IELTS · TOEFL · PTE · Duolingo · MOI' },
+        { label: 'Verified Destinations', value: `${COUNTRIES_SEO_PATHS.size} countries` },
+      ],
+      links: [
+        { label: 'IELTS vs TOEFL vs PTE vs Duolingo', href: '/guides/ielts-vs-toefl-vs-pte-vs-duolingo-official-score-benchmarks' },
+        { label: 'Europe Without IELTS (MOI Rules)', href: '/guides/europe-study-destinations-without-ielts-moi-rules' },
+        { label: 'Study in Sweden (2026)', href: '/countries/sweden' },
+        { label: 'Study in Germany (2026)', href: '/countries/germany' },
+        { label: 'Study in United Kingdom (2026)', href: '/countries/united-kingdom' },
+        { label: 'Admissions Eligibility', href: '/admissions/eligibility' },
+      ],
+    },
+    '/costs': {
+      title: 'Student Cost of Living 2026: 70 Verified City Budgets',
+      description:
+        'Compare monthly international student living costs across 70 verified cities in 50 countries: rent, food, transit & utilities for 2026–2027.',
+      quickAnswer: `Compare monthly international student living expenses across our 70 full-depth indexed city profiles spanning ${COUNTRIES_SEO_PATHS.size} verified study destinations. Each city profile breaks down realistic rent, food and groceries, public transit, and utility ranges alongside statutory visa proof-of-funds floors so you can budget accurately before choosing a city.`,
+      faqs: [
+        {
+          question: 'What expenses are included in each city living-cost profile?',
+          answer: 'Profiles list monthly ranges for student accommodation, groceries and food, local public transit, and essential utilities—separate from university tuition fees.',
+        },
+        {
+          question: 'How do city living costs differ from embassy proof of funds?',
+          answer: 'Embassy proof-of-funds thresholds are legal minimums (e.g., €11,904/year in Germany), while major cities such as Munich, London, or Vancouver often require higher practical monthly rent budgets.',
+        },
+        {
+          question: 'How many city profiles are indexed for search?',
+          answer: `All 70 city cost-of-living records belonging to our ${COUNTRIES_SEO_PATHS.size} full-depth verified destinations are indexed with full breakdowns and linked from their parent country pages.`,
+        },
+      ],
+      facts: [
+        { label: 'Indexed City Profiles', value: `${CITY_LIVING_COSTS.filter((c) => COUNTRIES_SEO_PATHS.has(c.countryId)).length} cities` },
+        { label: 'Verified Countries', value: `${COUNTRIES_SEO_PATHS.size} hubs` },
+      ],
+      links: [
+        { label: 'Proof of Funds Directory', href: '/visa/proof-of-funds' },
+        { label: '15 Free Calculators', href: '/tools' },
+        ...CITY_LIVING_COSTS.filter((c) => COUNTRIES_SEO_PATHS.has(c.countryId)).map((c) => ({
+          label: `${c.city} Living Cost`,
+          href: `/costs/${c.id}`,
+        })),
+      ],
+    },
+    '/jobs-salaries': {
+      title: 'Graduate Jobs & Salary Explorer 2026: Global Guide',
+      description:
+        'Explore post-graduation work pathways, part-time minimum-wage benchmarks & graduate job context across 50 verified study abroad destinations.',
+      quickAnswer: `Explore international graduate employment context across ${COUNTRIES_SEO_PATHS.size} full-depth verified study destinations. Compare statutory post-study stay-back permits, part-time student work rights and minimum-wage benchmarks across 30 countries, and transition pathways toward skilled-worker residence permits without relying on fabricated average salary claims.`,
+      faqs: [
+        {
+          question: 'Does this hub publish invented graduate salary averages?',
+          answer: 'No. We stick to verified statutory work permits, minimum-wage policies, and linked official national labour portals instead of guessing unverified average salaries.',
+        },
+        {
+          question: 'Which countries combine strong post-study work rights and part-time work?',
+          answer: 'Key verified destinations include the UK, Canada, Australia, Germany, Ireland, Netherlands, and Hungary—compare exact caps and permit durations inside our dedicated guides.',
+        },
+        {
+          question: 'Where can I compare post-study stay-back durations side by side?',
+          answer: 'Use our Post-Study Work hub (/post-study-work) and the UK vs. Canada vs. Australia comparison guide to evaluate official eligibility rules.',
+        },
+      ],
+      facts: [
+        { label: 'Verified Destinations', value: `${COUNTRIES_SEO_PATHS.size} countries` },
+        { label: 'Policy Focus', value: 'Work caps · Stay-back permits · Skilled routes' },
+      ],
+      links: [
+        { label: 'Post-Study Work Permits', href: '/post-study-work' },
+        { label: 'Part-Time Work Rights 30 Countries', href: '/guides/part-time-work-rights-minimum-wage-international-students-30-countries' },
+        { label: 'UK vs Canada vs Australia PSW', href: '/guides/uk-graduate-route-vs-canada-pgwp-vs-australia-subclass-485' },
+        { label: 'PR Pathways Hub', href: '/pr-pathways' },
+        { label: 'Student Life & Work', href: '/student-life' },
+        { label: 'Countries Directory', href: '/countries' },
+      ],
+    },
+    '/pr-pathways': {
+      title: 'Study-to-PR Pathways 2026: Post-Study to Residency',
+      description:
+        'Compare official study-to-permanent-residence pathways for 2026 across Canada, Australia, Germany, UK, Ireland, New Zealand & European hubs.',
+      quickAnswer: `Review official post-graduation immigration routes from student visa to skilled work permit and permanent residence across ${COUNTRIES_SEO_PATHS.size} verified destinations. Understand how graduate stay-back routes (such as UK Graduate Route, Canada PGWP, Australia Subclass 485, Ireland Stamp 1G, and Germany’s job-search permit) bridge toward long-term residency.`,
+      faqs: [
+        {
+          question: 'Does graduating abroad automatically guarantee permanent residence?',
+          answer: 'No. Permanent residence normally requires transitioning from a graduate work permit to qualifying skilled employment, language thresholds, and statutory residence periods.',
+        },
+        {
+          question: 'Which verified destinations outline clear graduate-to-skilled pathways?',
+          answer: 'Top indexed hubs include Germany, Canada, Australia, Ireland, New Zealand, Netherlands, and the United Kingdom—check each country page for official immigration portal links.',
+        },
+        {
+          question: 'How do family and citizenship rules relate to PR pathways?',
+          answer: 'Visit our Citizenship & Family Benefits hub (/citizenship-family) to inspect dependent rules and statutory naturalization frameworks separately from study permits.',
+        },
+      ],
+      facts: [
+        { label: 'Verified Destinations', value: `${COUNTRIES_SEO_PATHS.size} countries` },
+        { label: 'Related Hub', value: 'Citizenship & Family Benefits' },
+      ],
+      links: [
+        { label: 'Citizenship & Family Benefits', href: '/citizenship-family' },
+        { label: 'Post-Study Work Permits', href: '/post-study-work' },
+        { label: 'Study in Germany (2026)', href: '/countries/germany' },
+        { label: 'Study in Canada (2026)', href: '/countries/canada' },
+        { label: 'Study in Australia (2026)', href: '/countries/australia' },
+        { label: 'Study in Ireland (2026)', href: '/countries/ireland' },
+      ],
+    },
+    '/citizenship-family': {
+      title: 'Citizenship & Family Benefits 2026: Dependants Guide',
+      description:
+        'Overview of international student dependant rules, spouse work context & long-term citizenship frameworks across 50 verified destinations.',
+      quickAnswer: `Understand how international student dependant visas, spouse/family policies, and long-term naturalization frameworks operate alongside study and post-study permits across ${COUNTRIES_SEO_PATHS.size} full-depth verified destinations. Because family-accompaniment rules change frequently by degree level (e.g., research vs. taught Master’s), always confirm active eligibility via linked national immigration ministries.`,
+      faqs: [
+        {
+          question: 'Can all international students bring spouses or dependants?',
+          answer: 'No. Many countries restrict dependant visas to doctoral, research-based, or government-scholarship students and require additional proof-of-funds amounts per family member.',
+        },
+        {
+          question: 'Does time spent on a student visa always count toward citizenship?',
+          answer: 'Rules vary widely by jurisdiction—some countries exclude student years entirely or count them partially toward long-term residence and naturalization eligibility.',
+        },
+        {
+          question: 'Where should families confirm current dependant financial thresholds?',
+          answer: 'Follow the official immigration portal links inside each verified country guide and review baseline single-student minimums on /visa/proof-of-funds.',
+        },
+      ],
+      facts: [
+        { label: 'Verified Destinations', value: `${COUNTRIES_SEO_PATHS.size} countries` },
+        { label: 'Scope', value: 'Dependants · Long-term residency context' },
+      ],
+      links: [
+        { label: 'Study-to-PR Pathways', href: '/pr-pathways' },
+        { label: 'Proof of Funds Hub', href: '/visa/proof-of-funds' },
+        { label: 'Student Visa Finder', href: '/visa' },
+        { label: 'Post-Study Work Permits', href: '/post-study-work' },
+        { label: 'Countries Directory', href: '/countries' },
+        { label: 'About & Disclaimers', href: '/terms-of-use' },
+      ],
+    },
+    '/exchange-research': {
+      title: 'Exchange, Research & Fellowships 2026: Global Guide',
+      description:
+        'Explore academic exchange tracks, visiting research fellowships, Erasmus Mundus mobility & doctoral funding rules across verified universities.',
+      quickAnswer: `Discover international academic exchange programmes, joint Master’s mobility schemes, and doctoral research fellowships across ${VERIFIED_INSTITUTIONS.length} accredited universities and ${VERIFIED_SCHOLARSHIPS.length} verified scholarships. Compare flagship multilateral programmes such as Erasmus Mundus (EU), HKPFS (Hong Kong), Australia RTP, and Swiss Excellence (ESKAS) alongside credit-transfer and ECTS recognition rules.`,
+      faqs: [
+        {
+          question: 'What is the difference between an exchange semester and a joint degree?',
+          answer: 'An exchange semester transfers credits back to your home university (often via ECTS), whereas joint programmes like Erasmus Mundus award degrees across multiple European host institutions.',
+        },
+        {
+          question: 'Are doctoral and research fellowships typically fully funded?',
+          answer: 'Many flagship government PhD schemes—such as HKPFS, Australian Government RTP, and Swiss ESKAS—provide full tuition offsets alongside published living stipends.',
+        },
+        {
+          question: 'How do I check credit transfer and degree recognition rules?',
+          answer: 'Pair this hub with our Degree Recognition directory (/degree-recognition) and ECTS Grading Scale & GPA Conversion guide.',
+        },
+      ],
+      facts: [
+        { label: 'Verified Universities', value: `${VERIFIED_INSTITUTIONS.length} institutions` },
+        { label: 'Global Scholarships', value: `${VERIFIED_SCHOLARSHIPS.length} awards` },
+      ],
+      links: [
+        { label: 'Fully Funded Scholarships', href: '/scholarships/fully-funded' },
+        { label: 'Degree Recognition Hub', href: '/degree-recognition' },
+        { label: 'Erasmus Mundus Joint Masters', href: '/scholarships/erasmus-mundus-joint-masters-scholarships' },
+        { label: 'HKPFS Hong Kong PhD', href: '/scholarships/hong-kong-phd-fellowship-scheme-hkpfs' },
+        { label: 'Australia RTP International', href: '/scholarships/australian-government-rtp-international' },
+        { label: 'ECTS & GPA Conversion Guide', href: '/guides/credit-transfer-ects-grading-scale-and-gpa-conversion-guide' },
+      ],
+    },
   };
 
   for (const mod of CORE_MODULES) {
@@ -779,11 +1120,38 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
             { label: 'Official Status', value: country.verificationStatus },
           ],
       faqs,
-      links: [
-        { label: 'All Countries', href: '/countries' },
-        { label: 'Student Visa Finder', href: '/visa' },
-        { label: 'Verified Scholarships', href: '/scholarships' },
-      ],
+      links: fullDepth
+        ? [
+            { label: 'All Countries', href: '/countries' },
+            { label: 'Student Visa Finder', href: '/visa' },
+            { label: 'Verified Scholarships', href: '/scholarships' },
+            ...CITY_LIVING_COSTS.filter((c) => c.countryId === country.id).map((c) => ({
+              label: `${c.city} Living Cost`,
+              href: `/costs/${c.id}`,
+            })),
+            ...['india', 'nigeria', 'pakistan', 'bangladesh', 'vietnam', 'brazil', 'china', 'philippines', 'ghana', 'kenya', 'qatar']
+              .filter((orig) => orig !== country.slug)
+              .filter((orig) => {
+                if (['india', 'nigeria', 'pakistan', 'bangladesh'].includes(orig)) return true;
+                if (orig === 'qatar') return ['germany', 'new-zealand', 'ireland'].includes(country.slug);
+                return [
+                  'usa', 'united-kingdom', 'canada', 'australia', 'germany', 'france',
+                  'netherlands', 'ireland', 'sweden', 'finland', 'norway', 'denmark',
+                  'switzerland', 'italy', 'spain', 'austria', 'belgium', 'poland',
+                  'czechia', 'hungary', 'portugal', 'japan', 'south-korea', 'singapore',
+                  'malaysia', 'united-arab-emirates', 'saudi-arabia', 'new-zealand', 'china', 'india',
+                ].includes(country.slug);
+              })
+              .map((orig) => ({
+                label: `Study in ${country.name} from ${orig.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}`,
+                href: `/routes/${orig}-to-${country.slug}`,
+              })),
+          ]
+        : [
+            { label: 'All Countries', href: '/countries' },
+            { label: 'Student Visa Finder', href: '/visa' },
+            { label: 'Verified Scholarships', href: '/scholarships' },
+          ],
     };
 
     register(pathUrl, entry);
@@ -836,6 +1204,10 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       links: [
         ...(country ? [{ label: `Study in ${country.name}`, href: `/countries/${country.slug}` }] : []),
         { label: 'All Verified Universities', href: '/universities' },
+        ...instCourses.map((c) => ({
+          label: `${c.title} (${c.awardType})`,
+          href: `/courses/${c.slug}`,
+        })),
       ],
     };
     register(pathUrl, entry);
@@ -957,43 +1329,99 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
   }
 
   // Guides (Knowledge Centre + Evergreen)
+  const clampMeta = (text: string, maxLen: number): string => {
+    const clean = text.replace(/\s+/g, ' ').trim();
+    if (clean.length <= maxLen) return clean;
+    const cut = clean.slice(0, maxLen - 1);
+    const lastSpace = cut.lastIndexOf(' ');
+    return `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:—–-]+$/, '')}…`;
+  };
+
   for (const g of KNOWLEDGE_GUIDES) {
     const pathUrl = `/knowledge-centre/${g.slug}`;
     const gscOverride = getGscSeoOverride(pathUrl);
+    const fallbackTitle = clampMeta(`${g.title} (2026 Guide)`, 62);
+    const fallbackDesc =
+      g.summary.length >= 140 && g.summary.length <= 158
+        ? g.summary
+        : clampMeta(
+            g.summary.length < 140
+              ? `${g.summary} Official-source student handbook updated for 2026–2027.`
+              : g.summary,
+            158
+          );
     register(pathUrl, {
       canonicalPath: pathUrl,
-      title: gscOverride?.title ?? `${g.title} — StudyAbroadFinder.com`,
-      description: gscOverride?.description ?? g.summary,
+      title: gscOverride?.title ?? fallbackTitle,
+      description: gscOverride?.description ?? fallbackDesc,
       robots: 'index, follow',
       h1: gscOverride?.h1 ?? g.title,
       lead: g.summary,
-      quickAnswer: gscOverride?.quickAnswer,
+      quickAnswer:
+        gscOverride?.quickAnswer ??
+        `${g.summary} This independent ${g.readingTimeMinutes}-minute handbook in the StudyAbroadFinder Knowledge Centre covers ${g.category.toLowerCase()} using official public regulator guidance with zero agency bias, designed for international students preparing 2026–2027 applications.`,
+      dateModified: '2026-12-28',
       facts: [
         { label: 'Category', value: g.category },
         { label: 'Reading Time', value: `${g.readingTimeMinutes} min` },
+        { label: 'Last Reviewed', value: '2026-12-28' },
       ],
-      faqs: gscOverride?.faqs ?? [],
-      links: g.relatedModuleLinks.map((l) => ({ label: l.label, href: l.to })),
+      faqs:
+        gscOverride?.faqs ?? [
+          {
+            question: `What are the key takeaways from "${g.title}"?`,
+            answer: g.keyTakeaways.join(' '),
+          },
+          {
+            question: g.sections[0]?.heading
+              ? `What should students know about ${g.sections[0].heading.replace(/^\d+\.\s*/, '')}?`
+              : `How does this ${g.category.toLowerCase()} handbook help applicants?`,
+            answer: g.sections[0]?.body ?? g.summary,
+          },
+          {
+            question: g.sections[1]?.heading
+              ? `What matters most regarding ${g.sections[1].heading.replace(/^\d+\.\s*/, '')}?`
+              : 'Where can I verify official rules referenced in this handbook?',
+            answer:
+              g.sections[1]?.body ??
+              'Cross-check every rule directly on official national ministry, accreditation register, and university admissions portals linked across StudyAbroadFinder.com.',
+          },
+        ],
+      links: [
+        { label: 'Knowledge Centre Hub', href: '/knowledge-centre' },
+        ...g.relatedModuleLinks.map((l) => ({ label: l.label, href: l.to })),
+      ],
     });
   }
 
   for (const g of EVERGREEN_GUIDES) {
     const pathUrl = `/guides/${g.slug}`;
     const gscOverride = getGscSeoOverride(pathUrl);
+    const fallbackTitle = clampMeta(g.title, 62);
+    const fallbackDesc = clampMeta(g.summary, 158);
     register(pathUrl, {
       canonicalPath: pathUrl,
-      title: gscOverride?.title ?? `${g.title} — StudyAbroadFinder.com`,
-      description: gscOverride?.description ?? g.summary,
+      title: gscOverride?.title ?? fallbackTitle,
+      description: gscOverride?.description ?? fallbackDesc,
       robots: 'index, follow',
       h1: gscOverride?.h1 ?? g.title,
       lead: g.summary,
-      quickAnswer: gscOverride?.quickAnswer,
+      quickAnswer:
+        gscOverride?.quickAnswer ??
+        clampMeta(
+          `${g.summary.split(/(?<=[.!?])\s+/)[0] ?? g.summary} Last verified ${g.lastVerifiedDate} against official national ministries and university portals.`,
+          360
+        ),
+      dateModified: g.lastVerifiedDate,
       facts: [
         { label: 'Category', value: g.category },
         { label: 'Last Verified', value: g.lastVerifiedDate },
       ],
       faqs: gscOverride?.faqs ?? g.faqs.slice(0, 3),
-      links: g.relatedModuleLinks.map((l) => ({ label: l.label, href: l.to })),
+      links: [
+        { label: 'All 16 Official Guides', href: '/guides' },
+        ...g.relatedModuleLinks.map((l) => ({ label: l.label, href: l.to })),
+      ],
     });
   }
 
