@@ -57,7 +57,6 @@ export default function handler(req, res) {
   const location = buildStrippedRedirectUrl(req?.url, explicitPath);
 
   res.setHeader('Location', location);
-  res.setHeader('X-Robots-Tag', 'noindex, follow');
   res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=86400');
   res.status(301).end();
 }

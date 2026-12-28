@@ -481,10 +481,94 @@ export function buildUniversityProgrammaticSeo(
   const shortName24 = shortenLabel(inst.name, 24);
   const shortName20 = shortenLabel(inst.name, 20);
   const shortName16 = shortenLabel(inst.name, 16);
+  const parenAcronym = extractParenAcronym(inst.name);
+  const cityShort = shortenLabel(inst.city.split(',')[0].trim(), 14);
+  const campusMatch = inst.name.match(/,\s*([^,()]+?)(?:\s+Campus)?(?:\s*\(|$)/i);
+  const campusTag = campusMatch ? shortenLabel(campusMatch[1].trim(), 14) : '';
+  const distinctUniTag =
+    parenAcronym && parenAcronym.length >= 2 && parenAcronym.length <= 12
+      ? `${shortenLabel(inst.name, 14)} (${parenAcronym})`
+      : campusTag && !shortName16.toLowerCase().includes(campusTag.toLowerCase())
+        ? `${shortName16}, ${campusTag}`
+        : cityShort && !shortName16.toLowerCase().includes(cityShort.toLowerCase())
+          ? `${shortName16} (${cityShort})`
+          : shortName24;
+  const distinctShort =
+    parenAcronym && parenAcronym.length >= 2 && parenAcronym.length <= 14 && !shortName20.includes(parenAcronym)
+      ? `${parenAcronym} ${cityShort}`.trim()
+      : campusTag
+        ? `${shortName16} ${campusTag}`.trim()
+        : cityShort
+          ? `${shortName16} ${cityShort}`.trim()
+          : shortName24;
+  const cleanCountryShort = shortenLabel(countryName, 14);
 
+  const shortFull = stripParenthetical(inst.name)
+    .replace(/\bUniversity of\b/gi, 'Univ. of')
+    .replace(/\bUniversity\b/gi, 'Univ.')
+    .replace(/\bInstitute of Technology\b/gi, 'Inst. of Tech')
+    .replace(/\bTechnological\b/gi, 'Tech.')
+    .replace(/\bTecnológica\b/gi, 'Tec.')
+    .replace(/\bTeknologi\b/gi, 'Tek.');
+  const uniNameCompact =
+    parenAcronym && parenAcronym.length >= 2 && parenAcronym.length <= 12
+      ? `${parenAcronym} ${cityShort}`.trim()
+      : campusTag
+        ? `${shortenLabel(inst.name, 14)}, ${campusTag}`
+        : shortenLabel(shortFull, 28);
+  const cityOrCountry =
+    cityShort && !uniNameCompact.toLowerCase().includes(cityShort.toLowerCase())
+      ? cityShort
+      : cleanCountryShort && !uniNameCompact.toLowerCase().includes(cleanCountryShort.toLowerCase())
+        ? cleanCountryShort
+        : '';
+  const distinctWithPlace = cityOrCountry
+    ? `${shortenLabel(shortFull, 18)} (${cityOrCountry})`
+    : uniNameCompact;
+
+  const cityFirst = cityShort.split('/')[0].trim();
+  const acronymCountry =
+    parenAcronym && parenAcronym.length >= 2 && parenAcronym.length <= 12
+      ? `${parenAcronym} ${cleanCountryShort}`.trim()
+      : '';
+  const acronymCity =
+    parenAcronym && parenAcronym.length >= 2 && parenAcronym.length <= 12
+      ? `${parenAcronym} (${cityFirst})`.trim()
+      : '';
   const title = fitTitle(
     [
       `${inst.name} 2026: Tuition, Courses & Admissions`,
+      ...(inst.name.length > 30
+        ? [
+            ...(acronymCity
+              ? [
+                  `${acronymCity} 2026: Tuition, Courses & Admissions Guide`,
+                  `${acronymCity} 2026: Tuition, Fees & Admissions Guide`,
+                  `${acronymCity} 2026: Tuition, Courses & Admissions`,
+                  `${acronymCity} 2026: Tuition, Fees & Courses Guide`,
+                  `${acronymCity} 2026: Fees, Courses & Visa Guide`,
+                ]
+              : []),
+            ...(acronymCountry
+              ? [
+                  `${acronymCountry} 2026: Tuition, Courses & Admissions Guide`,
+                  `${acronymCountry} 2026: Tuition, Fees & Admissions Guide`,
+                  `${acronymCountry} 2026: Tuition, Courses & Admissions`,
+                ]
+              : []),
+            `${distinctWithPlace} 2026: Tuition, Fees & Guide`,
+            `${distinctWithPlace} 2026: Tuition & Admissions`,
+            `${distinctWithPlace} 2026: Fees & Courses Guide`,
+            `${distinctUniTag} 2026: Tuition, Fees & Guide`,
+            `${distinctUniTag} 2026: Tuition & Admissions`,
+            `${distinctUniTag} 2026: Fees, Courses & Visa`,
+            `${distinctShort} 2026: Tuition, Courses & Admissions`,
+            `${distinctShort} 2026: Tuition, Degrees & Guide`,
+            `${shortName16} ${cleanCountryShort} 2026: Fees & Guide`,
+            `${uniNameCompact} 2026: Tuition, Fees & Admissions`,
+            `${shortFull} 2026: Tuition & Fees`,
+          ]
+        : []),
       `${shortName24} 2026: Tuition, Courses & Admissions`,
       `${shortName20} 2026: Tuition, Courses & Admissions`,
       `${shortName16} 2026: Tuition, Courses & Admissions`,
@@ -568,14 +652,49 @@ export function buildCourseProgrammaticSeo(
   const countryName = country?.name ?? course.countryId;
   const degShort = shortenDegree(course.degreeLevel, course.awardType);
   const rawShortTitle = cleanCourseShortTitle(course.title, degShort);
-  const uniShort18 = shortenLabel(uniName, 18, true);
-  const uniShort14 = shortenLabel(uniName, 14, true);
+  // Preserve distinctive parenthetical tracks (e.g. Elite, ML Track) when present
+  const trackMatch = course.title.match(/\(([^)]{5,40})\)\s*$/);
+  const rawTrack = trackMatch ? trackMatch[1].trim() : '';
+  const isTrackDistinct =
+    rawTrack &&
+    !/^(?:M\.?Sc\.?|B\.?Sc\.?|M\.?S\.?|B\.?S\.?|MPH|MBA|LL\.?M\.?|LL\.?B\.?|Ph\.?D\.?|Honours|Hons|Full-time|\d+\s*(?:ECTS|yrs|years))/i.test(rawTrack);
+  const trackShort = isTrackDistinct
+    ? rawTrack
+        .replace(/\bProgramme\b|\bProgram\b/gi, '')
+        .replace(/\bMaster[’']?s\b/gi, '')
+        .replace(/\bData Science\s*&\s*Machine Learning\b/gi, 'DS & ML')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 14)
+        .trim()
+    : '';
+  // Produce distinctive short university labels instead of generic "Univ."
+  const uniParen = extractParenAcronym(uniName);
+  const uniCleanBase = stripParenthetical(uniName)
+    .replace(/^The\s+University\s+of\s+(?:the\s+)?/i, '')
+    .replace(/^University\s+of\s+California,\s*/i, 'UC ')
+    .replace(/^University\s+of\s+(?:the\s+)?/i, '');
+  const uniShort18 =
+    uniParen && uniParen.length >= 2 && uniParen.length <= 14
+      ? uniParen
+      : shortenLabel(uniCleanBase, 18, true);
+  const uniShort14 =
+    uniParen && uniParen.length >= 2 && uniParen.length <= 12
+      ? uniParen
+      : shortenLabel(uniCleanBase, 14, true);
+  const courseWithTrack = trackShort ? `${rawShortTitle} (${trackShort})` : rawShortTitle;
   const courseShort28 = shortenLabel(rawShortTitle, 28);
   const courseShort22 = shortenLabel(rawShortTitle, 22);
   const courseShort18 = shortenLabel(rawShortTitle, 18);
 
   const title = fitTitle(
     [
+      ...(trackShort
+        ? [
+            `${degShort} ${courseWithTrack} at ${uniShort14} (2026)`,
+            `${degShort} ${shortenLabel(rawShortTitle, 18)} (${trackShort}) at ${uniShort14}`,
+          ]
+        : []),
       `${degShort} ${rawShortTitle} at ${uniShort18} (2026)`,
       `${degShort} ${courseShort28} at ${uniShort18} (2026)`,
       `${degShort} ${courseShort22} at ${uniShort18} (2026)`,

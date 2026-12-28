@@ -30,7 +30,7 @@ const COUNTRY_SPECS: Record<TargetCountryCode, CountryCostSpec> = {
   US: {
     code: 'US',
     name: 'United States',
-    slug: 'united-states',
+    slug: 'usa',
     currency: 'USD',
     symbol: '$',
     usdRate: 1.0,

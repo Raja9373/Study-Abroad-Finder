@@ -228,7 +228,7 @@ export function buildSitemapXml(baseUrl = SITE_URL): string {
 
   const additionalSendingOrigins = ['vietnam', 'brazil', 'china', 'philippines', 'ghana', 'kenya'];
   const top30DestSlugs = [
-    'united-states', 'united-kingdom', 'canada', 'australia', 'germany', 'france',
+    'usa', 'united-kingdom', 'canada', 'australia', 'germany', 'france',
     'netherlands', 'ireland', 'sweden', 'finland', 'norway', 'denmark',
     'switzerland', 'italy', 'spain', 'austria', 'belgium', 'poland',
     'czechia', 'hungary', 'portugal', 'japan', 'south-korea', 'singapore',

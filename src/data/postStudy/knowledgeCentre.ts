@@ -277,7 +277,7 @@ export const KNOWLEDGE_GUIDES: KnowledgeGuideRecord[] = [
       },
     ],
     relatedModuleLinks: [
-      { label: '3-Dimension Route Explorer', to: '/routes/india-to-united-states' },
+      { label: '3-Dimension Route Explorer', to: '/routes/india-to-usa' },
     ],
   },
   {

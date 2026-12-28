@@ -585,7 +585,7 @@ export const BATCH_5_EVERGREEN_GUIDES: EvergreenGuideRecord[] = [
     relatedModuleLinks: [
       { label: 'Explore 150 Verified Scholarships (/scholarships)', to: '/scholarships' },
       { label: 'Fully Funded Scholarships Directory (/scholarships/fully-funded)', to: '/scholarships/fully-funded' },
-      { label: 'SOP & Academic Writing Guide (/knowledge-centre/sop-writing-guide)', to: '/knowledge-centre/sop-writing-guide' },
+      { label: 'SOP & Academic Writing Guide (/knowledge-centre/sop-guidance)', to: '/knowledge-centre/sop-guidance' },
     ],
     faqs: [
       {

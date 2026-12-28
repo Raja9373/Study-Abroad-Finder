@@ -8,6 +8,12 @@
           "value": "studyabroadfinder.com"
         }
       ],
+      "missing": [
+        { "type": "query", "key": "lang" },
+        { "type": "query", "key": "hl" },
+        { "type": "query", "key": "sort" },
+        { "type": "query", "key": "filter" }
+      ],
       "destination": "https://www.studyabroadfinder.com/:path*",
       "statusCode": 301
     },
@@ -24,7 +30,38 @@
           "value": "http"
         }
       ],
+      "missing": [
+        { "type": "query", "key": "lang" },
+        { "type": "query", "key": "hl" },
+        { "type": "query", "key": "sort" },
+        { "type": "query", "key": "filter" }
+      ],
       "destination": "https://www.studyabroadfinder.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/countries/united-states",
+      "destination": "https://www.studyabroadfinder.com/countries/usa",
+      "statusCode": 301
+    },
+    {
+      "source": "/country/:slug",
+      "destination": "https://www.studyabroadfinder.com/countries/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/university/:slug",
+      "destination": "https://www.studyabroadfinder.com/universities/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/course/:slug",
+      "destination": "https://www.studyabroadfinder.com/courses/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/scholarship/:slug",
+      "destination": "https://www.studyabroadfinder.com/scholarships/:slug",
       "statusCode": 301
     }
   ],

@@ -37,6 +37,7 @@ export function TrendingIn2026Section() {
       ? TRENDING_2026_ITEMS
       : TRENDING_2026_ITEMS.filter((item) => item.category === activeTab);
 
+  const batch7Items = visibleItems.filter((item) => item.batch === 7);
   const batch6Items = visibleItems.filter((item) => item.batch === 6);
   const batch5Items = visibleItems.filter((item) => item.batch === 5);
   const batch4Items = visibleItems.filter((item) => item.batch === 4);
@@ -100,8 +101,33 @@ export function TrendingIn2026Section() {
         </div>
 
         <div className="mt-5 space-y-5">
-          {batch6Items.length > 0 && (
+          {batch7Items.length > 0 && (
             <div>
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-blue-900 mb-2.5">
+                Dec 29 Top Priorities: High-Intent Universities, AI &amp; MOI Guides ({batch7Items.length})
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-2">
+                {batch7Items.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="group block border border-blue-200 rounded-md px-3 py-2 bg-blue-50/40 hover:border-blue-400 hover:bg-blue-50 transition-colors"
+                    >
+                      <span className="block text-xs sm:text-[13px] font-semibold text-slate-900 group-hover:text-blue-700 leading-snug">
+                        {item.label}
+                      </span>
+                      <span className="block mt-0.5 text-[11px] font-mono tabular-nums text-slate-600">
+                        {item.meta}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {batch6Items.length > 0 && (
+            <div className={batch7Items.length > 0 ? 'pt-4 border-t border-slate-100' : ''}>
               <h3 className="text-xs font-mono font-semibold uppercase tracking-wide text-blue-900 mb-2.5">
                 Dec 27 Top Priorities: Scholarships, Flagship Degrees &amp; Costs ({batch6Items.length})
               </h3>

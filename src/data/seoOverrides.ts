@@ -3661,6 +3661,681 @@ export const GSC_SEO_OVERRIDES: Record<string, GscPageSeoOverride> = {
       },
     ],
   },
+
+  /* =========================================================================
+   * BATCH 7 (24 — Dec 29, 2026 GSC Top Queries & Top Pages Priorities)
+   * ========================================================================= */
+  '/universities/al-akhawayn-university': {
+    path: '/universities/al-akhawayn-university',
+    title: 'Al Akhawayn University (AUI) 2026: Tuition, Ifrane & Apply',
+    description:
+      'Al Akhawayn University in Ifrane (AUI) 2026 guide: $9,200–$22,700/yr total cost, NECHE & ENSSUP accreditation, Fall/Spring intakes & admissions links.',
+    h1: 'Al Akhawayn University in Ifrane (AUI) (2026): Tuition & Admissions',
+    quickAnswerLabel: 'Quick Answer · AUI Ifrane 2026',
+    quickAnswer:
+      'Al Akhawayn University in Ifrane (AUI), Morocco, carries dual accreditation from ENSSUP Morocco and NECHE (United States). Estimated 1-year total cost covering tuition and living is US$9,200–$22,700. International applications typically run January–June 2026 for the Fall intake and September–November 2026 for the Spring intake via AUI’s official portal.',
+    faqs: [
+      {
+        question: 'Is Al Akhawayn University accredited internationally?',
+        answer:
+          'Yes. AUI holds institutional accreditation from both Morocco’s Ministry of Higher Education (ENSSUP) and the New England Commission of Higher Education (NECHE) in the United States.',
+      },
+      {
+        question: 'What is the estimated annual cost to attend AUI in Ifrane?',
+        answer:
+          'Our verified annual reference places combined tuition and living expenses at US$9,200–$22,700 per year depending on degree programme and housing choice. Confirm exact per-credit fees on AUI’s official fee schedule.',
+      },
+      {
+        question: 'When are the Fall and Spring intake windows at AUI?',
+        answer:
+          'Fall 2026 international applications run January–June 2026, and Spring intake windows run September–November 2026. Check AUI’s admissions office for exact document cutoffs.',
+      },
+    ],
+  },
+
+  '/universities/mbzuai-mohamed-bin-zayed-university-of-artificial-intelligence': {
+    path: '/universities/mbzuai-mohamed-bin-zayed-university-of-artificial-intelligence',
+    title: 'MBZUAI Abu Dhabi 2026: AI Degrees, Fees & Admissions Guide',
+    description:
+      'Mohamed bin Zayed University of AI (MBZUAI) 2026: CAA-accredited Masdar City campus, $23,600–$47,000/yr estimate, AI/ML degrees & intake windows.',
+    h1: 'MBZUAI Abu Dhabi (2026): AI Programmes, Fees & Admissions',
+    quickAnswerLabel: 'Quick Answer · MBZUAI 2026',
+    quickAnswer:
+      'Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) is located in Masdar City, Abu Dhabi, United Arab Emirates, and accredited by the CAA under the UAE Ministry of Education. Estimated 1-year total cost reference is US$23,600–$47,000. Priority Fall 2026–2027 international applications typically run November–March; verify scholarship and stipend terms directly with MBZUAI.',
+    faqs: [
+      {
+        question: 'Where is MBZUAI located and is it UAE-accredited?',
+        answer:
+          'MBZUAI is situated in Masdar City, Abu Dhabi (not Dubai) and is officially accredited by the Commission for Academic Accreditation (CAA) under the UAE Ministry of Education.',
+      },
+      {
+        question: 'What is the annual cost reference for MBZUAI?',
+        answer:
+          'The institutional cost reference lists US$23,600–$47,000 per year combining benchmark tuition and Abu Dhabi living expenses; check MBZUAI’s official admissions page for current fellowship waivers and stipends.',
+      },
+      {
+        question: 'When should international students apply to MBZUAI?',
+        answer:
+          'Priority international applications for the Fall 2026–2027 cycle run November–March, while Spring windows typically fall August–October. Always verify exact programme deadlines on MBZUAI’s portal.',
+      },
+    ],
+  },
+
+  '/universities/kenyatta-university': {
+    path: '/universities/kenyatta-university',
+    title: 'Kenyatta University (KU) 2026: Fees, MPH & CUE Kenya Info',
+    description:
+      'Kenyatta University Nairobi 2026: CUE Kenya accreditation, $5,700–$14,900/yr estimated total cost, Master of Public Health & application dates.',
+    h1: 'Kenyatta University (KU) Nairobi (2026): Tuition & Admissions',
+    quickAnswerLabel: 'Quick Answer · Kenyatta University 2026',
+    quickAnswer:
+      'Kenyatta University (KU) in Nairobi, Kenya, is officially accredited by the Commission for University Education (CUE Kenya). Estimated 1-year total cost covering tuition and living is US$5,700–$14,900. Popular international programmes include the Master of Public Health (MPH), with priority international Fall applications running November–March and Spring windows August–October.',
+    faqs: [
+      {
+        question: 'What is the estimated total cost at Kenyatta University?',
+        answer:
+          'Estimated 1-year total tuition plus Nairobi living expenses range from US$5,700 to US$14,900. Verify exact fee-per-semester schedules for self-sponsored international students directly on KU’s official website.',
+      },
+      {
+        question: 'Is Kenyatta University recognized by Kenya’s regulator?',
+        answer:
+          'Yes. KU is officially chartered and accredited by the Commission for University Education (CUE Kenya), the national statutory higher education regulator.',
+      },
+      {
+        question: 'When do international applications open at Kenyatta University?',
+        answer:
+          'The priority Fall 2026–2027 international window typically runs November–March, with Spring intakes opening August–October. Confirm faculty-specific cutoffs for MPH and postgraduate degrees directly with KU.',
+      },
+    ],
+  },
+
+  '/universities/babes-bolyai-university-cluj': {
+    path: '/universities/babes-bolyai-university-cluj',
+    title: 'Babeș-Bolyai University (UBB) 2026: Cluj Fees & Programs',
+    description:
+      'Babeș-Bolyai University Cluj-Napoca 2026: ARACIS accreditation, $9,008–$23,724/yr estimate, English programmes & international admission windows.',
+    h1: 'Babeș-Bolyai University (UBB Cluj-Napoca) (2026): Tuition & Guide',
+    quickAnswerLabel: 'Quick Answer · UBB Cluj 2026',
+    quickAnswer:
+      'Babeș-Bolyai University (UBB) in Cluj-Napoca, Romania, is officially accredited by ARACIS, Romania’s national quality assurance agency. Estimated 1-year total cost covering tuition and living is US$9,008–$23,724. Priority non-EU Fall 2026–2027 international applications typically run November–March, with exact EU and non-EU fee schedules published on UBB’s official portal.',
+    faqs: [
+      {
+        question: 'Is Babeș-Bolyai University accredited in Romania and the EU?',
+        answer:
+          'Yes. UBB Cluj-Napoca is accredited by ARACIS (Romanian Agency for Quality Assurance in Higher Education), operating within the European Higher Education Area (ECTS framework).',
+      },
+      {
+        question: 'How much does a year at UBB Cluj-Napoca cost?',
+        answer:
+          'Estimated 1-year combined tuition and living cost is US$9,008–$23,724 depending on nationality fee band and study track. Check UBB’s official admissions page for current euro fee schedules.',
+      },
+      {
+        question: 'When should non-EU applicants apply to UBB?',
+        answer:
+          'Non-EU/visa-requiring applicants should prepare during the November–March priority window for Fall 2026–2027, leaving time for letter-of-acceptance processing by Romania’s Ministry of Education.',
+      },
+    ],
+  },
+
+  '/universities/pontificia-universidad-catolica-madre-y-maestra': {
+    path: '/universities/pontificia-universidad-catolica-madre-y-maestra',
+    title: 'PUCMM Dominican Republic 2026: Fees, Santiago & Admissions',
+    description:
+      'PUCMM (Pucamaima) 2026 guide: Santiago de los Caballeros campus, MESCYT accreditation, $9,500–$23,100/yr estimate & international intake dates.',
+    h1: 'Pontificia Universidad Católica Madre y Maestra (PUCMM) (2026)',
+    quickAnswerLabel: 'Quick Answer · PUCMM 2026',
+    quickAnswer:
+      'Pontificia Universidad Católica Madre y Maestra (PUCMM), widely known as Pucamaima, is headquartered in Santiago de los Caballeros, Dominican Republic, and accredited by MESCYT. Estimated 1-year total cost covering tuition and living is US$9,500–$23,100. Priority Fall 2026–2027 international applications run November–March, with Spring intakes typically August–October.',
+    faqs: [
+      {
+        question: 'Where is PUCMM (Pucamaima) located?',
+        answer:
+          'PUCMM’s main campus is in Santiago de los Caballeros, Dominican Republic, accredited nationally by the Ministry of Higher Education, Science and Technology (MESCYT).',
+      },
+      {
+        question: 'What is the annual estimated cost to study at PUCMM?',
+        answer:
+          'Combined annual tuition and living costs are estimated at US$9,500–$23,100 per year. Always confirm exact per-credit tuition in Dominican pesos or USD via PUCMM’s official finance office.',
+      },
+      {
+        question: 'When are PUCMM’s international admission windows?',
+        answer:
+          'Priority Fall 2026–2027 international applications typically run November–March, while Spring windows open August–October. Check PUCMM’s admissions portal for exact semester deadlines.',
+      },
+    ],
+  },
+
+  '/universities/gulf-university-for-science-and-technology': {
+    path: '/universities/gulf-university-for-science-and-technology',
+    title: 'GUST Kuwait 2026–2027: Academic Calendar, Fees & AACSB Info',
+    description:
+      'Gulf University for Science and Technology (GUST) Kuwait 2026–2027: PUC & AACSB/ABET accreditation, $11,300–$25,800/yr estimate & intake calendar.',
+    h1: 'Gulf University for Science and Technology (GUST) (2026–2027)',
+    quickAnswerLabel: 'Quick Answer · GUST Kuwait 2026–2027',
+    quickAnswer:
+      'Gulf University for Science and Technology (GUST) in Mishref/Hawalli, Kuwait, holds accreditation from Kuwait’s Private Universities Council (PUC) plus AACSB and ABET. Estimated 1-year total cost is US$11,300–$25,800. Priority Fall 2026–2027 applications run November–March and Spring windows August–October; confirm official registration and exam dates via GUST’s academic portal.',
+    faqs: [
+      {
+        question: 'Is GUST accredited in Kuwait and internationally?',
+        answer:
+          'Yes. GUST is licensed and accredited by Kuwait’s Private Universities Council (PUC) and carries international programme accreditation from AACSB (business) and ABET (computing/engineering).',
+      },
+      {
+        question: 'Where do students check the 2026–2027 GUST academic calendar?',
+        answer:
+          'Official add/drop, semester start, and final-exam dates are published on GUST’s student portal and academic calendar page; our verified guide links directly to the university’s official site.',
+      },
+      {
+        question: 'What is the annual cost reference at GUST Kuwait?',
+        answer:
+          'Estimated 1-year combined tuition and living expenses range from US$11,300 to US$25,800. Check GUST’s official fee schedule for per-credit charges in Kuwaiti dinars (KWD).',
+      },
+    ],
+  },
+
+  '/universities/lmu-munich': {
+    path: '/universities/lmu-munich',
+    title: 'LMU Munich 2026: Tuition, Blocked Account & Public Health',
+    description:
+      'LMU Munich 2026–2027 guide: Bavarian ministry accreditation, $14,008–$24,320/yr estimate (Munich living + fees), M.Sc. Data Science & Public Health.',
+    h1: 'Ludwig-Maximilians-Universität München (LMU) (2026): Fees & Guide',
+    quickAnswerLabel: 'Quick Answer · LMU Munich 2026',
+    quickAnswer:
+      'Ludwig-Maximilians-Universität München (LMU) in Munich, Germany, is accredited by the Bavarian State Ministry of Science and the Arts and listed on Hochschulkompass. Estimated 1-year total cost covering Munich living and university charges is US$14,008–$24,320. International students also need Germany’s statutory €11,904/year blocked account (Sperrkonto) for a Type D visa.',
+    faqs: [
+      {
+        question: 'How much do international students budget per year at LMU Munich?',
+        answer:
+          'Estimated 1-year total cost is US$14,008–$24,320, driven primarily by Munich housing and living expenses. Germany’s statutory blocked account (Sperrkonto) floor is €11,904/year (€992/month).',
+      },
+      {
+        question: 'What popular English-taught Master’s degrees does LMU offer?',
+        answer:
+          'Featured verified programmes include LMU’s M.Sc. in Data Science and M.Sc. in Public Health. Check each faculty’s official website for exact language and ECTS prerequisites.',
+      },
+      {
+        question: 'When should non-EU applicants apply to LMU Munich?',
+        answer:
+          'Priority Fall/Winter 2026–2027 international applications typically run November–March (with programme-specific deadlines extending later), while APS verification is required early for India, China, and Vietnam.',
+      },
+    ],
+  },
+
+  '/universities/papua-new-guinea-university-of-technology': {
+    path: '/universities/papua-new-guinea-university-of-technology',
+    title: 'PNGUoT (Unitech) Lae 2026–2027: Fee Structure & Engineering',
+    description:
+      'Papua New Guinea University of Technology (Unitech) Lae 2026–2027: DHERST accreditation, $8,840–$22,200/yr estimate, Civil & Mining Engineering.',
+    h1: 'PNG University of Technology (PNGUoT / Unitech) (2026–2027)',
+    quickAnswerLabel: 'Quick Answer · PNGUoT Unitech 2026',
+    quickAnswer:
+      'Papua New Guinea University of Technology (PNGUoT / Unitech) in Lae is accredited by DHERST PNG. Estimated 1-year total cost covering tuition and living is US$8,840–$22,200. Key degrees include Civil and Mining Engineering, with priority international Fall 2026–2027 applications running November–March; verify the official 2027 fee booklet directly with Unitech.',
+    faqs: [
+      {
+        question: 'Who accredits PNG University of Technology (Unitech)?',
+        answer:
+          'PNGUoT is officially recognized and accredited by Papua New Guinea’s Department of Higher Education, Research, Science and Technology (DHERST PNG).',
+      },
+      {
+        question: 'What is the annual cost estimate for Unitech Lae?',
+        answer:
+          'Combined annual tuition and living costs are estimated at US$8,840–$22,200. Always confirm the exact 2026–2027 fee structure in PGK directly from PNGUoT’s registrar office.',
+      },
+      {
+        question: 'Which flagship engineering degrees are listed for PNGUoT?',
+        answer:
+          'Our verified directory features B.Eng. tracks in Mining and Civil Engineering at Lae. Check DHERST and Unitech admissions portals for entry prerequisites and exact deadlines.',
+      },
+    ],
+  },
+
+  '/universities/addis-ababa-science-and-technology-university': {
+    path: '/universities/addis-ababa-science-and-technology-university',
+    title: 'AASTU Ethiopia 2026: Tuition, ETA Accreditation & Apply',
+    description:
+      'Addis Ababa Science and Technology University (AASTU) 2026: ETA Ethiopia accreditation, $11,300–$25,800/yr estimated cost & application windows.',
+    h1: 'Addis Ababa Science and Technology University (AASTU) (2026)',
+    quickAnswerLabel: 'Quick Answer · AASTU 2026',
+    quickAnswer:
+      'Addis Ababa Science and Technology University (AASTU) in Addis Ababa, Ethiopia, is officially accredited by the Education and Training Authority (ETA Ethiopia). Estimated 1-year total cost covering tuition and living is US$11,300–$25,800. Priority Fall 2026–2027 international applications typically run November–March, with Spring windows August–October via official channels.',
+    faqs: [
+      {
+        question: 'Is AASTU officially accredited in Ethiopia?',
+        answer:
+          'Yes. AASTU is a public science and technology institution accredited by Ethiopia’s Education and Training Authority (ETA Ethiopia).',
+      },
+      {
+        question: 'What is the annual cost benchmark for studying at AASTU?',
+        answer:
+          'Our verified estimate places total 1-year tuition and Addis Ababa living costs at US$11,300–$25,800. Confirm official tuition rates for international entrants directly with AASTU.',
+      },
+      {
+        question: 'When should international applicants contact AASTU?',
+        answer:
+          'Plan applications during the priority November–March window for Fall 2026–2027 intakes, or August–October for Spring cycles, verifying exact registrar dates on AASTU’s official website.',
+      },
+    ],
+  },
+
+  '/universities/mohammed-v-university-in-rabat': {
+    path: '/universities/mohammed-v-university-in-rabat',
+    title: 'Mohammed V University Rabat (UM5) 2026: Fees & Admissions',
+    description:
+      'Mohammed V University in Rabat (UM5) Morocco 2026: ENSSUP accreditation, $9,200–$22,700/yr estimate, AMCI scholarship links & intake windows.',
+    h1: 'Mohammed V University in Rabat (UM5) (2026): Tuition & Guide',
+    quickAnswerLabel: 'Quick Answer · UM5 Rabat 2026',
+    quickAnswer:
+      'Mohammed V University in Rabat (UM5), Morocco, is accredited by Morocco’s Ministry of Higher Education (ENSSUP). Estimated 1-year total cost covering tuition and Rabat living expenses is US$9,200–$22,700. Priority Fall 2026–2027 international applications typically run November–March; eligible foreign applicants can also review Morocco’s official AMCI bilateral scholarship scheme.',
+    faqs: [
+      {
+        question: 'Is Mohammed V University in Rabat accredited?',
+        answer:
+          'Yes. UM5 is a major public university officially accredited by Morocco’s Ministry of Higher Education, Scientific Research and Innovation (ENSSUP Morocco).',
+      },
+      {
+        question: 'What is the annual budget estimate at UM5 Rabat?',
+        answer:
+          'Combined annual tuition and living costs in Rabat are estimated at US$9,200–$22,700. Check UM5’s official faculty pages for exact administrative and programme fees.',
+      },
+      {
+        question: 'Are government scholarships available for studying in Rabat?',
+        answer:
+          'International applicants from partner countries can apply through the Moroccan Agency for International Cooperation (AMCI) bilateral scholarship scheme linked directly in our scholarships directory.',
+      },
+    ],
+  },
+
+  '/universities/national-university-of-science-and-technology-bulawayo': {
+    path: '/universities/national-university-of-science-and-technology-bulawayo',
+    title: 'NUST Zimbabwe (Bulawayo) 2026–2027: Fees & ZIMCHE Guide',
+    description:
+      'NUST Bulawayo Zimbabwe 2026–2027 guide: ZIMCHE accreditation, $7,340–$20,160/yr estimate, Biotechnology MSc & international admissions dates.',
+    h1: 'NUST Zimbabwe (Bulawayo) (2026–2027): Tuition & Admissions',
+    quickAnswerLabel: 'Quick Answer · NUST Bulawayo 2026',
+    quickAnswer:
+      'National University of Science and Technology (NUST) in Bulawayo, Zimbabwe, is officially accredited by ZIMCHE. Estimated 1-year total cost covering tuition and living is US$7,340–$20,160. Priority Fall 2026–2027 international applications run November–March; always verify the official 2027 fees booklet directly with NUST’s bursar office before budgeting semester payments.',
+    faqs: [
+      {
+        question: 'Who accredits NUST in Bulawayo, Zimbabwe?',
+        answer:
+          'NUST Zimbabwe is officially accredited by the Zimbabwe Council for Higher Education (ZIMCHE), the statutory national higher education quality assurance body.',
+      },
+      {
+        question: 'What is the estimated annual cost for NUST Bulawayo?',
+        answer:
+          'Our verified annual reference is US$7,340–$20,160 combining benchmark tuition and living expenses. Download the latest official fees booklet directly from NUST’s portal for exact per-semester billing.',
+      },
+      {
+        question: 'Which postgraduate programmes are listed at NUST?',
+        answer:
+          'Featured verified programmes include the M.Sc. in Applied Microbiology and Biotechnology at Bulawayo. Confirm exact admission prerequisites and closing dates with NUST’s postgraduate office.',
+      },
+    ],
+  },
+
+  '/universities/hkust': {
+    path: '/universities/hkust',
+    title: 'HKUST Hong Kong 2026: Tuition Fees, UGC Status & Admissions',
+    description:
+      'HKUST Clear Water Bay 2026–2027: UGC & EDB Hong Kong accreditation, $23,600–$47,000/yr estimate, HKPFS PhD eligibility & application deadlines.',
+    h1: 'HKUST Hong Kong (2026): Tuition Fees, Courses & Admissions',
+    quickAnswerLabel: 'Quick Answer · HKUST 2026',
+    quickAnswer:
+      'The Hong Kong University of Science and Technology (HKUST) in Clear Water Bay is publicly funded and accredited by UGC Hong Kong and the Education Bureau (EDB). Estimated 1-year total cost covering tuition and living is US$23,600–$47,000. Priority Fall 2026–2027 international applications run November–March; PhD candidates may also target HKPFS.',
+    faqs: [
+      {
+        question: 'What is the estimated annual cost at HKUST for 2026–2027?',
+        answer:
+          'Total estimated 1-year cost combining tuition and Hong Kong living expenses is US$23,600–$47,000. Confirm exact non-local undergraduate or postgraduate tuition on HKUST’s official fee schedule.',
+      },
+      {
+        question: 'Is HKUST officially recognized in Hong Kong?',
+        answer:
+          'Yes. HKUST is a public research university funded and overseen by Hong Kong’s University Grants Committee (UGC) and Education Bureau (EDB).',
+      },
+      {
+        question: 'When should international and PhD applicants apply to HKUST?',
+        answer:
+          'Priority Fall 2026–2027 international applications run November–March. Doctoral applicants seeking the Hong Kong PhD Fellowship Scheme (HKPFS) must complete initial registration by December 1.',
+      },
+    ],
+  },
+
+  '/universities/university-of-sao-paulo': {
+    path: '/universities/university-of-sao-paulo',
+    title: 'University of São Paulo (USP) 2026: Fees, PEC-G & Apply',
+    description:
+      'University of São Paulo (USP) Brazil 2026: CAPES/MEC accreditation, $7,000–$14,600/yr estimate, public university tuition rules & intake dates.',
+    h1: 'University of São Paulo (USP) (2026): Tuition & Admissions',
+    quickAnswerLabel: 'Quick Answer · USP Brazil 2026',
+    quickAnswer:
+      'The University of São Paulo (USP) in Brazil is accredited by the São Paulo State Council of Education and CAPES/MEC. As a public state university, USP charges tuition-free enrollment on regular degree tracks, bringing estimated 1-year living costs to US$7,000–$14,600. Semester 1 applications typically close September–November; Semester 2 closes March–May.',
+    faqs: [
+      {
+        question: 'Do international students pay tuition at USP in Brazil?',
+        answer:
+          'Regular degree tracks at Brazilian federal and state public universities like USP are tuition-free; students mainly budget US$7,000–$14,600/year for São Paulo living costs and documentation.',
+      },
+      {
+        question: 'When are USP’s international application deadlines?',
+        answer:
+          'Semester 1 applications typically close September–November of the prior year, while Semester 2 windows close March–May. Verify exact faculty calendars directly on USP’s official website.',
+      },
+      {
+        question: 'Can foreign students apply with a Brazilian scholarship?',
+        answer:
+          'Yes. Eligible citizens of developing partner countries can pursue undergraduate or graduate admission through Brazil’s PEC-G and PEC-PG exchange scholarship programmes.',
+      },
+    ],
+  },
+
+  '/universities/universitas-indonesia': {
+    path: '/universities/universitas-indonesia',
+    title: 'Universitas Indonesia (UI) 2026: IUP Tuition & Admission',
+    description:
+      'Universitas Indonesia (UI) Depok/Jakarta 2026: BAN-PT & Kemdiktisaintek accreditation, $5,700–$14,900/yr estimate, English IUP CS & KNB aid.',
+    h1: 'Universitas Indonesia (UI) (2026): Tuition, IUP & Admissions',
+    quickAnswerLabel: 'Quick Answer · Universitas Indonesia 2026',
+    quickAnswer:
+      'Universitas Indonesia (UI) in Depok and Jakarta is officially accredited by Kemdiktisaintek and BAN-PT. Estimated 1-year total cost covering tuition and living is US$5,700–$14,900. English-taught tracks include the International Undergraduate Program (IUP) in Computer Science, with priority Fall 2026–2027 international windows typically running November–March.',
+    faqs: [
+      {
+        question: 'Does Universitas Indonesia offer English-taught degrees?',
+        answer:
+          'Yes. UI operates International Undergraduate Programs (IUP), including the verified B.Sc. in Computer Science (IUP), taught in English for domestic and international applicants.',
+      },
+      {
+        question: 'What is the annual cost estimate at Universitas Indonesia?',
+        answer:
+          'Combined annual tuition and Jakarta/Depok living expenses are estimated at US$5,700–$14,900. Confirm exact UKT/IUP tuition tables directly on UI’s official admissions portal.',
+      },
+      {
+        question: 'Is Universitas Indonesia accredited by Indonesia’s regulator?',
+        answer:
+          'Yes. UI is accredited by BAN-PT (National Accreditation Agency for Higher Education) under Indonesia’s Ministry of Higher Education, Science, and Technology (Kemdiktisaintek).',
+      },
+    ],
+  },
+
+  '/universities/universidad-de-los-andes-colombia': {
+    path: '/universities/universidad-de-los-andes-colombia',
+    title: 'Universidad de los Andes (Uniandes) 2026: Fees & MBA Guide',
+    description:
+      'Universidad de los Andes Bogotá 2026: MEN & CNA high-quality accreditation, $11,300–$25,800/yr estimate, Full-Time MBA & admissions windows.',
+    h1: 'Universidad de los Andes (Uniandes) (2026): Fees & MBA Guide',
+    quickAnswerLabel: 'Quick Answer · Uniandes Colombia 2026',
+    quickAnswer:
+      'Universidad de los Andes (Uniandes) in Bogotá, Colombia, is a private non-profit university holding CNA High-Quality Accreditation under Colombia’s Ministry of National Education (MEN). Estimated 1-year total cost is US$11,300–$25,800. Featured degrees include the Full-Time MBA; priority Fall 2026–2027 international applications typically run November–March.',
+    faqs: [
+      {
+        question: 'Is Universidad de los Andes accredited in Colombia?',
+        answer:
+          'Yes. Uniandes holds CNA High-Quality Institutional Accreditation regulated by Colombia’s Ministry of National Education (MEN).',
+      },
+      {
+        question: 'What is the estimated annual cost for Uniandes Bogotá?',
+        answer:
+          'Our verified annual reference estimates US$11,300–$25,800 per year combining benchmark tuition and Bogotá living expenses. Check Uniandes’ official fee portal for semester COP charges.',
+      },
+      {
+        question: 'Does Uniandes offer an MBA for international students?',
+        answer:
+          'Yes. Our verified course directory lists the Uniandes Full-Time MBA in Bogotá. International entrants should also review Colombia’s Visa V Estudiante requirements early.',
+      },
+    ],
+  },
+
+  '/countries/brazil': {
+    path: '/countries/brazil',
+    title: 'Study in Brazil 2026: VITEM IV Visa, Free Tuition & Work',
+    description:
+      'Study in Brazil 2026 guide: tuition-free public universities (USP), VITEM IV visa, BRL 204.77 CRNM fee, PEC-G/PEC-PG scholarships & work rights.',
+    h1: 'Study in Brazil (2026): Tuition, VITEM IV Visa & Work Guide',
+    quickAnswerLabel: 'Quick Answer · Study in Brazil 2026',
+    quickAnswer:
+      'Brazil’s federal and state public universities (such as USP) charge no tuition on regular degree tracks. International students apply for Temporary Visa IV — Study (VITEM IV) plus Polícia Federal CRNM registration (BRL 204.77 card issuance fee plus consular reciprocity fee), consular proof of subsistence, and paid internship (Estágio) pathways.',
+    faqs: [
+      {
+        question: 'What student visa is required to study in Brazil in 2026?',
+        answer:
+          'Degree-seeking international students require Temporary Visa IV — Study (VITEM IV) from a Brazilian consulate, followed by CRNM registration with the Polícia Federal (BRL 204.77 card fee plus reciprocity fee).',
+      },
+      {
+        question: 'Are public universities in Brazil tuition-free for foreigners?',
+        answer:
+          'Yes. Brazilian federal and state public universities charge €0/R$0 tuition on regular degree programmes, though students must show consular proof of subsistence to cover local living costs.',
+      },
+      {
+        question: 'What scholarships help international students study in Brazil?',
+        answer:
+          'Flagship options include Brazil’s PEC-G (undergraduate) and PEC-PG (Master’s/PhD) exchange scholarships administered by MRE, MEC, CAPES, and CNPq for citizens of 70+ partner countries.',
+      },
+    ],
+  },
+
+  '/scholarships/brazil-pec-g-and-pec-pg-scholarships': {
+    path: '/scholarships/brazil-pec-g-and-pec-pg-scholarships',
+    title: 'Brazil PEC-G & PEC-PG Scholarship 2026–2027: Apply & Stipend',
+    description:
+      'Brazil PEC-G & PEC-PG 2026–2027: 100% tuition-free public university study, CAPES/CNPq stipend for PEC-PG, 70+ partner countries & Aug–Oct call.',
+    h1: 'Brazil PEC-G & PEC-PG Scholarships (2026–2027): Eligibility & Guide',
+    quickAnswerLabel: 'Quick Answer · PEC-G & PEC-PG 2026–2027',
+    quickAnswer:
+      'Brazil’s PEC-G (undergraduate) and PEC-PG (Master’s/PhD) scholarships grant 100% tuition-free enrollment at federal and state public universities, administered by MRE, MEC, CAPES, and CNPq. PEC-PG fellows also receive monthly CAPES/CNPq living stipends. Applications typically open August–October via Brazilian embassies for citizens of 70+ developing partner countries.',
+    faqs: [
+      {
+        question: 'What is the difference between PEC-G and PEC-PG in Brazil?',
+        answer:
+          'PEC-G covers undergraduate (Bachelor’s) tuition-free placement at Brazilian public universities, while PEC-PG supports Master’s and Doctoral researchers with tuition waivers plus a monthly CAPES/CNPq living stipend.',
+      },
+      {
+        question: 'Who is eligible to apply for PEC-G and PEC-PG scholarships?',
+        answer:
+          'Citizens of 70+ developing partner countries across Latin America, the Caribbean, Africa, and Asia who hold required academic credentials and meet Portuguese proficiency/embassy call rules.',
+      },
+      {
+        question: 'When is the typical PEC-G / PEC-PG application deadline?',
+        answer:
+          'Calls typically run August–October each year through Brazilian embassies and CAPES. Verify exact 2026–2027 submission dates on the official MRE/CAPES announcement.',
+      },
+    ],
+  },
+
+  '/guides/masters-in-data-science-and-ai-in-europe-tuition-free-public-universities': {
+    path: '/guides/masters-in-data-science-and-ai-in-europe-tuition-free-public-universities',
+    title: 'Data Science & AI Master’s in Europe 2026: €0–€3.9k Guide',
+    description:
+      '2026–2027 directory of English-taught Data Science, ML & AI Master’s at European public universities charging €0–€3,900/yr, plus ECTS math rules.',
+    h1: 'Master’s in Data Science & AI in Europe (2026): €0–€3,900/yr Guide',
+    quickAnswerLabel: 'Quick Answer · Europe Data Science & AI 2026',
+    quickAnswer:
+      'This verified 2026–2027 guide compares 100% English-taught Master’s degrees in Data Science, Machine Learning, and Artificial Intelligence at European public universities charging €0 to €3,900 per year. Review ECTS mathematics and computer science prerequisite rules alongside official tuition links and national visa proof-of-funds floors before applying.',
+    faqs: [
+      {
+        question: 'Can international students study an AI Master’s in Europe for €0–€3,900/yr?',
+        answer:
+          'Yes. Selected public universities across Europe publish annual tuition or semester fees between €0 and €3,900/year—students still budget separate living costs and statutory visa proof of funds.',
+      },
+      {
+        question: 'Are ECTS math prerequisites strictly enforced for AI Master’s?',
+        answer:
+          'Yes. European public universities typically require documented ECTS credits in linear algebra, calculus, probability/statistics, and programming before granting admission.',
+      },
+      {
+        question: 'Where can I check verified living costs alongside low tuition?',
+        answer:
+          'Pair this guide with our Proof of Funds hub (/visa/proof-of-funds) and individual country pages like Germany (€11,904/year blocked account) to estimate full 1-year visa budgets.',
+      },
+    ],
+  },
+
+  '/guides/europe-study-destinations-without-ielts-moi-rules': {
+    path: '/guides/europe-study-destinations-without-ielts-moi-rules',
+    title: 'Study in Europe Without IELTS 2026: Official MOI Waivers',
+    description:
+      'Evidence-based 2026 guide to European study destinations accepting Medium-of-Instruction (MOI) waivers instead of IELTS, including Sweden & Norway.',
+    h1: 'Europe Study Destinations Without IELTS: Official MOI Rules (2026)',
+    quickAnswerLabel: 'Quick Answer · Europe Without IELTS 2026',
+    quickAnswer:
+      'An IELTS waiver (Medium-of-Instruction or MOI rule) lets eligible applicants prove English proficiency through prior English-taught degrees or schooling rather than an IELTS test. This 2026 official-source guide details verified European portal rules—including Sweden’s Universityadmissions.se and Norway’s HK-dir/Samordna opptak—where waivers depend strictly on nationality and degree origin.',
+    faqs: [
+      {
+        question: 'What does an IELTS waiver or MOI rule actually mean?',
+        answer:
+          'Medium of Instruction (MOI) waivers exempt specific applicants from submitting IELTS/TOEFL scores when their prior degree was officially taught in English in an eligible country or university recognized by the national portal.',
+      },
+      {
+        question: 'Do all European universities accept MOI letters without IELTS?',
+        answer:
+          'No. Acceptance varies strictly by country, national admissions portal, and individual degree programme—and embassies may still verify language readiness separately during student visa interviews.',
+      },
+      {
+        question: 'What if my country does not qualify for an MOI waiver?',
+        answer:
+          'Check our IELTS vs. TOEFL vs. PTE vs. Duolingo benchmark guide (/guides/ielts-vs-toefl-vs-pte-vs-duolingo-official-score-benchmarks) to select an accepted standardized test.',
+      },
+    ],
+  },
+
+  '/courses/auckland-bsc-computer-science': {
+    path: '/courses/auckland-bsc-computer-science',
+    title: 'B.Sc. Computer Science at Univ. of Auckland 2026: Guide',
+    description:
+      'University of Auckland B.Sc. in Computer Science 2026: 3-year full-time English degree, Feb & Jul intakes, official tuition link & NZ visa guide.',
+    h1: 'B.Sc. in Computer Science at University of Auckland (2026)',
+    quickAnswerLabel: 'Quick Answer · Auckland B.Sc. CS 2026',
+    quickAnswer:
+      'The Bachelor of Science (B.Sc.) in Computer Science at The University of Auckland, New Zealand, is a 3-year full-time, English-taught undergraduate degree with February and July intakes. Because international fees vary annually by paper selection, verify exact NZD tuition directly on the university’s official fee schedule linked on this page.',
+    faqs: [
+      {
+        question: 'How long is the B.Sc. in Computer Science at Auckland?',
+        answer:
+          'It is a 3-year full-time undergraduate degree delivered in English at The University of Auckland in New Zealand.',
+      },
+      {
+        question: 'When are the annual intake dates for Auckland B.Sc. CS?',
+        answer:
+          'International applicants can start in either the February (Semester 1) or July (Semester 2) intake; apply early to leave processing time for a New Zealand student visa.',
+      },
+      {
+        question: 'How do I check exact 2026 international tuition fees?',
+        answer:
+          'Tuition is marked “Check Official Fee Schedule” because exact fees depend on selected courses and academic year—follow the official University of Auckland portal link on this record.',
+      },
+    ],
+  },
+
+  '/courses/mahidol-bsc-computer-science-muic': {
+    path: '/courses/mahidol-bsc-computer-science-muic',
+    title: 'Mahidol MUIC B.Sc. Computer Science 2026: Fees & Intakes',
+    description:
+      'Mahidol University International College (MUIC) B.Sc. Computer Science 2026: 4-yr English degree, Sep & Jan intakes & official fee schedule link.',
+    h1: 'B.Sc. in Computer Science (MUIC) at Mahidol University (2026)',
+    quickAnswerLabel: 'Quick Answer · Mahidol MUIC B.Sc. CS 2026',
+    quickAnswer:
+      'The B.Sc. in Computer Science at Mahidol University International College (MUIC), Thailand, is a 4-year full-time, English-taught undergraduate degree with September and January intakes. Rather than using estimates, confirm exact per-trimester international tuition directly via MUIC’s official fee schedule linked on this page.',
+    faqs: [
+      {
+        question: 'What language is MUIC’s B.Sc. in Computer Science taught in?',
+        answer:
+          'The programme is delivered 100% in English through Mahidol University International College (MUIC) in Thailand.',
+      },
+      {
+        question: 'How long is the degree and when do intakes start?',
+        answer:
+          'It runs 4 years full-time with primary international entry intakes in September and January. Verify exact trimester application windows directly with MUIC admissions.',
+      },
+      {
+        question: 'Where can I find exact 2026–2027 MUIC tuition fees?',
+        answer:
+          'This record links directly to the university’s published fee schedule (“Check Official Fee Schedule”) so international students review verified THB per-credit charges.',
+      },
+    ],
+  },
+
+  '/courses/uct-msc-data-science': {
+    path: '/courses/uct-msc-data-science',
+    title: 'M.Sc. Data Science at UCT South Africa 2026: Intake Guide',
+    description:
+      'University of Cape Town (UCT) M.Sc. in Data Science 2026: 1.5–2 yr full-time English degree, February intake & official tuition schedule link.',
+    h1: 'M.Sc. in Data Science at University of Cape Town (UCT) (2026)',
+    quickAnswerLabel: 'Quick Answer · UCT M.Sc. Data Science 2026',
+    quickAnswer:
+      'The M.Sc. in Data Science at the University of Cape Town (UCT), South Africa, is a 1.5–2 year full-time, English-taught postgraduate degree with a February annual intake. International tuition is published directly by UCT (“Check Official Fee Schedule”); apply early to arrange South African study visa documentation.',
+    faqs: [
+      {
+        question: 'How long is the M.Sc. in Data Science at UCT?',
+        answer:
+          'UCT’s M.Sc. in Data Science runs 1.5 to 2 years full-time and is delivered entirely in English at Cape Town, South Africa.',
+      },
+      {
+        question: 'When is the intake for UCT M.Sc. Data Science?',
+        answer:
+          'The degree admits students for the February intake each academic year. Check UCT’s postgraduate admissions portal for closing dates and prerequisite requirements.',
+      },
+      {
+        question: 'How should I confirm 2026 international tuition fees?',
+        answer:
+          'Because fees depend on research vs. coursework credits and international levy tiers, follow the official UCT fee schedule link rather than relying on third-party estimates.',
+      },
+    ],
+  },
+
+  '/universities/university-of-baghdad': {
+    path: '/universities/university-of-baghdad',
+    title: 'University of Baghdad (UoB) 2026: Fees, MOHESR & Courses',
+    description:
+      'University of Baghdad Iraq 2026 guide: MOHESR accreditation, $7,160–$20,400/yr estimate, Est. 1957 public research campus & application windows.',
+    h1: 'University of Baghdad (UoB) (2026): Tuition, Courses & Admissions',
+    quickAnswerLabel: 'Quick Answer · University of Baghdad 2026',
+    quickAnswer:
+      'The University of Baghdad (UoB), established in 1957, is Iraq’s flagship public national research university, accredited by the Ministry of Higher Education and Scientific Research (MOHESR Iraq). Estimated 1-year total cost is US$7,160–$20,400. Priority Fall 2026–2027 international windows run November–March; verify faculty-specific admission rules directly via UoB’s official portal.',
+    faqs: [
+      {
+        question: 'Is the University of Baghdad accredited by Iraq’s ministry?',
+        answer:
+          'Yes. Founded in 1957, UoB is a public national research institution officially regulated and accredited by Iraq’s Ministry of Higher Education and Scientific Research (MOHESR).',
+      },
+      {
+        question: 'What is the annual estimated cost at the University of Baghdad?',
+        answer:
+          'Combined annual tuition and Baghdad living expenses are estimated at US$7,160–$20,400. Confirm exact international tuition waivers or Study in Iraq scholarship terms directly with MOHESR/UoB.',
+      },
+      {
+        question: 'Are government scholarships available for international students in Iraq?',
+        answer:
+          'Yes. Eligible international applicants can review Iraq’s official Study in Iraq MOHESR government scholarship listing in our verified scholarships directory.',
+      },
+    ],
+  },
+
+  '/countries/colombia': {
+    path: '/countries/colombia',
+    title: 'Study in Colombia 2026: Student Visa V, Funds & Work Rules',
+    description:
+      'Study in Colombia 2026 guide: Visa V Estudiante (~$54 fee), 10× SMLMV bank proof, 0 hr/wk work cap, 3-yr graduate visa & MEN/SNIES accreditation.',
+    h1: 'Study in Colombia (2026): Tuition, Student Visa & Work Guide',
+    quickAnswerLabel: 'Quick Answer · Study in Colombia 2026',
+    quickAnswer:
+      'International students in Colombia apply for Visa de Visitante (V) Estudiante (~$54 USD study fee plus ~$18–$92 USD issuance tariff and Cédula de Extranjería fee), showing 6 months of bank statements meeting ≥10× SMLMV benchmark means. Visa V bars general employment, while graduates can explore up to a 3-year worker migrant visa.',
+    faqs: [
+      {
+        question: 'How much does Colombia’s student visa cost in 2026?',
+        answer:
+          'Colombia’s Visa V Estudiante carries roughly a $54 USD study fee plus ~$18–$92 USD issuance tariff and the local Cédula de Extranjería registration fee at Migración Colombia.',
+      },
+      {
+        question: 'Can international students work part-time in Colombia?',
+        answer:
+          'No. The Visa V Estudiante grants 0 hours/week of general paid employment. Graduates who secure qualifying local roles may transition toward the Visa de Migrante Trabajador (up to 3 years).',
+      },
+      {
+        question: 'What proof of funds is needed for a Colombian student visa?',
+        answer:
+          'Applicants typically submit 6 months of bank statements demonstrating monthly financial means referencing ≥10× Colombia’s statutory SMLMV benchmark.',
+      },
+    ],
+  },
 };
 
 export function getGscSeoOverride(path: string): GscPageSeoOverride | undefined {
@@ -3672,7 +4347,7 @@ export interface TrendingLinkItem {
   to: string;
   label: string;
   meta: string;
-  batch: 1 | 2 | 3 | 4 | 5 | 6;
+  batch: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   category:
     | 'Scholarships'
     | 'Universities'
@@ -3682,6 +4357,31 @@ export interface TrendingLinkItem {
 }
 
 export const TRENDING_2026_ITEMS: TrendingLinkItem[] = [
+  // Batch 7 (24 newly upgraded — Dec 29, 2026 GSC Top Queries & Top Pages priorities)
+  { to: '/universities/al-akhawayn-university', label: 'Al Akhawayn University (AUI)', meta: '$9.2k–$22.7k/yr · NECHE', batch: 7, category: 'Universities' },
+  { to: '/universities/mbzuai-mohamed-bin-zayed-university-of-artificial-intelligence', label: 'MBZUAI Abu Dhabi AI Univ.', meta: '$23.6k–$47k/yr · CAA', batch: 7, category: 'Universities' },
+  { to: '/universities/kenyatta-university', label: 'Kenyatta University (KU)', meta: '$5.7k–$14.9k/yr · CUE', batch: 7, category: 'Universities' },
+  { to: '/universities/babes-bolyai-university-cluj', label: 'Babeș-Bolyai University (UBB)', meta: '$9k–$23.7k/yr · ARACIS', batch: 7, category: 'Universities' },
+  { to: '/universities/pontificia-universidad-catolica-madre-y-maestra', label: 'PUCMM Dominican Republic', meta: '$9.5k–$23.1k/yr · MESCYT', batch: 7, category: 'Universities' },
+  { to: '/universities/gulf-university-for-science-and-technology', label: 'GUST Kuwait Calendar & Fees', meta: '$11.3k–$25.8k/yr · AACSB', batch: 7, category: 'Universities' },
+  { to: '/universities/lmu-munich', label: 'LMU Munich Tuition & Visa', meta: '$14k–$24.3k/yr · Bavaria', batch: 7, category: 'Universities' },
+  { to: '/universities/papua-new-guinea-university-of-technology', label: 'PNGUoT (Unitech) Lae Fees', meta: '$8.8k–$22.2k/yr · DHERST', batch: 7, category: 'Universities' },
+  { to: '/universities/addis-ababa-science-and-technology-university', label: 'AASTU Addis Ababa Guide', meta: '$11.3k–$25.8k/yr · ETA', batch: 7, category: 'Universities' },
+  { to: '/universities/mohammed-v-university-in-rabat', label: 'Mohammed V Univ. Rabat (UM5)', meta: '$9.2k–$22.7k/yr · ENSSUP', batch: 7, category: 'Universities' },
+  { to: '/universities/national-university-of-science-and-technology-bulawayo', label: 'NUST Zimbabwe (Bulawayo)', meta: '$7.3k–$20.2k/yr · ZIMCHE', batch: 7, category: 'Universities' },
+  { to: '/universities/hkust', label: 'HKUST Hong Kong Tuition', meta: '$23.6k–$47k/yr · UGC/EDB', batch: 7, category: 'Universities' },
+  { to: '/universities/university-of-sao-paulo', label: 'University of São Paulo (USP)', meta: '$7k–$14.6k/yr · Public', batch: 7, category: 'Universities' },
+  { to: '/universities/universitas-indonesia', label: 'Universitas Indonesia (UI)', meta: '$5.7k–$14.9k/yr · IUP', batch: 7, category: 'Universities' },
+  { to: '/universities/universidad-de-los-andes-colombia', label: 'Uniandes Bogotá Fees & MBA', meta: '$11.3k–$25.8k/yr · CNA', batch: 7, category: 'Universities' },
+  { to: '/universities/university-of-baghdad', label: 'University of Baghdad (UoB)', meta: '$7.2k–$20.4k/yr · MOHESR', batch: 7, category: 'Universities' },
+  { to: '/scholarships/brazil-pec-g-and-pec-pg-scholarships', label: 'Brazil PEC-G & PEC-PG Aid', meta: '100% tuition + stipend', batch: 7, category: 'Scholarships' },
+  { to: '/countries/brazil', label: 'Study in Brazil & VITEM IV', meta: 'Free public · BRL 204.77', batch: 7, category: 'Visa, Costs & Recognition' },
+  { to: '/countries/colombia', label: 'Study in Colombia & Visa V', meta: '~$54 visa · 10× SMLMV', batch: 7, category: 'Visa, Costs & Recognition' },
+  { to: '/guides/masters-in-data-science-and-ai-in-europe-tuition-free-public-universities', label: 'Europe Data Sci & AI €0–€3.9k', meta: '2026 English Master’s', batch: 7, category: 'Hubs & Guides' },
+  { to: '/guides/europe-study-destinations-without-ielts-moi-rules', label: 'Europe Without IELTS (MOI)', meta: 'Sweden · Norway rules', batch: 7, category: 'Hubs & Guides' },
+  { to: '/courses/auckland-bsc-computer-science', label: 'Auckland B.Sc. Computer Sci', meta: '3 yrs · Feb & Jul · NZ', batch: 7, category: 'Courses' },
+  { to: '/courses/mahidol-bsc-computer-science-muic', label: 'Mahidol MUIC B.Sc. CS', meta: '4 yrs · Sep & Jan · TH', batch: 7, category: 'Courses' },
+  { to: '/courses/uct-msc-data-science', label: 'UCT M.Sc. Data Science', meta: '1.5–2 yrs · Feb · ZA', batch: 7, category: 'Courses' },
   // Batch 6 (24 newly upgraded — Dec 27, 2026 GSC Performance Report priorities)
   { to: '/scholarships/daad-epos-postgraduate-scholarships', label: 'DAAD EPOS Scholarships Germany', meta: 'Tuition + stipend + travel', batch: 6, category: 'Scholarships' },
   { to: '/scholarships/erasmus-mundus-joint-masters-scholarships', label: 'Erasmus Mundus Joint Masters', meta: '€1,400/mo + full tuition', batch: 6, category: 'Scholarships' },

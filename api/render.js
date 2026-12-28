@@ -42,12 +42,30 @@ function sanitizePath(rawPath) {
   return withLead.length > 1 ? withLead.replace(/\/+$/, '') : '/';
 }
 
+function normalizeCountrySlugAlias(slug) {
+  return slug === 'united-states' ? 'usa' : slug;
+}
+
 function normalizeAliasPath(cleanPath) {
-  if (cleanPath.startsWith('/country/')) return `/countries/${cleanPath.slice('/country/'.length)}`;
-  if (cleanPath.startsWith('/university/')) return `/universities/${cleanPath.slice('/university/'.length)}`;
-  if (cleanPath.startsWith('/course/')) return `/courses/${cleanPath.slice('/course/'.length)}`;
-  if (cleanPath.startsWith('/scholarship/')) return `/scholarships/${cleanPath.slice('/scholarship/'.length)}`;
-  return cleanPath;
+  let normalized = cleanPath;
+  if (normalized.startsWith('/country/')) normalized = `/countries/${normalized.slice('/country/'.length)}`;
+  else if (normalized.startsWith('/university/')) normalized = `/universities/${normalized.slice('/university/'.length)}`;
+  else if (normalized.startsWith('/course/')) normalized = `/courses/${normalized.slice('/course/'.length)}`;
+  else if (normalized.startsWith('/scholarship/')) normalized = `/scholarships/${normalized.slice('/scholarship/'.length)}`;
+
+  if (normalized === '/countries/united-states') {
+    return '/countries/usa';
+  }
+  if (normalized.startsWith('/routes/')) {
+    const slug = normalized.slice('/routes/'.length);
+    const parts = slug.split('-to-');
+    if (parts.length >= 2) {
+      const originSlug = normalizeCountrySlugAlias(parts[0]);
+      const destSlug = normalizeCountrySlugAlias(parts.slice(1).join('-to-'));
+      return `/routes/${originSlug}-to-${destSlug}`;
+    }
+  }
+  return normalized;
 }
 
 function resolveRouteEntry(cleanPath, seoData) {
@@ -128,7 +146,7 @@ function resolveRouteEntry(cleanPath, seoData) {
   };
 }
 
-function buildSemanticRootHtml(entry) {
+function buildSemanticRootHtml(entry, seoData) {
   const factsHtml =
     Array.isArray(entry.facts) && entry.facts.length > 0
       ? `<section aria-label="Verified key facts" style="padding:1.25rem 0;border-bottom:1px solid #e2e8f0;"><h2 style="font-size:1.125rem;font-weight:700;margin:0 0 0.75rem;">Verified 2026–2027 Facts</h2><dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem 1.25rem;margin:0;">${entry.facts
@@ -156,10 +174,12 @@ function buildSemanticRootHtml(entry) {
   const linksHtml =
     Array.isArray(entry.links) && entry.links.length > 0
       ? `<nav aria-label="Related verified directories" style="padding:1.25rem 0;"><ul style="display:flex;flex-wrap:wrap;gap:0.65rem 1.25rem;list-style:none;padding:0;margin:0;">${entry.links
-          .map(
-            (l) =>
-              `<li><a href="${SITE_URL}${escapeHtml(l.href)}" style="color:#1d4ed8;font-weight:600;">${escapeHtml(l.label)}</a></li>`
-          )
+          .map((l) => {
+            const targetEntry = seoData && seoData.routes ? seoData.routes[l.href] : undefined;
+            const isTargetNoindex = Boolean(targetEntry && String(targetEntry.robots || '').startsWith('noindex'));
+            const relAttr = isTargetNoindex ? ' rel="nofollow"' : '';
+            return `<li><a href="${SITE_URL}${escapeHtml(l.href)}"${relAttr} style="color:#1d4ed8;font-weight:600;">${escapeHtml(l.label)}</a></li>`;
+          })
           .join('')}</ul></nav>`
       : '';
 
@@ -259,7 +279,7 @@ export function renderPageHtml(shellHtml, seoData, rawPath) {
     );
   }
 
-  const semanticRoot = buildSemanticRootHtml(entry);
+  const semanticRoot = buildSemanticRootHtml(entry, seoData);
   html = html.replace(
     /<div id="root">[\s\S]*?<\/div>\s*(?=<noscript>)/i,
     `<div id="root">${semanticRoot}</div>\n    `
@@ -270,12 +290,22 @@ export function renderPageHtml(shellHtml, seoData, rawPath) {
 
 export default function handler(req, res) {
   try {
-    const { shellHtml, seoData } = loadAssets();
     const rawPath =
       req && req.query && typeof req.query.__saf_path === 'string'
         ? req.query.__saf_path
         : req?.url || '/';
-    const { status, robots, html } = renderPageHtml(shellHtml, seoData, rawPath);
+    const cleanPath = sanitizePath(rawPath);
+    const canonicalAlias = normalizeAliasPath(cleanPath);
+    if (canonicalAlias !== cleanPath) {
+      const location = canonicalAlias === '/' ? `${SITE_URL}/` : `${SITE_URL}${canonicalAlias}`;
+      res.setHeader('Location', location);
+      res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=86400');
+      res.status(301).end();
+      return;
+    }
+
+    const { shellHtml, seoData } = loadAssets();
+    const { status, robots, html } = renderPageHtml(shellHtml, seoData, cleanPath);
 
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('X-Robots-Tag', robots);

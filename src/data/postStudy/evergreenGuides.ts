@@ -902,7 +902,7 @@ export const EVERGREEN_GUIDES: EvergreenGuideRecord[] = [
     ],
     relatedModuleLinks: [
       { label: 'Degree Recognition & Equivalence Hub (/degree-recognition)', to: '/degree-recognition' },
-      { label: 'SOP & Application Guides (/knowledge-centre/sop-writing-guide)', to: '/knowledge-centre/sop-writing-guide' },
+      { label: 'SOP & Application Guides (/knowledge-centre/sop-guidance)', to: '/knowledge-centre/sop-guidance' },
       { label: 'Admissions & GPA Eligibility (/admissions/eligibility)', to: '/admissions/eligibility' },
     ],
     faqs: [
