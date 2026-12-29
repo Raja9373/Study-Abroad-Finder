@@ -38,7 +38,7 @@ import { PROOF_OF_FUNDS_BY_COUNTRY_ID } from './src/data/immigration/proofOfFund
 import { KNOWLEDGE_GUIDES } from './src/data/postStudy/knowledgeCentre.ts';
 import { EVERGREEN_GUIDES } from './src/data/postStudy/evergreenGuides.ts';
 import { CORE_MODULES } from './src/data/modules.ts';
-import { GPA_PAIR_PAGES } from './src/data/gradeSystems.ts';
+import { GPA_MATRIX_SEO, GPA_PAIR_PAGES } from './src/data/gradeSystems.ts';
 
 const verifiedCountries = ALL_COUNTRIES.filter(
   (c) =>
@@ -60,7 +60,7 @@ console.log(JSON.stringify({
   cityCostIds: filteredCityCosts.map((c) => c.id),
   guideSlugs: KNOWLEDGE_GUIDES.map((g) => g.slug),
   evergreenGuideSlugs: EVERGREEN_GUIDES.map((g) => g.slug),
-  gpaPairPaths: GPA_PAIR_PAGES.map((p) => p.path),
+  gpaPairPaths: [GPA_MATRIX_SEO.path, ...GPA_PAIR_PAGES.map((p) => p.path)],
 }));
 `;
   const stdout = execFileSync('npx', ['tsx', '-e', code], {

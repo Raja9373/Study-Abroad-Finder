@@ -234,6 +234,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/gpa-converter/global-grading-scales-comparison" className="hover:text-slate-950">
+                    10-Scale Grading Matrix
+                  </Link>
+                </li>
+                <li>
                   <Link to="/tools" className="hover:text-slate-950">
                     15 Free Student Calculators
                   </Link>

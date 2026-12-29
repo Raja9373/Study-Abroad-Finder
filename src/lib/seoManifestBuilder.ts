@@ -7,7 +7,7 @@ import { EVERGREEN_GUIDES } from '@/src/data/postStudy/evergreenGuides';
 import { TIER_1_VISA_BY_COUNTRY_ID } from '@/src/data/immigration/visaRules';
 import { PROOF_OF_FUNDS_BY_COUNTRY_ID } from '@/src/data/immigration/proofOfFunds';
 import { resolveRouteIntelligence } from '@/src/data/visaRules';
-import { getRelatedGpaPairs, GPA_HUB_SEO, GPA_PAIR_PAGES } from '@/src/data/gradeSystems';
+import { getRelatedGpaPairs, GPA_HUB_SEO, GPA_MATRIX_SEO, GPA_PAIR_PAGES } from '@/src/data/gradeSystems';
 import {
   getInstitutionAcademicCalendar2026,
   getInstitutionTuitionAndCostBreakdown,
@@ -306,6 +306,7 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       facts: [{ label: 'Interactive Calculators', value: '15 free client-side tools' }],
       links: [
         { label: 'Global GPA & CGPA Converter (10 Scales)', href: '/gpa-converter' },
+        { label: 'Global Grading Scales Comparison Matrix', href: '/gpa-converter/global-grading-scales-comparison' },
         { label: 'India CGPA to US 4.0 GPA', href: '/gpa-converter/india-cgpa-to-us-gpa' },
         { label: 'Percentage to German Grade', href: '/gpa-converter/percentage-to-german-grade' },
         { label: 'Proof of Funds Directory', href: '/visa/proof-of-funds' },
@@ -1507,7 +1508,7 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
     });
   }
 
-  // Global GPA / CGPA / Percentage Converter Hub + 12 Programmatic Pair Pages
+  // Global GPA / CGPA / Percentage Converter Hub + Matrix + 24 Programmatic Pair Pages
   register(GPA_HUB_SEO.path, {
     canonicalPath: GPA_HUB_SEO.path,
     title: GPA_HUB_SEO.title,
@@ -1519,15 +1520,38 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
     dateModified: '2026-12-29',
     facts: [
       { label: 'Grading Systems Supported', value: '10 major international scales' },
-      { label: 'Calculator Modes', value: 'Two-Way Converter + Semester GPA' },
+      { label: 'Calculator Modes', value: 'Converter + Semester GPA + Target Planner + Eligibility' },
       { label: 'Privacy', value: '100% client-side, zero uploads' },
     ],
     faqs: GPA_HUB_SEO.faqs,
     links: [
+      { label: 'Global Grading Scales Comparison Matrix (10 Scales)', href: GPA_MATRIX_SEO.path },
       ...GPA_PAIR_PAGES.map((p) => ({ label: p.navLabel, href: p.path })),
       { label: '15 Free Study Abroad Calculators', href: '/tools' },
       { label: 'All 249 Countries', href: '/countries' },
       { label: 'Global Scholarships', href: '/scholarships' },
+    ],
+  });
+
+  register(GPA_MATRIX_SEO.path, {
+    canonicalPath: GPA_MATRIX_SEO.path,
+    title: GPA_MATRIX_SEO.title,
+    description: GPA_MATRIX_SEO.description,
+    robots: 'index, follow',
+    h1: GPA_MATRIX_SEO.h1,
+    lead: GPA_MATRIX_SEO.description,
+    quickAnswer: GPA_MATRIX_SEO.quickAnswer,
+    dateModified: '2026-12-29',
+    facts: [
+      { label: 'Grading Systems Compared', value: '10 international university scales' },
+      { label: 'Performance Tiers', value: 'First-Class, 2:1, 2:2, Pass, Fail' },
+      { label: 'Method', value: 'Static published equivalence bands' },
+    ],
+    faqs: GPA_MATRIX_SEO.faqs,
+    links: [
+      { label: 'Global GPA Converter Hub (10 Scales)', href: '/gpa-converter' },
+      ...GPA_PAIR_PAGES.slice(0, 8).map((p) => ({ label: p.navLabel, href: p.path })),
+      { label: '15 Free Student Calculators', href: '/tools' },
     ],
   });
 
@@ -1549,6 +1573,7 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       faqs: p.faqs,
       links: [
         { label: 'Global GPA Converter Hub (10 Scales)', href: '/gpa-converter' },
+        { label: 'Compare All 10 Grading Scales', href: GPA_MATRIX_SEO.path },
         ...getRelatedGpaPairs(p.slug, 4).map((other) => ({ label: other.navLabel, href: other.path })),
         { label: '15 Free Student Calculators', href: '/tools' },
       ],

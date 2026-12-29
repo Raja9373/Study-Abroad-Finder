@@ -1196,3 +1196,192 @@ export function getRelatedGpaPairs(currentSlug: string, limit = 4): GpaPairPageM
   return picked.slice(0, limit);
 }
 
+// --- Phase 3: Global Grading Scales Comparison Matrix ---
+
+export const GPA_MATRIX_SEO = {
+  path: '/gpa-converter/global-grading-scales-comparison',
+  navLabel: 'Compare All 10 Grading Scales',
+  title: 'Global Grading Scales Comparison Matrix 2026: 10 Systems', // 56 chars
+  description:
+    'Compare 10 university grading scales side by side: US 4.0, India CGPA, UK Honours, German 1.0–5.0, Canada, Australia 7-pt, ECTS, France & China for 2026.', // 153 chars
+  h1: 'Global University Grading Scales Comparison Matrix (2026)',
+  quickAnswer:
+    'Compare ten major academic grading systems side by side—US 4.0, India 10-point CGPA, percentage, UK Honours, German Modified Bavarian (1.0–5.0), Canada 4.0/4.33, Australia 7-point, European ECTS, France 20-point, and China 100-point—aligned across five equivalent performance bands from First-Class / Exceptional through Pass and Fail.',
+  faqs: [
+    {
+      question: 'Why do identical percentage marks map differently across countries?',
+      answer:
+        'Each country sets distinct marking distributions and passing floors. For instance, 70% earns First-Class Honours in the UK, Credit/Distinction borderline in Australia, and roughly C− (1.7) under a strict domestic US rubric—so universities always interpret marks inside their originating grading system.',
+    },
+    {
+      question: 'Which scale in this matrix runs from lowest number (best) to highest?',
+      answer:
+        'Germany’s Modified Bavarian academic scale is inverted: 1.0 (Sehr Gut) is the highest possible grade, 4.0 (Ausreichend) is the minimum passing grade, and 5.0 represents a fail. The other nine scales listed increase as academic performance rises.',
+    },
+    {
+      question: 'Can I submit this comparison matrix in place of an official transcript evaluation?',
+      answer:
+        'No. This matrix is an indicative study-abroad reference compiled from widely published equivalence bands. Always submit your original transcript; official course-by-course evaluations are performed by universities or agencies like WES, ECE, Scholaro, or uni-assist.',
+    },
+  ] as [GpaFaqItem, GpaFaqItem, GpaFaqItem],
+};
+
+export interface GlobalGradingMatrixRow {
+  id: GradeSystemId;
+  system: string;
+  region: string;
+  scaleRange: string;
+  direction: 'Higher is better' | 'Lower is better';
+  exceptional: string; // First-Class / Summa
+  veryGood: string; // Upper Second / 2:1
+  good: string; // Lower Second / 2:2
+  pass: string; // Satisfactory / Pass
+  fail: string; // Non-passing
+  converterPath: string;
+  note: string;
+}
+
+export const GLOBAL_GRADING_MATRIX_ROWS: GlobalGradingMatrixRow[] = [
+  {
+    id: 'us-4',
+    system: 'US 4.0 GPA',
+    region: 'United States',
+    scaleRange: '0.0 – 4.0 (A+ to F)',
+    direction: 'Higher is better',
+    exceptional: '3.7 – 4.0 (A / A−)',
+    veryGood: '3.3 – 3.69 (B+)',
+    good: '2.7 – 3.29 (B / B−)',
+    pass: '1.0 – 2.69 (D to C+)',
+    fail: '0.0 (F · <60%)',
+    converterPath: '/gpa-converter/us-gpa-to-percentage',
+    note: 'Most graduate programmes set a 3.0 minimum; weighted AP/IB high-school GPAs are recalculated unweighted.',
+  },
+  {
+    id: 'india-10',
+    system: 'India 10-Point CGPA',
+    region: 'India',
+    scaleRange: '0.0 – 10.0',
+    direction: 'Higher is better',
+    exceptional: '8.5 – 10.0 (O / A+)',
+    veryGood: '7.5 – 8.49 (A · Distinction)',
+    good: '6.5 – 7.49 (B+ / First Class)',
+    pass: '4.0 – 6.49 (Pass / Second)',
+    fail: '< 4.0 (varies 4.0–5.0)',
+    converterPath: '/gpa-converter/india-cgpa-to-us-gpa',
+    note: 'Check transcript back page first: CBSE/AICTE uses ×9.5, while many engineering universities mandate ×10.',
+  },
+  {
+    id: 'percentage',
+    system: 'Percentage (%)',
+    region: 'India / Global',
+    scaleRange: '0 – 100%',
+    direction: 'Higher is better',
+    exceptional: '90 – 100% (US) / 75%+ (UK/IN)',
+    veryGood: '80 – 89% (US) / 65–74% (Intl)',
+    good: '70 – 79% (US) / 55–64% (Intl)',
+    pass: '40 – 69% (system-dependent)',
+    fail: '< 40% to < 60%',
+    converterPath: '/gpa-converter/percentage-to-us-4-0-gpa',
+    note: 'Cutoffs depend heavily on whether the originating system passes at 40% (UK/India), 50% (AU/CA), or 60% (US/CN).',
+  },
+  {
+    id: 'uk-honours',
+    system: 'UK Honours',
+    region: 'United Kingdom',
+    scaleRange: '1st, 2:1, 2:2, 3rd, Fail',
+    direction: 'Higher is better',
+    exceptional: '1st Class (70 – 100%)',
+    veryGood: '2:1 Upper Second (60 – 69%)',
+    good: '2:2 Lower Second (50 – 59%)',
+    pass: '3rd / Pass (35 – 49%)',
+    fail: '< 35% (Fail)',
+    converterPath: '/gpa-converter/uk-first-class-to-us-gpa',
+    note: 'UK marking rarely exceeds 80–85%, so a 2:1 (60–69%) is widely valued near US 3.3–3.7 GPA.',
+  },
+  {
+    id: 'german',
+    system: 'German Modified Bavarian',
+    region: 'Germany / Austria',
+    scaleRange: '1.0 (Best) – 5.0 (Fail)',
+    direction: 'Lower is better',
+    exceptional: '1.0 – 1.5 (Sehr Gut)',
+    veryGood: '1.6 – 2.5 (Gut)',
+    good: '2.6 – 3.5 (Befriedigend)',
+    pass: '3.6 – 4.0 (Ausreichend)',
+    fail: '4.1 – 5.0 (Nicht bestanden)',
+    converterPath: '/gpa-converter/percentage-to-german-grade',
+    note: 'Calculated as 1 + 3 × ((Nmax − Nd)/(Nmax − Nmin)); uni-assist typically truncates after 1 decimal.',
+  },
+  {
+    id: 'canada-4',
+    system: 'Canada GPA (4.0 / 4.33)',
+    region: 'Canada',
+    scaleRange: '0.0 – 4.0 or 4.33',
+    direction: 'Higher is better',
+    exceptional: '3.7 – 4.0 / 4.33 (A− to A+)',
+    veryGood: '3.3 – 3.69 (B+)',
+    good: '2.7 – 3.29 (B / B−)',
+    pass: '1.0 – 2.69 (D to C+)',
+    fail: '0.0 (F)',
+    converterPath: '/gpa-converter/canada-percentage-to-us-gpa',
+    note: 'UofT/McGill/Waterloo use 4.0; SFU/Dalhousie/York use 4.3–4.33. US schools cap A+ at 4.0.',
+  },
+  {
+    id: 'australia-7',
+    system: 'Australia 7-Point GPA',
+    region: 'Australia',
+    scaleRange: '0.0 – 7.0 (HD to F)',
+    direction: 'Higher is better',
+    exceptional: '7.0 · HD (85 – 100%)',
+    veryGood: '6.0 – 6.9 · D (75 – 84%)',
+    good: '5.0 – 5.9 · C (65 – 74%)',
+    pass: '4.0 – 4.9 · P (50 – 64%)',
+    fail: '0.0 – 3.9 · F (<50%)',
+    converterPath: '/gpa-converter/australia-7-point-to-us-4-0',
+    note: 'Pass begins at 4.0 rather than 1.0, so never divide linearly by 7 to estimate US 4.0 GPA.',
+  },
+  {
+    id: 'ects',
+    system: 'European ECTS',
+    region: 'EU / EEA (Bologna)',
+    scaleRange: 'A, B, C, D, E, FX, F',
+    direction: 'Higher is better',
+    exceptional: 'A (Top 10% of passers)',
+    veryGood: 'B (Next 25%)',
+    good: 'C (Next 30%)',
+    pass: 'D / E (Lowest 35% pass)',
+    fail: 'FX / F (Fail)',
+    converterPath: '/gpa-converter/ects-to-us-gpa',
+    note: 'Relative cohort ranking designed to accompany national university grades, never replace them.',
+  },
+  {
+    id: 'france-20',
+    system: 'France 20-Point Scale',
+    region: 'France',
+    scaleRange: '0 – 20',
+    direction: 'Higher is better',
+    exceptional: '16 – 20 (Très Bien)',
+    veryGood: '14 – 15.9 (Bien)',
+    good: '12 – 13.9 (Assez Bien)',
+    pass: '10 – 11.9 (Passable)',
+    fail: '0 – 9.9 (Ajourné)',
+    converterPath: '/gpa-converter/france-20-point-to-us-gpa',
+    note: '18–20/20 is exceptionally rare; 14–16/20 represents strong graduate-level academic standing.',
+  },
+  {
+    id: 'china-100',
+    system: 'China 100-Point Scale',
+    region: 'China',
+    scaleRange: '0 – 100 (or 0 – 4.0)',
+    direction: 'Higher is better',
+    exceptional: '90 – 100 (A · ~4.0)',
+    veryGood: '85 – 89 (B+/A− · ~3.7)',
+    good: '78 – 84 (B · ~3.0–3.3)',
+    pass: '60 – 77 (Pass · ~1.0–2.7)',
+    fail: '< 60 (Fail)',
+    converterPath: '/gpa-converter/china-100-point-to-us-gpa',
+    note: 'PKU, Tsinghua, and Fudan apply distinct internal 4.0 curves; 60 is the standard pass floor.',
+  },
+];
+
+

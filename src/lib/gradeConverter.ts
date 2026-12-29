@@ -600,3 +600,424 @@ export function getRecommendedGpaPairForCountry(countryIdOrSlug?: string): {
     description: 'Check your academic eligibility across 10 major international grading scales.',
   };
 }
+
+// --- Phase 3: Target GPA Planner & Admission Eligibility Checker ---
+
+export type TargetGpaScale =
+  | 'us-4'
+  | 'india-10'
+  | 'canada-4.33'
+  | 'australia-7'
+  | 'percentage'
+  | 'german';
+
+export type TargetFeasibility = 'achievable' | 'challenging' | 'impossible';
+
+export interface TargetGpaPlanInput {
+  scale: TargetGpaScale;
+  currentGpa: number;
+  completedCredits: number;
+  targetGpa: number;
+  upcomingCredits: number;
+}
+
+export interface TargetGpaPlanResult {
+  scale: TargetGpaScale;
+  scaleLabel: string;
+  scaleMax: number;
+  scaleMin: number;
+  inverted: boolean;
+  requiredGpa: number;
+  requiredDisplay: string;
+  feasibility: TargetFeasibility;
+  marginPercent: number;
+  tip: string;
+  summary: string;
+  isValid: boolean;
+  validationMessage?: string;
+}
+
+export const TARGET_GPA_SCALES: Record<
+  TargetGpaScale,
+  { label: string; shortUnit: string; min: number; max: number; step: number; inverted: boolean; defaultCurrent: number; defaultTarget: number }
+> = {
+  'us-4': {
+    label: 'US 4.0 GPA Scale',
+    shortUnit: '/ 4.0',
+    min: 0,
+    max: 4.0,
+    step: 0.01,
+    inverted: false,
+    defaultCurrent: 3.1,
+    defaultTarget: 3.25,
+  },
+  'india-10': {
+    label: 'India 10-Point CGPA',
+    shortUnit: '/ 10.0',
+    min: 0,
+    max: 10.0,
+    step: 0.01,
+    inverted: false,
+    defaultCurrent: 7.6,
+    defaultTarget: 8.2,
+  },
+  'canada-4.33': {
+    label: 'Canada 4.33 GPA Scale',
+    shortUnit: '/ 4.33',
+    min: 0,
+    max: 4.33,
+    step: 0.01,
+    inverted: false,
+    defaultCurrent: 3.2,
+    defaultTarget: 3.6,
+  },
+  'australia-7': {
+    label: 'Australia 7-Point GPA',
+    shortUnit: '/ 7.0',
+    min: 0,
+    max: 7.0,
+    step: 0.05,
+    inverted: false,
+    defaultCurrent: 5.2,
+    defaultTarget: 6.0,
+  },
+  percentage: {
+    label: 'Percentage (0–100%)',
+    shortUnit: '%',
+    min: 0,
+    max: 100,
+    step: 0.1,
+    inverted: false,
+    defaultCurrent: 72,
+    defaultTarget: 78,
+  },
+  german: {
+    label: 'German Scale (1.0 Best – 4.0 Pass)',
+    shortUnit: 'Note',
+    min: 1.0,
+    max: 5.0,
+    step: 0.1,
+    inverted: true,
+    defaultCurrent: 2.6,
+    defaultTarget: 2.1,
+  },
+};
+
+export function calculateTargetGpaPlan(input: TargetGpaPlanInput): TargetGpaPlanResult {
+  const meta = TARGET_GPA_SCALES[input.scale];
+  const current = Number(input.currentGpa);
+  const completed = Number(input.completedCredits);
+  const target = Number(input.targetGpa);
+  const upcoming = Number(input.upcomingCredits);
+
+  if (
+    !Number.isFinite(completed) ||
+    !Number.isFinite(upcoming) ||
+    completed < 0 ||
+    upcoming <= 0 ||
+    !Number.isFinite(current) ||
+    !Number.isFinite(target)
+  ) {
+    return {
+      scale: input.scale,
+      scaleLabel: meta.label,
+      scaleMax: meta.max,
+      scaleMin: meta.min,
+      inverted: meta.inverted,
+      requiredGpa: 0,
+      requiredDisplay: '—',
+      feasibility: 'achievable',
+      marginPercent: 0,
+      tip: 'Enter positive upcoming credits along with your current and target scores.',
+      summary: '',
+      isValid: false,
+      validationMessage: 'Upcoming credits must be greater than 0 and all values must be valid numbers.',
+    };
+  }
+
+  const totalCredits = completed + upcoming;
+  const rawRequired = (target * totalCredits - current * completed) / upcoming;
+  const decimals = input.scale === 'percentage' ? 1 : input.scale === 'german' ? 2 : 2;
+  const requiredGpa = round(rawRequired, decimals);
+  const formattedReq =
+    input.scale === 'percentage'
+      ? `${requiredGpa.toFixed(1)}%`
+      : input.scale === 'german'
+        ? `${requiredGpa.toFixed(2)} Note`
+        : `${requiredGpa.toFixed(2)} ${meta.shortUnit}`;
+
+  let feasibility: TargetFeasibility = 'achievable';
+  let tip = '';
+  let marginPercent = 0;
+
+  if (meta.inverted) {
+    // German scale: 1.0 is best, 4.0 is lowest pass, 5.0 is fail
+    marginPercent = clamp(((4.0 - requiredGpa) / 3.0) * 100, 0, 100);
+    if (requiredGpa < 1.0) {
+      feasibility = 'impossible';
+      const bestPossible = round((1.0 * upcoming + current * completed) / totalCredits, 2);
+      tip = `Even a perfect 1.0 across ${upcoming} credits only brings your average to ${bestPossible.toFixed(2)}. Add more graded credits/electives, highlight thesis strength, or target programmes with 2.5 cutoffs.`;
+    } else if (requiredGpa <= 1.6) {
+      feasibility = 'challenging';
+      tip = `Reaching ${formattedReq} demands Sehr Gut (1.0–1.5) performance across upcoming exams. Prioritize core weighted modules and thesis preparation to maximize your cumulative average.`;
+    } else if (requiredGpa >= current) {
+      feasibility = 'achievable';
+      tip = `Your current average (${current.toFixed(2)}) is already at or better than your target (${target.toFixed(2)}). Maintaining ${formattedReq} or better keeps you comfortably on track for German admissions.`;
+    } else {
+      feasibility = 'achievable';
+      tip = `A ${formattedReq} average across upcoming credits is realistic with consistent Gut performance. Remember that German Master’s portals truncate decimals after the first digit (e.g., 1.79 → 1.7).`;
+    }
+  } else {
+    const span = meta.max - meta.min || 1;
+    marginPercent = clamp(((requiredGpa - meta.min) / span) * 100, 0, 100);
+    const ratio = requiredGpa / meta.max;
+    const isAlreadyMet = target <= current && requiredGpa <= current;
+
+    if (requiredGpa > meta.max) {
+      feasibility = 'impossible';
+      const maxAchievable = round((meta.max * upcoming + current * completed) / totalCredits, decimals);
+      const maxDisplay =
+        input.scale === 'percentage' ? `${maxAchievable.toFixed(1)}%` : `${maxAchievable.toFixed(2)} ${meta.shortUnit}`;
+      tip = `Even earning a perfect ${meta.max} across ${upcoming} upcoming credits yields at most ${maxDisplay}. Consider adding extra graded credits, retaking low-grade courses, or strengthening GRE/GMAT & research experience.`;
+    } else if (ratio >= 0.91) {
+      feasibility = 'challenging';
+      tip = `Maintaining ${formattedReq} leaves very little room for dips. Balance heavy STEM courses with manageable electives, use office hours early, and focus on high-credit modules that move your GPA fastest.`;
+    } else if (isAlreadyMet) {
+      feasibility = 'achievable';
+      tip = `Your current score (${current.toFixed(input.scale === 'percentage' ? 1 : 2)}) already meets or exceeds ${target.toFixed(input.scale === 'percentage' ? 1 : 2)}. Averaging ${formattedReq} or higher preserves your target for scholarship and graduate applications.`;
+    } else {
+      feasibility = 'achievable';
+      tip = `Aiming for ${formattedReq} over ${upcoming} credits is realistically achievable. Focus on courses with the highest credit weight and keep an upward final-year trend—graduate admissions notice junior/senior improvement.`;
+    }
+  }
+
+  return {
+    scale: input.scale,
+    scaleLabel: meta.label,
+    scaleMax: meta.max,
+    scaleMin: meta.min,
+    inverted: meta.inverted,
+    requiredGpa,
+    requiredDisplay: formattedReq,
+    feasibility,
+    marginPercent: round(marginPercent, 1),
+    tip,
+    summary: `Target ${meta.label}: Current ${current} (${completed} credits) → Goal ${target} with ${upcoming} upcoming credits = Required ${formattedReq} (${feasibility}).`,
+    isValid: true,
+  };
+}
+
+export type AdmissionReadinessTier = 'top-tier' | 'selective' | 'moderate' | 'pathway';
+
+export interface DestinationEligibilityResult {
+  countryCode: 'US' | 'GB' | 'DE' | 'CA' | 'AU';
+  countryName: string;
+  tier: AdmissionReadinessTier;
+  tierLabel: string;
+  convertedBenchmark: string;
+  benchmarkRule: string;
+  countryPath: string;
+  pairConverterPath: string;
+  pairConverterLabel: string;
+}
+
+export function checkAdmissionEligibility(
+  fromSystem: GradeSystemId,
+  rawInput: string,
+  opts: ConversionOptions = {}
+): {
+  conversion: ConversionResult;
+  usGpaNum: number;
+  germanNum: number;
+  destinations: DestinationEligibilityResult[];
+} {
+  const conversion = convertGrade(fromSystem, 'us-4', rawInput, opts);
+  const pct = conversion.normalizedPercent;
+
+  // Apply realistic international graduate evaluation benchmarks for stricter-scale home systems
+  // (e.g. Indian 80.75% / 8.5 CGPA is typically assessed around 3.5–3.7 US GPA rather than domestic US B− 2.7).
+  const rawUsGpaNum = clamp(Number.parseFloat(conversion.equivalents.usGpa) || 0, 0, 4.0);
+  const usGpaNum =
+    fromSystem === 'india-10'
+      ? (() => {
+          const cgpa = clamp(Number.parseFloat(rawInput) || 0, 0, 10);
+          if (cgpa >= 9.0) return 3.85;
+          if (cgpa >= 8.5) return round(3.55 + ((cgpa - 8.5) / 0.5) * 0.3, 2);
+          if (cgpa >= 8.0) return round(3.35 + ((cgpa - 8.0) / 0.5) * 0.2, 2);
+          if (cgpa >= 7.5) return round(3.15 + ((cgpa - 7.5) / 0.5) * 0.2, 2);
+          if (cgpa >= 7.0) return round(2.95 + ((cgpa - 7.0) / 0.5) * 0.2, 2);
+          if (cgpa >= 6.5) return round(2.75 + ((cgpa - 6.5) / 0.5) * 0.2, 2);
+          if (cgpa >= 6.0) return round(2.4 + ((cgpa - 6.0) / 0.5) * 0.35, 2);
+          return round(clamp((cgpa / 6.0) * 2.3, 0, 2.3), 2);
+        })()
+      : fromSystem === 'percentage'
+        ? (() => {
+            if (pct >= 90) return 3.9;
+            if (pct >= 80) return round(3.4 + ((pct - 80) / 10) * 0.45, 2);
+            if (pct >= 70) return round(3.0 + ((pct - 70) / 10) * 0.4, 2);
+            if (pct >= 60) return round(2.6 + ((pct - 60) / 10) * 0.4, 2);
+            return rawUsGpaNum;
+          })()
+        : rawUsGpaNum;
+
+  // Compute direct Modified Bavarian estimate for Germany using appropriate scale defaults
+  const germanConv =
+    fromSystem === 'india-10'
+      ? convertGrade('india-10', 'german', rawInput, {
+          ...opts,
+          germanMax: 10,
+          germanMinPass: opts.germanMinPass && opts.germanMinPass <= 10 ? opts.germanMinPass : 4,
+        })
+      : fromSystem === 'china-100'
+        ? convertGrade('china-100', 'german', rawInput, {
+            ...opts,
+            germanMax: opts.chinaScale === '4.0' ? 4 : 100,
+            germanMinPass: opts.chinaScale === '4.0' ? 2 : 60,
+          })
+        : fromSystem === 'france-20'
+          ? convertGrade('france-20', 'german', rawInput, {
+              ...opts,
+              germanMax: 20,
+              germanMinPass: 10,
+            })
+          : fromSystem === 'us-4'
+            ? convertGrade('us-4', 'german', rawInput, {
+                ...opts,
+                germanMax: 4,
+                germanMinPass: 2,
+              })
+            : fromSystem === 'german'
+              ? convertGrade('german', 'german', rawInput, opts)
+              : convertGrade('percentage', 'german', String(pct), {
+                  ...opts,
+                  germanMax: 100,
+                  germanMinPass: 40,
+                });
+
+  const germanNum = clamp(Number.parseFloat(germanConv.equivalents.germanGrade) || 5.0, 1.0, 5.0);
+  const auRes = percentageToAustralia7(pct);
+  const ukRes = percentageToUkHonours(pct);
+
+  const tierFromUsGpa = (
+    gpa: number,
+    topCut: number,
+    selectiveCut: number,
+    moderateCut: number
+  ): { tier: AdmissionReadinessTier; label: string } => {
+    if (gpa >= topCut) return { tier: 'top-tier', label: 'Top-Tier' };
+    if (gpa >= selectiveCut) return { tier: 'selective', label: 'Selective' };
+    if (gpa >= moderateCut) return { tier: 'moderate', label: 'Moderate' };
+    return { tier: 'pathway', label: 'Foundation Pathway' };
+  };
+
+  const usTier = tierFromUsGpa(usGpaNum, 3.6, 3.2, 2.8);
+  const ukTier = tierFromUsGpa(usGpaNum, 3.6, 3.15, 2.7);
+  const caTier = tierFromUsGpa(usGpaNum, 3.55, 3.1, 2.75);
+  const auTier =
+    auRes.gpa7 >= 6.2
+      ? { tier: 'top-tier' as const, label: 'Top-Tier' }
+      : auRes.gpa7 >= 5.5
+        ? { tier: 'selective' as const, label: 'Selective' }
+        : auRes.gpa7 >= 4.7
+          ? { tier: 'moderate' as const, label: 'Moderate' }
+          : { tier: 'pathway' as const, label: 'Foundation Pathway' };
+
+  const deTier =
+    germanNum <= 1.7
+      ? { tier: 'top-tier' as const, label: 'Top-Tier' }
+      : germanNum <= 2.3
+        ? { tier: 'selective' as const, label: 'Selective' }
+        : germanNum <= 2.8
+          ? { tier: 'moderate' as const, label: 'Moderate' }
+          : { tier: 'pathway' as const, label: 'Foundation Pathway' };
+
+  const destinations: DestinationEligibilityResult[] = [
+    {
+      countryCode: 'US',
+      countryName: 'United States',
+      tier: usTier.tier,
+      tierLabel: usTier.label,
+      convertedBenchmark: `${usGpaNum.toFixed(2)} / 4.0 GPA est.`,
+      benchmarkRule: 'Most Master’s set ~3.0 min; Ivy/top STEM cohorts average 3.6–3.9.',
+      countryPath: '/countries/usa',
+      pairConverterPath:
+        fromSystem === 'india-10'
+          ? '/gpa-converter/india-cgpa-to-us-gpa'
+          : fromSystem === 'china-100'
+            ? '/gpa-converter/china-100-point-to-us-gpa'
+            : fromSystem === 'uk-honours'
+              ? '/gpa-converter/uk-first-class-to-us-gpa'
+              : fromSystem === 'france-20'
+                ? '/gpa-converter/france-20-point-to-us-gpa'
+                : '/gpa-converter/percentage-to-us-4-0-gpa',
+      pairConverterLabel: 'US 4.0 Converter',
+    },
+    {
+      countryCode: 'GB',
+      countryName: 'United Kingdom',
+      tier: ukTier.tier,
+      tierLabel: ukTier.label,
+      convertedBenchmark: ukRes.label,
+      benchmarkRule: 'Russell Group typically asks 2:1 eq. (~3.2+); Oxbridge/LSE seek 1st eq.',
+      countryPath: '/countries/united-kingdom',
+      pairConverterPath:
+        fromSystem === 'india-10'
+          ? '/gpa-converter/india-cgpa-to-uk-honours'
+          : fromSystem === 'us-4'
+            ? '/gpa-converter/us-gpa-to-uk-honours'
+            : '/gpa-converter/uk-2-1-to-us-gpa',
+      pairConverterLabel: 'UK Honours Converter',
+    },
+    {
+      countryCode: 'DE',
+      countryName: 'Germany',
+      tier: deTier.tier,
+      tierLabel: deTier.label,
+      convertedBenchmark: `${germanNum.toFixed(1)} German Note`,
+      benchmarkRule: '1.0 is best, 4.0 pass. Public Master’s often require ≤ 2.5; TU9 ≤ 1.7–2.0.',
+      countryPath: '/countries/germany',
+      pairConverterPath:
+        fromSystem === 'india-10'
+          ? '/gpa-converter/india-cgpa-to-german-grade'
+          : fromSystem === 'us-4'
+            ? '/gpa-converter/us-gpa-to-german-grade'
+            : fromSystem === 'china-100'
+              ? '/gpa-converter/china-100-point-to-german-grade'
+              : fromSystem === 'france-20'
+                ? '/gpa-converter/france-20-point-to-german-grade'
+                : '/gpa-converter/percentage-to-german-grade',
+      pairConverterLabel: 'German Bavarian Tool',
+    },
+    {
+      countryCode: 'CA',
+      countryName: 'Canada',
+      tier: caTier.tier,
+      tierLabel: caTier.label,
+      convertedBenchmark: `${usGpaNum.toFixed(2)} / 4.0 eq.`,
+      benchmarkRule: 'Most grad schools evaluate final 60 credits: 3.0 min; UofT/UBC ~3.5+.',
+      countryPath: '/countries/canada',
+      pairConverterPath:
+        fromSystem === 'us-4'
+          ? '/gpa-converter/us-gpa-to-canada-4-0'
+          : '/gpa-converter/india-cgpa-to-canada-4-0',
+      pairConverterLabel: 'Canada 4.0 Converter',
+    },
+    {
+      countryCode: 'AU',
+      countryName: 'Australia',
+      tier: auTier.tier,
+      tierLabel: auTier.label,
+      convertedBenchmark: `${auRes.gpa7.toFixed(1)} / 7.0 (${auRes.band.split(' ')[0]})`,
+      benchmarkRule: 'Go8 Master’s often seek 5.0–5.5/7.0 (Credit+); Distinction is 6.0+.',
+      countryPath: '/countries/australia',
+      pairConverterPath:
+        fromSystem === 'india-10'
+          ? '/gpa-converter/india-cgpa-to-australia-7-point'
+          : '/gpa-converter/australia-7-point-to-us-4-0',
+      pairConverterLabel: 'Australia 7-Pt Tool',
+    },
+  ];
+
+  return { conversion, usGpaNum, germanNum, destinations };
+}
+

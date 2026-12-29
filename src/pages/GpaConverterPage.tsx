@@ -6,15 +6,18 @@ import {
   Calculator,
   Check,
   Copy,
+  Globe2,
   Plus,
   Printer,
+  Table2,
+  Target,
   Trash2,
 } from 'lucide-react';
 import {
   getRelatedGpaPairs,
   GPA_DESTINATION_GROUPS,
   GPA_HUB_SEO,
-  GPA_PAIR_PAGES,
+  GPA_MATRIX_SEO,
   GPA_PAIRS_BY_SLUG,
   GRADE_SYSTEM_LIST,
   GRADE_SYSTEMS,
@@ -25,9 +28,13 @@ import {
   type IndiaFormulaPreset,
 } from '@/src/data/gradeSystems';
 import {
+  calculateTargetGpaPlan,
   calculateWeightedSemesterGpa,
+  checkAdmissionEligibility,
   convertGrade,
+  TARGET_GPA_SCALES,
   type SemesterCourseRow,
+  type TargetGpaScale,
 } from '@/src/lib/gradeConverter';
 import { getGpaUiStrings } from '@/src/lib/gpaI18n';
 import { Link, useRouter } from '@/src/lib/router';
@@ -38,7 +45,7 @@ import { AdSlot } from '@/src/components/AdSlot';
 
 const SITE_URL = 'https://www.studyabroadfinder.com';
 
-type ActiveTab = 'converter' | 'semester';
+type ActiveTab = 'converter' | 'semester' | 'planner' | 'eligibility';
 type SemesterSystem = 'us-4' | 'india-10' | 'percentage' | 'australia-7' | 'german';
 
 const DEFAULT_SEMESTER_ROWS: SemesterCourseRow[] = [
@@ -86,6 +93,18 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
   const [semSystem, setSemSystem] = useState<SemesterSystem>('us-4');
   const [rows, setRows] = useState<SemesterCourseRow[]>(DEFAULT_SEMESTER_ROWS);
 
+  // Target GPA Planner state
+  const [planScale, setPlanScale] = useState<TargetGpaScale>('us-4');
+  const [planCurrent, setPlanCurrent] = useState<string>('3.1');
+  const [planCompleted, setPlanCompleted] = useState<string>('60');
+  const [planTarget, setPlanTarget] = useState<string>('3.25');
+  const [planUpcoming, setPlanUpcoming] = useState<string>('30');
+
+  // Admission Eligibility Checker state
+  const [eligSystem, setEligSystem] = useState<GradeSystemId>(pair?.from ?? 'india-10');
+  const [eligScore, setEligScore] = useState<string>(pair?.defaultValue ?? '8.0');
+  const [eligIndiaPreset, setEligIndiaPreset] = useState<IndiaFormulaPreset>('cbse-9.5');
+
   useEffect(() => {
     const f = pair?.from ?? 'india-10';
     const t = pair?.to ?? 'us-4';
@@ -96,6 +115,8 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
     setIndiaPreset(pair?.defaultIndiaPreset ?? 'cbse-9.5');
     setGermanMax(bounds.max);
     setGermanMinPass(bounds.min);
+    setEligSystem(f);
+    setEligScore(pair?.defaultValue ?? '8.0');
     setActiveTab('converter');
   }, [pair]);
 
@@ -127,6 +148,28 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
   const semesterResult = useMemo(
     () => calculateWeightedSemesterGpa(rows, semSystem),
     [rows, semSystem]
+  );
+
+  const plannerResult = useMemo(
+    () =>
+      calculateTargetGpaPlan({
+        scale: planScale,
+        currentGpa: Number.parseFloat(planCurrent),
+        completedCredits: Number.parseFloat(planCompleted),
+        targetGpa: Number.parseFloat(planTarget),
+        upcomingCredits: Number.parseFloat(planUpcoming),
+      }),
+    [planScale, planCurrent, planCompleted, planTarget, planUpcoming]
+  );
+
+  const eligibilityResult = useMemo(
+    () =>
+      checkAdmissionEligibility(eligSystem, eligScore, {
+        indiaPreset: eligIndiaPreset,
+        canadaScale,
+        chinaScale,
+      }),
+    [eligSystem, eligScore, eligIndiaPreset, canadaScale, chinaScale]
   );
 
   const referenceTableRows = useMemo(() => {
@@ -254,6 +297,22 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
     }
   };
 
+  const handleCopyPlannerResult = async () => {
+    try {
+      await navigator.clipboard.writeText(`${plannerResult.summary} | StudyAbroadFinder.com/gpa-converter`);
+      showToast(ui.plannerCopiedToast);
+    } catch {
+      showToast(ui.copyFallbackToast);
+    }
+  };
+
+  const handlePlanScaleChange = (next: TargetGpaScale) => {
+    setPlanScale(next);
+    const meta = TARGET_GPA_SCALES[next];
+    setPlanCurrent(String(meta.defaultCurrent));
+    setPlanTarget(String(meta.defaultTarget));
+  };
+
   const handleAddRow = () => {
     const defaultGrade =
       semSystem === 'us-4'
@@ -364,7 +423,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
       <div
         role="tablist"
         aria-label="GPA calculator modes"
-        className="mt-7 flex items-center gap-6 border-b border-slate-200 overflow-x-auto print:hidden"
+        className="mt-7 flex items-center gap-5 sm:gap-6 border-b border-slate-200 overflow-x-auto print:hidden"
       >
         <button
           type="button"
@@ -391,6 +450,32 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
           }`}
         >
           {ui.tabSemester}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'planner'}
+          onClick={() => setActiveTab('planner')}
+          className={`pb-3 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
+            activeTab === 'planner'
+              ? 'border-blue-700 text-slate-950'
+              : 'border-transparent text-slate-600 hover:text-slate-950 hover:border-slate-300'
+          }`}
+        >
+          {ui.tabPlanner}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'eligibility'}
+          onClick={() => setActiveTab('eligibility')}
+          className={`pb-3 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
+            activeTab === 'eligibility'
+              ? 'border-blue-700 text-slate-950'
+              : 'border-transparent text-slate-600 hover:text-slate-950 hover:border-slate-300'
+          }`}
+        >
+          {ui.tabEligibility}
         </button>
       </div>
 
@@ -878,6 +963,307 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
         </section>
       )}
 
+      {/* Target GPA Planner Panel */}
+      {activeTab === 'planner' && (
+        <section className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-7 border border-slate-200 rounded-lg bg-white p-5 sm:p-6">
+            <div className="flex items-start gap-2.5 pb-4 border-b border-slate-200">
+              <Target className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <h2 className="font-display font-bold text-lg text-slate-950">
+                  {ui.plannerTitle}
+                </h2>
+                <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
+                  {ui.plannerSubtitle}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <label htmlFor="plan-scale" className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                {ui.plannerScaleLabel}
+              </label>
+              <select
+                id="plan-scale"
+                value={planScale}
+                onChange={(e) => handlePlanScaleChange(e.target.value as TargetGpaScale)}
+                className="w-full h-11 px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
+              >
+                {(Object.keys(TARGET_GPA_SCALES) as TargetGpaScale[]).map((id) => (
+                  <option key={id} value={id}>
+                    {TARGET_GPA_SCALES[id].label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label className="text-xs font-semibold text-slate-700">
+                {ui.plannerCurrentGpa} ({TARGET_GPA_SCALES[planScale].shortUnit})
+                <input
+                  type="number"
+                  min={TARGET_GPA_SCALES[planScale].min}
+                  max={TARGET_GPA_SCALES[planScale].max}
+                  step={TARGET_GPA_SCALES[planScale].step}
+                  value={planCurrent}
+                  onChange={(e) => setPlanCurrent(e.target.value)}
+                  className="mt-1 w-full h-11 px-3 rounded-lg border border-slate-300 font-mono text-base font-bold tabular-nums text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+              </label>
+              <label className="text-xs font-semibold text-slate-700">
+                {ui.plannerCompletedCredits}
+                <input
+                  type="number"
+                  min="0"
+                  max="400"
+                  step="1"
+                  value={planCompleted}
+                  onChange={(e) => setPlanCompleted(e.target.value)}
+                  className="mt-1 w-full h-11 px-3 rounded-lg border border-slate-300 font-mono text-base font-bold tabular-nums text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+              </label>
+              <label className="text-xs font-semibold text-slate-700">
+                {ui.plannerTargetGpa} ({TARGET_GPA_SCALES[planScale].shortUnit})
+                <input
+                  type="number"
+                  min={TARGET_GPA_SCALES[planScale].min}
+                  max={TARGET_GPA_SCALES[planScale].max}
+                  step={TARGET_GPA_SCALES[planScale].step}
+                  value={planTarget}
+                  onChange={(e) => setPlanTarget(e.target.value)}
+                  className="mt-1 w-full h-11 px-3 rounded-lg border border-slate-300 font-mono text-base font-bold tabular-nums text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+              </label>
+              <label className="text-xs font-semibold text-slate-700">
+                {ui.plannerUpcomingCredits}
+                <input
+                  type="number"
+                  min="1"
+                  max="250"
+                  step="1"
+                  value={planUpcoming}
+                  onChange={(e) => setPlanUpcoming(e.target.value)}
+                  className="mt-1 w-full h-11 px-3 rounded-lg border border-slate-300 font-mono text-base font-bold tabular-nums text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 border border-slate-200 rounded-lg bg-slate-950 text-white p-5 sm:p-6">
+            <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+              {ui.plannerRequiredLabel}
+            </p>
+            <p className="mt-2 font-display font-bold text-3xl sm:text-4xl tabular-nums text-white">
+              {plannerResult.requiredDisplay}
+            </p>
+
+            {plannerResult.isValid && (
+              <div className="mt-3">
+                <span
+                  className={`inline-flex items-center px-2.5 py-1 rounded text-xs font-mono font-semibold border ${
+                    plannerResult.feasibility === 'achievable'
+                      ? 'bg-emerald-950 border-emerald-500/60 text-emerald-300'
+                      : plannerResult.feasibility === 'challenging'
+                        ? 'bg-amber-950 border-amber-500/60 text-amber-300'
+                        : 'bg-rose-950 border-rose-500/60 text-rose-300'
+                  }`}
+                >
+                  {plannerResult.feasibility === 'achievable'
+                    ? ui.feasibilityAchievable
+                    : plannerResult.feasibility === 'challenging'
+                      ? ui.feasibilityChallenging
+                      : ui.feasibilityImpossible}
+                </span>
+              </div>
+            )}
+
+            <div className="mt-4 pt-4 border-t border-slate-800">
+              <p className="text-[11px] font-mono uppercase tracking-wide text-slate-400">
+                {ui.plannerTipLabel}
+              </p>
+              <p className="mt-1 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                {plannerResult.isValid ? plannerResult.tip : plannerResult.validationMessage}
+              </p>
+            </div>
+
+            {plannerResult.isValid && (
+              <div className="mt-5 flex flex-wrap gap-2.5 print:hidden">
+                <button
+                  type="button"
+                  onClick={handleCopyPlannerResult}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <Copy className="w-4 h-4" aria-hidden="true" />
+                  <span>{ui.copyResult}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-100 text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <Printer className="w-4 h-4" aria-hidden="true" />
+                  <span>{ui.printPdf}</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* Admission Eligibility Checker Panel */}
+      {activeTab === 'eligibility' && (
+        <section className="mt-6 border border-slate-200 rounded-lg bg-white p-5 sm:p-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-slate-200">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wide text-emerald-800">
+                <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>5 Major Destinations</span>
+              </p>
+              <h2 className="mt-1 font-display font-bold text-lg text-slate-950">
+                {ui.eligibilityTitle}
+              </h2>
+              <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
+                {ui.eligibilitySubtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-end gap-3 shrink-0">
+              <label className="text-xs font-semibold text-slate-700">
+                {ui.eligibilitySystemLabel}
+                <select
+                  value={eligSystem}
+                  onChange={(e) => {
+                    const next = e.target.value as GradeSystemId;
+                    setEligSystem(next);
+                    setEligScore(GRADE_SYSTEMS[next].defaultValue);
+                  }}
+                  className="mt-1 block h-10 px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900"
+                >
+                  {GRADE_SYSTEM_LIST.map((sys) => (
+                    <option key={sys.id} value={sys.id}>
+                      {sys.shortLabel}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="text-xs font-semibold text-slate-700">
+                {GRADE_SYSTEMS[eligSystem].unitLabel}
+                {GRADE_SYSTEMS[eligSystem].inputType === 'select' && GRADE_SYSTEMS[eligSystem].options ? (
+                  <select
+                    value={eligScore}
+                    onChange={(e) => setEligScore(e.target.value)}
+                    className="mt-1 block h-10 px-3 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-950"
+                  >
+                    {GRADE_SYSTEMS[eligSystem].options!.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    type="number"
+                    min={GRADE_SYSTEMS[eligSystem].min}
+                    max={GRADE_SYSTEMS[eligSystem].max}
+                    step={GRADE_SYSTEMS[eligSystem].step}
+                    value={eligScore}
+                    onChange={(e) => setEligScore(e.target.value)}
+                    className="mt-1 block w-28 h-10 px-3 rounded-lg border border-slate-300 font-mono text-sm font-bold tabular-nums text-slate-950"
+                  />
+                )}
+              </label>
+
+              {eligSystem === 'india-10' && (
+                <div className="flex items-center gap-1.5 pb-0.5">
+                  {(['cbse-9.5', 'univ-10'] as const).map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setEligIndiaPreset(preset)}
+                      className={`h-10 px-3 rounded-lg text-xs font-mono font-semibold border transition-colors ${
+                        eligIndiaPreset === preset
+                          ? 'bg-blue-700 border-blue-700 text-white'
+                          : 'bg-slate-50 border-slate-300 text-slate-700'
+                      }`}
+                    >
+                      {preset === 'cbse-9.5' ? '×9.5' : '×10'}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            {eligibilityResult.destinations.map((dest) => {
+              const tierBadgeClass =
+                dest.tier === 'top-tier'
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                  : dest.tier === 'selective'
+                    ? 'bg-blue-50 border-blue-300 text-blue-900'
+                    : dest.tier === 'moderate'
+                      ? 'bg-amber-50 border-amber-300 text-amber-900'
+                      : 'bg-slate-100 border-slate-300 text-slate-800';
+              const localizedTierLabel =
+                dest.tier === 'top-tier'
+                  ? ui.tierTop
+                  : dest.tier === 'selective'
+                    ? ui.tierSelective
+                    : dest.tier === 'moderate'
+                      ? ui.tierModerate
+                      : ui.tierPathway;
+
+              return (
+                <div
+                  key={dest.countryCode}
+                  className="border border-slate-200 rounded-lg p-4 bg-slate-50/40 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-display font-bold text-sm text-slate-950">
+                        {dest.countryName}
+                      </h3>
+                      <span className="font-mono text-[11px] font-semibold text-slate-500">
+                        {dest.countryCode}
+                      </span>
+                    </div>
+                    <span
+                      className={`mt-2.5 inline-block px-2 py-0.5 rounded border text-[11px] font-semibold ${tierBadgeClass}`}
+                    >
+                      {localizedTierLabel}
+                    </span>
+                    <p className="mt-2.5 font-mono text-xs font-bold text-slate-950">
+                      {dest.convertedBenchmark}
+                    </p>
+                    <p className="mt-1.5 text-[11px] text-slate-600 leading-relaxed">
+                      {dest.benchmarkRule}
+                    </p>
+                  </div>
+
+                  <div className="mt-3.5 pt-3 border-t border-slate-200 flex flex-col gap-1.5 text-[11px] font-semibold print:hidden">
+                    <Link to={dest.pairConverterPath} className="text-blue-700 hover:underline inline-flex items-center gap-1">
+                      <span>{dest.pairConverterLabel}</span>
+                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    </Link>
+                    <Link to={dest.countryPath} className="text-slate-600 hover:text-slate-950 hover:underline">
+                      {dest.countryName} Guide →
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <aside className="mt-5 border border-amber-200 bg-amber-50/60 rounded-md p-3.5 flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-xs text-amber-950 leading-relaxed">
+              <strong>{ui.eligibilityDisclaimerTitle}</strong> {ui.eligibilityDisclaimerBody}
+            </p>
+          </aside>
+        </section>
+      )}
+
       {/* Official Disclaimer */}
       <aside className="mt-6 border border-amber-200 bg-amber-50/70 rounded-lg p-4 flex items-start gap-3">
         <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
@@ -938,12 +1324,23 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
       {/* Contextual Related Conversions (Pair Pages) */}
       {pair && relatedPairs.length > 0 && (
         <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-blue-50/30 print:hidden">
-          <h2 className="font-display font-bold text-lg text-slate-950">
-            {ui.relatedConversionsTitle}
-          </h2>
-          <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
-            {ui.relatedConversionsSubtitle}
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 className="font-display font-bold text-lg text-slate-950">
+                {ui.relatedConversionsTitle}
+              </h2>
+              <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
+                {ui.relatedConversionsSubtitle}
+              </p>
+            </div>
+            <Link
+              to={GPA_MATRIX_SEO.path}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-800 hover:underline shrink-0"
+            >
+              <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{ui.widgetCompareMatrix}</span>
+            </Link>
+          </div>
           <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {relatedPairs.map((rel) => (
               <li key={rel.slug}>
@@ -964,6 +1361,30 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
         </section>
       )}
 
+      {/* Prominent 10-Scale Comparison Matrix Banner on Hub */}
+      {!pair && (
+        <aside className="mt-8 border border-blue-200 border-s-4 border-s-blue-700 rounded-lg bg-blue-50/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
+          <div className="flex items-start gap-3 min-w-0">
+            <Table2 className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <h2 className="font-display font-bold text-base text-slate-950">
+                {ui.matrixBannerTitle}
+              </h2>
+              <p className="mt-0.5 text-xs sm:text-sm text-slate-700">
+                {ui.matrixBannerSubtitle}
+              </p>
+            </div>
+          </div>
+          <Link
+            to={GPA_MATRIX_SEO.path}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors"
+          >
+            <span>{ui.matrixBannerCta}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </aside>
+      )}
+
       {/* Hub Destination Grid (All 24 Pair Pages Grouped by Target Destination) */}
       <section className="mt-8 border border-slate-200 rounded-lg p-5 sm:p-6 bg-white print:hidden">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-slate-200">
@@ -975,10 +1396,19 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
               {ui.hubByDestinationSubtitle}
             </p>
           </div>
-          <Link to="/tools" className="text-xs font-semibold text-blue-700 hover:underline inline-flex items-center gap-1 shrink-0">
-            <span>{ui.allCalculatorsLink}</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4 shrink-0">
+            <Link
+              to={GPA_MATRIX_SEO.path}
+              className="text-xs font-semibold text-blue-700 hover:underline inline-flex items-center gap-1"
+            >
+              <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{ui.matrixBannerCta}</span>
+            </Link>
+            <Link to="/tools" className="text-xs font-semibold text-slate-700 hover:text-blue-700 hover:underline inline-flex items-center gap-1">
+              <span>{ui.allCalculatorsLink}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">

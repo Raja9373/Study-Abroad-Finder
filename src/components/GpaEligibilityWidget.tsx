@@ -37,19 +37,27 @@ export function GpaEligibilityWidget({
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 shrink-0">
+      <div className="flex flex-col items-start sm:items-end gap-1.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            to={recommended.to}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors"
+          >
+            <span>{ui.widgetCta}</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
+          <Link
+            to="/gpa-converter"
+            className="text-xs font-semibold text-slate-700 hover:text-blue-700 hover:underline whitespace-nowrap"
+          >
+            {ui.widgetAllScales}
+          </Link>
+        </div>
         <Link
-          to={recommended.to}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors"
+          to="/gpa-converter/global-grading-scales-comparison"
+          className="text-xs font-medium text-blue-700 hover:text-blue-900 hover:underline whitespace-nowrap"
         >
-          <span>{ui.widgetCta}</span>
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-        </Link>
-        <Link
-          to="/gpa-converter"
-          className="text-xs font-semibold text-slate-700 hover:text-blue-700 hover:underline whitespace-nowrap"
-        >
-          {ui.widgetAllScales}
+          {ui.widgetCompareMatrix}
         </Link>
       </div>
     </aside>

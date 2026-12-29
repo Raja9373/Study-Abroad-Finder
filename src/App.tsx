@@ -25,6 +25,11 @@ const ToolsPage = lazy(() =>
 const GpaConverterPage = lazy(() =>
   import('@/src/pages/GpaConverterPage').then((m) => ({ default: m.GpaConverterPage }))
 );
+const GlobalGradingScalesPage = lazy(() =>
+  import('@/src/pages/GlobalGradingScalesPage').then((m) => ({
+    default: m.GlobalGradingScalesPage,
+  }))
+);
 const DataAuditPage = lazy(() =>
   import('@/src/pages/DataAuditPage').then((m) => ({ default: m.DataAuditPage }))
 );
@@ -190,6 +195,9 @@ function AppRoutes() {
   if (cleanPath === '/compare') return <ComparePage />;
   if (cleanPath === '/tools') return <ToolsPage />;
   if (cleanPath === '/gpa-converter') return <GpaConverterPage />;
+  if (cleanPath === '/gpa-converter/global-grading-scales-comparison') {
+    return <GlobalGradingScalesPage />;
+  }
   if (cleanPath.startsWith('/gpa-converter/')) {
     return <GpaConverterPage pairSlug={cleanPath.slice('/gpa-converter/'.length)} />;
   }
