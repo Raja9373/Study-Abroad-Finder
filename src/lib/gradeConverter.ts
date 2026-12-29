@@ -272,7 +272,14 @@ export function convertGrade(
       explicitUsGpa = round(val, 2);
       pct = letterMatch ? letterMatch.percentMidpoint : usGpaToPercentage(val);
       inputDisplay = letterMatch ? `${letterMatch.value} (${val.toFixed(1)})` : `${val.toFixed(2)} / 4.0`;
-      formulaUsed = 'US unweighted 4.0 letter-grade band mapping';
+      if (toSystem === 'german') {
+        const minUsPass = opts.germanMinPass && opts.germanMinPass <= 4 ? opts.germanMinPass : 2.0;
+        const maxUs = opts.germanMax && opts.germanMax <= 4.33 ? opts.germanMax : 4.0;
+        explicitGerman = computeModifiedBavarian(val, maxUs, minUsPass);
+        formulaUsed = `Modified Bavarian: 1 + 3 × ((${maxUs} − ${val.toFixed(2)}) / (${maxUs} − ${minUsPass}))`;
+      } else {
+        formulaUsed = 'US unweighted 4.0 letter-grade band mapping';
+      }
       break;
     }
     case 'india-10': {
@@ -351,7 +358,14 @@ export function convertGrade(
       explicitUsGpa = frRes.gpa;
       pct = frRes.pct;
       inputDisplay = `${round(s, 1)} / 20 (${frRes.mention})`;
-      formulaUsed = `French higher-education mention mapping (${frRes.mention})`;
+      if (toSystem === 'german') {
+        const maxFr = opts.germanMax && opts.germanMax <= 20 ? opts.germanMax : 20;
+        const minFr = opts.germanMinPass && opts.germanMinPass <= 20 ? opts.germanMinPass : 10;
+        explicitGerman = computeModifiedBavarian(s, maxFr, minFr);
+        formulaUsed = `Modified Bavarian: 1 + 3 × ((${maxFr} − ${round(s, 1)}) / (${maxFr} − ${minFr}))`;
+      } else {
+        formulaUsed = `French higher-education mention mapping (${frRes.mention})`;
+      }
       break;
     }
     case 'china-100': {
@@ -361,7 +375,14 @@ export function convertGrade(
       explicitUsGpa = chRes.usGpa;
       pct = chRes.pct;
       inputDisplay = chinaScale === '4.0' ? `${val.toFixed(2)} / 4.0` : `${round(val, 1)} / 100`;
-      formulaUsed = chinaScale === '4.0' ? 'China 4.0 scale parity' : 'China 100-point standard GPA bands (PKU/WES reference)';
+      if (toSystem === 'german') {
+        const maxCh = opts.germanMax ?? (chinaScale === '4.0' ? 4.0 : 100);
+        const minCh = opts.germanMinPass ?? (chinaScale === '4.0' ? 2.0 : 60);
+        explicitGerman = computeModifiedBavarian(val, maxCh, minCh);
+        formulaUsed = `Modified Bavarian: 1 + 3 × ((${maxCh} − ${round(val, 1)}) / (${maxCh} − ${minCh}))`;
+      } else {
+        formulaUsed = chinaScale === '4.0' ? 'China 4.0 scale parity' : 'China 100-point standard GPA bands (PKU/WES reference)';
+      }
       break;
     }
   }
@@ -529,25 +550,32 @@ export function getRecommendedGpaPairForCountry(countryIdOrSlug?: string): {
       description: 'Compare UK Honours classifications (1st, 2:1, 2:2) against US 4.0 and global scales.',
     };
   }
+  if (key === 'cn' || key === 'china') {
+    return {
+      to: '/gpa-converter/china-100-point-to-us-gpa',
+      label: 'China 100-Point to US 4.0 GPA Converter',
+      description: 'Translate Chinese university marks (60–100) into US 4.0 and German Bavarian equivalents.',
+    };
+  }
   if (key === 'au' || key === 'australia' || key === 'nz' || key === 'new-zealand') {
     return {
-      to: '/gpa-converter/australia-7-point-to-us-4-0',
-      label: 'Australia 7-Point GPA to US 4.0 Converter',
-      description: 'Translate HD/D/C/P scores on the 7-point scale into international 4.0 GPA equivalents.',
+      to: '/gpa-converter/india-cgpa-to-australia-7-point',
+      label: 'India CGPA to Australia 7-Point GPA Converter',
+      description: 'Translate 10-point CGPA and percentages into Australian HD/D/C/P 7-point equivalents.',
     };
   }
   if (key === 'ca' || key === 'canada') {
     return {
-      to: '/gpa-converter/canada-percentage-to-us-gpa',
-      label: 'Canada GPA (4.0 / 4.33) & Percentage Converter',
-      description: 'Check UofT, UBC, McGill, and SFU grade equivalents on standard 4.0 scales.',
+      to: '/gpa-converter/india-cgpa-to-canada-4-0',
+      label: 'India CGPA to Canada 4.0 / 4.33 Converter',
+      description: 'Check UofT, UBC, McGill, and SFU grade equivalents on standard Canadian scales.',
     };
   }
   if (key === 'fr' || key === 'france') {
     return {
-      to: '/gpa-converter/france-20-point-to-us-gpa',
-      label: 'France 20-Point Scale to US 4.0 GPA Converter',
-      description: 'Map Très Bien, Bien, and Assez Bien scores (/20) into international GPA.',
+      to: '/gpa-converter/france-20-point-to-german-grade',
+      label: 'France 20-Point to German Grade Converter',
+      description: 'Convert French /20 marks (Très Bien, Bien) to German Bavarian and US 4.0 scales.',
     };
   }
   if (

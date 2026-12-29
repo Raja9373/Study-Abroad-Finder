@@ -695,8 +695,504 @@ export const GPA_PAIR_PAGES: GpaPairPageMeta[] = [
       },
     ],
   },
+  // Phase 2 Expansion (+12 high-search conversion pairs = 24 total)
+  {
+    slug: 'india-cgpa-to-uk-honours',
+    path: '/gpa-converter/india-cgpa-to-uk-honours',
+    from: 'india-10',
+    to: 'uk-honours',
+    defaultValue: '8.0',
+    defaultIndiaPreset: 'cbse-9.5',
+    navLabel: 'India CGPA to UK Honours',
+    title: 'India CGPA to UK Honours Converter 2026: 1st, 2:1 & 2:2', // 55 chars
+    description:
+      'Convert India 10-point CGPA to UK Honours (First-Class, 2:1, 2:2, Third) for 2026 UK Master’s admissions. Includes CBSE ×9.5 & ×10 lookup tables.', // 146 chars
+    h1: 'India 10-Point CGPA to UK Honours Converter (2026)',
+    quickAnswer:
+      'UK universities generally map Indian 10-point CGPA via your official percentage rule (CBSE ×9.5 or university ×10). A 7.0–7.5+ CGPA often satisfies UK 2:1 (Upper Second) requirements for taught Master’s entry, while 8.0–8.5+ aligns with First-Class Honours benchmarks depending on university tier and section rules.',
+    tableSteps: ['9.5', '9.0', '8.5', '8.0', '7.5', '7.0', '6.5', '6.0'],
+    contextNote:
+      'UK Russell Group universities publish institution-specific Indian CGPA cutoffs (for instance, tier-1 IIT/NIT vs. state universities); always confirm on each university’s India entry-requirements page.',
+    faqs: [
+      {
+        question: 'What Indian CGPA equals a UK 2:1 Honours degree?',
+        answer:
+          'Across most UK Master’s admissions pages, a UK 2:1 equivalent from India falls between 60%–65% (roughly 6.5–7.5 CGPA on a 10-point scale), with more selective Russell Group courses asking for 7.0–7.5+.',
+      },
+      {
+        question: 'What Indian CGPA is considered equivalent to UK First-Class (1st)?',
+        answer:
+          'UK universities commonly benchmark a First-Class Honours equivalent from India around 70%–75%+ (approximately 7.5–8.5+ CGPA depending on whether your university uses ×9.5 or ×10).',
+      },
+      {
+        question: 'Do UK universities accept a 3-year Indian Bachelor’s degree?',
+        answer:
+          'Many UK universities accept 3-year Bachelor’s degrees (B.A., B.Sc., B.Com., BCA) from accredited Indian institutions for taught Master’s entry when GPA/percentage thresholds are met.',
+      },
+    ],
+  },
+  {
+    slug: 'india-cgpa-to-canada-4-0',
+    path: '/gpa-converter/india-cgpa-to-canada-4-0',
+    from: 'india-10',
+    to: 'canada-4',
+    defaultValue: '8.0',
+    defaultIndiaPreset: 'cbse-9.5',
+    navLabel: 'India CGPA to Canada 4.0',
+    title: 'India CGPA to Canada 4.0 GPA Converter (2026 Table)', // 52 chars
+    description:
+      'Convert India 10-point CGPA to Canada 4.0 / 4.33 GPA instantly for 2026 Master’s & PGWP programmes. Includes CBSE ×9.5, ×10 & university cutoff guide.', // 148 chars
+    h1: 'India 10-Point CGPA to Canada 4.0 GPA Converter (2026)',
+    quickAnswer:
+      'Canadian graduate schools convert Indian 10-point CGPA by translating your transcript percentage (using ×9.5 or your university’s official multiplier) into a 4.0 or 4.33 scale. Most research Master’s require at least a B average (3.0/4.0, roughly 7.0–7.5 CGPA), while UofT, UBC, and Waterloo often expect 8.0+.',
+    tableSteps: ['9.5', '9.0', '8.5', '8.0', '7.5', '7.0', '6.5', '6.0'],
+    contextNote:
+      'Many Canadian universities evaluate strictly the final two years (last 60 credits) of your Indian undergraduate degree rather than only the cumulative 4-year CGPA.',
+    faqs: [
+      {
+        question: 'Is 7.5 CGPA enough for a Master’s degree in Canada?',
+        answer:
+          'A 7.5 CGPA typically clears the minimum B (3.0/4.0) threshold at many Canadian universities and colleges, though top competitive CS/Data Science programmes often favour 8.0–8.5+ CGPA.',
+      },
+      {
+        question: 'Do Canadian universities require WES evaluation from India?',
+        answer:
+          'Some Canadian universities accept sealed official transcripts directly, while others (and Express Entry immigration later) require a WES Canada ECA/course-by-course evaluation.',
+      },
+      {
+        question: 'Does Canada use a 4.0 or 4.33 GPA scale?',
+        answer:
+          'Both exist! UofT, McGill, and Waterloo use a 4.0 scale, whereas SFU, Dalhousie, and York use 4.3/4.33 scales. Toggle the Canada Scale selector above to match your target university.',
+      },
+    ],
+  },
+  {
+    slug: 'india-cgpa-to-australia-7-point',
+    path: '/gpa-converter/india-cgpa-to-australia-7-point',
+    from: 'india-10',
+    to: 'australia-7',
+    defaultValue: '7.5',
+    defaultIndiaPreset: 'cbse-9.5',
+    navLabel: 'India CGPA to Australia 7-Pt',
+    title: 'India CGPA to Australia 7-Point GPA Converter (2026)', // 52 chars
+    description:
+      'Convert India 10-point CGPA to Australia 7-point GPA (HD 7, D 6, C 5, P 4) for Group of Eight & Australian Master’s entry in 2026. Free lookup table.', // 149 chars
+    h1: 'India 10-Point CGPA to Australia 7-Point GPA Converter',
+    quickAnswer:
+      'Australian universities map Indian 10-point CGPA to the 7-point GPA scale (HD 7, D 6, C 5, P 4) using official percentage rules and institutional section tiers. Typically, 7.0–7.5 CGPA aligns near Credit (5.0 · 65–74%), while 8.0+ CGPA tracks toward Distinction (6.0 · 75–84%) or High Distinction.',
+    tableSteps: ['9.5', '9.0', '8.5', '8.0', '7.5', '7.0', '6.5', '6.0'],
+    contextNote:
+      'Australia’s Group of Eight (Go8) universities apply different minimum percentage cutoffs for Section 1, 2, and 3 Indian universities—always verify the exact country entry guideline on each university’s website.',
+    faqs: [
+      {
+        question: 'What is 7.5 CGPA in Australia’s 7-point GPA scale?',
+        answer:
+          'At ×9.5 (71.25%), 7.5 CGPA sits in the Credit band (~5.0–5.6 / 7.0), while under a ×10 rule (75%) it reaches Distinction (6.0 / 7.0), meeting most Australian Master’s admission cutoffs.',
+      },
+      {
+        question: 'What GPA on the 7-point scale do Go8 Australian universities require?',
+        answer:
+          'Go8 Master’s programmes commonly require 5.0–5.5 / 7.0 (roughly 65–70%+ or 6.5–7.5+ Indian CGPA depending on the awarding university’s tier and academic discipline).',
+      },
+      {
+        question: 'Does a 1-year backlog history affect Australian GPA conversion?',
+        answer:
+          'Backlogs do not change the mathematical formula itself, but some Australian universities count maximum backlog limits during admissions screening—verify institutional backlog policies separately.',
+      },
+    ],
+  },
+  {
+    slug: 'us-gpa-to-german-grade',
+    path: '/gpa-converter/us-gpa-to-german-grade',
+    from: 'us-4',
+    to: 'german',
+    defaultValue: '3.5',
+    navLabel: 'US 4.0 GPA to German Grade',
+    title: 'US 4.0 GPA to German Grade Converter (Bavarian 2026)', // 53 chars
+    description:
+      'Convert US 4.0 GPA to the German 1.0–5.0 grading scale using the Modified Bavarian Formula. Customize pass threshold (1.0 or 2.0) with 2026 lookup table.', // 154 chars
+    h1: 'US 4.0 GPA to German Grade Converter (Bavarian Formula)',
+    quickAnswer:
+      'Using the Modified Bavarian Formula with a 4.0 US maximum and 2.0 minimum degree-passing GPA, a 3.5 US GPA converts to roughly 1.7 (Gut/Sehr Gut), while 3.0 converts to 2.5 (Gut) and 4.0 equals 1.0. Adjust the minimum passing threshold above to match your US university’s graduation rule.',
+    tableSteps: ['4.0', '3.7', '3.5', '3.3', '3.0', '2.7', '2.3', '2.0'],
+    contextNote:
+      'Some German universities use 1.0 (D) and others use 2.0 (C) as the minimum US passing GPA in the Bavarian denominator—that single choice materially shifts your converted German Note.',
+    faqs: [
+      {
+        question: 'What is a 3.0 US GPA on the German grading scale?',
+        answer:
+          'With a 2.0 minimum graduation pass threshold on a 4.0 scale, 3.0 converts to 2.5 (Gut). With a 1.0 course-level pass threshold, 3.0 converts to 2.0 (Gut). Confirm which baseline your German university uses.',
+      },
+      {
+        question: 'Is a 3.5 US GPA competitive for German public Master’s degrees?',
+        answer:
+          'Yes. Converting to approximately 1.5–1.7 on the German scale, a 3.5 US GPA comfortably clears standard 2.0–2.5 Master’s admission cutoffs across public German universities and TU9 institutes.',
+      },
+      {
+        question: 'Do US applicants need APS certification for Germany?',
+        answer:
+          'No. APS certificate verification applies only to degrees from China, India, and Vietnam. US degree holders generally apply directly or via uni-assist with official transcripts.',
+      },
+    ],
+  },
+  {
+    slug: 'us-gpa-to-uk-honours',
+    path: '/gpa-converter/us-gpa-to-uk-honours',
+    from: 'us-4',
+    to: 'uk-honours',
+    defaultValue: '3.5',
+    navLabel: 'US 4.0 GPA to UK Honours',
+    title: 'US 4.0 GPA to UK Honours Converter 2026: 1st, 2:1 & 2:2', // 55 chars
+    description:
+      'Convert US 4.0 GPA to UK Honours classifications (First-Class, 2:1, 2:2) for 2026 UK postgraduate applications. Free table for Oxford, UCL & Edinburgh.', // 150 chars
+    h1: 'US 4.0 GPA to UK Honours Classification Converter (2026)',
+    quickAnswer:
+      'UK postgraduate admissions offices generally equate a US 3.7–4.0 GPA to a UK First-Class Honours (1st), a 3.3–3.6 GPA to an Upper Second-Class (2:1), and a 2.7–3.2 GPA to a Lower Second-Class (2:2). Top UK programmes (such as Oxbridge or LSE) often request 3.5–3.7+ GPA for direct entry.',
+    tableSteps: ['4.0', '3.7', '3.5', '3.3', '3.0', '2.7', '2.3', '2.0'],
+    contextNote:
+      'UK admissions teams also weigh upper-division major coursework, GRE/GMAT scores (for economics and finance), and academic references alongside cumulative US GPA.',
+    faqs: [
+      {
+        question: 'What US GPA equals a UK 2:1 for Master’s entry?',
+        answer:
+          'Most UK universities list 3.0–3.3 on a 4.0 US scale as their 2:1 equivalent, while highly competitive programmes at Oxford, Cambridge, LSE, or Imperial typically look for 3.5–3.7+.',
+      },
+      {
+        question: 'What US GPA equals a UK First-Class Honours (1st)?',
+        answer:
+          'A cumulative US GPA of 3.7 or higher (especially 3.7–4.0 in major-related upper-level courses) is widely treated as equivalent to a UK First-Class Honours degree.',
+      },
+      {
+        question: 'Can US students apply to UK Master’s with a 2.8 GPA?',
+        answer:
+          'Yes—many UK universities accept 2:2 equivalents (~2.7–3.0 GPA) on selected MSc/MA tracks or offer pre-Master’s pathways, especially when supported by relevant professional experience.',
+      },
+    ],
+  },
+  {
+    slug: 'us-gpa-to-canada-4-0',
+    path: '/gpa-converter/us-gpa-to-canada-4-0',
+    from: 'us-4',
+    to: 'canada-4',
+    defaultValue: '3.5',
+    navLabel: 'US 4.0 GPA to Canada 4.0',
+    title: 'US 4.0 GPA to Canada 4.0 / 4.33 Converter (2026 Table)', // 54 chars
+    description:
+      'Convert US 4.0 GPA to Canadian 4.0 and 4.33 university scales instantly for 2026 graduate applications. Includes UofT, UBC, McGill & SFU reference guide.', // 151 chars
+    h1: 'US 4.0 GPA to Canada GPA (4.0 / 4.33) Converter (2026)',
+    quickAnswer:
+      'A US 4.0 GPA maps 1:1 to standard Canadian 4.0 university scales (such as UofT, McGill, and Waterloo) from 0.0 to 4.0. If your target Canadian university uses a 4.3 or 4.33 scale (like SFU or Dalhousie), toggle the Canada Scale setting above—your A+ ceiling may adjust accordingly.',
+    tableSteps: ['4.0', '3.7', '3.5', '3.3', '3.0', '2.7', '2.3', '2.0'],
+    contextNote:
+      'Most Canadian graduate faculties calculate admission GPA primarily across the final 60 semester credits (junior and senior years) rather than freshman courses.',
+    faqs: [
+      {
+        question: 'Do US students need to convert a 4.0 GPA when applying to Canada?',
+        answer:
+          'Usually no for 4.0-scale Canadian universities, since both use an unweighted 4.0 ceiling. Only self-report conversions when a Canadian portal specifically requests a 4.33 or percentage equivalent.',
+      },
+      {
+        question: 'What US GPA is required for top Canadian graduate schools?',
+        answer:
+          'Minimum admission standards usually start at 3.0/4.0 (B) in the final two years, while competitive cohorts at UofT, UBC, McGill, and Waterloo typically range from 3.5 to 3.8+.',
+      },
+      {
+        question: 'How does an A+ on a US transcript convert on a 4.33 Canadian scale?',
+        answer:
+          'At Canadian schools using 4.33, an A+ carries 4.33 grade points, whereas unweighted US scales cap A+ at 4.0. Official admissions offices recalculate strictly from your letter grades.',
+      },
+    ],
+  },
+  {
+    slug: 'german-grade-to-us-gpa',
+    path: '/gpa-converter/german-grade-to-us-gpa',
+    from: 'german',
+    to: 'us-4',
+    defaultValue: '1.7',
+    navLabel: 'German Grade to US 4.0 GPA',
+    title: 'German Grade to US 4.0 GPA Converter (2026 Scale Table)', // 55 chars
+    description:
+      'Convert German university grades (1.0–5.0 Note) to US 4.0 GPA instantly. Includes Sehr Gut, Gut & Befriedigend lookup table for 2026 US applications.', // 150 chars
+    h1: 'German Grade (1.0–5.0) to US 4.0 GPA Converter (2026)',
+    quickAnswer:
+      'Because Germany uses an inverted scale (1.0 best, 4.0 minimum pass), a German 1.0–1.5 (Sehr Gut) converts near 3.7–4.0 on the US 4.0 GPA scale, 1.6–2.5 (Gut) maps around 3.0–3.7, and 2.6–3.5 (Befriedigend) aligns near 2.0–3.0. Scores above 4.0 represent non-passing grades (0.0 GPA).',
+    tableSteps: ['1.0', '1.3', '1.7', '2.0', '2.3', '2.7', '3.0', '3.7'],
+    contextNote:
+      'German grade distributions rarely award 1.0 uniformly; US graduate schools recognize that a 1.7–2.0 (Gut) represents strong upper-tier academic standing.',
+    faqs: [
+      {
+        question: 'What is a 2.0 German grade in US 4.0 GPA?',
+        answer:
+          'A German 2.0 ("Gut") generally maps to approximately 3.3 on the US 4.0 GPA scale (B+ average), satisfying most US graduate school 3.0 minimum requirements comfortably.',
+      },
+      {
+        question: 'What is a 1.3 German grade on the US 4.0 scale?',
+        answer:
+          'A 1.3 ("Sehr Gut") represents outstanding German academic performance and is typically evaluated around 3.8–4.0 (A / A−) by US graduate admissions offices and WES.',
+      },
+      {
+        question: 'Why does a higher German number mean a lower US GPA?',
+        answer:
+          'Germany’s grading scale runs inversely: 1.0 is the highest possible score ("Sehr Gut"), 4.0 is the lowest passing grade ("Ausreichend"), and 5.0 means fail.',
+      },
+    ],
+  },
+  {
+    slug: 'german-grade-to-percentage',
+    path: '/gpa-converter/german-grade-to-percentage',
+    from: 'german',
+    to: 'percentage',
+    defaultValue: '1.7',
+    navLabel: 'German Grade to Percentage',
+    title: 'German Grade to Percentage Converter (Inverse Bavarian)', // 55 chars
+    description:
+      'Convert German 1.0–5.0 grades back to percentage (0–100%) using the Inverse Modified Bavarian Formula. Customize Nmax & Nmin with 2026 lookup table.', // 149 chars
+    h1: 'German Grade (1.0–5.0) to Percentage Converter (2026)',
+    quickAnswer:
+      'Using the Inverse Modified Bavarian Formula with 100% max and 40% min passing marks, a German 1.0 equals 100%, 1.5 equals 90%, 2.0 equals 80%, 2.5 equals 70%, 3.0 equals 60%, and 4.0 equals 40%. Adjust your home university’s passing threshold above to refine the exact percentage equivalent.',
+    tableSteps: ['1.0', '1.3', '1.7', '2.0', '2.3', '2.7', '3.0', '3.7'],
+    contextNote:
+      'Use this inverse calculation when submitting a German degree to scholarship portals, employers, or universities outside Europe that require a 0–100 percentage estimate.',
+    faqs: [
+      {
+        question: 'What percentage is a German 1.7 grade?',
+        answer:
+          'With a 100% maximum and 40% passing baseline, a German 1.7 converts to roughly 86%. With a 50% passing baseline, 1.7 converts closer to 88.3%.',
+      },
+      {
+        question: 'What is a German 2.5 in percentage?',
+        answer:
+          'Using the 40% passing baseline, a German 2.5 ("Gut") sits right at 70%. Using a 50% passing baseline, it corresponds to 75%.',
+      },
+      {
+        question: 'Should I submit my original German 1.0–4.0 grade alongside percentage?',
+        answer:
+          'Yes. Always enter or attach your official German transcript grade (e.g., 1.7 gut) and explain that 1.0 is the highest score and 4.0 is the passing floor.',
+      },
+    ],
+  },
+  {
+    slug: 'china-100-point-to-us-gpa',
+    path: '/gpa-converter/china-100-point-to-us-gpa',
+    from: 'china-100',
+    to: 'us-4',
+    defaultValue: '85',
+    navLabel: 'China 100-Pt to US 4.0 GPA',
+    title: 'China 100-Point Grade to US 4.0 GPA Converter (2026)', // 53 chars
+    description:
+      'Convert Chinese university 100-point marks (60–100) to US 4.0 GPA accurately for 2026 Master’s & PhD admissions. Includes PKU/WES reference lookup table.', // 151 chars
+    h1: 'China 100-Point Scale to US 4.0 GPA Converter (2026)',
+    quickAnswer:
+      'On standard Chinese-to-US university mappings, a 90–100 score equals 4.0 (A), 85–89 equals 3.7 (A−/B+), 82–84 equals 3.3 (B+), 78–81 equals 3.0 (B), and 60 is the minimum pass (1.0). Because PKU, Tsinghua, and Fudan apply distinct internal formulas, always check your official transcript scale.',
+    tableSteps: ['95', '90', '85', '80', '75', '70', '65', '60'],
+    contextNote:
+      'You can toggle the China Scale selector above between 100-Point and 4.0 GPA modes. US graduate schools generally evaluate Chinese 85%+ averages as strongly competitive.',
+    faqs: [
+      {
+        question: 'What is 85/100 in China on the US 4.0 GPA scale?',
+        answer:
+          'An 85/100 average from an accredited Chinese university commonly maps near 3.5–3.7 on the US 4.0 scale under standard WES and US graduate admissions benchmarks.',
+      },
+      {
+        question: 'Do Chinese universities use the exact same 4.0 conversion formula?',
+        answer:
+          'No. Peking University (PKU), Tsinghua, Fudan, and Shanghai Jiao Tong each publish distinct GPA curves. US admissions offices recalculate directly from your 100-point course marks.',
+      },
+      {
+        question: 'What minimum score from China meets a US 3.0 GPA cutoff?',
+        answer:
+          'Generally, a weighted average of roughly 78–80 / 100 (B average) clears a US 3.0 minimum threshold, though competitive STEM and MBA cohorts typically average 85–90+.',
+      },
+    ],
+  },
+  {
+    slug: 'china-100-point-to-german-grade',
+    path: '/gpa-converter/china-100-point-to-german-grade',
+    from: 'china-100',
+    to: 'german',
+    defaultValue: '85',
+    navLabel: 'China 100-Pt to German Grade',
+    title: 'China 100-Point to German Grade Calculator (2026 Table)', // 55 chars
+    description:
+      'Convert China 100-point university grades to the German 1.0–5.0 scale using the Modified Bavarian Formula (Nmax=100, Nmin=60). Includes APS reminders.', // 149 chars
+    h1: 'China 100-Point to German Grade Converter (Bavarian Formula)',
+    quickAnswer:
+      'With China’s standard 100-point maximum and 60-point minimum pass, the Modified Bavarian Formula gives: Grade = 1 + 3 × ((100 − Score) / 40). Accordingly, 90/100 equals 1.7 (truncated), 85/100 equals 2.1 (Gut), and 80/100 equals 2.5 (Gut)—widely competitive for German public Master’s entry.',
+    tableSteps: ['95', '90', '85', '80', '75', '70', '65', '60'],
+    contextNote:
+      'Set Minimum Passing Score (Nmin) to 60 for standard Chinese undergraduate transcripts. Applicants holding Chinese degrees must also complete APS Beijing verification before applying to German universities.',
+    faqs: [
+      {
+        question: 'What is 85/100 in China on the German grading scale?',
+        answer:
+          'Using Nmax = 100 and Nmin = 60 in the Modified Bavarian Formula, 85/100 gives 1 + 3 × (15 / 40) = 2.125, which uni-assist typically truncates to 2.1 (Gut).',
+      },
+      {
+        question: 'What Chinese score corresponds to a German 2.5 cutoff?',
+        answer:
+          'An average of 80/100 produces exactly 2.5 on the German scale (1 + 3 × 20/40 = 2.5), meeting the baseline cutoff of many public German Master’s programmes.',
+      },
+      {
+        question: 'Do Chinese applicants need APS before applying to Germany?',
+        answer:
+          'Yes. Chinese degree holders generally need an APS certificate issued by the Akademische Prüfstelle (aps.org.cn) in addition to official transcripts and language proofs.',
+      },
+    ],
+  },
+  {
+    slug: 'uk-first-class-to-german-grade',
+    path: '/gpa-converter/uk-first-class-to-german-grade',
+    from: 'uk-honours',
+    to: 'german',
+    defaultValue: '1st',
+    navLabel: 'UK First-Class to German Grade',
+    title: 'UK First-Class Honours to German Grade Converter (2026)', // 55 chars
+    description:
+      'Convert UK First-Class (1st), 2:1 & 2:2 Honours to the German 1.0–5.0 grading scale for 2026 Master’s applications in Germany. Free Bavarian table.', // 148 chars
+    h1: 'UK First-Class Honours (1st) to German Grade Converter',
+    quickAnswer:
+      'German universities evaluate UK Honours classifications using the Modified Bavarian Formula against the UK marking scale (typically 40% minimum pass, max often benchmarked at 70%–100% by university policy). A First-Class Honours (70%+) commonly maps around 1.0–1.5 (Sehr Gut), while a 2:1 maps near 1.7–2.3.',
+    tableSteps: ['1st', '2:1', '2:2', '3rd', 'Pass'],
+    contextNote:
+      'Because UK grading rarely reaches 100%, many German admissions offices cap Nmax at 75%–85% (rather than 100%) so British First-Class degrees convert fairly.',
+    faqs: [
+      {
+        question: 'What is a UK First-Class (70%+) on the German grading scale?',
+        answer:
+          'When German universities apply the realistic UK upper-band ceiling, a First-Class Honours (70%+) commonly converts to 1.0–1.5 (Sehr Gut)—eligible for top TU9 and Excellence universities.',
+      },
+      {
+        question: 'Does a UK 2:1 meet German Master’s 2.5 grade requirements?',
+        answer:
+          'Yes. A UK Upper Second-Class (2:1, 60–69%) generally maps around 1.7–2.3 on the German scale, comfortably clearing typical 2.5 Master’s admission cutoffs.',
+      },
+      {
+        question: 'Why do German universities adjust Nmax for UK degrees?',
+        answer:
+          'Under UK university conventions, 70% already represents First-Class excellence and marks above 85% are exceptional—so setting Nmax = 100 can unfairly distort UK graduates’ converted notes.',
+      },
+    ],
+  },
+  {
+    slug: 'france-20-point-to-german-grade',
+    path: '/gpa-converter/france-20-point-to-german-grade',
+    from: 'france-20',
+    to: 'german',
+    defaultValue: '15',
+    navLabel: 'France 20-Pt to German Grade',
+    title: 'France 20-Point to German Grade Converter (2026 Table)', // 54 chars
+    description:
+      'Convert France 20-point grades (0–20) to the German 1.0–5.0 scale via the Modified Bavarian Formula (Nmax=20, Nmin=10). Includes Très Bien & Bien guide.', // 152 chars
+    h1: 'France 20-Point Scale to German Grade Converter (2026)',
+    quickAnswer:
+      'Applying the Modified Bavarian Formula to France’s 20-point scale (Nmax = 20, Nmin = 10): Grade = 1 + 3 × ((20 − Note) / 10). Thus, 16/20 (Très Bien) converts to 2.2 (Gut), 15/20 to 2.5 (Gut), and 14/20 (Bien) to 2.8—though some universities adjust Nmax to 16–18 for realistic French grading.',
+    tableSteps: ['18', '16', '15', '14', '13', '12', '11', '10'],
+    contextNote:
+      'Tip: Because French universities rarely award 19–20/20, enter a custom Nmax (e.g., 16 or 18) if your target German university uses a documented realistic-maximum conversion table.',
+    faqs: [
+      {
+        question: 'What is 14/20 (Bien) on the German grading scale?',
+        answer:
+          'Using the strict mathematical scale (Nmax = 20, Nmin = 10), 14/20 gives 2.8 (Befriedigend). If the German institution caps the practical French max at 16–18, 14/20 converts closer to 1.7–2.2 (Gut).',
+      },
+      {
+        question: 'What French grade equals a German 2.5?',
+        answer:
+          'Under Nmax = 20 and Nmin = 10, a 15/20 average produces exactly 2.5 (Gut). Under a realistic Nmax = 18 table, roughly 14/20 already achieves 2.5.',
+      },
+      {
+        question: 'Are French Licence/Master ECTS credits automatically recognized in Germany?',
+        answer:
+          'Both France and Germany operate inside the Bologna Process (ECTS), so credit transfer and degree recognition are streamlined—though subject-specific credit prerequisites still apply.',
+      },
+    ],
+  },
 ];
 
 export const GPA_PAIRS_BY_SLUG: Record<string, GpaPairPageMeta> = Object.fromEntries(
   GPA_PAIR_PAGES.map((p) => [p.slug, p])
 );
+
+export const GPA_DESTINATION_GROUPS: Array<{
+  heading: string;
+  subtitle: string;
+  slugs: string[];
+}> = [
+  {
+    heading: 'United States (US 4.0 GPA)',
+    subtitle: 'Convert international CGPA, percentages, UK Honours, ECTS, and national marks to US 4.0.',
+    slugs: [
+      'india-cgpa-to-us-gpa',
+      'percentage-to-us-4-0-gpa',
+      'uk-first-class-to-us-gpa',
+      'uk-2-1-to-us-gpa',
+      'australia-7-point-to-us-4-0',
+      'canada-percentage-to-us-gpa',
+      'ects-to-us-gpa',
+      'france-20-point-to-us-gpa',
+      'china-100-point-to-us-gpa',
+      'german-grade-to-us-gpa',
+    ],
+  },
+  {
+    heading: 'Germany (1.0–5.0 Bavarian Formula)',
+    subtitle: 'Calculate German admission grades with customizable max and minimum passing scores.',
+    slugs: [
+      'percentage-to-german-grade',
+      'india-cgpa-to-german-grade',
+      'us-gpa-to-german-grade',
+      'china-100-point-to-german-grade',
+      'uk-first-class-to-german-grade',
+      'france-20-point-to-german-grade',
+    ],
+  },
+  {
+    heading: 'United Kingdom (Honours Classifications)',
+    subtitle: 'Map Indian 10-point CGPA and US 4.0 GPA to First-Class, 2:1, and 2:2 bands.',
+    slugs: ['india-cgpa-to-uk-honours', 'us-gpa-to-uk-honours'],
+  },
+  {
+    heading: 'Canada (4.0 / 4.33 GPA)',
+    subtitle: 'Translate Indian CGPA and US 4.0 GPA to Canadian graduate scales.',
+    slugs: ['india-cgpa-to-canada-4-0', 'us-gpa-to-canada-4-0'],
+  },
+  {
+    heading: 'Australia (7-Point GPA)',
+    subtitle: 'Compare Indian CGPA against Australian HD/D/C/P 7-point descriptors.',
+    slugs: ['india-cgpa-to-australia-7-point'],
+  },
+  {
+    heading: 'India & Global Percentage (0–100%)',
+    subtitle: 'Convert CGPA, US 4.0 GPA, and German grades into universal percentages.',
+    slugs: ['india-cgpa-to-percentage', 'us-gpa-to-percentage', 'german-grade-to-percentage'],
+  },
+];
+
+export function getRelatedGpaPairs(currentSlug: string, limit = 4): GpaPairPageMeta[] {
+  const current = GPA_PAIRS_BY_SLUG[currentSlug];
+  if (!current) return GPA_PAIR_PAGES.slice(0, limit);
+
+  const reverse = GPA_PAIR_PAGES.find(
+    (p) => p.slug !== currentSlug && p.from === current.to && p.to === current.from
+  );
+  const sameTo = GPA_PAIR_PAGES.filter(
+    (p) => p.slug !== currentSlug && p.slug !== reverse?.slug && p.to === current.to
+  );
+  const sameFrom = GPA_PAIR_PAGES.filter(
+    (p) =>
+      p.slug !== currentSlug &&
+      p.slug !== reverse?.slug &&
+      p.to !== current.to &&
+      p.from === current.from
+  );
+
+  const picked: GpaPairPageMeta[] = [];
+  if (reverse) picked.push(reverse);
+  for (const item of [...sameTo, ...sameFrom, ...GPA_PAIR_PAGES]) {
+    if (picked.length >= limit) break;
+    if (item.slug === currentSlug || picked.some((x) => x.slug === item.slug)) continue;
+    picked.push(item);
+  }
+  return picked.slice(0, limit);
+}
+

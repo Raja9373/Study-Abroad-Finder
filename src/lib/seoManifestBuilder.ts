@@ -7,7 +7,7 @@ import { EVERGREEN_GUIDES } from '@/src/data/postStudy/evergreenGuides';
 import { TIER_1_VISA_BY_COUNTRY_ID } from '@/src/data/immigration/visaRules';
 import { PROOF_OF_FUNDS_BY_COUNTRY_ID } from '@/src/data/immigration/proofOfFunds';
 import { resolveRouteIntelligence } from '@/src/data/visaRules';
-import { GPA_HUB_SEO, GPA_PAIR_PAGES } from '@/src/data/gradeSystems';
+import { getRelatedGpaPairs, GPA_HUB_SEO, GPA_PAIR_PAGES } from '@/src/data/gradeSystems';
 import {
   getInstitutionAcademicCalendar2026,
   getInstitutionTuitionAndCostBreakdown,
@@ -1549,9 +1549,7 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       faqs: p.faqs,
       links: [
         { label: 'Global GPA Converter Hub (10 Scales)', href: '/gpa-converter' },
-        ...GPA_PAIR_PAGES.filter((other) => other.slug !== p.slug)
-          .slice(0, 6)
-          .map((other) => ({ label: other.navLabel, href: other.path })),
+        ...getRelatedGpaPairs(p.slug, 4).map((other) => ({ label: other.navLabel, href: other.path })),
         { label: '15 Free Student Calculators', href: '/tools' },
       ],
     });

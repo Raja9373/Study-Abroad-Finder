@@ -11,6 +11,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import {
+  getRelatedGpaPairs,
+  GPA_DESTINATION_GROUPS,
   GPA_HUB_SEO,
   GPA_PAIR_PAGES,
   GPA_PAIRS_BY_SLUG,
@@ -27,7 +29,8 @@ import {
   convertGrade,
   type SemesterCourseRow,
 } from '@/src/lib/gradeConverter';
-import { Link } from '@/src/lib/router';
+import { getGpaUiStrings } from '@/src/lib/gpaI18n';
+import { Link, useRouter } from '@/src/lib/router';
 import { SeoHead } from '@/src/components/SeoHead';
 import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
 import { FaqSection } from '@/src/components/FaqSection';
@@ -45,53 +48,54 @@ const DEFAULT_SEMESTER_ROWS: SemesterCourseRow[] = [
   { id: 'c-4', name: 'Research Writing', credits: 2, grade: 'A' },
 ];
 
-export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
-  const pair = pairSlug ? GPA_PAIRS_BY_SLUG[pairSlug] : undefined;
+function getDefaultGermanBounds(from: GradeSystemId, to: GradeSystemId): { max: string; min: string } {
+  if (from === 'india-10' && to === 'german') return { max: '10', min: '4' };
+  if (from === 'us-4' && to === 'german') return { max: '4', min: '2' };
+  if (from === 'france-20' && to === 'german') return { max: '20', min: '10' };
+  if (from === 'china-100' && to === 'german') return { max: '100', min: '60' };
+  return { max: '100', min: '40' };
+}
 
+export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
+  const { locale } = useRouter();
+  const ui = getGpaUiStrings(locale);
+  const pair = pairSlug ? GPA_PAIRS_BY_SLUG[pairSlug] : undefined;
   const isUnknownPair = Boolean(pairSlug && !pair);
 
   const initialFrom: GradeSystemId = pair?.from ?? 'india-10';
   const initialTo: GradeSystemId = pair?.to ?? 'us-4';
   const initialValue: string = pair?.defaultValue ?? '8.5';
+  const initialBounds = getDefaultGermanBounds(initialFrom, initialTo);
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('converter');
   const [fromSystem, setFromSystem] = useState<GradeSystemId>(initialFrom);
   const [toSystem, setToSystem] = useState<GradeSystemId>(initialTo);
   const [inputValue, setInputValue] = useState<string>(initialValue);
 
-  // Formula toggles
   const [indiaPreset, setIndiaPreset] = useState<IndiaFormulaPreset>(
     pair?.defaultIndiaPreset ?? 'cbse-9.5'
   );
   const [indiaCustomMult, setIndiaCustomMult] = useState<string>('10');
   const [indiaCustomOffset, setIndiaCustomOffset] = useState<string>('-0.75');
-  const [germanMax, setGermanMax] = useState<string>('100');
-  const [germanMinPass, setGermanMinPass] = useState<string>(
-    pair?.from === 'india-10' && pair?.to === 'german' ? '4' : '40'
-  );
+  const [germanMax, setGermanMax] = useState<string>(initialBounds.max);
+  const [germanMinPass, setGermanMinPass] = useState<string>(initialBounds.min);
   const [canadaScale, setCanadaScale] = useState<CanadaScaleMode>('4.0');
   const [chinaScale, setChinaScale] = useState<ChinaScaleMode>('100');
 
-  // Toast feedback
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  // Multi-course semester calculator state
   const [semSystem, setSemSystem] = useState<SemesterSystem>('us-4');
   const [rows, setRows] = useState<SemesterCourseRow[]>(DEFAULT_SEMESTER_ROWS);
 
-  // Sync defaults when navigating between hub and pair routes
   useEffect(() => {
-    setFromSystem(pair?.from ?? 'india-10');
-    setToSystem(pair?.to ?? 'us-4');
+    const f = pair?.from ?? 'india-10';
+    const t = pair?.to ?? 'us-4';
+    const bounds = getDefaultGermanBounds(f, t);
+    setFromSystem(f);
+    setToSystem(t);
     setInputValue(pair?.defaultValue ?? '8.5');
     setIndiaPreset(pair?.defaultIndiaPreset ?? 'cbse-9.5');
-    if (pair?.from === 'india-10' && pair?.to === 'german') {
-      setGermanMax('10');
-      setGermanMinPass('4');
-    } else {
-      setGermanMax('100');
-      setGermanMinPass('40');
-    }
+    setGermanMax(bounds.max);
+    setGermanMinPass(bounds.min);
     setActiveTab('converter');
   }, [pair]);
 
@@ -107,12 +111,12 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
       indiaPreset,
       indiaCustomMultiplier: Number.parseFloat(indiaCustomMult) || 10,
       indiaCustomOffset: Number.parseFloat(indiaCustomOffset) || 0,
-      germanMax: Number.parseFloat(germanMax) || (fromSystem === 'india-10' ? 10 : 100),
-      germanMinPass: Number.parseFloat(germanMinPass) || (fromSystem === 'india-10' ? 4 : 40),
+      germanMax: Number.parseFloat(germanMax) || Number(getDefaultGermanBounds(fromSystem, toSystem).max),
+      germanMinPass: Number.parseFloat(germanMinPass) || Number(getDefaultGermanBounds(fromSystem, toSystem).min),
       canadaScale,
       chinaScale,
     }),
-    [indiaPreset, indiaCustomMult, indiaCustomOffset, germanMax, germanMinPass, canadaScale, chinaScale, fromSystem]
+    [indiaPreset, indiaCustomMult, indiaCustomOffset, germanMax, germanMinPass, canadaScale, chinaScale, fromSystem, toSystem]
   );
 
   const result = useMemo(
@@ -130,6 +134,11 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
     const steps = pair && fromSystem === pair.from ? pair.tableSteps : meta.sampleValues;
     return steps.map((val) => convertGrade(fromSystem, toSystem, val, conversionOptions));
   }, [fromSystem, toSystem, pair, conversionOptions]);
+
+  const relatedPairs = useMemo(
+    () => (pair ? getRelatedGpaPairs(pair.slug, 4) : []),
+    [pair]
+  );
 
   if (isUnknownPair) {
     return (
@@ -160,7 +169,6 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
   const pageH1 = pair?.h1 ?? GPA_HUB_SEO.h1;
   const quickAnswer = pair?.quickAnswer ?? GPA_HUB_SEO.quickAnswer;
   const faqs = pair?.faqs ?? GPA_HUB_SEO.faqs;
-
   const canonicalUrl = `${SITE_URL}${seoPath}`;
 
   const jsonLd = [
@@ -203,30 +211,36 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
   const handleFromSystemChange = (next: GradeSystemId) => {
     setFromSystem(next);
     setInputValue(GRADE_SYSTEMS[next].defaultValue);
-    if (next === 'india-10' && toSystem === 'german') {
-      setGermanMax('10');
-      setGermanMinPass('4');
-    } else if (next !== 'india-10' && germanMax === '10') {
-      setGermanMax('100');
-      setGermanMinPass('40');
-    }
+    const bounds = getDefaultGermanBounds(next, toSystem);
+    setGermanMax(bounds.max);
+    setGermanMinPass(bounds.min);
+  };
+
+  const handleToSystemChange = (next: GradeSystemId) => {
+    setToSystem(next);
+    const bounds = getDefaultGermanBounds(fromSystem, next);
+    setGermanMax(bounds.max);
+    setGermanMinPass(bounds.min);
   };
 
   const handleSwap = () => {
     const prevFrom = fromSystem;
     const prevTo = toSystem;
+    const bounds = getDefaultGermanBounds(prevTo, prevFrom);
     setFromSystem(prevTo);
     setToSystem(prevFrom);
     setInputValue(GRADE_SYSTEMS[prevTo].defaultValue);
+    setGermanMax(bounds.max);
+    setGermanMinPass(bounds.min);
   };
 
   const handleCopyConverterResult = async () => {
     const summary = `${fromMeta.shortLabel} ${result.inputDisplay} ≈ ${result.convertedValue} (${result.convertedBand}) | Formula: ${result.formulaUsed} | Estimated via StudyAbroadFinder.com${seoPath}`;
     try {
       await navigator.clipboard.writeText(summary);
-      showToast('Converted grade copied to clipboard');
+      showToast(ui.copiedToast);
     } catch {
-      showToast('Select the summary text above to copy manually');
+      showToast(ui.copyFallbackToast);
     }
   };
 
@@ -234,9 +248,9 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
     const summary = `Weighted Semester GPA: ${semesterResult.label} (${semesterResult.totalCredits} credits) | Estimated US 4.0 Equivalent: ${semesterResult.normalizedUsGpa.toFixed(2)} | StudyAbroadFinder.com`;
     try {
       await navigator.clipboard.writeText(summary);
-      showToast('Semester GPA summary copied to clipboard');
+      showToast(ui.semesterCopiedToast);
     } catch {
-      showToast('Select the summary text above to copy manually');
+      showToast(ui.copyFallbackToast);
     }
   };
 
@@ -303,7 +317,6 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
         jsonLd={jsonLd}
       />
 
-      {/* Toast Notification */}
       {toastMessage && (
         <div
           role="status"
@@ -321,12 +334,12 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
         <span className="mx-1.5">/</span>
         {pair ? (
           <>
-            <Link to="/gpa-converter" className="hover:underline">GPA Converter</Link>
+            <Link to="/gpa-converter" className="hover:underline">{ui.breadcrumbGpa}</Link>
             <span className="mx-1.5">/</span>
             <span className="text-slate-900">{pair.navLabel}</span>
           </>
         ) : (
-          <span className="text-slate-900">GPA Converter</span>
+          <span className="text-slate-900">{ui.breadcrumbGpa}</span>
         )}
       </nav>
 
@@ -334,7 +347,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
       <header className="mt-3 pb-5 border-b border-slate-200">
         <p className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wide text-blue-800">
           <Calculator className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Free Client-Side Academic Calculator · Zero Login</span>
+          <span>{ui.eyebrow}</span>
         </p>
         <h1 className="mt-1.5 font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-950 leading-tight">
           {pageH1}
@@ -345,13 +358,13 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
       </header>
 
       {/* Quick Answer Box (40–60 words directly below H1) */}
-      <QuickAnswerBox label="Quick Answer (2026)" answer={quickAnswer} />
+      <QuickAnswerBox label={ui.quickAnswerLabel} answer={quickAnswer} />
 
       {/* Underline Mode Tabs */}
       <div
         role="tablist"
         aria-label="GPA calculator modes"
-        className="mt-7 flex items-center gap-6 border-b border-slate-200 print:hidden"
+        className="mt-7 flex items-center gap-6 border-b border-slate-200 overflow-x-auto print:hidden"
       >
         <button
           type="button"
@@ -364,7 +377,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
               : 'border-transparent text-slate-600 hover:text-slate-950 hover:border-slate-300'
           }`}
         >
-          Instant Grade Converter
+          {ui.tabConverter}
         </button>
         <button
           type="button"
@@ -377,14 +390,13 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
               : 'border-transparent text-slate-600 hover:text-slate-950 hover:border-slate-300'
           }`}
         >
-          Multi-Course Semester GPA Calculator
+          {ui.tabSemester}
         </button>
       </div>
 
       {/* Converter Panel */}
       {activeTab === 'converter' && (
         <section className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Input Form */}
           <div className="lg:col-span-7 border border-slate-200 rounded-lg bg-white p-5 sm:p-6">
             <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-3 items-end">
               <div>
@@ -392,7 +404,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
                   htmlFor="gpa-from-system"
                   className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
                 >
-                  From Grading System
+                  {ui.fromSystem}
                 </label>
                 <select
                   id="gpa-from-system"
@@ -411,8 +423,8 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
               <button
                 type="button"
                 onClick={handleSwap}
-                title="Swap grading systems"
-                aria-label="Swap From and To grading systems"
+                title={ui.swapLabel}
+                aria-label={ui.swapLabel}
                 className="h-11 px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 inline-flex items-center justify-center transition-colors print:hidden"
               >
                 <ArrowLeftRight className="w-4 h-4" aria-hidden="true" />
@@ -423,12 +435,12 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
                   htmlFor="gpa-to-system"
                   className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
                 >
-                  To Grading System
+                  {ui.toSystem}
                 </label>
                 <select
                   id="gpa-to-system"
                   value={toSystem}
-                  onChange={(e) => setToSystem(e.target.value as GradeSystemId)}
+                  onChange={(e) => handleToSystemChange(e.target.value as GradeSystemId)}
                   className="w-full h-11 px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700"
                 >
                   {GRADE_SYSTEM_LIST.map((sys) => (
@@ -440,13 +452,12 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
               </div>
             </div>
 
-            {/* Score Input */}
             <div className="mt-5">
               <label
                 htmlFor="gpa-score-input"
                 className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5"
               >
-                Enter Your {fromMeta.shortLabel} Score — {fromMeta.unitLabel}
+                {ui.enterScorePrefix} {fromMeta.shortLabel} — {fromMeta.unitLabel}
               </label>
 
               {fromMeta.inputType === 'select' && fromMeta.options ? (
@@ -497,20 +508,19 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
               <p className="mt-1.5 text-xs text-slate-500">{fromMeta.note}</p>
             </div>
 
-            {/* Formula-specific options */}
             {(showIndiaControls || showGermanControls || showCanadaControls || showChinaControls) && (
               <div className="mt-5 pt-4 border-t border-slate-200 space-y-4">
                 {showIndiaControls && (
                   <div>
                     <p className="text-xs font-semibold text-slate-700 mb-2">
-                      India 10-Point CGPA Conversion Formula
+                      {ui.indiaFormulaTitle}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {(
                         [
-                          { id: 'cbse-9.5', label: 'CBSE / AICTE (×9.5)' },
-                          { id: 'univ-10', label: 'University (×10)' },
-                          { id: 'custom-linear', label: 'Custom Formula' },
+                          { id: 'cbse-9.5', label: ui.presetCbse },
+                          { id: 'univ-10', label: ui.presetUniv10 },
+                          { id: 'custom-linear', label: ui.presetCustom },
                         ] as const
                       ).map((preset) => (
                         <button
@@ -530,7 +540,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
                     {indiaPreset === 'custom-linear' && (
                       <div className="mt-3 grid grid-cols-2 gap-3 max-w-sm">
                         <label className="text-xs text-slate-600">
-                          Offset (e.g. −0.75)
+                          {ui.customOffset}
                           <input
                             type="number"
                             step="0.05"
@@ -540,7 +550,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
                           />
                         </label>
                         <label className="text-xs text-slate-600">
-                          Multiplier (e.g. 10)
+                          {ui.customMultiplier}
                           <input
                             type="number"
                             step="0.1"
@@ -557,7 +567,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
                 {showGermanControls && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label className="text-xs font-medium text-slate-700">
-                      Max Possible Score (Nmax)
+                      {ui.germanMaxLabel}
                       <input
                         type="number"
                         step="0.5"
@@ -567,7 +577,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
                       />
                     </label>
                     <label className="text-xs font-medium text-slate-700">
-                      Minimum Passing Score (Nmin)
+                      {ui.germanMinLabel}
                       <input
                         type="number"
                         step="0.5"
@@ -581,7 +591,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
 
                 {showCanadaControls && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-700 me-1">Canada Scale:</span>
+                    <span className="text-xs font-semibold text-slate-700 me-1">{ui.canadaScaleLabel}</span>
                     {(['4.0', '4.33'] as const).map((mode) => (
                       <button
                         key={mode}
@@ -593,7 +603,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
                             : 'bg-slate-50 border-slate-300 text-slate-700'
                         }`}
                       >
-                        {mode} Scale
+                        {mode}
                       </button>
                     ))}
                   </div>
@@ -601,7 +611,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
 
                 {showChinaControls && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-700 me-1">China Scale:</span>
+                    <span className="text-xs font-semibold text-slate-700 me-1">{ui.chinaScaleLabel}</span>
                     {(['100', '4.0'] as const).map((mode) => (
                       <button
                         key={mode}
@@ -627,10 +637,9 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
             )}
           </div>
 
-          {/* Primary Output Card */}
           <div className="lg:col-span-5 border border-slate-200 rounded-lg bg-slate-950 text-white p-5 sm:p-6">
             <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
-              Converted Result ({toMeta.shortLabel})
+              {ui.convertedResultHeading} ({toMeta.shortLabel})
             </p>
             <p className="mt-2 font-display font-bold text-3xl sm:text-4xl tabular-nums text-white">
               {result.convertedValue}
@@ -641,17 +650,17 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
 
             <dl className="mt-5 pt-4 border-t border-slate-800 space-y-2 text-xs">
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-slate-400">Source Input</dt>
+                <dt className="text-slate-400">{ui.sourceInput}</dt>
                 <dd className="font-mono font-semibold text-slate-100">{result.inputDisplay}</dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-slate-400">Bridge Percentage</dt>
+                <dt className="text-slate-400">{ui.bridgePercent}</dt>
                 <dd className="font-mono font-semibold text-slate-100">
                   {result.normalizedPercent.toFixed(1)}%
                 </dd>
               </div>
               <div className="pt-2 border-t border-slate-800/70">
-                <dt className="text-slate-400">Formula Applied</dt>
+                <dt className="text-slate-400">{ui.formulaApplied}</dt>
                 <dd className="mt-0.5 font-mono text-[11px] text-slate-300 leading-relaxed">
                   {result.formulaUsed}
                 </dd>
@@ -665,7 +674,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-colors"
               >
                 <Copy className="w-4 h-4" aria-hidden="true" />
-                <span>Copy Result</span>
+                <span>{ui.copyResult}</span>
               </button>
               <button
                 type="button"
@@ -673,15 +682,14 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-100 text-xs sm:text-sm font-semibold transition-colors"
               >
                 <Printer className="w-4 h-4" aria-hidden="true" />
-                <span>Print / Save PDF</span>
+                <span>{ui.printPdf}</span>
               </button>
             </div>
           </div>
 
-          {/* All 10 Equivalents Grid */}
           <div className="lg:col-span-12 border border-slate-200 rounded-lg bg-slate-50/70 p-5">
             <h2 className="font-display font-semibold text-base text-slate-950">
-              Equivalent Score Across All 10 Global Scales
+              {ui.allTenScalesHeading}
             </h2>
             <dl className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {equivalentGrid.map((item) => (
@@ -700,20 +708,20 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
         </section>
       )}
 
-      {/* Multi-Course Semester GPA Calculator Tab */}
+      {/* Semester Calculator Panel */}
       {activeTab === 'semester' && (
         <section className="mt-6 border border-slate-200 rounded-lg bg-white p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
             <div>
               <h2 className="font-display font-bold text-lg text-slate-950">
-                Multi-Course Weighted Semester GPA Calculator
+                {ui.semesterTitle}
               </h2>
               <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
-                Add your courses, credits, and grades to compute your weighted semester average and estimated US 4.0 equivalent.
+                {ui.semesterSubtitle}
               </p>
             </div>
             <label className="text-xs font-semibold text-slate-700 shrink-0">
-              Grading Scale
+              {ui.gradingScaleLabel}
               <select
                 value={semSystem}
                 onChange={(e) => handleSemesterSystemChange(e.target.value as SemesterSystem)}
@@ -732,9 +740,9 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-start text-xs uppercase tracking-wide text-slate-500">
-                  <th className="py-2 pe-3 text-start font-semibold">Course Name (optional)</th>
-                  <th className="py-2 px-3 text-start font-semibold w-28">Credits</th>
-                  <th className="py-2 px-3 text-start font-semibold w-44">Grade</th>
+                  <th className="py-2 pe-3 text-start font-semibold">{ui.colCourseName}</th>
+                  <th className="py-2 px-3 text-start font-semibold w-28">{ui.colCredits}</th>
+                  <th className="py-2 px-3 text-start font-semibold w-44">{ui.colGrade}</th>
                   <th className="py-2 ps-2 w-12 print:hidden" aria-label="Remove row" />
                 </tr>
               </thead>
@@ -828,20 +836,21 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-sm font-semibold text-slate-800 print:hidden"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
-              <span>Add Course</span>
+              <span>{ui.addCourse}</span>
             </button>
 
             <div className="flex flex-wrap items-center gap-4">
               <div className="text-end">
                 <p className="text-xs text-slate-500">
-                  Total Credits: <span className="font-mono font-semibold text-slate-900">{semesterResult.totalCredits}</span>
+                  {ui.totalCredits}:{' '}
+                  <span className="font-mono font-semibold text-slate-900">{semesterResult.totalCredits}</span>
                 </p>
                 <p className="font-display font-bold text-xl text-slate-950 tabular-nums">
                   {semesterResult.label}
                 </p>
                 {semSystem !== 'us-4' && (
                   <p className="text-xs font-mono text-emerald-800">
-                    Est. US 4.0 Equivalent: {semesterResult.normalizedUsGpa.toFixed(2)} GPA
+                    {ui.estUsEquiv}: {semesterResult.normalizedUsGpa.toFixed(2)} GPA
                   </p>
                 )}
               </div>
@@ -853,7 +862,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold"
                 >
                   <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Copy</span>
+                  <span>{ui.copyShort}</span>
                 </button>
                 <button
                   type="button"
@@ -861,7 +870,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-semibold"
                 >
                   <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Print</span>
+                  <span>{ui.printShort}</span>
                 </button>
               </div>
             </div>
@@ -873,7 +882,7 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
       <aside className="mt-6 border border-amber-200 bg-amber-50/70 rounded-lg p-4 flex items-start gap-3">
         <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
         <p className="text-xs sm:text-sm text-amber-950 leading-relaxed">
-          <strong>Official Conversion Disclaimer:</strong> All results above are indicative estimates computed strictly in your browser using widely published academic formulas (such as CBSE/AICTE ×9.5 and the Modified Bavarian Formula). Official grade conversions vary by university, country, and credential evaluator (including <strong>WES</strong>, <strong>Scholaro</strong>, <strong>ECE</strong>, <strong>uni-assist</strong>, and institutional admissions offices). Always report your original transcript grade unless instructed otherwise.
+          <strong>{ui.disclaimerTitle}</strong> {ui.disclaimerBody}
         </p>
       </aside>
 
@@ -881,10 +890,10 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
       <section className="mt-8 border border-slate-200 rounded-lg overflow-hidden bg-white">
         <div className="px-5 py-4 bg-slate-50 border-b border-slate-200">
           <h2 className="font-display font-bold text-lg text-slate-950">
-            {fromMeta.shortLabel} to {toMeta.shortLabel} Reference Table (2026)
+            {fromMeta.shortLabel} → {toMeta.shortLabel} {ui.refTableSuffix}
           </h2>
           <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
-            Side-by-side comparison of common score steps using the active formula settings above.
+            {ui.refTableSubtitle}
           </p>
         </div>
         <div className="overflow-x-auto">
@@ -917,57 +926,98 @@ export function GpaConverterPage({ pairSlug }: { pairSlug?: string }) {
         </div>
         {pair && (
           <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 text-xs sm:text-sm text-slate-700">
-            <strong className="text-slate-900">Admissions Note:</strong> {pair.contextNote}
+            <strong className="text-slate-900">{ui.admissionsNoteLabel}</strong> {pair.contextNote}
           </div>
         )}
       </section>
 
-      {/* Non-intrusive collapsible AdSlot (zero height when unfilled) */}
       <div className="mt-6 print:hidden">
         <AdSlot slotId={`gpa-${pair?.slug ?? 'hub'}-inline`} format="inline" />
       </div>
 
-      {/* Popular Conversion Pairs Internal Linking Grid */}
-      <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-white print:hidden">
+      {/* Contextual Related Conversions (Pair Pages) */}
+      {pair && relatedPairs.length > 0 && (
+        <section className="mt-8 border border-slate-200 rounded-lg p-5 bg-blue-50/30 print:hidden">
+          <h2 className="font-display font-bold text-lg text-slate-950">
+            {ui.relatedConversionsTitle}
+          </h2>
+          <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
+            {ui.relatedConversionsSubtitle}
+          </p>
+          <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {relatedPairs.map((rel) => (
+              <li key={rel.slug}>
+                <Link
+                  to={rel.path}
+                  className="group flex flex-col h-full border border-blue-200 bg-white rounded-md p-3.5 hover:border-blue-500 transition-colors"
+                >
+                  <span className="text-sm font-semibold text-slate-950 group-hover:text-blue-700 leading-snug">
+                    {rel.navLabel}
+                  </span>
+                  <span className="mt-1.5 text-xs font-mono text-slate-500">
+                    {GRADE_SYSTEMS[rel.from].shortLabel} → {GRADE_SYSTEMS[rel.to].shortLabel}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Hub Destination Grid (All 24 Pair Pages Grouped by Target Destination) */}
+      <section className="mt-8 border border-slate-200 rounded-lg p-5 sm:p-6 bg-white print:hidden">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-slate-200">
           <div>
             <h2 className="font-display font-bold text-lg text-slate-950">
-              All 12 Global Grade Conversion Guides
+              {ui.hubByDestinationTitle}
             </h2>
             <p className="mt-0.5 text-xs sm:text-sm text-slate-600">
-              Jump directly to pre-configured calculators with tailored reference tables and admission FAQs.
+              {ui.hubByDestinationSubtitle}
             </p>
           </div>
-          <Link to="/tools" className="text-xs font-semibold text-blue-700 hover:underline inline-flex items-center gap-1">
-            <span>All 15 Student Calculators</span>
+          <Link to="/tools" className="text-xs font-semibold text-blue-700 hover:underline inline-flex items-center gap-1 shrink-0">
+            <span>{ui.allCalculatorsLink}</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         </div>
-        <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {GPA_PAIR_PAGES.map((p) => {
-            const active = p.slug === pair?.slug;
-            return (
-              <li key={p.slug}>
-                <Link
-                  to={p.path}
-                  className={`block border rounded-md px-3.5 py-2.5 text-sm font-semibold transition-colors ${
-                    active
-                      ? 'border-blue-700 bg-blue-50 text-blue-900'
-                      : 'border-slate-200 bg-slate-50/50 text-slate-900 hover:border-blue-300 hover:bg-blue-50/30 hover:text-blue-700'
-                  }`}
-                >
-                  {p.navLabel}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+
+        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {GPA_DESTINATION_GROUPS.map((group) => (
+            <div key={group.heading}>
+              <h3 className="font-display font-semibold text-sm text-slate-950">
+                {group.heading}
+              </h3>
+              <p className="mt-0.5 text-xs text-slate-500 mb-2.5">{group.subtitle}</p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {group.slugs.map((s) => {
+                  const item = GPA_PAIRS_BY_SLUG[s];
+                  if (!item) return null;
+                  const active = item.slug === pair?.slug;
+                  return (
+                    <li key={item.slug}>
+                      <Link
+                        to={item.path}
+                        className={`block border rounded-md px-3 py-2 text-xs sm:text-[13px] font-semibold transition-colors ${
+                          active
+                            ? 'border-blue-700 bg-blue-50 text-blue-900'
+                            : 'border-slate-200 bg-slate-50/50 text-slate-900 hover:border-blue-300 hover:bg-blue-50/30 hover:text-blue-700'
+                        }`}
+                      >
+                        {item.navLabel}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* 3 Visible FAQs matched to FAQPage JSON-LD */}
       <FaqSection
-        title="Frequently Asked Questions"
-        subtitle="Clear, official-source guidance on academic grade equivalency and admissions."
+        title={ui.faqTitle}
+        subtitle={ui.faqSubtitle}
         faqs={faqs}
       />
     </div>
