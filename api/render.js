@@ -249,7 +249,7 @@ export function renderPageHtml(shellHtml, seoData, rawPath) {
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
       };
     }
-    if (canonicalPath === '/tools') {
+    if (canonicalPath === '/tools' || canonicalPath === '/gpa-converter' || canonicalPath.startsWith('/gpa-converter/')) {
       return {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',

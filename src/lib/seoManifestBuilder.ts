@@ -7,6 +7,7 @@ import { EVERGREEN_GUIDES } from '@/src/data/postStudy/evergreenGuides';
 import { TIER_1_VISA_BY_COUNTRY_ID } from '@/src/data/immigration/visaRules';
 import { PROOF_OF_FUNDS_BY_COUNTRY_ID } from '@/src/data/immigration/proofOfFunds';
 import { resolveRouteIntelligence } from '@/src/data/visaRules';
+import { GPA_HUB_SEO, GPA_PAIR_PAGES } from '@/src/data/gradeSystems';
 import {
   getInstitutionAcademicCalendar2026,
   getInstitutionTuitionAndCostBreakdown,
@@ -304,6 +305,9 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       ],
       facts: [{ label: 'Interactive Calculators', value: '15 free client-side tools' }],
       links: [
+        { label: 'Global GPA & CGPA Converter (10 Scales)', href: '/gpa-converter' },
+        { label: 'India CGPA to US 4.0 GPA', href: '/gpa-converter/india-cgpa-to-us-gpa' },
+        { label: 'Percentage to German Grade', href: '/gpa-converter/percentage-to-german-grade' },
         { label: 'Proof of Funds Directory', href: '/visa/proof-of-funds' },
         { label: 'ECTS to GPA Conversion Guide', href: '/guides/credit-transfer-ects-grading-scale-and-gpa-conversion-guide' },
         { label: 'London Student Living Cost', href: '/costs/city-gb-london' },
@@ -1499,6 +1503,56 @@ export function buildStaticRouteMeta(): Record<string, PrerenderRouteEntry> {
       links: [
         { label: `${resolved.destination.name} Country Guide`, href: `/countries/${resolved.destination.slug}` },
         { label: 'Student Visa Finder', href: '/visa' },
+      ],
+    });
+  }
+
+  // Global GPA / CGPA / Percentage Converter Hub + 12 Programmatic Pair Pages
+  register(GPA_HUB_SEO.path, {
+    canonicalPath: GPA_HUB_SEO.path,
+    title: GPA_HUB_SEO.title,
+    description: GPA_HUB_SEO.description,
+    robots: 'index, follow',
+    h1: GPA_HUB_SEO.h1,
+    lead: GPA_HUB_SEO.description,
+    quickAnswer: GPA_HUB_SEO.quickAnswer,
+    dateModified: '2026-12-29',
+    facts: [
+      { label: 'Grading Systems Supported', value: '10 major international scales' },
+      { label: 'Calculator Modes', value: 'Two-Way Converter + Semester GPA' },
+      { label: 'Privacy', value: '100% client-side, zero uploads' },
+    ],
+    faqs: GPA_HUB_SEO.faqs,
+    links: [
+      ...GPA_PAIR_PAGES.map((p) => ({ label: p.navLabel, href: p.path })),
+      { label: '15 Free Study Abroad Calculators', href: '/tools' },
+      { label: 'All 249 Countries', href: '/countries' },
+      { label: 'Global Scholarships', href: '/scholarships' },
+    ],
+  });
+
+  for (const p of GPA_PAIR_PAGES) {
+    register(p.path, {
+      canonicalPath: p.path,
+      title: p.title,
+      description: p.description,
+      robots: 'index, follow',
+      h1: p.h1,
+      lead: p.description,
+      quickAnswer: p.quickAnswer,
+      dateModified: '2026-12-29',
+      facts: [
+        { label: 'Conversion Pair', value: p.navLabel },
+        { label: 'Reference Steps', value: `${p.tableSteps.length} benchmark scores` },
+        { label: 'Method', value: 'Client-side formula estimate' },
+      ],
+      faqs: p.faqs,
+      links: [
+        { label: 'Global GPA Converter Hub (10 Scales)', href: '/gpa-converter' },
+        ...GPA_PAIR_PAGES.filter((other) => other.slug !== p.slug)
+          .slice(0, 6)
+          .map((other) => ({ label: other.navLabel, href: other.path })),
+        { label: '15 Free Student Calculators', href: '/tools' },
       ],
     });
   }

@@ -73,6 +73,31 @@ export function TrendingIn2026Section() {
           </Link>
         </div>
 
+        {/* Featured Tool: Global GPA Converter */}
+        <div className="mt-4 rounded-md border border-emerald-200 bg-emerald-50/50 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+          <div className="text-xs sm:text-sm text-slate-900">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-emerald-800 me-2">
+              New Tool · 2026
+            </span>
+            <Link to="/gpa-converter" className="font-semibold text-slate-950 hover:text-blue-700 hover:underline">
+              Global GPA, CGPA &amp; Percentage Converter (10 Scales)
+            </Link>
+            <span className="hidden sm:inline text-slate-600"> — instant browser-only calculations with semester GPA mode.</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-blue-700 shrink-0">
+            <Link to="/gpa-converter/india-cgpa-to-us-gpa" className="hover:underline">
+              India CGPA → US 4.0
+            </Link>
+            <Link to="/gpa-converter/percentage-to-german-grade" className="hover:underline">
+              % → German Grade
+            </Link>
+            <Link to="/gpa-converter" className="hover:underline inline-flex items-center gap-1">
+              <span>Open Converter</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
         {/* Clean underline category tabs */}
         <div
           role="tablist"

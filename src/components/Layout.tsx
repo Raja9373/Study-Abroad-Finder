@@ -18,6 +18,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { label: t.navAdmissionsVisa, to: '/visa' },
     { label: t.navCostsWork, to: '/costs' },
     { label: t.navCompare, to: '/compare' },
+    { label: 'GPA Converter', to: '/gpa-converter' },
     { label: t.navFreeTools, to: '/tools' },
   ];
 
@@ -225,6 +226,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <li>
                   <Link to="/guides" className="hover:text-slate-950">
                     16 Evergreen Official-Source Study-Abroad Guides
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/gpa-converter" className="hover:text-slate-950">
+                    Global GPA Converter
                   </Link>
                 </li>
                 <li>

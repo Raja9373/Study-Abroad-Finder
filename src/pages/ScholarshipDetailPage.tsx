@@ -15,6 +15,7 @@ import { buildScholarshipQuickFacts } from '@/src/lib/quickFactsBuilder';
 import { getGscSeoOverride } from '@/src/data/seoOverrides';
 import { buildScholarshipProgrammaticSeo } from '@/src/utils/programmaticSeo';
 import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { GpaEligibilityWidget } from '@/src/components/GpaEligibilityWidget';
 
 export function ScholarshipDetailPage({ slug }: { slug: string }) {
   const { locale } = useRouter();
@@ -247,6 +248,12 @@ export function ScholarshipDetailPage({ slug }: { slug: string }) {
           </div>
         </dl>
       </section>
+
+      <GpaEligibilityWidget
+        countryIdOrSlug={country?.slug ?? scholarship.countryId}
+        contextLabel={scholarship.name}
+        className="mt-6"
+      />
 
       <AdSlot slotId={`scholarship-${scholarship.id}-inline`} format="inline" />
 

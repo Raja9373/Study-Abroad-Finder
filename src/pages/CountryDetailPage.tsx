@@ -26,6 +26,7 @@ import { buildCountryQuickFacts, buildCountrySeoSnippetFacts } from '@/src/lib/q
 import { getGscSeoOverride } from '@/src/data/seoOverrides';
 import { buildCountryProgrammaticSeo } from '@/src/utils/programmaticSeo';
 import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { GpaEligibilityWidget } from '@/src/components/GpaEligibilityWidget';
 import type { CountrySectionSummary } from '@/src/types/education';
 
 export function CountryDetailPage({ slug }: { slug: string }) {
@@ -615,6 +616,12 @@ export function CountryDetailPage({ slug }: { slug: string }) {
           ))}
         </div>
       </section>
+
+      <GpaEligibilityWidget
+        countryIdOrSlug={country.slug}
+        contextLabel={country.name}
+        className="mt-8"
+      />
 
       {isFullDepthCountry && sources.length > 0 && (
         <AdSlot slotId={`country-${country.id}-inline`} format="inline" />

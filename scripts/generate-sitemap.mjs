@@ -38,6 +38,7 @@ import { PROOF_OF_FUNDS_BY_COUNTRY_ID } from './src/data/immigration/proofOfFund
 import { KNOWLEDGE_GUIDES } from './src/data/postStudy/knowledgeCentre.ts';
 import { EVERGREEN_GUIDES } from './src/data/postStudy/evergreenGuides.ts';
 import { CORE_MODULES } from './src/data/modules.ts';
+import { GPA_PAIR_PAGES } from './src/data/gradeSystems.ts';
 
 const verifiedCountries = ALL_COUNTRIES.filter(
   (c) =>
@@ -59,6 +60,7 @@ console.log(JSON.stringify({
   cityCostIds: filteredCityCosts.map((c) => c.id),
   guideSlugs: KNOWLEDGE_GUIDES.map((g) => g.slug),
   evergreenGuideSlugs: EVERGREEN_GUIDES.map((g) => g.slug),
+  gpaPairPaths: GPA_PAIR_PAGES.map((p) => p.path),
 }));
 `;
   const stdout = execFileSync('npx', ['tsx', '-e', code], {
@@ -81,6 +83,7 @@ function buildSitemap() {
     cityCostIds,
     guideSlugs,
     evergreenGuideSlugs,
+    gpaPairPaths,
   } = extractRegistryRoutes();
   const verifiedCountrySlugSet = new Set(verifiedCountrySlugs);
 
@@ -89,6 +92,7 @@ function buildSitemap() {
     { path: '/countries', priority: '0.9', changefreq: 'weekly' },
     { path: '/compare', priority: '0.9', changefreq: 'monthly' },
     { path: '/tools', priority: '0.9', changefreq: 'monthly' },
+    { path: '/gpa-converter', priority: '0.9', changefreq: 'monthly' },
     { path: '/guides', priority: '0.9', changefreq: 'weekly' },
     { path: '/data-audit', priority: '0.9', changefreq: 'weekly' },
     { path: '/scholarships/fully-funded', priority: '0.8', changefreq: 'weekly' },
@@ -179,6 +183,7 @@ function buildSitemap() {
   for (const id of cityCostIds) addEntry('core', `/costs/${id}`, '0.7', 'monthly');
   for (const s of guideSlugs) addEntry('core', `/knowledge-centre/${s}`, '0.7', 'monthly');
   for (const s of evergreenGuideSlugs) addEntry('core', `/guides/${s}`, '0.8', 'weekly');
+  for (const p of gpaPairPaths) addEntry('core', p, '0.8', 'monthly');
 
   for (const s of verifiedCountrySlugs) addEntry('countries', `/countries/${s}`, '0.8', 'weekly');
   for (const s of uniSlugs) addEntry('universities', `/universities/${s}`, '0.8', 'monthly');

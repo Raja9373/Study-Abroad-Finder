@@ -22,6 +22,9 @@ const ComparePage = lazy(() =>
 const ToolsPage = lazy(() =>
   import('@/src/pages/ToolsPage').then((m) => ({ default: m.ToolsPage }))
 );
+const GpaConverterPage = lazy(() =>
+  import('@/src/pages/GpaConverterPage').then((m) => ({ default: m.GpaConverterPage }))
+);
 const DataAuditPage = lazy(() =>
   import('@/src/pages/DataAuditPage').then((m) => ({ default: m.DataAuditPage }))
 );
@@ -186,6 +189,10 @@ function AppRoutes() {
   // Core Hubs
   if (cleanPath === '/compare') return <ComparePage />;
   if (cleanPath === '/tools') return <ToolsPage />;
+  if (cleanPath === '/gpa-converter') return <GpaConverterPage />;
+  if (cleanPath.startsWith('/gpa-converter/')) {
+    return <GpaConverterPage pairSlug={cleanPath.slice('/gpa-converter/'.length)} />;
+  }
   if (cleanPath === '/data-audit') return <DataAuditPage />;
 
   // Phase 1–8 Modules

@@ -29,6 +29,7 @@ import { buildUniversityQuickFacts } from '@/src/lib/quickFactsBuilder';
 import { getGscSeoOverride } from '@/src/data/seoOverrides';
 import { buildUniversityProgrammaticSeo } from '@/src/utils/programmaticSeo';
 import { QuickAnswerBox } from '@/src/components/QuickAnswerBox';
+import { GpaEligibilityWidget } from '@/src/components/GpaEligibilityWidget';
 
 export function UniversityDetailPage({ slug }: { slug: string }) {
   const { locale } = useRouter();
@@ -546,6 +547,12 @@ export function UniversityDetailPage({ slug }: { slug: string }) {
           </table>
         </div>
       </section>
+
+      <GpaEligibilityWidget
+        countryIdOrSlug={country?.slug ?? institution.countryId}
+        contextLabel={institution.name}
+        className="mt-6"
+      />
 
       <AdSlot slotId={`uni-${institution.id}-inline`} format="inline" />
 
